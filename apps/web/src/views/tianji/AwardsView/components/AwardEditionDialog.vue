@@ -35,6 +35,7 @@ const props = defineProps<{
   playerOptionMeta: (player: PlayerListItem) => string;
   targetType: AwardTargetType;
   monthlyLayout?: boolean;
+  lineupLayout?: boolean;
   targetTypeLabels: Record<AwardTargetType, string>;
   competitionEditionOptions: SelectOption[];
 }>();
@@ -53,7 +54,7 @@ function addRecipientRow(form: { recipients: RecipientFormRow[] }) {
     countryId: '',
     clubId: '',
     rank: undefined,
-    placement: '',
+    placement: props.monthlyLayout ? '月度最佳球员' : props.lineupLayout ? '入选' : '',
     externalUrl: '',
     remark: ''
   });
@@ -146,10 +147,10 @@ function clearRecipientRow(form: { recipients: RecipientFormRow[] }, index: numb
           <el-form-item v-else label="俱乐部">
             <ClubSelect v-model="recipient.clubId" placeholder="选择俱乐部" />
           </el-form-item>
-          <el-form-item v-if="!monthlyLayout" label="排名">
+          <el-form-item v-if="!monthlyLayout && !lineupLayout" label="排名">
             <el-input-number v-model="recipient.rank" :min="1" :controls="false" />
           </el-form-item>
-          <el-form-item v-if="!monthlyLayout" label="名次文本">
+          <el-form-item v-if="!monthlyLayout && !lineupLayout" label="名次文本">
             <el-input v-model="recipient.placement" placeholder="冠军 / 金球奖 / 第二名" />
           </el-form-item>
           <el-form-item label="外链">

@@ -1060,8 +1060,45 @@ export class PlayersService {
     }
 
     const [enrichedPlayer] = await this.attachInitialClubRefs([this.attachCareerSummaries(player)]);
+    const [awardRules, honorRules] = await Promise.all([
+      this.prisma.awardRule.findMany({ where: { enabled: true } }),
+      this.prisma.honorRule.findMany({
+        where: { enabled: true },
+        include: { coefficients: true },
+        orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }]
+      })
+    ]);
+    const sortedRules = this.sortPlayerAwardRulesBySpecificity(awardRules);
 
-    return this.attachPlayerRelations(enrichedPlayer);
+    return {
+      ...this.attachPlayerRelations(enrichedPlayer),
+      personalHonors: player.awardRecipients.map((recipient) => {
+        const rule = this.findMatchingPlayerAwardRule(sortedRules, {
+          scopeType: recipient.edition.award.scopeType,
+          category: recipient.edition.award.category,
+          placement: recipient.placement,
+          rank: recipient.rank
+        });
+        const eventCoefficient = this.resolveEventAwardCoefficient({
+          competition: recipient.edition.award.competition,
+          competitionEdition: recipient.edition.competitionEdition,
+          honorRules
+        });
+
+        return {
+          ...recipient,
+          // Eligibility precedes the same-season highest-award and monthly-award caps.
+          isScoring: Boolean(
+            rule &&
+            rule.baseScore *
+              rule.coefficient *
+              eventCoefficient.competitionCoefficient *
+              eventCoefficient.editionShareCoefficient >
+              0
+          )
+        };
+      })
+    };
   }
 
   async create(body: PlayerPayload) {

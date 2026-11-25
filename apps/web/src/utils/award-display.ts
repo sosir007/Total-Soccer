@@ -2,6 +2,8 @@ const FIFA_WORLD_CUP_GOLDEN_BALL_CODE = 'FIFA_WORLD_CUP_GOLDEN_BALL';
 
 type AwardDisplayRef = {
   code?: string | null;
+  targetType?: string | null;
+  category?: string | null;
 };
 
 type AwardRecipientDisplayRef = {
@@ -17,6 +19,13 @@ const worldCupGoldenBallRankLabels: Record<number, string> = {
 
 export function isWorldCupGoldenBallAward(award?: AwardDisplayRef | null) {
   return award?.code === FIFA_WORLD_CUP_GOLDEN_BALL_CODE;
+}
+
+export function isLineupAward(award?: AwardDisplayRef | null) {
+  return (
+    award?.targetType === 'PLAYER' &&
+    (award.code === 'ESM_TEAM_OF_THE_SEASON' || Boolean(award.category?.includes('阵容奖')))
+  );
 }
 
 export function getAwardRankColumnLabel(

@@ -29,6 +29,7 @@ import { formatEntityName } from '@/utils/entity-name';
 import {
   formatAwardRecipientPlacementDisplay,
   getAwardRankColumnLabel,
+  isLineupAward,
   isWorldCupGoldenBallAward
 } from '@/utils/award-display';
 import AwardCreateDialog from './components/AwardCreateDialog.vue';
@@ -138,11 +139,7 @@ const editionDialogTitle = computed(() => {
 const sortedEditions = computed(() =>
   [...(selectedAward.value?.editions ?? [])].sort(compareAwardEditions)
 );
-const lineupAwardLayout = computed(
-  () =>
-    selectedAward.value?.targetType === 'PLAYER' &&
-    Boolean(selectedAward.value?.category?.includes('阵容奖'))
-);
+const lineupAwardLayout = computed(() => isLineupAward(selectedAward.value));
 const monthlyAwardLayout = computed(() => selectedAward.value?.category === '国联月度奖');
 const rankedAwardLayout = computed(() =>
   sortedEditions.value.some((edition) =>
@@ -543,10 +540,13 @@ async function saveEdition() {
         .filter((recipient) => getRecipientTargetId(recipient))
         .map((recipient) => ({
           ...buildRecipientTargetPayload(recipient),
-          rank: monthlyAwardLayout.value ? null : (recipient.rank ?? null),
+          rank:
+            monthlyAwardLayout.value || lineupAwardLayout.value ? null : (recipient.rank ?? null),
           placement: monthlyAwardLayout.value
             ? '月度最佳球员'
-            : recipient.placement.trim() || undefined,
+            : lineupAwardLayout.value
+              ? '入选'
+              : recipient.placement.trim() || undefined,
           externalUrl: recipient.externalUrl.trim() || undefined,
           remark: recipient.remark.trim() || undefined
         }))
@@ -704,7 +704,7 @@ function addRecipientRow() {
     countryId: '',
     clubId: '',
     rank: undefined,
-    placement: monthlyAwardLayout.value ? '月度最佳球员' : '',
+    placement: monthlyAwardLayout.value ? '月度最佳球员' : lineupAwardLayout.value ? '入选' : '',
     externalUrl: '',
     remark: ''
   });
@@ -1047,6 +1047,7 @@ onMounted(() => {
       :player-option-meta="playerOptionMeta"
       :target-type="selectedAward?.targetType ?? 'PLAYER'"
       :monthly-layout="monthlyAwardLayout"
+      :lineup-layout="lineupAwardLayout"
       :target-type-labels="targetTypeLabels"
       :competition-edition-options="competitionEditionOptions"
       @search-players="searchPlayerOptions"

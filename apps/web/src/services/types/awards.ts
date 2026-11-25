@@ -147,6 +147,8 @@ export interface AwardEditionRecipient {
 }
 
 export interface AwardRecipientRecord extends AwardEditionRecipient {
+  /** Whether this award can score, before same-season combination limits. */
+  isScoring?: boolean;
   edition: Omit<AwardEdition, 'recipients'> & {
     award: AwardListItem;
   };

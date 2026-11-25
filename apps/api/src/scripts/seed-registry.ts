@@ -517,6 +517,15 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     scope: 'domestic'
   },
   {
+    key: 'england-full-members-cup',
+    label: '英格兰会员杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-england-full-members-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/england-full-members-cup.ts'],
+    dataKind: 'competition-results',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
     key: 'england-championship',
     label: '英格兰足球冠军联赛',
     file: 'src/scripts/seeds/competitions/club/domestic/seed-england-championship.ts',

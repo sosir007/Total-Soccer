@@ -35,6 +35,7 @@ type HonorLine = {
   placement: string;
   rank?: number | null;
   awardScopeType?: AwardScopeType | null;
+  isScoring?: boolean;
   tone: PlacementTone;
   periods: HonorPeriod[];
   sortYear: number;
@@ -331,7 +332,7 @@ function buildAwardHonorLine(honor: AwardRecipientRecord): HonorLine {
   const placementInfo = formatAwardPlacement(honor);
 
   return {
-    key: `award-${award.id}-${normalizePlacementKey(placementInfo.text)}`,
+    key: `award-${award.id}-${normalizePlacementKey(placementInfo.text)}${honor.isScoring === false ? '-non-scoring' : ''}`,
     subjectType: 'award',
     subjectId: award.id,
     subjectName: formatEntityName(award),
@@ -342,6 +343,7 @@ function buildAwardHonorLine(honor: AwardRecipientRecord): HonorLine {
     placement: placementInfo.text,
     rank: honor.rank,
     awardScopeType: award.scopeType,
+    isScoring: honor.isScoring,
     tone: placementInfo.tone,
     periods: [period],
     sortYear: period.year ?? Number.MAX_SAFE_INTEGER
@@ -1022,6 +1024,14 @@ function hasGroupMeta(group: HonorGroupBase) {
                     <span v-else-if="line.placement" class="honor-profile-placement">
                       {{ line.placement }}
                     </span>
+                    <SemanticTag
+                      v-if="line.isScoring === false"
+                      variant="status-excluded"
+                      size="small"
+                      class="honor-profile-score-tag"
+                    >
+                      仅展示
+                    </SemanticTag>
                     <span
                       v-if="lineIndex < subject.placements.length - 1"
                       class="honor-profile-sep"
@@ -1283,5 +1293,9 @@ function hasGroupMeta(group: HonorGroupBase) {
 
 .honor-profile-placement.is-attached {
   margin-left: 0;
+}
+
+.honor-profile-score-tag {
+  margin-left: 6px;
 }
 </style>

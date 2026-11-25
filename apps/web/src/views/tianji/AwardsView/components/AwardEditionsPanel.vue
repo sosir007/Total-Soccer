@@ -38,6 +38,10 @@ type MonthlyRecipientStatRow = {
   total: number;
 };
 
+type LineupRecipientStatRow = Omit<RecipientStatRow, 'counts' | 'entries'> & {
+  entries: RecipientStatEntry[];
+};
+
 const rankColumns: RecipientRankColumn[] = [1, 2, 3];
 const lineupColumns: Array<{ key: LineupPositionColumn; label: string; minWidth: number }> = [
   { key: 'goalkeeper', label: '门将', minWidth: 150 },
@@ -63,6 +67,7 @@ const emit = defineEmits<{
 
 const statisticsRows = computed(() => buildStatisticsRows(props.editions));
 const monthlyStatisticsRows = computed(() => buildMonthlyStatisticsRows(props.editions));
+const lineupStatisticsRows = computed(() => buildLineupStatisticsRows(props.editions));
 const hasSeasonEditionLabel = computed(() =>
   props.editions.some((edition) => isSeasonEditionLabel(formatEditionYear(edition)))
 );
@@ -242,6 +247,30 @@ function buildMonthlyStatisticsRows(editions: AwardEdition[]) {
   return [...rowMap.values()].sort(
     (left, right) => right.total - left.total || left.name.localeCompare(right.name, 'zh-CN')
   );
+}
+
+function buildLineupStatisticsRows(editions: AwardEdition[]) {
+  const rowMap = new Map<string, LineupRecipientStatRow>();
+
+  for (const edition of editions) {
+    for (const recipient of edition.recipients ?? []) {
+      const entity = getRecipientEntity(recipient);
+
+      if (!entity.name) continue;
+
+      const row = rowMap.get(entity.key) ?? { ...entity, entries: [], total: 0 };
+      row.entries.push({ label: formatEditionYear(edition) });
+      row.total += 1;
+      rowMap.set(entity.key, row);
+    }
+  }
+
+  return [...rowMap.values()]
+    .map((row) => ({
+      ...row,
+      entries: [...row.entries].sort((a, b) => compareEditionLabel(a.label, b.label))
+    }))
+    .sort((a, b) => b.total - a.total || a.name.localeCompare(b.name, 'zh-CN'));
 }
 
 function getRecipientEntity(recipient: AwardEditionRecipient) {
@@ -427,12 +456,18 @@ function formatStatCell(row: RecipientStatRow, rank: RecipientRankColumn) {
   <div class="panel">
     <div class="panel-header">
       <div>
-        <h3>{{ monthlyLayout ? '赛季、月份与获奖人' : '年份与获奖人' }}</h3>
+        <h3>
+          {{
+            monthlyLayout ? '赛季、月份与获奖人' : lineupLayout ? '年份与入选球员' : '年份与获奖人'
+          }}
+        </h3>
         <p>
           {{
             monthlyLayout
               ? '每次月度获奖独立记录，同一赛季可维护多个月份。'
-              : '一个奖项下维护所有年份和当年获奖对象。'
+              : lineupLayout
+                ? '按年份或赛季维护最佳阵容入选球员，不区分名次。'
+                : '一个奖项下维护所有年份和当年获奖对象。'
           }}
         </p>
       </div>
@@ -450,6 +485,9 @@ function formatStatCell(row: RecipientStatRow, rank: RecipientRankColumn) {
       </el-table-column>
       <el-table-column label="赛季" min-width="120" sortable>
         <template #default="{ row }">{{ formatEditionYear(row) }}</template>
+      </el-table-column>
+      <el-table-column prop="year" label="年份" width="100" sortable>
+        <template #default="{ row }">{{ row.year ?? '-' }}</template>
       </el-table-column>
       <el-table-column label="月份" width="100" sortable>
         <template #default="{ row }">
@@ -758,7 +796,44 @@ function formatStatCell(row: RecipientStatRow, rank: RecipientRankColumn) {
       </el-table>
     </div>
 
-    <div v-if="rankedLayout && !monthlyLayout && editions.length" class="edition-statistics">
+    <div v-if="lineupLayout && editions.length" class="edition-statistics">
+      <div class="edition-statistics__header">
+        <h4>入选统计</h4>
+        <p>按球员汇总已录入的最佳阵容入选次数与年份或赛季。</p>
+      </div>
+
+      <NoDataView v-if="!lineupStatisticsRows.length" text="暂无入选统计" />
+
+      <el-table v-else :data="lineupStatisticsRows" border class="edition-statistics-table">
+        <el-table-column label="序号" width="60" align="center">
+          <template #default="{ $index }">{{ $index + 1 }}</template>
+        </el-table-column>
+        <el-table-column label="入选球员" width="180">
+          <template #default="{ row }">
+            <EntityLink :id="row.id" :type="row.type" :name="row.name" />
+          </template>
+        </el-table-column>
+        <el-table-column label="入选次数" width="100" align="center">
+          <template #default="{ row }">
+            <strong>{{ row.total }}</strong>
+          </template>
+        </el-table-column>
+        <el-table-column
+          :label="hasSeasonEditionLabel ? '入选赛季' : '入选年份'"
+          min-width="260"
+          show-overflow-tooltip
+        >
+          <template #default="{ row }">
+            {{ row.entries.map((entry: RecipientStatEntry) => entry.label).join('、') }}
+          </template>
+        </el-table-column>
+      </el-table>
+    </div>
+
+    <div
+      v-if="rankedLayout && !monthlyLayout && !lineupLayout && editions.length"
+      class="edition-statistics"
+    >
       <div class="edition-statistics__header">
         <h4>荣誉统计</h4>
         <p>按获奖对象汇总该奖项已录入年份的最终名次。</p>

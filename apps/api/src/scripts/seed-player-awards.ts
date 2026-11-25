@@ -167,6 +167,7 @@ const ENGLAND_FA_CUP_COMPETITION_CODE = 'ENGLAND_FA_CUP';
 const ENGLAND_LEAGUE_CUP_COMPETITION_CODE = 'ENGLAND_LEAGUE_CUP';
 const ENGLAND_COMMUNITY_SHIELD_COMPETITION_CODE = 'ENGLAND_COMMUNITY_SHIELD';
 const ENGLAND_FIRST_DIVISION_COMPETITION_CODE = 'ENGLAND_FIRST_DIVISION';
+const ENGLAND_FULL_MEMBERS_CUP_COMPETITION_CODE = 'ENGLAND_FULL_MEMBERS_CUP';
 const BRITISH_HOME_CHAMPIONSHIP_COMPETITION_CODE = 'BRITISH_HOME_CHAMPIONSHIP';
 
 const PELE_NAME_KEYWORD = '贝利';
@@ -176,6 +177,32 @@ const LAMPARD_NAME_KEYWORD = '兰帕德';
 const FACCHETTI_NAME_KEYWORD = '法切蒂';
 const BREHME_NAME_KEYWORD = '布雷默';
 const DENIS_LAW_NAME_KEYWORD = '丹尼斯·劳';
+const SHEARER_UID = '65025628';
+const ESM_TEAM_OF_THE_SEASON_AWARD_CODE = 'ESM_TEAM_OF_THE_SEASON';
+const ESM_TEAM_OF_THE_SEASON_EXTERNAL_URL = 'https://en.wikipedia.org/wiki/European_Sports_Media';
+const ESM_TEAM_OF_THE_SEASON_RESULTS = [
+  {
+    uid: SHEARER_UID,
+    chineseName: '阿兰·希勒',
+    clubName: '布莱克本流浪者',
+    position: '前锋',
+    seasons: ['1994-95']
+  },
+  {
+    uid: '2004697',
+    chineseName: '弗兰克·兰帕德',
+    clubName: '切尔西',
+    position: '中场',
+    seasons: ['2004-05', '2005-06', '2009-10']
+  },
+  {
+    uid: '108658',
+    chineseName: '史蒂文·杰拉德',
+    clubName: '利物浦',
+    position: '中场',
+    seasons: ['2008-09']
+  }
+];
 
 function buildBallonDorEditionExternalUrl(year: number) {
   return `${BALLON_DOR_EDITION_EXTERNAL_URL_PREFIX}${year.toString().slice(-2)}.html`;
@@ -277,6 +304,35 @@ type AnnualSelectionAwardSeed = {
   placement: string;
   remark: string;
   editionRemark: string;
+};
+
+type ShearerAwardResult = {
+  season?: string;
+  year?: number;
+  month?: number;
+  clubName?: string;
+  countryName?: string;
+  rank?: number;
+  placement: string;
+  remark?: string;
+};
+
+type ShearerAwardGroup = {
+  code: string;
+  competitionCode?: string;
+  externalUrl: string;
+  definition?: {
+    name: string;
+    englishName: string;
+    shortName: string;
+    scopeType: AwardScopeType;
+    category: string;
+    level: string;
+    description: string;
+    sortOrder: number;
+    lifecycleStatus?: LifecycleStatus;
+  };
+  results: ShearerAwardResult[];
 };
 
 const SOUTH_AMERICAN_FOOTBALLER_PELE_RESULTS = [
@@ -1775,6 +1831,310 @@ const DENIS_LAW_TEAM_HONOR_RESULTS: PlayerTeamHonorSeed[] = [
   }
 ];
 
+const SHEARER_AWARD_GROUPS: ShearerAwardGroup[] = [
+  {
+    code: BALLON_DOR_AWARD_CODE,
+    externalUrl: 'https://en.wikipedia.org/wiki/1996_Ballon_d%27Or',
+    results: [
+      {
+        year: 1996,
+        rank: 3,
+        placement: '第三名',
+        remark:
+          '希勒在 1996 年金球奖评选中以 107 分获得第三名；该自然年先后效力布莱克本和纽卡斯尔联。'
+      }
+    ]
+  },
+  {
+    code: FIFA_WORLD_PLAYER_OF_THE_YEAR_AWARD_CODE,
+    externalUrl: 'https://en.wikipedia.org/wiki/1996_FIFA_World_Player_of_the_Year',
+    results: [
+      {
+        year: 1996,
+        clubName: '纽卡斯尔联',
+        rank: 3,
+        placement: '第三名',
+        remark:
+          '希勒在 1996 年国际足联世界足球先生评选中以 123 分获得第三名；颁奖时效力纽卡斯尔联。'
+      }
+    ]
+  },
+  {
+    code: UEFA_EURO_TEAM_OF_THE_TOURNAMENT_AWARD_CODE,
+    competitionCode: UEFA_EURO_COMPETITION_CODE,
+    externalUrl: 'https://en.wikipedia.org/wiki/UEFA_Euro_1996#Awards',
+    results: [{ year: 1996, countryName: '英格兰', placement: '入选' }]
+  },
+  {
+    code: 'UEFA_EURO_TOP_SCORER',
+    competitionCode: UEFA_EURO_COMPETITION_CODE,
+    externalUrl: 'https://en.wikipedia.org/wiki/UEFA_Euro_1996#Goalscorers',
+    definition: {
+      name: '欧洲杯最佳射手',
+      englishName: 'UEFA European Championship Top Scorer',
+      shortName: '欧洲杯最佳射手',
+      scopeType: AwardScopeType.CONFEDERATION,
+      category: '洲际杯二级专项奖',
+      level: '二级',
+      description:
+        '欧洲足球锦标赛正赛最佳射手；与同届赛事最佳阵容同时获得时，专项奖按现行规则折半。',
+      sortOrder: 3210
+    },
+    results: [
+      {
+        year: 1996,
+        countryName: '英格兰',
+        rank: 1,
+        placement: '最佳射手',
+        remark: '希勒代表英格兰参加 1996 年欧洲杯，以 5 球获得最佳射手。'
+      }
+    ]
+  },
+  {
+    code: PFA_PLAYERS_PLAYER_OF_THE_YEAR_AWARD_CODE,
+    competitionCode: ENGLAND_PREMIER_LEAGUE_COMPETITION_CODE,
+    externalUrl: PFA_PLAYERS_PLAYER_OF_THE_YEAR_EXTERNAL_URL,
+    results: [
+      { season: '1994-95', clubName: '布莱克本流浪者', rank: 1, placement: '第一名' },
+      { season: '1996-97', clubName: '纽卡斯尔联', rank: 1, placement: '第一名' }
+    ]
+  },
+  {
+    code: FWA_FOOTBALLER_OF_THE_YEAR_AWARD_CODE,
+    competitionCode: ENGLAND_PREMIER_LEAGUE_COMPETITION_CODE,
+    externalUrl: FWA_FOOTBALLER_OF_THE_YEAR_EXTERNAL_URL,
+    results: [{ season: '1993-94', clubName: '布莱克本流浪者', rank: 1, placement: '第一名' }]
+  },
+  {
+    code: ENGLAND_PREMIER_LEAGUE_PLAYER_OF_THE_SEASON_AWARD_CODE,
+    competitionCode: ENGLAND_PREMIER_LEAGUE_COMPETITION_CODE,
+    externalUrl: ENGLAND_PREMIER_LEAGUE_PLAYER_OF_THE_SEASON_EXTERNAL_URL,
+    results: [{ season: '1994-95', clubName: '布莱克本流浪者', rank: 1, placement: '第一名' }]
+  },
+  {
+    code: PFA_PREMIER_LEAGUE_TEAM_OF_THE_YEAR_AWARD_CODE,
+    competitionCode: ENGLAND_PREMIER_LEAGUE_COMPETITION_CODE,
+    externalUrl: PFA_PREMIER_LEAGUE_TEAM_OF_THE_YEAR_EXTERNAL_URL,
+    results: [
+      { season: '1992-93', clubName: '布莱克本流浪者', placement: '入选' },
+      { season: '1993-94', clubName: '布莱克本流浪者', placement: '入选' },
+      { season: '1994-95', clubName: '布莱克本流浪者', placement: '入选' },
+      { season: '1995-96', clubName: '布莱克本流浪者', placement: '入选' },
+      { season: '1996-97', clubName: '纽卡斯尔联', placement: '入选' },
+      { season: '2002-03', clubName: '纽卡斯尔联', placement: '入选' }
+    ]
+  },
+  {
+    code: 'PFA_ENGLAND_FIRST_DIVISION_TEAM_OF_THE_YEAR',
+    competitionCode: ENGLAND_FIRST_DIVISION_COMPETITION_CODE,
+    externalUrl: 'https://en.wikipedia.org/wiki/PFA_Team_of_the_Year_(1990s)#1991%E2%80%9392',
+    definition: {
+      name: 'PFA旧英甲年度最佳阵容',
+      englishName: 'PFA Football League First Division Team of the Year',
+      shortName: 'PFA旧英甲最佳阵容',
+      scopeType: AwardScopeType.LEAGUE,
+      category: '国联二级阵容奖',
+      level: '二级',
+      description:
+        '英超成立前的英格兰顶级联赛 PFA 年度最佳阵容；关联旧英甲，不采用现今第三级英甲口径。',
+      sortOrder: 7230,
+      lifecycleStatus: LifecycleStatus.DISCONTINUED
+    },
+    results: [{ season: '1991-92', clubName: '南安普顿', placement: '入选' }]
+  },
+  {
+    code: 'ENGLAND_PREMIER_LEAGUE_TOP_SCORER',
+    competitionCode: ENGLAND_PREMIER_LEAGUE_COMPETITION_CODE,
+    externalUrl: 'https://en.wikipedia.org/wiki/Premier_League_Golden_Boot',
+    definition: {
+      name: '英格兰足球超级联赛最佳射手',
+      englishName: 'Premier League Top Scorer',
+      shortName: '英超最佳射手',
+      scopeType: AwardScopeType.LEAGUE,
+      category: '国联二级专项奖',
+      level: '二级',
+      description: '英格兰足球超级联赛赛季最佳射手，亦称英超金靴奖。',
+      sortOrder: 7300
+    },
+    results: [
+      {
+        season: '1994-95',
+        clubName: '布莱克本流浪者',
+        rank: 1,
+        placement: '最佳射手',
+        remark: '希勒以 34 球获得 1994-95 赛季英超最佳射手。'
+      },
+      {
+        season: '1995-96',
+        clubName: '布莱克本流浪者',
+        rank: 1,
+        placement: '最佳射手',
+        remark: '希勒以 31 球获得 1995-96 赛季英超最佳射手。'
+      },
+      {
+        season: '1996-97',
+        clubName: '纽卡斯尔联',
+        rank: 1,
+        placement: '最佳射手',
+        remark: '希勒以 25 球获得 1996-97 赛季英超最佳射手。'
+      }
+    ]
+  },
+  {
+    code: 'UEFA_EUROPA_LEAGUE_TOP_SCORER',
+    competitionCode: UEFA_EUROPA_LEAGUE_COMPETITION_CODE,
+    externalUrl: 'https://en.wikipedia.org/wiki/2004%E2%80%9305_UEFA_Cup#Top_goalscorers',
+    definition: {
+      name: '欧足联欧洲联赛最佳射手',
+      englishName: 'UEFA Europa League Top Scorer',
+      shortName: '欧联杯最佳射手',
+      scopeType: AwardScopeType.CLUB,
+      category: '洲联二级专项奖',
+      level: '二级',
+      description: '欧洲联盟杯及其后继赛事欧足联欧洲联赛的赛季最佳射手。',
+      sortOrder: 6310
+    },
+    results: [
+      {
+        season: '2004-05',
+        clubName: '纽卡斯尔联',
+        rank: 1,
+        placement: '最佳射手',
+        remark: '希勒代表纽卡斯尔联参加 2004-05 赛季欧洲联盟杯，以 11 球成为最佳射手。'
+      }
+    ]
+  },
+  {
+    code: 'ENGLAND_LEAGUE_CUP_TOP_SCORER',
+    competitionCode: ENGLAND_LEAGUE_CUP_COMPETITION_CODE,
+    externalUrl: 'https://en.wikipedia.org/wiki/EFL_Cup#Top_scorers',
+    definition: {
+      name: '英格兰联赛杯最佳射手',
+      englishName: 'Football League Cup Top Scorer',
+      shortName: '英联杯最佳射手',
+      scopeType: AwardScopeType.CLUB,
+      category: '国杯一级奖',
+      level: '一级',
+      description: '英格兰联赛杯赛季射手榜第一；并列者同记第一名，并在获奖记录中注明。',
+      sortOrder: 8310
+    },
+    results: [
+      {
+        season: '1990-91',
+        clubName: '南安普顿',
+        rank: 1,
+        placement: '最佳射手',
+        remark: '希勒以 6 球与加斯科因、马克·休斯、李·夏普并列 1990-91 赛季英格兰联赛杯最佳射手。'
+      },
+      {
+        season: '1992-93',
+        clubName: '布莱克本流浪者',
+        rank: 1,
+        placement: '最佳射手',
+        remark: '希勒以 6 球与马克·布赖特、克里斯·基沃姆亚并列 1992-93 赛季英格兰联赛杯最佳射手。'
+      }
+    ]
+  },
+  {
+    code: ENGLAND_PREMIER_LEAGUE_PLAYER_OF_THE_MONTH_AWARD_CODE,
+    competitionCode: ENGLAND_PREMIER_LEAGUE_COMPETITION_CODE,
+    externalUrl: ENGLAND_PREMIER_LEAGUE_PLAYER_OF_THE_MONTH_EXTERNAL_URL,
+    results: [
+      { season: '1994-95', year: 1994, month: 11, clubName: '布莱克本流浪者', placement: '获奖' },
+      { season: '1998-99', year: 1998, month: 9, clubName: '纽卡斯尔联', placement: '获奖' },
+      { season: '2002-03', year: 2002, month: 12, clubName: '纽卡斯尔联', placement: '获奖' },
+      { season: '2003-04', year: 2003, month: 10, clubName: '纽卡斯尔联', placement: '获奖' }
+    ]
+  }
+];
+
+const SHEARER_TEAM_HONOR_RESULTS: PlayerTeamHonorSeed[] = [
+  {
+    competitionCode: ENGLAND_FULL_MEMBERS_CUP_COMPETITION_CODE,
+    editionName: '1991-92',
+    teamName: '南安普顿',
+    careerTeamName: '南安普顿',
+    expectedPlacement: CompetitionStandingPlacement.RUNNER_UP,
+    remark:
+      '希勒以南安普顿 9 号首发参加 1992 年 3 月 29 日会员杯决赛，球队加时 2-3 负于诺丁汉森林，获得 1991-92 赛季亚军；按俱乐部其他二级杯赛计 0.5 分团队荣誉分。'
+  },
+  {
+    competitionCode: ENGLAND_PREMIER_LEAGUE_COMPETITION_CODE,
+    editionName: '1994-95',
+    teamName: '布莱克本流浪者',
+    careerTeamName: '布莱克本流浪者',
+    expectedPlacement: CompetitionStandingPlacement.CHAMPION,
+    remark: '希勒代表布莱克本参加 1994-95 赛季英超，联赛攻入 34 球，球队获得冠军。'
+  },
+  {
+    competitionCode: ENGLAND_PREMIER_LEAGUE_COMPETITION_CODE,
+    editionName: '1993-94',
+    teamName: '布莱克本流浪者',
+    careerTeamName: '布莱克本流浪者',
+    expectedPlacement: CompetitionStandingPlacement.RUNNER_UP,
+    remark: '希勒代表布莱克本参加 1993-94 赛季英超，联赛出场 40 次、攻入 31 球，球队获得亚军。'
+  },
+  {
+    competitionCode: ENGLAND_PREMIER_LEAGUE_COMPETITION_CODE,
+    editionName: '1996-97',
+    teamName: '纽卡斯尔联',
+    careerTeamName: '纽卡斯尔联',
+    expectedPlacement: CompetitionStandingPlacement.RUNNER_UP,
+    remark: '希勒代表纽卡斯尔联参加 1996-97 赛季英超，联赛出场 31 次、攻入 25 球，球队获得亚军。'
+  },
+  {
+    competitionCode: ENGLAND_PREMIER_LEAGUE_COMPETITION_CODE,
+    editionName: '2002-03',
+    teamName: '纽卡斯尔联',
+    careerTeamName: '纽卡斯尔联',
+    expectedPlacement: CompetitionStandingPlacement.THIRD_PLACE,
+    remark: '希勒代表纽卡斯尔联参加 2002-03 赛季英超，联赛出场 35 次、攻入 17 球，球队获得季军。'
+  },
+  {
+    competitionCode: ENGLAND_FA_CUP_COMPETITION_CODE,
+    editionName: '1997-98',
+    teamName: '纽卡斯尔联',
+    careerTeamName: '纽卡斯尔联',
+    expectedPlacement: CompetitionStandingPlacement.RUNNER_UP,
+    remark:
+      '希勒代表纽卡斯尔联参加 1997-98 赛季英格兰足总杯并出战决赛，球队 0-2 负于阿森纳，获得亚军。'
+  },
+  {
+    competitionCode: ENGLAND_FA_CUP_COMPETITION_CODE,
+    editionName: '1998-99',
+    teamName: '纽卡斯尔联',
+    careerTeamName: '纽卡斯尔联',
+    expectedPlacement: CompetitionStandingPlacement.RUNNER_UP,
+    remark:
+      '希勒作为队长代表纽卡斯尔联参加 1998-99 赛季英格兰足总杯决赛，球队 0-2 负于曼联，获得亚军。'
+  },
+  {
+    competitionCode: ENGLAND_COMMUNITY_SHIELD_COMPETITION_CODE,
+    editionName: '1995',
+    teamName: '布莱克本流浪者',
+    careerTeamName: '布莱克本流浪者',
+    expectedPlacement: CompetitionStandingPlacement.RUNNER_UP,
+    remark: '希勒首发代表布莱克本参加 1995 年英格兰社区盾杯，球队 0-1 负于埃弗顿，获得亚军。'
+  },
+  {
+    competitionCode: ENGLAND_COMMUNITY_SHIELD_COMPETITION_CODE,
+    editionName: '1996',
+    teamName: '纽卡斯尔联',
+    careerTeamName: '纽卡斯尔联',
+    expectedPlacement: CompetitionStandingPlacement.RUNNER_UP,
+    remark: '希勒首发代表纽卡斯尔联参加 1996 年英格兰社区盾杯，球队 0-4 负于曼联，获得亚军。'
+  },
+  {
+    competitionCode: UEFA_EURO_COMPETITION_CODE,
+    editionName: '1996年',
+    teamName: '英格兰',
+    careerTeamName: '英格兰',
+    expectedPlacement: CompetitionStandingPlacement.SEMI_FINALIST,
+    remark:
+      '希勒代表英格兰参加 1996 年欧洲足球锦标赛，攻入 5 球；半决赛对德国进球后球队经点球大战出局。当届没有三四名赛，记为四强。'
+  }
+];
+
 const GERRARD_PREMIER_LEAGUE_TEAM_HONOR_RESULTS: PlayerTeamHonorSeed[] = [
   {
     competitionCode: ENGLAND_PREMIER_LEAGUE_COMPETITION_CODE,
@@ -3060,6 +3420,138 @@ const DENIS_LAW_ACHIEVEMENT_RESULTS: PlayerAchievementSeed[] = [
   }
 ];
 
+const SHEARER_ACHIEVEMENT_RESULTS: PlayerAchievementSeed[] = [
+  {
+    name: '英超首十赛季最佳球员（1992-93至2001-02）',
+    season: '2003',
+    score: 1,
+    isScoring: true,
+    externalUrl: 'https://en.wikipedia.org/wiki/Premier_League_10_Seasons_Awards',
+    remark:
+      '英超官方首十赛季历史评选，覆盖 1992-93 至 2001-02 赛季；希勒同时获本土及综合最佳球员，合并计 1 分。2003 年颁奖，不是单赛季最佳球员或 PFA 功勋奖。',
+    sortOrder: 1
+  },
+  {
+    name: '英超历史最佳射手（260球）',
+    season: '1992-2006',
+    score: 1,
+    isScoring: true,
+    externalUrl: 'https://www.premierleague.com/en/news/2103122',
+    remark:
+      '441 场英超攻入 260 球，其中布莱克本 112 球、纽卡斯尔联 148 球；英超生涯历史进球第一，按已确认的核心历史纪录例外计 1 分。',
+    sortOrder: 2
+  },
+  {
+    name: '纽卡斯尔联正式比赛历史最佳射手（206球）',
+    season: '1996-2006',
+    score: 0,
+    isScoring: false,
+    externalUrl: 'https://en.wikipedia.org/wiki/Alan_Shearer',
+    remark:
+      '为纽卡斯尔联出场 395 场正式比赛、攻入 206 球；统计不包含二战战时比赛。俱乐部生涯纪录，仅展示。',
+    sortOrder: 10
+  },
+  {
+    name: '首位达到英超100球的球员',
+    season: '1995',
+    score: 0,
+    isScoring: false,
+    externalUrl: 'https://en.wikipedia.org/wiki/Alan_Shearer',
+    remark:
+      '1995 年 12 月 30 日对托特纳姆热刺进球，成为首位达到英超百球的球员；记录首次达成，不表示仍保持最快百球纪录。仅展示。',
+    sortOrder: 11
+  },
+  {
+    name: '首位为两家俱乐部各进100个英超进球的球员',
+    season: '2002',
+    score: 0,
+    isScoring: false,
+    externalUrl: 'https://en.wikipedia.org/wiki/Premier_League_10_Seasons_Awards',
+    remark:
+      '2002 年 11 月为纽卡斯尔联达到英超百球，成为首位为布莱克本及纽卡斯尔联分别攻入至少 100 个英超进球的球员；保留首次达成的历史里程碑，仅展示。',
+    sortOrder: 12
+  },
+  {
+    name: '英超单场进球纪录（5球，并列）',
+    season: '1999',
+    score: 0,
+    isScoring: false,
+    externalUrl: 'https://en.wikipedia.org/wiki/Alan_Shearer',
+    remark:
+      '1999 年 9 月 19 日纽卡斯尔联 8-0 战胜谢菲尔德星期三，希勒个人攻入 5 球；为多人并列的英超单场进球纪录，仅展示。',
+    sortOrder: 13
+  },
+  {
+    name: 'FWA致敬奖',
+    season: '2001',
+    score: 0,
+    isScoring: false,
+    externalUrl: 'https://en.wikipedia.org/wiki/Alan_Shearer#Honours',
+    remark:
+      'FWA Tribute Award；职业生涯贡献类纪念荣誉，沿用兰帕德、丹尼斯·劳的仅展示口径，不按 FWA 年度足球先生计分。',
+    sortOrder: 14
+  },
+  {
+    name: '入选英超首十赛季最佳阵容（本土及综合阵容）',
+    season: '2003',
+    score: 0,
+    isScoring: false,
+    externalUrl: 'https://en.wikipedia.org/wiki/Premier_League_10_Seasons_Awards',
+    remark:
+      '英超首十赛季（1992-93 至 2001-02）纪念评选，同时入选本土及综合最佳阵容；两种范围合并展示，同次最佳球员已计分，本项仅展示。',
+    sortOrder: 15
+  },
+  {
+    name: '英超首十赛季杰出贡献奖',
+    season: '2003',
+    score: 0,
+    isScoring: false,
+    externalUrl: 'https://en.wikipedia.org/wiki/Premier_League_10_Seasons_Awards',
+    remark:
+      'Outstanding Contribution to the FA Premier League；2003 年英超首十赛季纪念评选颁发，与同次最佳球员不重复加分，仅展示。',
+    sortOrder: 16
+  },
+  {
+    name: '入选FIFA 100',
+    season: '2004',
+    score: 0,
+    isScoring: false,
+    externalUrl: 'https://en.wikipedia.org/wiki/FIFA_100',
+    remark:
+      '贝利为国际足联百年活动评选的在世杰出球员名单，不设排名，也非严格 100 人；沿用既有球员口径，仅展示。',
+    sortOrder: 17
+  },
+  {
+    name: '入选英格兰足球名人堂',
+    season: '2004',
+    score: 0,
+    isScoring: false,
+    externalUrl: 'https://en.wikipedia.org/wiki/Alan_Shearer#Honours',
+    remark: '国家足球博物馆的英格兰足球名人堂，与英超名人堂不同；仅展示。',
+    sortOrder: 18
+  },
+  {
+    name: '入选英超20赛季梦幻球队（公众及专家评选）',
+    season: '2012',
+    score: 0,
+    isScoring: false,
+    externalUrl:
+      'https://en.wikipedia.org/wiki/Premier_League_20_Seasons_Awards#Fantasy_Teams_of_the_20_Seasons',
+    remark:
+      '英超 1992-93 至 2011-12 赛季历史纪念评选，希勒同时入选公众及专家评选的前锋阵容；合并为一条，仅展示。',
+    sortOrder: 19
+  },
+  {
+    name: '入选英超名人堂（首批两名成员之一）',
+    season: '2021',
+    score: 0,
+    isScoring: false,
+    externalUrl: 'https://www.premierleague.com/en/news/2103122',
+    remark: '与蒂埃里·亨利同为 2021 年英超官方名人堂首批两名入选者；仅展示。',
+    sortOrder: 20
+  }
+];
+
 const GERRARD_LEGACY_ACHIEVEMENT_NAMES = [
   '利物浦队长纪录',
   '利物浦正式比赛出场 710 次、进球 186 个',
@@ -3074,6 +3566,44 @@ const GERRARD_LEGACY_ACHIEVEMENT_NAMES = [
 ];
 
 async function main() {
+  if (process.argv.includes('--shearer-full-members-cup-only')) {
+    await seedShearerTeamHonors(ENGLAND_FULL_MEMBERS_CUP_COMPETITION_CODE);
+    return;
+  }
+
+  if (process.argv.includes('--shearer-achievements-only')) {
+    await seedShearerAchievements();
+    const recalculation = await new AwardRulesService(prisma).recalculate();
+    console.log(`Recalculated player award scores: ${JSON.stringify(recalculation)}`);
+    return;
+  }
+
+  if (process.argv.includes('--esm-awards-only')) {
+    await seedEsmAwards(ESM_TEAM_OF_THE_SEASON_RESULTS.map((result) => result.uid));
+    const recalculation = await new AwardRulesService(prisma).recalculate();
+    console.log(`Recalculated player award scores: ${JSON.stringify(recalculation)}`);
+    return;
+  }
+
+  if (process.argv.includes('--shearer-esm-award-only')) {
+    await seedShearerEsmAward();
+    const recalculation = await new AwardRulesService(prisma).recalculate();
+    console.log(`Recalculated player award scores: ${JSON.stringify(recalculation)}`);
+    return;
+  }
+
+  if (process.argv.includes('--shearer-awards-only')) {
+    await seedShearerAwards();
+    const recalculation = await new AwardRulesService(prisma).recalculate();
+    console.log(`Recalculated player award scores: ${JSON.stringify(recalculation)}`);
+    return;
+  }
+
+  if (process.argv.includes('--shearer-team-honors-only')) {
+    await seedShearerTeamHonors();
+    return;
+  }
+
   const conmebol = await prisma.confederation.findFirst({
     where: {
       OR: [{ code: 'CONMEBOL' }, { name: '南美足联' }]
@@ -3455,7 +3985,10 @@ async function main() {
   await seedPlayerTeamHonors(facchetti.id, facchetti.chineseName, FACCHETTI_TEAM_HONOR_RESULTS);
   await seedPlayerTeamHonors(brehme.id, brehme.chineseName, BREHME_TEAM_HONOR_RESULTS);
   await seedPlayerTeamHonors(denisLaw.id, denisLaw.chineseName, DENIS_LAW_TEAM_HONOR_RESULTS);
+  await seedShearerTeamHonors();
+  await seedShearerAwards();
   await seedUefaChampionsLeagueTopScorer(denisLaw.id, denisLaw.chineseName, uefaChampionsLeague.id);
+  await seedEsmAwards(['2004697', '108658']);
   await seedCampeonatoPaulistaTopScorer(pele.id, campeonatoPaulista.id);
   await seedTorneioRioSaoPauloTopScorer(pele.id, torneioRioSaoPaulo.id);
   await seedConmebolLibertadoresTopScorer(pele.id, conmebolLibertadores.id);
@@ -3474,6 +4007,7 @@ async function main() {
   await seedPlayerAchievements(facchetti.id, facchetti.chineseName, FACCHETTI_ACHIEVEMENT_RESULTS);
   await seedPlayerAchievements(brehme.id, brehme.chineseName, BREHME_ACHIEVEMENT_RESULTS);
   await seedPlayerAchievements(denisLaw.id, denisLaw.chineseName, DENIS_LAW_ACHIEVEMENT_RESULTS);
+  await seedShearerAchievements();
 
   const awardRulesService = new AwardRulesService(prisma);
   const recalculation = await awardRulesService.recalculate();
@@ -7179,6 +7713,312 @@ async function seedNaslAssistsLeader(peleId: string, competitionId: string) {
   console.log(
     `Seeded ${NASL_ASSISTS_LEADER_AWARD_CODE}: ${NASL_ASSISTS_LEADER_PELE_RESULTS.length} Pele recipients.`
   );
+}
+
+async function seedShearerAwards() {
+  const players = await prisma.player.findMany({
+    where: { uid: SHEARER_UID, chineseName: '阿兰·希勒' },
+    include: { careers: { include: { club: true, country: true } } }
+  });
+  if (players.length !== 1) {
+    throw new Error(`Expected one Alan Shearer player (${SHEARER_UID}), found ${players.length}`);
+  }
+  const player = players[0];
+  const competitionCodes = SHEARER_AWARD_GROUPS.flatMap((group) =>
+    group.competitionCode ? [group.competitionCode] : []
+  );
+  const [competitions, awards] = await Promise.all([
+    prisma.competition.findMany({
+      where: { code: { in: competitionCodes } },
+      include: { editions: true, scopeCountries: true, scopeConfederations: true }
+    }),
+    prisma.award.findMany({ where: { code: { in: SHEARER_AWARD_GROUPS.map((g) => g.code) } } })
+  ]);
+
+  // Resolve every edition and team before writing this batch.
+  const prepared = SHEARER_AWARD_GROUPS.map((group) => {
+    const competition = competitions.find((item) => item.code === group.competitionCode);
+    if (group.competitionCode && !competition) {
+      throw new Error(`Competition not found: ${group.competitionCode}`);
+    }
+    const existingAward = awards.find((award) => award.code === group.code);
+    if (!existingAward && !group.definition) {
+      throw new Error(`Award definition not found: ${group.code}`);
+    }
+    if (existingAward && existingAward.competitionId !== (competition?.id ?? null)) {
+      throw new Error(`Award competition does not match: ${group.code}`);
+    }
+    if (
+      existingAward &&
+      group.definition &&
+      (existingAward.scopeType !== group.definition.scopeType ||
+        existingAward.category !== group.definition.category)
+    ) {
+      throw new Error(`Award scope or category does not match: ${group.code}`);
+    }
+
+    const results = group.results.map((result) => {
+      const year = result.year ?? (result.season ? Number(result.season.slice(0, 4)) + 1 : NaN);
+      if (!Number.isInteger(year)) throw new Error(`Invalid award year: ${group.code}`);
+      const name = result.month
+        ? `${result.season}赛季${result.month}月`
+        : (result.season ?? `${year}年`);
+      const editions = competition?.editions.filter((edition) =>
+        result.season
+          ? edition.season === result.season || edition.name === result.season
+          : edition.year === year
+      );
+      if (competition && editions?.length !== 1) {
+        throw new Error(`Expected one competition edition: ${group.code} / ${name}`);
+      }
+      const career = player.careers.find(
+        (item) =>
+          (result.clubName && item.club?.name === result.clubName) ||
+          (result.countryName && item.country?.name === result.countryName)
+      );
+      if ((result.clubName || result.countryName) && !career) {
+        throw new Error(`Player career not found: ${result.clubName ?? result.countryName}`);
+      }
+      return { result, year, name, competitionEditionId: editions?.[0]?.id ?? null };
+    });
+    return { group, competition, existingAward, results };
+  });
+
+  await prisma.$transaction(async (tx) => {
+    for (const { group, competition, existingAward, results } of prepared) {
+      const definition = group.definition;
+      // Reuse existing definitions and names without overwriting shared award metadata.
+      let award = existingAward;
+      if (definition) {
+        const scope = {
+          countryId:
+            definition.scopeType === AwardScopeType.COUNTRY
+              ? (competition?.countryId ?? competition?.scopeCountries[0]?.countryId ?? null)
+              : null,
+          confederationId:
+            definition.scopeType === AwardScopeType.CONFEDERATION
+              ? (competition?.confederationId ??
+                competition?.scopeConfederations[0]?.confederationId ??
+                null)
+              : null
+        };
+        award = await tx.award.upsert({
+          where: { code: group.code },
+          create: {
+            code: group.code,
+            ...definition,
+            ...scope,
+            targetType: AwardTargetType.PLAYER,
+            externalUrl: group.externalUrl,
+            competitionId: competition?.id,
+            lifecycleStatus: definition.lifecycleStatus ?? LifecycleStatus.CURRENT,
+            enabled: true,
+            dataComplete: false,
+            dataUpdatedAt: new Date('2026-11-25T00:00:00.000Z'),
+            dataRemark: '按当前球员录入节奏补入已确认记录，未补完整历年获奖者。'
+          },
+          update: scope
+        });
+      }
+      if (!award) throw new Error(`Award definition not found: ${group.code}`);
+
+      for (const { result, year, name, competitionEditionId } of results) {
+        const editionData = {
+          competitionEditionId,
+          season: result.season ?? null,
+          year,
+          month: result.month ?? null
+        };
+        const edition = await tx.awardEdition.upsert({
+          where: { awardId_name: { awardId: award.id, name } },
+          create: { awardId: award.id, name, ...editionData, externalUrl: group.externalUrl },
+          update: editionData
+        });
+        const recipientData = {
+          rank: result.rank ?? null,
+          placement: result.placement,
+          externalUrl: group.externalUrl,
+          remark:
+            result.remark ??
+            `希勒于 ${result.month ? `${year} 年 ${result.month} 月` : (result.season ?? `${year} 年`)}获得${award.name}（${result.placement}）；代表${result.clubName ?? result.countryName}。`
+        };
+        await tx.awardRecipient.upsert({
+          where: {
+            editionId_targetType_playerId: {
+              editionId: edition.id,
+              targetType: AwardTargetType.PLAYER,
+              playerId: player.id
+            }
+          },
+          create: {
+            editionId: edition.id,
+            targetType: AwardTargetType.PLAYER,
+            playerId: player.id,
+            ...recipientData
+          },
+          update: recipientData
+        });
+      }
+    }
+  });
+
+  await seedShearerEsmAward();
+  const count = SHEARER_AWARD_GROUPS.reduce((sum, group) => sum + group.results.length, 0) + 1;
+  console.log(`Seeded ${count} award recipients for ${player.chineseName}.`);
+}
+
+async function seedShearerEsmAward() {
+  await seedEsmAwards([SHEARER_UID]);
+}
+
+async function seedEsmAwards(playerUids: string[]) {
+  const code = ESM_TEAM_OF_THE_SEASON_AWARD_CODE;
+  const [players, uefa] = await Promise.all([
+    prisma.player.findMany({
+      where: { uid: { in: playerUids } },
+      include: { careers: { include: { club: true } } }
+    }),
+    prisma.confederation.findFirst({ where: { code: 'UEFA' }, select: { id: true } })
+  ]);
+  if (!uefa) throw new Error('Confederation not found: UEFA');
+  const prepared = ESM_TEAM_OF_THE_SEASON_RESULTS.filter((result) =>
+    playerUids.includes(result.uid)
+  ).map((result) => {
+    const matches = players.filter(
+      (player) => player.uid === result.uid && player.chineseName === result.chineseName
+    );
+    if (matches.length !== 1) {
+      throw new Error(
+        `Expected one ${result.chineseName} (${result.uid}), found ${matches.length}`
+      );
+    }
+    const player = matches[0];
+    if (!player.careers.some((career) => career.club?.name === result.clubName)) {
+      throw new Error(`Player career not found: ${result.chineseName} / ${result.clubName}`);
+    }
+    return { result, player };
+  });
+  if (prepared.length !== playerUids.length) throw new Error('Unknown ESM player UID');
+
+  const metadata = {
+    dataUpdatedAt: new Date('2026-11-25T00:00:00.000Z'),
+    dataRemark:
+      '仅录入已确认球员的部分入选记录，未补齐历届完整阵容；各球员均为入选，不区分名次；当前不计分。'
+  };
+
+  await prisma.$transaction(async (tx) => {
+    const award = await tx.award.upsert({
+      where: { code },
+      create: {
+        code,
+        name: 'ESM年度最佳阵容',
+        englishName: 'ESM Team of the Season',
+        shortName: 'ESM年度最佳阵容',
+        externalUrl: ESM_TEAM_OF_THE_SEASON_EXTERNAL_URL,
+        targetType: AwardTargetType.PLAYER,
+        scopeType: AwardScopeType.CONFEDERATION,
+        confederationId: uefa.id,
+        // Leave the scoring category unset until its scoring policy is confirmed.
+        description: '欧洲体育媒体联盟（ESM）评选的欧洲联赛赛季最佳阵容，自 1994-95 赛季开始。',
+        dataComplete: false,
+        ...metadata,
+        enabled: true,
+        sortOrder: 4210
+      },
+      update: metadata
+    });
+    if (
+      award.targetType !== AwardTargetType.PLAYER ||
+      award.scopeType !== AwardScopeType.CONFEDERATION ||
+      award.confederationId !== uefa.id ||
+      award.competitionId !== null ||
+      award.category !== null
+    ) {
+      throw new Error(`Award scope does not match: ${code}`);
+    }
+
+    for (const { result, player } of prepared) {
+      for (const season of result.seasons) {
+        const externalUrl = `${ESM_TEAM_OF_THE_SEASON_EXTERNAL_URL}#${season.startsWith('199') ? '1990s' : '2000s'}`;
+        const editionData = { season, year: Number(season.slice(0, 4)) + 1, externalUrl };
+        const edition = await tx.awardEdition.upsert({
+          where: { awardId_name: { awardId: award.id, name: season } },
+          create: { awardId: award.id, name: season, ...editionData },
+          update: editionData
+        });
+        const recipientData = {
+          rank: null,
+          placement: '入选',
+          externalUrl,
+          remark: `${player.chineseName}效力${result.clubName}期间入选 ${season} 赛季 ESM 年度最佳阵容，位置为${result.position}；不计分。`
+        };
+        await tx.awardRecipient.upsert({
+          where: {
+            editionId_targetType_playerId: {
+              editionId: edition.id,
+              targetType: AwardTargetType.PLAYER,
+              playerId: player.id
+            }
+          },
+          create: {
+            editionId: edition.id,
+            targetType: AwardTargetType.PLAYER,
+            playerId: player.id,
+            ...recipientData
+          },
+          update: recipientData
+        });
+
+        if (player.uid === SHEARER_UID) {
+          await tx.playerHonor.deleteMany({
+            where: {
+              playerId: player.id,
+              name: '入选ESM年度最佳阵容',
+              season,
+              externalUrl,
+              isScoring: false,
+              score: 0
+            }
+          });
+        }
+      }
+    }
+  });
+  const count = prepared.reduce((sum, { result }) => sum + result.seasons.length, 0);
+  console.log(
+    `Seeded ${code}: ${count} selections for ${prepared.length} players; no scores added.`
+  );
+}
+
+async function seedShearerAchievements() {
+  const players = await prisma.player.findMany({
+    where: { uid: SHEARER_UID, chineseName: '阿兰·希勒' },
+    select: { id: true, chineseName: true }
+  });
+
+  if (players.length !== 1) {
+    throw new Error(`Expected one Alan Shearer player (${SHEARER_UID}), found ${players.length}`);
+  }
+
+  const player = players[0];
+  await seedPlayerAchievements(player.id, player.chineseName, SHEARER_ACHIEVEMENT_RESULTS);
+}
+
+async function seedShearerTeamHonors(competitionCode?: string) {
+  const players = await prisma.player.findMany({
+    where: { uid: SHEARER_UID, chineseName: '阿兰·希勒' },
+    select: { id: true, chineseName: true }
+  });
+
+  if (players.length !== 1) {
+    throw new Error(`Expected one Alan Shearer player (${SHEARER_UID}), found ${players.length}`);
+  }
+
+  const player = players[0];
+  const results = competitionCode
+    ? SHEARER_TEAM_HONOR_RESULTS.filter((result) => result.competitionCode === competitionCode)
+    : SHEARER_TEAM_HONOR_RESULTS;
+  await seedPlayerTeamHonors(player.id, player.chineseName, results);
 }
 
 async function seedPlayerTeamHonors(
