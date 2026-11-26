@@ -72,6 +72,7 @@ const displayCompetitions = computed<HonorSummaryDisplayCompetition[]>(() => {
   let countryOtherLevelTwoColumn: HonorSummaryDisplayCompetition | null = null;
   let clubInternationalLevelFourColumn: HonorSummaryDisplayCompetition | null = null;
   let continentalLevelTwoColumn: HonorSummaryDisplayCompetition | null = null;
+  let continentalLevelThreeColumn: HonorSummaryDisplayCompetition | null = null;
   let continentalLevelFourColumn: HonorSummaryDisplayCompetition | null = null;
   let domesticLevelOneLeagueColumn: HonorSummaryDisplayCompetition | null = null;
   let domesticLevelTwoLeagueColumn: HonorSummaryDisplayCompetition | null = null;
@@ -209,6 +210,28 @@ const displayCompetitions = computed<HonorSummaryDisplayCompetition[]>(() => {
       continentalLevelTwoColumn.counts ??= createEmptyCounts();
       addCounts(
         continentalLevelTwoColumn.counts,
+        competition.counts ?? getCompetitionCountsFromRows(competition.id)
+      );
+      continue;
+    }
+
+    if (shouldMergeAsContinentalLevelThree(competition)) {
+      if (!continentalLevelThreeColumn) {
+        continentalLevelThreeColumn = {
+          ...competition,
+          id: getContinentalLevelThreeColumnId(),
+          code: getContinentalLevelThreeColumnCode(),
+          name: getContinentalLevelThreeColumnName(),
+          sourceCompetitionIds: [],
+          counts: createEmptyCounts()
+        };
+        columns.push(continentalLevelThreeColumn);
+      }
+
+      continentalLevelThreeColumn.sourceCompetitionIds.push(competition.id);
+      continentalLevelThreeColumn.counts ??= createEmptyCounts();
+      addCounts(
+        continentalLevelThreeColumn.counts,
         competition.counts ?? getCompetitionCountsFromRows(competition.id)
       );
       continue;
@@ -570,6 +593,16 @@ function shouldMergeAsContinentalLevelTwo(competition: HonorSummaryCompetition) 
   );
 }
 
+function shouldMergeAsContinentalLevelThree(competition: HonorSummaryCompetition) {
+  return (
+    props.entityType === 'club' &&
+    competition.targetType === 'CLUB' &&
+    competition.category === '洲际' &&
+    competition.level === '三级' &&
+    competition.format === '杯赛'
+  );
+}
+
 function shouldMergeAsContinentalLevelFour(competition: HonorSummaryCompetition) {
   return (
     props.entityType === 'club' &&
@@ -713,6 +746,18 @@ function getContinentalLevelTwoColumnCode() {
 
 function getContinentalLevelTwoColumnName() {
   return '洲际二级';
+}
+
+function getContinentalLevelThreeColumnId() {
+  return '__club_continental_level_three__';
+}
+
+function getContinentalLevelThreeColumnCode() {
+  return 'CLUB_CONTINENTAL_LEVEL_THREE';
+}
+
+function getContinentalLevelThreeColumnName() {
+  return '洲际三级';
 }
 
 function getContinentalLevelFourColumnId() {

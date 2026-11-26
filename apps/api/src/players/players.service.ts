@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import {
   AwardScopeType,
   AwardTargetType,
+  CompetitionEditionStandingMode,
   CompetitionScopeType,
   CompetitionStandingPlacement,
   CompetitionTargetType,
@@ -16,6 +17,7 @@ import {
 import { PrismaService } from '../database/prisma.service.js';
 import { resolvePagination, toNumber } from '../common/pagination.js';
 import { competitionScaleCoefficient } from '../honor-rules/competition-scale-coefficient.js';
+import { leagueThirdPlaceShareCoefficient } from '../honor-rules/league-third-place-share.js';
 import {
   buildLeagueComprehensiveAwardGroupKey,
   buildMonthlyAwardGroupKey,
@@ -3020,7 +3022,8 @@ export class PlayersService {
         standing.placement,
         standing.edition.year,
         standing.edition.quantity,
-        standing.edition.championShare
+        standing.edition.championShare,
+        standing.edition.standingMode
       );
 
       if (!scoreDetail) {
@@ -3206,7 +3209,8 @@ export class PlayersService {
     placement: CompetitionStandingPlacement,
     year: number | null,
     quantity: number | null,
-    championShare: number | null
+    championShare: number | null,
+    standingMode: CompetitionEditionStandingMode
   ) {
     const rule = this.findMatchingCompetitionHonorRule(rules, competition, placement);
 
@@ -3221,14 +3225,15 @@ export class PlayersService {
     }
 
     const qualityCoefficient = this.resolveCompetitionQualityCoefficient(rule, competition);
-    const conversionCoefficient = this.resolveCompetitionConversionCoefficient(
-      rule,
-      competition,
-      year,
-      quantity,
-      placement,
-      championShare
-    );
+    const conversionCoefficient =
+      this.resolveCompetitionConversionCoefficient(
+        rule,
+        competition,
+        year,
+        quantity,
+        placement,
+        championShare
+      ) * leagueThirdPlaceShareCoefficient(competition, placement, standingMode);
 
     return {
       score: this.round(placementScore * qualityCoefficient * conversionCoefficient),

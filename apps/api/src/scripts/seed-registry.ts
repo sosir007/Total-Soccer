@@ -553,6 +553,53 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     scope: 'domestic'
   },
   {
+    key: 'netherlands-eredivisie',
+    label: '荷兰足球甲级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-netherlands-eredivisie.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/netherlands-eredivisie.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'netherlands-eerste-divisie',
+    label: '荷兰足球乙级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-netherlands-eerste-divisie.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/netherlands-eerste-divisie.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'netherlands-football-championship',
+    label: '荷兰足球锦标赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-netherlands-football-championship.ts',
+    dataFiles: [
+      'src/scripts/data/competition-results/club/domestic/netherlands-football-championship.ts'
+    ],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'netherlands-knvb-cup',
+    label: '荷兰杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-netherlands-knvb-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/netherlands-knvb-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'netherlands-super-cup',
+    label: '荷兰超级杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-netherlands-super-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/netherlands-super-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
     key: 'germany-bundesliga',
     label: '德国足球甲级联赛',
     file: 'src/scripts/seeds/competitions/club/domestic/seed-germany-bundesliga.ts',

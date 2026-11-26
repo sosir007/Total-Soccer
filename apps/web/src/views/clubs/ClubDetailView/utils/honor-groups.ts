@@ -4,6 +4,10 @@ import type { CompetitionStandingPlacement } from '@/services/types/competitions
 const ENGLISH_TOP_FLIGHT_CODES = ['ENGLAND_PREMIER_LEAGUE', 'ENGLAND_FIRST_DIVISION'] as const;
 const ENGLISH_SECOND_TIER_CODES = ['ENGLAND_CHAMPIONSHIP', 'ENGLAND_SECOND_DIVISION'] as const;
 const GERMAN_TOP_FLIGHT_CODES = ['GERMANY_BUNDESLIGA', 'GERMAN_FOOTBALL_CHAMPIONSHIP'] as const;
+const DUTCH_TOP_FLIGHT_CODES = [
+  'NETHERLANDS_EREDIVISIE',
+  'NETHERLANDS_FOOTBALL_CHAMPIONSHIP'
+] as const;
 
 export function mergeEnglishTopFlightGroups(groups: HonorGroupedRecord[]) {
   // 这里按赛事 code 合并，不按俱乐部国别过滤；威尔士等参加英格兰联赛的俱乐部也会自然命中。
@@ -27,6 +31,14 @@ export function mergeGermanTopFlightGroups(groups: HonorGroupedRecord[]) {
     codes: GERMAN_TOP_FLIGHT_CODES,
     code: 'GERMANY_TOP_FLIGHT',
     shortName: '德国顶级联赛'
+  });
+}
+
+export function mergeDutchTopFlightGroups(groups: HonorGroupedRecord[]) {
+  return mergeTopFlightGroups(groups, {
+    codes: DUTCH_TOP_FLIGHT_CODES,
+    code: 'NETHERLANDS_TOP_FLIGHT',
+    shortName: '荷兰顶级联赛'
   });
 }
 

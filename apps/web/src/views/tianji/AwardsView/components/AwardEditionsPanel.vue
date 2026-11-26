@@ -12,6 +12,7 @@ type LineupPositionColumn = 'goalkeeper' | 'defender' | 'midfielder' | 'forward'
 
 type RecipientStatEntry = {
   label: string;
+  externalUrl: string | null;
 };
 
 type MonthlyRecipientStatEntry = {
@@ -204,7 +205,10 @@ function buildStatisticsRows(editions: AwardEdition[]) {
       };
 
       row.counts[rank] += 1;
-      row.entries[rank].push({ label: formatEditionYear(edition) });
+      row.entries[rank].push({
+        label: formatEditionYear(edition),
+        externalUrl: resolveEditionUrl(edition, recipient)
+      });
       row.total += 1;
       rowMap.set(entity.key, row);
     }
@@ -259,7 +263,10 @@ function buildLineupStatisticsRows(editions: AwardEdition[]) {
       if (!entity.name) continue;
 
       const row = rowMap.get(entity.key) ?? { ...entity, entries: [], total: 0 };
-      row.entries.push({ label: formatEditionYear(edition) });
+      row.entries.push({
+        label: formatEditionYear(edition),
+        externalUrl: resolveEditionUrl(edition, recipient)
+      });
       row.total += 1;
       rowMap.set(entity.key, row);
     }
@@ -396,6 +403,16 @@ function resolveMonthlyEditionUrl(edition: AwardEdition, recipient?: AwardEditio
   );
 }
 
+function resolveEditionUrl(edition: AwardEdition, recipient?: AwardEditionRecipient) {
+  return (
+    recipient?.externalUrl ||
+    edition.externalUrl ||
+    edition.competitionEdition?.externalUrl ||
+    edition.recipients?.find((item) => item.externalUrl)?.externalUrl ||
+    null
+  );
+}
+
 function formatMonthlyEditionRemark(edition: AwardEdition) {
   return (
     edition.remark ||
@@ -439,16 +456,6 @@ function isImplicitFirstPlacement(placement: string) {
   }
 
   return /最佳/.test(placement);
-}
-
-function formatStatCell(row: RecipientStatRow, rank: RecipientRankColumn) {
-  const count = row.counts[rank];
-
-  if (!count) {
-    return '-';
-  }
-
-  return `${count} 次：${row.entries[rank].map((entry) => entry.label).join('、')}`;
 }
 </script>
 
@@ -550,7 +557,19 @@ function formatStatCell(row: RecipientStatRow, rank: RecipientRankColumn) {
         <template #default="{ $index }">{{ $index + 1 }}</template>
       </el-table-column>
       <el-table-column :label="editionColumnLabel" :min-width="editionColumnMinWidth" sortable>
-        <template #default="{ row }">{{ formatEditionYear(row) }}</template>
+        <template #default="{ row }">
+          <a
+            v-if="resolveEditionUrl(row)"
+            class="external-text-link award-edition-link"
+            :href="resolveEditionUrl(row) ?? undefined"
+            target="_blank"
+            rel="noopener noreferrer"
+            @click.stop
+          >
+            {{ formatEditionYear(row) }}
+          </a>
+          <span v-else>{{ formatEditionYear(row) }}</span>
+        </template>
       </el-table-column>
       <el-table-column
         v-for="column in lineupColumns"
@@ -601,7 +620,19 @@ function formatStatCell(row: RecipientStatRow, rank: RecipientRankColumn) {
         <template #default="{ $index }">{{ $index + 1 }}</template>
       </el-table-column>
       <el-table-column :label="editionColumnLabel" :min-width="editionColumnMinWidth" sortable>
-        <template #default="{ row }">{{ formatEditionYear(row) }}</template>
+        <template #default="{ row }">
+          <a
+            v-if="resolveEditionUrl(row)"
+            class="external-text-link award-edition-link"
+            :href="resolveEditionUrl(row) ?? undefined"
+            target="_blank"
+            rel="noopener noreferrer"
+            @click.stop
+          >
+            {{ formatEditionYear(row) }}
+          </a>
+          <span v-else>{{ formatEditionYear(row) }}</span>
+        </template>
       </el-table-column>
       <el-table-column :label="getRankColumnLabel(1)" min-width="180" show-overflow-tooltip>
         <template #default="{ row }">
@@ -698,7 +729,17 @@ function formatStatCell(row: RecipientStatRow, rank: RecipientRankColumn) {
       <el-table-column :label="editionColumnLabel" :min-width="editionColumnMinWidth" sortable>
         <template #default="{ row }">
           <div class="award-edition-time">
-            <strong>{{ formatEditionTime(row) }}</strong>
+            <a
+              v-if="resolveEditionUrl(row)"
+              class="external-text-link award-edition-link"
+              :href="resolveEditionUrl(row) ?? undefined"
+              target="_blank"
+              rel="noopener noreferrer"
+              @click.stop
+            >
+              {{ formatEditionTime(row) }}
+            </a>
+            <strong v-else>{{ formatEditionTime(row) }}</strong>
             <span v-if="shouldShowEditionName(row)">{{ row.name }}</span>
           </div>
         </template>
@@ -824,7 +865,23 @@ function formatStatCell(row: RecipientStatRow, rank: RecipientRankColumn) {
           show-overflow-tooltip
         >
           <template #default="{ row }">
-            {{ row.entries.map((entry: RecipientStatEntry) => entry.label).join('、') }}
+            <template
+              v-for="(entry, entryIndex) in row.entries"
+              :key="`${row.key}-${entry.label}-${entryIndex}`"
+            >
+              <a
+                v-if="entry.externalUrl"
+                class="external-text-link award-edition-link"
+                :href="entry.externalUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                @click.stop
+              >
+                {{ entry.label }}
+              </a>
+              <span v-else>{{ entry.label }}</span>
+              <span v-if="entryIndex < row.entries.length - 1">、</span>
+            </template>
           </template>
         </el-table-column>
       </el-table>
@@ -851,33 +908,43 @@ function formatStatCell(row: RecipientStatRow, rank: RecipientRankColumn) {
           </template>
         </el-table-column>
         <el-table-column
-          :label="getRankColumnLabel(1)"
+          v-for="rank in rankColumns"
+          :key="rank"
+          :label="getRankColumnLabel(rank)"
           min-width="190"
           align="center"
           show-overflow-tooltip
         >
           <template #default="{ row }">
-            <span class="edition-stat-cell rank-first">{{ formatStatCell(row, 1) }}</span>
-          </template>
-        </el-table-column>
-        <el-table-column
-          :label="getRankColumnLabel(2)"
-          min-width="190"
-          align="center"
-          show-overflow-tooltip
-        >
-          <template #default="{ row }">
-            <span class="edition-stat-cell rank-second">{{ formatStatCell(row, 2) }}</span>
-          </template>
-        </el-table-column>
-        <el-table-column
-          :label="getRankColumnLabel(3)"
-          min-width="190"
-          align="center"
-          show-overflow-tooltip
-        >
-          <template #default="{ row }">
-            <span class="edition-stat-cell rank-third">{{ formatStatCell(row, 3) }}</span>
+            <span
+              class="edition-stat-cell"
+              :class="{
+                'rank-first': rank === 1,
+                'rank-second': rank === 2,
+                'rank-third': rank === 3
+              }"
+            >
+              <template v-if="row.counts[rank]">
+                {{ row.counts[rank] }} 次：<template
+                  v-for="(entry, entryIndex) in row.entries[rank]"
+                  :key="`${row.key}-${rank}-${entry.label}-${entryIndex}`"
+                >
+                  <a
+                    v-if="entry.externalUrl"
+                    class="external-text-link edition-stat-link"
+                    :href="entry.externalUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    @click.stop
+                  >
+                    {{ entry.label }}
+                  </a>
+                  <span v-else>{{ entry.label }}</span>
+                  <span v-if="entryIndex < row.entries[rank].length - 1">、</span>
+                </template>
+              </template>
+              <template v-else>-</template>
+            </span>
           </template>
         </el-table-column>
         <el-table-column label="总数" width="70" align="center">
@@ -919,9 +986,15 @@ function formatStatCell(row: RecipientStatRow, rank: RecipientRankColumn) {
   gap: 0;
 }
 
-.monthly-edition-link {
+.monthly-edition-link,
+.award-edition-link {
   color: var(--color-accent-gold);
   font-weight: 800;
+}
+
+.edition-stat-link {
+  color: inherit;
+  font-weight: inherit;
 }
 
 .edition-statistics {

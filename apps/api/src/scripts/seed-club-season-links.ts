@@ -20,6 +20,15 @@ const WEST_HAM_UNITED_UID = '735';
 const CHELSEA_UID = '630';
 const MANCHESTER_CITY_UID = '679';
 const NEW_YORK_CITY_FC_UID = '72041885';
+const HUDDERSFIELD_TOWN_UID = '664';
+const TORINO_UID = '1174';
+const MANCHESTER_UNITED_UID = '680';
+const SOUTHAMPTON_UID = '713';
+const BLACKBURN_ROVERS_UID = '612';
+const NEWCASTLE_UNITED_UID = '688';
+const JUVENTUS_UID = '1139';
+const FULHAM_UID = '654';
+const AJAX_UID = '992';
 
 const SANTOS_SEASON_LINKS = [
   {
@@ -1140,6 +1149,699 @@ const REAL_ZARAGOZA_SEASON_LINKS = [
   }
 ] as const;
 
+const HUDDERSFIELD_TOWN_SEASON_LINKS = [
+  {
+    year: 1957,
+    season: '1956-57',
+    externalUrl: 'https://en.wikipedia.org/wiki/1956%E2%80%9357_Huddersfield_Town_A.F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1958,
+    season: '1957-58',
+    externalUrl: 'https://en.wikipedia.org/wiki/1957%E2%80%9358_Huddersfield_Town_A.F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1959,
+    season: '1958-59',
+    externalUrl: 'https://en.wikipedia.org/wiki/1958%E2%80%9359_Huddersfield_Town_A.F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1960,
+    season: '1959-60',
+    externalUrl: 'https://en.wikipedia.org/wiki/1959%E2%80%9360_Huddersfield_Town_A.F.C._season',
+    remark: '俱乐部单季页'
+  }
+] as const;
+
+const TORINO_SEASON_LINKS = [
+  {
+    year: 1962,
+    season: '1961-62',
+    externalUrl: 'https://en.wikipedia.org/wiki/1961%E2%80%9362_Serie_A',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 2008,
+    season: '2007-08',
+    externalUrl: 'https://en.wikipedia.org/wiki/2007%E2%80%9308_Serie_A',
+    remark: '赛事赛季页'
+  }
+] as const;
+
+const MANCHESTER_UNITED_SEASON_LINKS = [
+  {
+    year: 1958,
+    season: '1957-58',
+    externalUrl: 'https://en.wikipedia.org/wiki/1957%E2%80%9358_Manchester_United_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1959,
+    season: '1958-59',
+    externalUrl: 'https://en.wikipedia.org/wiki/1958%E2%80%9359_Manchester_United_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1960,
+    season: '1959-60',
+    externalUrl: 'https://en.wikipedia.org/wiki/1959%E2%80%9360_Manchester_United_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1961,
+    season: '1960-61',
+    externalUrl: 'https://en.wikipedia.org/wiki/1960%E2%80%9361_Manchester_United_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1962,
+    season: '1961-62',
+    externalUrl: 'https://en.wikipedia.org/wiki/1961%E2%80%9362_Manchester_United_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1963,
+    season: '1962-63',
+    externalUrl: 'https://en.wikipedia.org/wiki/1962%E2%80%9363_Manchester_United_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1964,
+    season: '1963-64',
+    externalUrl: 'https://en.wikipedia.org/wiki/1963%E2%80%9364_Manchester_United_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1965,
+    season: '1964-65',
+    externalUrl: 'https://en.wikipedia.org/wiki/1964%E2%80%9365_Manchester_United_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1966,
+    season: '1965-66',
+    externalUrl: 'https://en.wikipedia.org/wiki/1965%E2%80%9366_Manchester_United_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1967,
+    season: '1966-67',
+    externalUrl: 'https://en.wikipedia.org/wiki/1966%E2%80%9367_Manchester_United_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1968,
+    season: '1967-68',
+    externalUrl: 'https://en.wikipedia.org/wiki/1967%E2%80%9368_Manchester_United_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1969,
+    season: '1968-69',
+    externalUrl: 'https://en.wikipedia.org/wiki/1968%E2%80%9369_Manchester_United_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1970,
+    season: '1969-70',
+    externalUrl: 'https://en.wikipedia.org/wiki/1969%E2%80%9370_Manchester_United_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1971,
+    season: '1970-71',
+    externalUrl: 'https://en.wikipedia.org/wiki/1970%E2%80%9371_Manchester_United_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1972,
+    season: '1971-72',
+    externalUrl: 'https://en.wikipedia.org/wiki/1971%E2%80%9372_Manchester_United_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1973,
+    season: '1972-73',
+    externalUrl: 'https://en.wikipedia.org/wiki/1972%E2%80%9373_Manchester_United_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2005,
+    season: '2004-05',
+    externalUrl: 'https://en.wikipedia.org/wiki/2004%E2%80%9305_Manchester_United_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2006,
+    season: '2005-06',
+    externalUrl: 'https://en.wikipedia.org/wiki/2005%E2%80%9306_Manchester_United_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2007,
+    season: '2006-07',
+    externalUrl: 'https://en.wikipedia.org/wiki/2006%E2%80%9307_Manchester_United_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2008,
+    season: '2007-08',
+    externalUrl: 'https://en.wikipedia.org/wiki/2007%E2%80%9308_Manchester_United_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2009,
+    season: '2008-09',
+    externalUrl: 'https://en.wikipedia.org/wiki/2008%E2%80%9309_Manchester_United_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2010,
+    season: '2009-10',
+    externalUrl: 'https://en.wikipedia.org/wiki/2009%E2%80%9310_Manchester_United_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2011,
+    season: '2010-11',
+    externalUrl: 'https://en.wikipedia.org/wiki/2010%E2%80%9311_Manchester_United_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2022,
+    season: '2021-22',
+    externalUrl: 'https://en.wikipedia.org/wiki/2021%E2%80%9322_Manchester_United_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2023,
+    season: '2022-23',
+    externalUrl: 'https://en.wikipedia.org/wiki/2022%E2%80%9323_Manchester_United_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2024,
+    season: '2023-24',
+    externalUrl: 'https://en.wikipedia.org/wiki/2023%E2%80%9324_Manchester_United_F.C._season',
+    remark: '俱乐部单季页'
+  }
+] as const;
+
+const SOUTHAMPTON_SEASON_LINKS = [
+  {
+    year: 1988,
+    season: '1987-88',
+    externalUrl: 'https://en.wikipedia.org/wiki/1987%E2%80%9388_Southampton_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1989,
+    season: '1988-89',
+    externalUrl: 'https://en.wikipedia.org/wiki/1988%E2%80%9389_Southampton_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1990,
+    season: '1989-90',
+    externalUrl: 'https://en.wikipedia.org/wiki/1989%E2%80%9390_Southampton_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1991,
+    season: '1990-91',
+    externalUrl: 'https://en.wikipedia.org/wiki/1990%E2%80%9391_Southampton_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1992,
+    season: '1991-92',
+    externalUrl: 'https://en.wikipedia.org/wiki/1991%E2%80%9392_Southampton_F.C._season',
+    remark: '俱乐部单季页'
+  }
+] as const;
+
+const BLACKBURN_ROVERS_SEASON_LINKS = [
+  {
+    year: 1993,
+    season: '1992-93',
+    externalUrl: 'https://en.wikipedia.org/wiki/1992%E2%80%9393_Blackburn_Rovers_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1994,
+    season: '1993-94',
+    externalUrl: 'https://en.wikipedia.org/wiki/1993%E2%80%9394_Blackburn_Rovers_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1995,
+    season: '1994-95',
+    externalUrl: 'https://en.wikipedia.org/wiki/1994%E2%80%9395_Blackburn_Rovers_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1996,
+    season: '1995-96',
+    externalUrl: 'https://en.wikipedia.org/wiki/1995%E2%80%9396_Blackburn_Rovers_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2005,
+    season: '2004-05',
+    externalUrl: 'https://en.wikipedia.org/wiki/2004%E2%80%9305_Blackburn_Rovers_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2006,
+    season: '2005-06',
+    externalUrl: 'https://en.wikipedia.org/wiki/2005%E2%80%9306_Blackburn_Rovers_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2007,
+    season: '2006-07',
+    externalUrl: 'https://en.wikipedia.org/wiki/2006%E2%80%9307_Blackburn_Rovers_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2008,
+    season: '2007-08',
+    externalUrl: 'https://en.wikipedia.org/wiki/2007%E2%80%9308_Blackburn_Rovers_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2009,
+    season: '2008-09',
+    externalUrl: 'https://en.wikipedia.org/wiki/2008%E2%80%9309_Blackburn_Rovers_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2010,
+    season: '2009-10',
+    externalUrl: 'https://en.wikipedia.org/wiki/2009%E2%80%9310_Blackburn_Rovers_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2011,
+    season: '2010-11',
+    externalUrl: 'https://en.wikipedia.org/wiki/2010%E2%80%9311_Blackburn_Rovers_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2012,
+    season: '2011-12',
+    externalUrl: 'https://en.wikipedia.org/wiki/2011%E2%80%9312_Blackburn_Rovers_F.C._season',
+    remark: '俱乐部单季页'
+  }
+] as const;
+
+const NEWCASTLE_UNITED_SEASON_LINKS = [
+  {
+    year: 1981,
+    season: '1980-81',
+    externalUrl: 'https://en.wikipedia.org/wiki/1980%E2%80%9381_Football_League#Second_Division',
+    remark: '赛事赛季页（原英乙联赛；俱乐部单季页不存在）'
+  },
+  {
+    year: 1982,
+    season: '1981-82',
+    externalUrl: 'https://en.wikipedia.org/wiki/1981%E2%80%9382_Football_League#Second_Division',
+    remark: '赛事赛季页（原英乙联赛；俱乐部单季页不存在）'
+  },
+  {
+    year: 1983,
+    season: '1982-83',
+    externalUrl: 'https://en.wikipedia.org/wiki/1982%E2%80%9383_Football_League#Second_Division',
+    remark: '赛事赛季页（原英乙联赛；俱乐部单季页不存在）'
+  },
+  {
+    year: 1984,
+    season: '1983-84',
+    externalUrl: 'https://en.wikipedia.org/wiki/1983%E2%80%9384_Newcastle_United_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1985,
+    season: '1984-85',
+    externalUrl: 'https://en.wikipedia.org/wiki/1984%E2%80%9385_Newcastle_United_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1997,
+    season: '1996-97',
+    externalUrl: 'https://en.wikipedia.org/wiki/1996%E2%80%9397_Newcastle_United_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1998,
+    season: '1997-98',
+    externalUrl: 'https://en.wikipedia.org/wiki/1997%E2%80%9398_Newcastle_United_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1999,
+    season: '1998-99',
+    externalUrl: 'https://en.wikipedia.org/wiki/1998%E2%80%9399_Newcastle_United_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2000,
+    season: '1999-00',
+    externalUrl: 'https://en.wikipedia.org/wiki/1999%E2%80%932000_Newcastle_United_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2001,
+    season: '2000-01',
+    externalUrl: 'https://en.wikipedia.org/wiki/2000%E2%80%9301_Newcastle_United_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2002,
+    season: '2001-02',
+    externalUrl: 'https://en.wikipedia.org/wiki/2001%E2%80%9302_Newcastle_United_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2003,
+    season: '2002-03',
+    externalUrl: 'https://en.wikipedia.org/wiki/2002%E2%80%9303_Newcastle_United_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2004,
+    season: '2003-04',
+    externalUrl: 'https://en.wikipedia.org/wiki/2003%E2%80%9304_Newcastle_United_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2005,
+    season: '2004-05',
+    externalUrl: 'https://en.wikipedia.org/wiki/2004%E2%80%9305_Newcastle_United_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2006,
+    season: '2005-06',
+    externalUrl: 'https://en.wikipedia.org/wiki/2005%E2%80%9306_Newcastle_United_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2007,
+    season: '2006-07',
+    externalUrl: 'https://en.wikipedia.org/wiki/2006%E2%80%9307_Newcastle_United_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2008,
+    season: '2007-08',
+    externalUrl: 'https://en.wikipedia.org/wiki/2007%E2%80%9308_Newcastle_United_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2009,
+    season: '2008-09',
+    externalUrl: 'https://en.wikipedia.org/wiki/2008%E2%80%9309_Newcastle_United_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2010,
+    season: '2009-10',
+    externalUrl: 'https://en.wikipedia.org/wiki/2009%E2%80%9310_Newcastle_United_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2011,
+    season: '2010-11',
+    externalUrl: 'https://en.wikipedia.org/wiki/2010%E2%80%9311_Newcastle_United_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2012,
+    season: '2011-12',
+    externalUrl: 'https://en.wikipedia.org/wiki/2011%E2%80%9312_Newcastle_United_F.C._season',
+    remark: '俱乐部单季页'
+  }
+] as const;
+
+const JUVENTUS_SEASON_LINKS = [
+  {
+    year: 1992,
+    season: '1991-92',
+    externalUrl: 'https://en.wikipedia.org/wiki/1991%E2%80%9392_Serie_A',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1993,
+    season: '1992-93',
+    externalUrl: 'https://en.wikipedia.org/wiki/1992%E2%80%9393_Serie_A',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1994,
+    season: '1993-94',
+    externalUrl: 'https://en.wikipedia.org/wiki/1993%E2%80%9394_Serie_A',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1995,
+    season: '1994-95',
+    externalUrl: 'https://en.wikipedia.org/wiki/1994%E2%80%9395_Serie_A',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1996,
+    season: '1995-96',
+    externalUrl: 'https://en.wikipedia.org/wiki/1995%E2%80%9396_Serie_A',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1997,
+    season: '1996-97',
+    externalUrl: 'https://en.wikipedia.org/wiki/1996%E2%80%9397_Juventus_FC_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1998,
+    season: '1997-98',
+    externalUrl: 'https://en.wikipedia.org/wiki/1997%E2%80%9398_Serie_A',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1999,
+    season: '1998-99',
+    externalUrl: 'https://en.wikipedia.org/wiki/1998%E2%80%9399_Serie_A',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 2000,
+    season: '1999-00',
+    externalUrl: 'https://en.wikipedia.org/wiki/1999%E2%80%932000_Juventus_FC_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2001,
+    season: '2000-01',
+    externalUrl: 'https://en.wikipedia.org/wiki/2000%E2%80%9301_Juventus_FC_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2005,
+    season: '2004-05',
+    externalUrl: 'https://en.wikipedia.org/wiki/2004%E2%80%9305_Serie_A',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 2006,
+    season: '2005-06',
+    externalUrl: 'https://en.wikipedia.org/wiki/2005%E2%80%9306_Serie_A',
+    remark: '赛事赛季页'
+  }
+] as const;
+
+const FULHAM_SEASON_LINKS = [
+  {
+    year: 2002,
+    season: '2001-02',
+    externalUrl: 'https://en.wikipedia.org/wiki/2001%E2%80%9302_Fulham_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2003,
+    season: '2002-03',
+    externalUrl: 'https://en.wikipedia.org/wiki/2002%E2%80%9303_FA_Premier_League',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 2004,
+    season: '2003-04',
+    externalUrl: 'https://en.wikipedia.org/wiki/2003%E2%80%9304_Fulham_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2005,
+    season: '2004-05',
+    externalUrl: 'https://en.wikipedia.org/wiki/2004%E2%80%9305_Fulham_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2006,
+    season: '2005-06',
+    externalUrl: 'https://en.wikipedia.org/wiki/2005%E2%80%9306_Fulham_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2007,
+    season: '2006-07',
+    externalUrl: 'https://en.wikipedia.org/wiki/2006%E2%80%9307_Fulham_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2008,
+    season: '2007-08',
+    externalUrl: 'https://en.wikipedia.org/wiki/2007%E2%80%9308_Fulham_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2009,
+    season: '2008-09',
+    externalUrl: 'https://en.wikipedia.org/wiki/2008%E2%80%9309_Fulham_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2010,
+    season: '2009-10',
+    externalUrl: 'https://en.wikipedia.org/wiki/2009%E2%80%9310_Fulham_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2011,
+    season: '2010-11',
+    externalUrl: 'https://en.wikipedia.org/wiki/2010%E2%80%9311_Fulham_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2012,
+    season: '2011-12',
+    externalUrl: 'https://en.wikipedia.org/wiki/2011%E2%80%9312_Fulham_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2013,
+    season: '2012-13',
+    externalUrl: 'https://en.wikipedia.org/wiki/2012%E2%80%9313_Fulham_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2014,
+    season: '2013-14',
+    externalUrl: 'https://en.wikipedia.org/wiki/2013%E2%80%9314_Fulham_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2015,
+    season: '2014-15',
+    externalUrl: 'https://en.wikipedia.org/wiki/2014%E2%80%9315_Fulham_F.C._season',
+    remark: '俱乐部单季页'
+  }
+] as const;
+
+const AJAX_SEASON_LINKS = [
+  {
+    year: 1989,
+    season: '1988-89',
+    externalUrl: 'https://en.wikipedia.org/wiki/1988%E2%80%9389_Eredivisie',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1990,
+    season: '1989-90',
+    externalUrl: 'https://en.wikipedia.org/wiki/1989%E2%80%9390_Eredivisie',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1991,
+    season: '1990-91',
+    externalUrl: 'https://en.wikipedia.org/wiki/1990%E2%80%9391_Eredivisie',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1992,
+    season: '1991-92',
+    externalUrl: 'https://en.wikipedia.org/wiki/1991%E2%80%9392_Eredivisie',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1993,
+    season: '1992-93',
+    externalUrl: 'https://en.wikipedia.org/wiki/1992%E2%80%9393_Eredivisie',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1994,
+    season: '1993-94',
+    externalUrl: 'https://en.wikipedia.org/wiki/1993%E2%80%9394_Eredivisie',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1995,
+    season: '1994-95',
+    externalUrl: 'https://en.wikipedia.org/wiki/1994%E2%80%9395_AFC_Ajax_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1996,
+    season: '1995-96',
+    externalUrl: 'https://en.wikipedia.org/wiki/1995%E2%80%9396_AFC_Ajax_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1997,
+    season: '1996-97',
+    externalUrl: 'https://en.wikipedia.org/wiki/1996%E2%80%9397_Eredivisie',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1998,
+    season: '1997-98',
+    externalUrl: 'https://en.wikipedia.org/wiki/1997%E2%80%9398_Eredivisie',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1999,
+    season: '1998-99',
+    externalUrl: 'https://en.wikipedia.org/wiki/1998%E2%80%9399_AFC_Ajax_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2000,
+    season: '1999-00',
+    externalUrl: 'https://en.wikipedia.org/wiki/1999%E2%80%932000_AFC_Ajax_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2001,
+    season: '2000-01',
+    externalUrl: 'https://en.wikipedia.org/wiki/2000%E2%80%9301_AFC_Ajax_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2002,
+    season: '2001-02',
+    externalUrl: 'https://en.wikipedia.org/wiki/2001%E2%80%9302_AFC_Ajax_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2003,
+    season: '2002-03',
+    externalUrl: 'https://en.wikipedia.org/wiki/2002%E2%80%9303_AFC_Ajax_season',
+    remark: '俱乐部单季页'
+  }
+] as const;
+
 const CLUB_SEASON_LINK_SEEDS = [
   {
     uid: SANTOS_UID,
@@ -1192,6 +1894,42 @@ const CLUB_SEASON_LINK_SEEDS = [
   {
     uid: REAL_ZARAGOZA_UID,
     links: REAL_ZARAGOZA_SEASON_LINKS
+  },
+  {
+    uid: HUDDERSFIELD_TOWN_UID,
+    links: HUDDERSFIELD_TOWN_SEASON_LINKS
+  },
+  {
+    uid: TORINO_UID,
+    links: TORINO_SEASON_LINKS
+  },
+  {
+    uid: MANCHESTER_UNITED_UID,
+    links: MANCHESTER_UNITED_SEASON_LINKS
+  },
+  {
+    uid: SOUTHAMPTON_UID,
+    links: SOUTHAMPTON_SEASON_LINKS
+  },
+  {
+    uid: BLACKBURN_ROVERS_UID,
+    links: BLACKBURN_ROVERS_SEASON_LINKS
+  },
+  {
+    uid: NEWCASTLE_UNITED_UID,
+    links: NEWCASTLE_UNITED_SEASON_LINKS
+  },
+  {
+    uid: JUVENTUS_UID,
+    links: JUVENTUS_SEASON_LINKS
+  },
+  {
+    uid: FULHAM_UID,
+    links: FULHAM_SEASON_LINKS
+  },
+  {
+    uid: AJAX_UID,
+    links: AJAX_SEASON_LINKS
   }
 ] as const;
 

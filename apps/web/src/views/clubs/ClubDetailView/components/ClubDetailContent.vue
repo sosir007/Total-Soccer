@@ -16,6 +16,7 @@ import ClubDatabaseStatsContent from './ClubDatabaseStatsContent.vue';
 import ClubHonorDetailsContent from './ClubHonorDetailsContent.vue';
 import ClubSeasonLinksContent from './ClubSeasonLinksContent.vue';
 import {
+  mergeDutchTopFlightGroups,
   mergeEnglishSecondTierGroups,
   mergeEnglishTopFlightGroups,
   mergeGermanTopFlightGroups
@@ -67,8 +68,10 @@ function countLineupItems(groups?: LineupPositionGroup[]) {
 }
 
 const displayHonorGroups = computed(() =>
-  mergeGermanTopFlightGroups(
-    mergeEnglishSecondTierGroups(mergeEnglishTopFlightGroups(props.club.honorGroups ?? []))
+  mergeDutchTopFlightGroups(
+    mergeGermanTopFlightGroups(
+      mergeEnglishSecondTierGroups(mergeEnglishTopFlightGroups(props.club.honorGroups ?? []))
+    )
   )
 );
 </script>

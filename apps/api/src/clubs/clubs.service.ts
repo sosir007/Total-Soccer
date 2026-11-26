@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import {
   AwardScopeType,
   AwardTargetType,
+  CompetitionEditionStandingMode,
   CompetitionStandingPlacement,
   CompetitionTargetType,
   HonorRuleConversionType,
@@ -14,6 +15,7 @@ import { CatalogStatsService } from '../common/catalog-stats.service.js';
 import { resolvePagination, toInteger } from '../common/pagination.js';
 import { PrismaService } from '../database/prisma.service.js';
 import { competitionScaleCoefficient } from '../honor-rules/competition-scale-coefficient.js';
+import { leagueThirdPlaceShareCoefficient } from '../honor-rules/league-third-place-share.js';
 import type {
   ClubHonorListQuery,
   ClubHonorSummaryQuery,
@@ -378,7 +380,8 @@ export class ClubsService {
         record.placement,
         record.edition.year,
         record.edition.quantity,
-        record.edition.championShare
+        record.edition.championShare,
+        record.edition.standingMode
       )
     );
     const rows = await this.buildClubHonorSummaryRows(scoringRecords, query, rules);
@@ -702,7 +705,8 @@ export class ClubsService {
                   name: true,
                   scopeType: true,
                   category: true,
-                  targetType: true
+                  targetType: true,
+                  externalUrl: true
                 }
               }
             }
@@ -766,7 +770,10 @@ export class ClubsService {
         baseScore: scoreDetail.baseScore,
         coefficient: scoreDetail.coefficient,
         ruleName: rule.name,
-        externalUrl: recipient.externalUrl ?? recipient.edition.externalUrl,
+        externalUrl:
+          recipient.externalUrl ??
+          recipient.edition.externalUrl ??
+          recipient.edition.award.externalUrl,
         remark: recipient.remark
       };
       const details = detailMap.get(recipient.clubId) ?? [];
@@ -831,7 +838,8 @@ export class ClubsService {
           record.placement,
           record.edition.year,
           record.edition.quantity,
-          record.edition.championShare
+          record.edition.championShare,
+          record.edition.standingMode
         )
     );
     const rows = await this.buildClubHonorSummaryRows(scoringRecords, {}, rules, clubIds);
@@ -897,7 +905,8 @@ export class ClubsService {
         record.placement,
         record.edition.year,
         record.edition.quantity,
-        record.edition.championShare
+        record.edition.championShare,
+        record.edition.standingMode
       );
 
       if (scoreDetail === null) {
@@ -1102,8 +1111,8 @@ export class ClubsService {
   }
 
   private compareCompetitionOrder(
-    a: { sortOrder: number; level?: string | null; name: string },
-    b: { sortOrder: number; level?: string | null; name: string }
+    a: { sortOrder: number; level?: string | null; format?: string | null; name: string },
+    b: { sortOrder: number; level?: string | null; format?: string | null; name: string }
   ) {
     if (a.sortOrder !== b.sortOrder) {
       return a.sortOrder - b.sortOrder;
@@ -1113,6 +1122,13 @@ export class ClubsService {
 
     if (levelDiff !== 0) {
       return levelDiff;
+    }
+
+    const formatDiff =
+      this.competitionFormatWeight(a.format) - this.competitionFormatWeight(b.format);
+
+    if (formatDiff !== 0) {
+      return formatDiff;
     }
 
     return a.name.localeCompare(b.name, 'zh-CN');
@@ -1127,6 +1143,16 @@ export class ClubsService {
     };
 
     return weights[level ?? ''] ?? 99;
+  }
+
+  private competitionFormatWeight(format?: string | null) {
+    const weights: Record<string, number> = {
+      联赛: 1,
+      杯赛: 2,
+      其他: 3
+    };
+
+    return weights[format ?? ''] ?? 99;
   }
 
   private createClubHonorSummaryRow(club: {
@@ -1268,7 +1294,8 @@ export class ClubsService {
     placement: CompetitionStandingPlacement,
     year: number | null,
     quantity: number | null,
-    championShare: number | null
+    championShare: number | null,
+    standingMode: CompetitionEditionStandingMode
   ) {
     const rule = this.resolveHonorSummaryRule(rules, competition, placement);
 
@@ -1283,14 +1310,15 @@ export class ClubsService {
     }
 
     const qualityCoefficient = this.resolveQualityCoefficient(rule, competition);
-    const conversionCoefficient = this.resolveConversionCoefficient(
-      rule,
-      competition,
-      year,
-      quantity,
-      placement,
-      championShare
-    );
+    const conversionCoefficient =
+      this.resolveConversionCoefficient(
+        rule,
+        competition,
+        year,
+        quantity,
+        placement,
+        championShare
+      ) * leagueThirdPlaceShareCoefficient(competition, placement, standingMode);
 
     return {
       score: this.round(placementScore * qualityCoefficient * conversionCoefficient),

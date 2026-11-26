@@ -7,6 +7,8 @@ const CHAMPIONS_SOURCE_URL = 'https://www.rsssf.org/tablesi/italchamp.html';
 const FINAL_PLACINGS_SOURCE_URL = 'https://www.rsssf.org/tablesi/italplall.html';
 const EARLY_FINAL_PLACINGS_SOURCE_URL =
   'https://www.magliarossonera.it/statistiche/competitions/competitionsSerieA.php';
+const SHARED_THIRD_PLACE_SOURCE_URL =
+  'https://it.wikipedia.org/wiki/Divisione_Nazionale_1927-1928#Girone_finale';
 
 export const ITALY_SERIE_A_PATCH_METADATA: CompetitionDataMetadata = {
   competitionCode: COMPETITION_CODE,
@@ -31,12 +33,22 @@ export const ITALY_SERIE_A_PATCH_METADATA: CompetitionDataMetadata = {
       remark: '用于交叉核对 1898-1928/29 早期意大利顶级联赛可确认的冠亚季。'
     },
     {
+      label: 'Divisione Nazionale 1927-1928 - Wikipedia',
+      url: SHARED_THIRD_PLACE_SOURCE_URL,
+      remark: '决赛阶段亚历山德里亚与尤文图斯同积 16 分，按当届同分并列规则共同排名第三。'
+    },
+    {
+      label: 'Italy - Championship History 1898-1923 - RSSSF',
+      url: 'https://www.rsssf.org/tablesi/italhist98-25.html',
+      remark: '用于核对 1900、1901 年逐场晋级过程，不把预选出局或半决赛出局推定为全国季军。'
+    },
+    {
       label: 'List of Italian football champions - Wikipedia',
       url: 'https://en.wikipedia.org/wiki/List_of_Italian_football_champions',
       remark: '用于交叉核对意大利顶级联赛冠军口径和 Calciopoli 调整。'
     }
   ],
-  lastVerifiedAt: '2026-08-05',
+  lastVerifiedAt: '2026-11-26',
   notes: [
     '本补录按当前项目口径纳入 1898-1928/29 意大利顶级联赛前身。',
     '本补录只写入当前数据库已存在的意大利俱乐部 standings，库外球队对应名次直接过滤，不创建新俱乐部。',
@@ -44,6 +56,8 @@ export const ITALY_SERIE_A_PATCH_METADATA: CompetitionDataMetadata = {
     '1926-27 冠军被撤销未授予，仅记录可确认的亚军和季军。',
     '1921-22 CCI / FIGC 两个官方冠军按 championShare=2 分摊冠军分。',
     '1903、1904 部分 AC 米兰资料列 Milan 为第三名，但 RSSSF 逐场赛程、FIGC 赛制说明和 Wikipedia 冠军表均未明确官方全国季军，项目口径留空。',
+    '1900 年尤文图斯在预选阶段出局；1901 年为半决赛出局。按没有明确全国季军依据则留空的口径，两届均不录尤文图斯季军。',
+    '1927-28 决赛阶段亚历山德里亚、尤文图斯同积 16 分并列第三，使用 DOUBLE_THIRD_PLACE，双方各分摊一半季军分。',
     '1979-80 因 Totonero 案，AC 米兰被官方调整为第十五名并降级；最终第三名为都灵。',
     '1929-30 之后按 RSSSF 最终名次累计表派生冠军、亚军、季军；2004-05 因 Calciopoli 冠军未授予，仅录入调整后的亚军和季军。'
   ]
@@ -204,6 +218,14 @@ export const ITALY_SERIE_A_REQUIRED_CLUBS: SeedClub[] = [
     visibleInCatalog: false
   },
   {
+    uid: '1102',
+    name: '亚历山德里亚',
+    englishName: 'Alessandria',
+    countryName: '意大利',
+    confederationCode: 'UEFA',
+    visibleInCatalog: false
+  },
+  {
     uid: '2218',
     name: '普罗韦尔切利',
     englishName: 'Pro Vercelli',
@@ -280,8 +302,8 @@ const CLUB_NAME_MAP: Record<string, string> = {
 const RAW_PRE_SERIE_A_STANDINGS = `
 1898	Genoa 1893
 1899	Genoa 1893
-1900	Genoa 1893		Juventus FC
-1901	Milan AC	Genoa 1893	Juventus FC
+1900	Genoa 1893
+1901	Milan AC	Genoa 1893
 1902	Genoa 1893	Milan AC
 1903	Genoa 1893	Juventus FC
 1904	Genoa 1893	Juventus FC
@@ -305,7 +327,7 @@ const RAW_PRE_SERIE_A_STANDINGS = `
 1924-25	Bologna
 1925-26	Juventus FC
 1926-27		Bologna	Juventus FC
-1927-28	Torino	Genoa 1893	Alessandria
+1927-28	Torino	Genoa 1893	Alessandria|Juventus FC
 1928-29	Bologna	Torino
 `;
 
@@ -458,6 +480,8 @@ const PRE_SERIE_A_PATCHES: SeedCompetitionPatch[] = RAW_PRE_SERIE_A_STANDINGS.tr
     const [name, champion, runnerUp, thirdPlace, rawSeason, championGroupKey] = line.split('\t');
     const season = rawSeason?.trim() || name.trim();
     const share = champion?.trim() && championGroupKey?.trim() ? 2 : null;
+    const thirdPlaceNames = thirdPlace?.split('|') ?? [];
+    const hasSharedThirdPlace = thirdPlaceNames.length === 2;
     const remarkParts = ['1898-1928/29 意大利顶级联赛前身，系统按意大利国内一级联赛计分。'];
 
     if (!champion?.trim()) {
@@ -468,6 +492,14 @@ const PRE_SERIE_A_PATCHES: SeedCompetitionPatch[] = RAW_PRE_SERIE_A_STANDINGS.tr
       remarkParts.push(`同届官方冠军 ${share} 个，本冠军按 1/${share} 分摊冠军分。`);
     }
 
+    if (hasSharedThirdPlace) {
+      remarkParts.push('亚历山德里亚、尤文图斯同积 16 分并列第三，双方各分摊一半季军分。');
+    }
+
+    if (season === '1900' || season === '1901') {
+      remarkParts.push('未确认明确全国季军，不将预选或半决赛出局推定为季军。');
+    }
+
     const remark = remarkParts.join('');
 
     return {
@@ -475,15 +507,26 @@ const PRE_SERIE_A_PATCHES: SeedCompetitionPatch[] = RAW_PRE_SERIE_A_STANDINGS.tr
       name: name.trim(),
       year: resolveSeasonYear(season),
       season,
-      externalUrl: EARLY_FINAL_PLACINGS_SOURCE_URL,
+      externalUrl: hasSharedThirdPlace
+        ? SHARED_THIRD_PLACE_SOURCE_URL
+        : EARLY_FINAL_PLACINGS_SOURCE_URL,
       championGroupKey: championGroupKey?.trim() || null,
       championShare: share,
-      standingMode: CompetitionEditionStandingMode.LEAGUE_TOP_THREE,
+      standingMode: hasSharedThirdPlace
+        ? CompetitionEditionStandingMode.DOUBLE_THIRD_PLACE
+        : CompetitionEditionStandingMode.LEAGUE_TOP_THREE,
       remark,
       standings: [
         buildStanding(CompetitionStandingPlacement.CHAMPION, 0, champion, remark),
         buildStanding(CompetitionStandingPlacement.RUNNER_UP, 0, runnerUp, remark),
-        buildStanding(CompetitionStandingPlacement.THIRD_PLACE, 0, thirdPlace, remark)
+        ...thirdPlaceNames.map((clubName, index) =>
+          buildStanding(
+            CompetitionStandingPlacement.THIRD_PLACE,
+            hasSharedThirdPlace ? index + 1 : 0,
+            clubName,
+            remark
+          )
+        )
       ].filter((standing): standing is SeedCompetitionPatch['standings'][number] =>
         Boolean(standing)
       )

@@ -764,7 +764,8 @@ export class CountriesService {
                   name: true,
                   scopeType: true,
                   category: true,
-                  targetType: true
+                  targetType: true,
+                  externalUrl: true
                 }
               }
             }
@@ -831,7 +832,10 @@ export class CountriesService {
           baseScore: scoreDetail.baseScore,
           coefficient: scoreDetail.coefficient,
           ruleName: rule.name,
-          externalUrl: recipient.externalUrl ?? recipient.edition.externalUrl,
+          externalUrl:
+            recipient.externalUrl ??
+            recipient.edition.externalUrl ??
+            recipient.edition.award.externalUrl,
           remark: recipient.remark,
           sourceName: targetId === recipient.countryId ? null : recipient.country?.name
         };

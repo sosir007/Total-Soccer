@@ -2,6 +2,7 @@ import { BadRequestException, Injectable, NotFoundException } from '@nestjs/comm
 import {
   AwardScopeType,
   AwardTargetType,
+  CompetitionEditionStandingMode,
   CompetitionScopeType,
   CompetitionStandingPlacement,
   CompetitionTargetType,
@@ -20,6 +21,7 @@ import type {
   TeamHonorRuleSummaryItem
 } from './honor-rules.types.js';
 import { competitionScaleCoefficient } from './competition-scale-coefficient.js';
+import { leagueThirdPlaceShareCoefficient } from './league-third-place-share.js';
 import { EVENT_TEAM_BONUS_COMPETITION_CODES, resolveTeamBonusScore } from './team-bonus-scoring.js';
 
 interface RecalculateTargetStats {
@@ -417,6 +419,7 @@ const DEFAULT_RULES: HonorRuleDefaultDefinition[] = [
     placementScope: HonorRulePlacementScope.LEAGUE_TOP_THREE,
     conversionType: HonorRuleConversionType.NONE,
     sortOrder: 190,
+    remark: '联赛季军系数为 0.25；明确两队并列季军的届次，双方各记一次季军、各分摊一半季军分。',
     countryCoefficients: domesticCountryCoefficients()
   },
   {
@@ -432,6 +435,7 @@ const DEFAULT_RULES: HonorRuleDefaultDefinition[] = [
     placementScope: HonorRulePlacementScope.LEAGUE_TOP_THREE,
     conversionType: HonorRuleConversionType.NONE,
     sortOrder: 200,
+    remark: '联赛季军系数为 0.25；明确两队并列季军的届次，双方各记一次季军、各分摊一半季军分。',
     countryCoefficients: domesticCountryCoefficients()
   },
   {
@@ -706,7 +710,8 @@ export class HonorRulesService {
         standing.placement,
         standing.edition.year,
         standing.edition.quantity,
-        standing.edition.championShare
+        standing.edition.championShare,
+        standing.edition.standingMode
       );
 
       if (competition.targetType === CompetitionTargetType.COUNTRY && standing.countryId) {
@@ -1256,7 +1261,8 @@ export class HonorRulesService {
     placement: CompetitionStandingPlacement,
     year: number | null,
     quantity: number | null,
-    championShare: number | null
+    championShare: number | null,
+    standingMode: CompetitionEditionStandingMode
   ) {
     const placementScore = this.placementScore(rule, placement);
 
@@ -1267,7 +1273,15 @@ export class HonorRulesService {
     return (
       placementScore *
       this.resolveQualityCoefficient(rule, competition) *
-      this.resolveConversionCoefficient(rule, competition, year, quantity, placement, championShare)
+      this.resolveConversionCoefficient(
+        rule,
+        competition,
+        year,
+        quantity,
+        placement,
+        championShare
+      ) *
+      leagueThirdPlaceShareCoefficient(competition, placement, standingMode)
     );
   }
 

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import EntityLink from '@/components/EntityLink.vue';
 import NoDataView from '@/components/NoDataView.vue';
 import SemanticTag from '@/components/SemanticTag.vue';
 import type { TeamBonusHonorDetail } from '@/services/types/catalog';
@@ -148,7 +149,7 @@ function getBonusPlacementStyle(group: BonusHonorPlacementGroup) {
   <div v-else class="bonus-honor-list">
     <div v-for="group in bonusHonorGroups" :key="group.key" class="bonus-honor-group">
       <div class="bonus-honor-title">
-        <span>{{ group.awardName }}</span>
+        <EntityLink :id="group.key" type="award" :name="group.awardName" />
         <SemanticTag size="small" variant="status-legend">团队附加分</SemanticTag>
       </div>
 
@@ -164,7 +165,17 @@ function getBonusPlacementStyle(group: BonusHonorPlacementGroup) {
           <span class="honor-entry-list">
             <template v-for="(detail, index) in placement.details" :key="detail.id">
               <span v-if="index > 0" class="honor-entry-separator">、</span>
-              <span class="honor-entry-year">{{ formatBonusEntry(detail) }}</span>
+              <a
+                v-if="detail.externalUrl"
+                class="honor-entry-year honor-entry-link"
+                :href="detail.externalUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                @click.stop
+              >
+                {{ formatBonusEntry(detail) }}
+              </a>
+              <span v-else class="honor-entry-year">{{ formatBonusEntry(detail) }}</span>
             </template>
           </span>
         </div>
@@ -202,5 +213,15 @@ function getBonusPlacementStyle(group: BonusHonorPlacementGroup) {
 
 .bonus-placement-label {
   font-weight: 800;
+}
+
+.honor-entry-link {
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
 }
 </style>
