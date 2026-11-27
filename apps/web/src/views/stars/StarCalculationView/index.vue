@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, reactive, ref, watch } from 'vue';
+import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue';
 import dayjs from 'dayjs';
 import { ElMessage } from 'element-plus';
 import {
@@ -13,7 +13,8 @@ import type {
   PlayerPaAdjustmentPayloadItem,
   PlayerPaAdjustmentRow,
   PlayerPaEvaluationPayload,
-  PlayerPaEvaluationRow
+  PlayerPaEvaluationRow,
+  PaSourceContext
 } from '@/services/types/catalog';
 import AbilityBadge from '@/components/AbilityBadge.vue';
 import EntityNameCell from '@/components/EntityNameCell.vue';
@@ -42,8 +43,13 @@ type SourceFieldKey =
   | 'codexPa';
 
 interface EvaluationForm {
-  pa?: number;
   initialPa?: number;
+  suggestedPa?: number;
+  evidenceStatus: 'UNREVIEWED' | 'PARTIAL' | 'VERIFIED';
+  careerAssessment: string;
+  honorAssessment: string;
+  comparisonAssessment: string;
+  evaluationReason: string;
   reincarnationPa: string;
   superDiamondPa: string;
   websitePa: string;
@@ -78,6 +84,51 @@ const sourceFields: Array<{ key: SourceFieldKey; label: string }> = [
   { key: 'geminiPa', label: 'Gemini' },
   { key: 'codexPa', label: 'Codex' }
 ];
+const sourceScopes = [
+  { value: 'UNKNOWN', label: '待核实' },
+  { value: 'PEAK', label: '巅峰能力' },
+  { value: 'POTENTIAL', label: 'FM潜力' },
+  { value: 'CAREER', label: '生涯综合' }
+];
+const evidenceStates = [
+  { value: 'UNREVIEWED', label: '未评定' },
+  { value: 'PARTIAL', label: '已评定' },
+  { value: 'VERIFIED', label: '已确认' }
+];
+const sourceContext = reactive<Required<PaSourceContext>>(
+  Object.fromEntries(
+    sourceFields.map(({ key }) => [key, { scope: 'UNKNOWN', url: '', note: '' }])
+  ) as Required<PaSourceContext>
+);
+const sourceRows = sourceFields.map((field) => ({ ...field, context: sourceContext[field.key] }));
+const evaluationTab = ref('assessment');
+const canAdopt = computed(
+  () =>
+    evaluationForm.suggestedPa !== undefined &&
+    evaluationForm.suggestedPa !== null &&
+    Boolean(evaluationForm.careerAssessment.trim()) &&
+    Boolean(evaluationForm.honorAssessment.trim()) &&
+    Boolean(evaluationForm.comparisonAssessment.trim()) &&
+    Boolean(evaluationForm.evaluationReason.trim())
+);
+const referenceCount = computed(
+  () => sourceFields.filter(({ key }) => evaluationForm[key].trim()).length
+);
+const benchmarkText = '梅西 198 · 贝利 197 · 199–200 预留';
+const honorFacts = computed(() => {
+  const summary = editingRow.value?.honorSummary;
+  return [
+    { label: '荣誉总分', value: summary?.totalScore ?? '-' },
+    { label: '奖杯分', value: summary?.teamHonorScore ?? '-' },
+    { label: '奖项分', value: summary?.personalAwardScore ?? '-' },
+    { label: '成就分', value: summary?.achievementScore ?? '-' },
+    {
+      label: '奖杯 / 奖项',
+      value: `${summary?.teamHonorCount ?? '-'} / ${summary?.awardCount ?? '-'}`
+    },
+    { label: '计分成就', value: summary?.achievementCount ?? '-' }
+  ];
+});
 
 const activeTab = ref<ActiveTab>('evaluation');
 const appStore = useAppStore();
@@ -102,8 +153,13 @@ const filters = reactive({
   position: ''
 });
 const evaluationForm = reactive<EvaluationForm>({
-  pa: undefined,
   initialPa: undefined,
+  suggestedPa: undefined,
+  evidenceStatus: 'UNREVIEWED',
+  careerAssessment: '',
+  honorAssessment: '',
+  comparisonAssessment: '',
+  evaluationReason: '',
   reincarnationPa: '',
   superDiamondPa: '',
   websitePa: '',
@@ -125,8 +181,10 @@ const batchForm = reactive({
 
 const hasEvaluationRows = computed(() => evaluationRows.value.length > 0);
 const hasAdjustmentRows = computed(() => adjustmentRows.value.length > 0);
+let requestSeq = 0;
 
 async function loadCalculation() {
+  const requestId = ++requestSeq;
   loading.value = true;
   errorMessage.value = '';
 
@@ -144,16 +202,18 @@ async function loadCalculation() {
       fetchPlayerPaEvaluations(params),
       fetchPlayerPaAdjustments(params)
     ]);
+    if (requestId !== requestSeq) return;
 
     evaluationRows.value = evaluationResult.items;
     adjustmentRows.value = adjustmentResult.items;
     adjustmentColumns.value = adjustmentResult.columns;
     total.value = Math.max(evaluationResult.total, adjustmentResult.total);
   } catch (error) {
+    if (requestId !== requestSeq) return;
     errorMessage.value = error instanceof Error ? error.message : '巨星演算数据加载失败。';
     ElMessage.error(errorMessage.value);
   } finally {
-    loading.value = false;
+    if (requestId === requestSeq) loading.value = false;
   }
 }
 
@@ -190,11 +250,26 @@ function formatLongText(value?: string | null) {
 
 function resetEvaluationForm(row: PlayerPaEvaluationRow) {
   const evaluation = row.evaluation;
-  evaluationForm.pa = row.pa ?? undefined;
   evaluationForm.initialPa = evaluation?.initialPa ?? row.pa ?? undefined;
+  evaluationForm.suggestedPa = evaluation?.suggestedPa ?? undefined;
+  evaluationForm.evidenceStatus = evaluation?.evidenceStatus ?? 'UNREVIEWED';
+  for (const key of [
+    'careerAssessment',
+    'honorAssessment',
+    'comparisonAssessment',
+    'evaluationReason'
+  ] as const) {
+    evaluationForm[key] = evaluation?.[key] ?? '';
+  }
 
   for (const field of sourceFields) {
     evaluationForm[field.key] = evaluation?.[field.key] ?? '';
+    Object.assign(sourceContext[field.key], {
+      scope: 'UNKNOWN',
+      url: '',
+      note: '',
+      ...evaluation?.sourceContext?.[field.key]
+    });
   }
 
   evaluationForm.coreEvaluation = evaluation?.coreEvaluation ?? '';
@@ -205,19 +280,43 @@ function resetEvaluationForm(row: PlayerPaEvaluationRow) {
 function openEditDialog(row: PlayerPaEvaluationRow) {
   editingRow.value = row;
   resetEvaluationForm(row);
+  evaluationTab.value = 'assessment';
   editDialogVisible.value = true;
 }
 
-async function saveEvaluation() {
-  if (!editingRow.value) {
+async function saveEvaluation(applySuggestedPa = false) {
+  if (!editingRow.value || saving.value) {
     return;
+  }
+  if (evaluationForm.suggestedPa != null && !evaluationForm.evaluationReason.trim()) {
+    ElMessage.warning('填写建议值时须补充评定理由。');
+    return;
+  }
+  if (applySuggestedPa && !canAdopt.value) return;
+  for (const { key, label } of sourceFields) {
+    const url = sourceContext[key].url.trim();
+    if (!url) continue;
+    try {
+      if (!['http:', 'https:'].includes(new URL(url).protocol)) throw new Error();
+    } catch {
+      ElMessage.warning(`${label}来源链接须为完整的 HTTP 或 HTTPS 地址。`);
+      evaluationTab.value = 'sources';
+      return;
+    }
   }
 
   saving.value = true;
 
   try {
     const payload: PlayerPaEvaluationPayload = {
-      pa: evaluationForm.pa ?? null,
+      applySuggestedPa,
+      suggestedPa: evaluationForm.suggestedPa ?? null,
+      evidenceStatus: evaluationForm.evidenceStatus,
+      careerAssessment: evaluationForm.careerAssessment,
+      honorAssessment: evaluationForm.honorAssessment,
+      comparisonAssessment: evaluationForm.comparisonAssessment,
+      evaluationReason: evaluationForm.evaluationReason,
+      sourceContext,
       initialPa: evaluationForm.initialPa ?? null,
       reincarnationPa: evaluationForm.reincarnationPa,
       superDiamondPa: evaluationForm.superDiamondPa,
@@ -236,7 +335,7 @@ async function saveEvaluation() {
     await updatePlayerPaEvaluation(editingRow.value.id, payload);
     editDialogVisible.value = false;
     appStore.refreshPlayerList();
-    ElMessage.success('PA评定已保存。');
+    ElMessage.success(applySuggestedPa ? '建议已采用，调整记录已保存。' : '评定已保存。');
     await loadCalculation();
   } catch (error) {
     ElMessage.error(error instanceof Error ? error.message : 'PA评定保存失败。');
@@ -260,6 +359,7 @@ function openBatchDialog() {
 }
 
 async function saveBatch() {
+  if (batchSaving.value) return;
   const items: PlayerPaAdjustmentPayloadItem[] = batchForm.items
     .filter((item) => item.pa !== undefined && item.pa !== null)
     .map((item) => ({
@@ -353,6 +453,9 @@ watch(
 onMounted(() => {
   void loadCalculation();
 });
+onBeforeUnmount(() => {
+  requestSeq += 1;
+});
 </script>
 
 <template>
@@ -361,7 +464,7 @@ onMounted(() => {
       <div class="panel-header">
         <div>
           <h2>巨星演算</h2>
-          <p>统一维护球员 PA 来源、最终 PA 和阶段性宏观调整记录。</p>
+          <div class="benchmark-line">{{ benchmarkText }}</div>
         </div>
       </div>
 
@@ -438,7 +541,7 @@ onMounted(() => {
               </template>
             </el-table-column>
 
-            <el-table-column prop="pa" label="PA" width="80" fixed align="center" sortable>
+            <el-table-column prop="pa" label="正式PA" width="90" fixed align="center" sortable>
               <template #default="{ row }">
                 <AbilityBadge type="PA" :value="row.pa" size="small" />
               </template>
@@ -466,6 +569,23 @@ onMounted(() => {
               </template>
             </el-table-column>
 
+            <el-table-column label="建议PA" width="90" align="center">
+              <template #default="{ row }">
+                {{ formatPaValue(row.evaluation?.suggestedPa) }}
+              </template>
+            </el-table-column>
+            <el-table-column label="评定状态" width="100" align="center">
+              <template #default="{ row }">
+                {{
+                  evidenceStates.find((state) => state.value === row.evaluation?.evidenceStatus)
+                    ?.label || '未评定'
+                }}
+              </template>
+            </el-table-column>
+            <el-table-column label="荣誉总分" width="110" align="right">
+              <template #default="{ row }">{{ row.honorSummary?.totalScore ?? '-' }}</template>
+            </el-table-column>
+
             <el-table-column
               v-for="field in sourceFields"
               :key="field.key"
@@ -474,10 +594,23 @@ onMounted(() => {
               align="center"
             >
               <template #default="{ row }">
-                {{ formatEvaluationValue(row, field.key) }}
+                <el-tooltip
+                  :content="
+                    sourceScopes.find(
+                      (scope) => scope.value === row.evaluation?.sourceContext?.[field.key]?.scope
+                    )?.label || '口径待核实'
+                  "
+                >
+                  <span>{{ formatEvaluationValue(row, field.key) }}</span>
+                </el-tooltip>
               </template>
             </el-table-column>
 
+            <el-table-column label="评定理由" width="400" show-overflow-tooltip>
+              <template #default="{ row }">{{
+                formatLongText(row.evaluation?.evaluationReason)
+              }}</template>
+            </el-table-column>
             <el-table-column label="核心定评" width="400" show-overflow-tooltip>
               <template #default="{ row }">
                 {{ formatLongText(row.evaluation?.coreEvaluation) }}
@@ -498,7 +631,9 @@ onMounted(() => {
 
             <el-table-column label="操作" width="90" fixed="right" align="center">
               <template #default="{ row }">
-                <el-button link type="primary" @click="openEditDialog(row)">编辑</el-button>
+                <el-button link type="primary" :disabled="loading" @click="openEditDialog(row)"
+                  >评定</el-button
+                >
               </template>
             </el-table-column>
           </el-table>
@@ -578,38 +713,137 @@ onMounted(() => {
       </div>
     </div>
 
-    <el-dialog v-model="editDialogVisible" title="维护 PA 评定" width="860px" destroy-on-close>
-      <el-form label-position="top">
-        <div class="calculation-form-grid">
-          <el-form-item label="PA">
-            <el-input-number v-model="evaluationForm.pa" :controls="false" :min="0" :max="250" />
-          </el-form-item>
-          <el-form-item label="初始PA">
-            <el-input-number
-              v-model="evaluationForm.initialPa"
-              :controls="false"
-              :min="0"
-              :max="250"
-            />
-          </el-form-item>
-          <el-form-item v-for="field in sourceFields" :key="field.key" :label="field.label">
-            <el-input v-model="evaluationForm[field.key]" placeholder="支持 200 或 195-200" />
-          </el-form-item>
-        </div>
-        <el-form-item label="核心定评">
-          <el-input v-model="evaluationForm.coreEvaluation" type="textarea" :rows="3" />
-        </el-form-item>
-        <el-form-item label="球员定位">
-          <el-input v-model="evaluationForm.playerPositioning" type="textarea" :rows="3" />
-        </el-form-item>
-        <el-form-item label="球队贡献">
-          <el-input v-model="evaluationForm.teamContribution" type="textarea" :rows="3" />
-        </el-form-item>
-      </el-form>
+    <el-dialog
+      v-model="editDialogVisible"
+      :title="`${editingRow?.chineseName || ''} · 生涯综合评定`"
+      width="min(1100px, 96vw)"
+      top="5vh"
+      :close-on-click-modal="false"
+      :close-on-press-escape="!saving"
+      :show-close="!saving"
+      destroy-on-close
+    >
+      <div class="evaluation-overview">
+        <span
+          >正式PA <strong>{{ editingRow?.pa ?? '-' }}</strong></span
+        >
+        <span
+          >初始PA <strong>{{ evaluationForm.initialPa ?? '-' }}</strong></span
+        >
+        <span>{{ benchmarkText }}</span>
+      </div>
+      <el-tabs v-model="evaluationTab">
+        <el-tab-pane label="综合评定" name="assessment">
+          <dl class="honor-facts">
+            <div v-for="fact in honorFacts" :key="fact.label">
+              <dt>{{ fact.label }}</dt>
+              <dd>{{ fact.value }}</dd>
+            </div>
+          </dl>
+          <el-form label-position="top" :disabled="saving" @submit.prevent>
+            <div class="assessment-grid">
+              <el-form-item label="生涯表现与持续性">
+                <el-input v-model="evaluationForm.careerAssessment" type="textarea" :rows="3" />
+              </el-form-item>
+              <el-form-item label="奖杯、奖项、成就与个人贡献">
+                <el-input v-model="evaluationForm.honorAssessment" type="textarea" :rows="3" />
+              </el-form-item>
+            </div>
+            <el-form-item label="同位置、同时代与标杆比较">
+              <el-input v-model="evaluationForm.comparisonAssessment" type="textarea" :rows="3" />
+            </el-form-item>
+            <div class="assessment-grid">
+              <el-form-item label="评定状态">
+                <el-select v-model="evaluationForm.evidenceStatus">
+                  <el-option
+                    v-for="state in evidenceStates"
+                    :key="state.value"
+                    :value="state.value"
+                    :label="state.label"
+                  />
+                </el-select>
+              </el-form-item>
+              <el-form-item label="建议PA（0–200）">
+                <el-input-number
+                  v-model="evaluationForm.suggestedPa"
+                  :min="0"
+                  :max="200"
+                  :precision="0"
+                />
+              </el-form-item>
+            </div>
+            <el-form-item label="评定理由" :required="evaluationForm.suggestedPa != null">
+              <el-input v-model="evaluationForm.evaluationReason" type="textarea" :rows="3" />
+            </el-form-item>
+          </el-form>
+        </el-tab-pane>
+        <el-tab-pane :label="`来源参考（${referenceCount}）`" name="sources">
+          <el-table :data="sourceRows" border class="source-table">
+            <el-table-column prop="label" label="来源" width="100" />
+            <el-table-column label="原始数值" width="145">
+              <template #default="{ row }"
+                ><el-input
+                  v-model="evaluationForm[row.key as SourceFieldKey]"
+                  :disabled="saving"
+                  maxlength="100"
+              /></template>
+            </el-table-column>
+            <el-table-column label="评价口径" width="145">
+              <template #default="{ row }">
+                <el-select v-model="row.context.scope" :disabled="saving">
+                  <el-option
+                    v-for="scope in sourceScopes"
+                    :key="scope.value"
+                    :value="scope.value"
+                    :label="scope.label"
+                  />
+                </el-select>
+              </template>
+            </el-table-column>
+            <el-table-column label="出处链接" min-width="190">
+              <template #default="{ row }"
+                ><el-input v-model="row.context.url" :disabled="saving" maxlength="2000"
+              /></template>
+            </el-table-column>
+            <el-table-column label="版本、日期、依据与同源关系" min-width="240">
+              <template #default="{ row }"
+                ><el-input
+                  v-model="row.context.note"
+                  type="textarea"
+                  :rows="2"
+                  :disabled="saving"
+                  maxlength="4000"
+              /></template>
+            </el-table-column>
+          </el-table>
+        </el-tab-pane>
+        <el-tab-pane label="定评摘要" name="summary">
+          <el-form label-position="top" :disabled="saving" @submit.prevent>
+            <el-form-item label="核心定评"
+              ><el-input v-model="evaluationForm.coreEvaluation" type="textarea" :rows="3"
+            /></el-form-item>
+            <el-form-item label="球员定位"
+              ><el-input v-model="evaluationForm.playerPositioning" type="textarea" :rows="3"
+            /></el-form-item>
+            <el-form-item label="球队贡献"
+              ><el-input v-model="evaluationForm.teamContribution" type="textarea" :rows="3"
+            /></el-form-item>
+          </el-form>
+        </el-tab-pane>
+      </el-tabs>
 
       <template #footer>
         <el-button :disabled="saving" @click="editDialogVisible = false">取消</el-button>
-        <el-button type="primary" :loading="saving" @click="saveEvaluation">保存</el-button>
+        <el-button :loading="saving" @click="saveEvaluation(false)"
+          ><IconFont name="save" />保存评定</el-button
+        >
+        <el-button
+          type="primary"
+          :loading="saving"
+          :disabled="!canAdopt"
+          @click="saveEvaluation(true)"
+          >采用建议并保存</el-button
+        >
       </template>
     </el-dialog>
 
@@ -639,7 +873,7 @@ onMounted(() => {
         </el-table-column>
         <el-table-column label="调整后PA" width="120" align="center">
           <template #default="{ row }">
-            <el-input-number v-model="row.pa" :controls="false" :min="0" :max="250" />
+            <el-input-number v-model="row.pa" :controls="false" :min="0" :max="200" />
           </template>
         </el-table-column>
         <el-table-column label="备注" min-width="180">
@@ -707,10 +941,56 @@ onMounted(() => {
   margin-top: 16px;
 }
 
-.calculation-form-grid {
+.assessment-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
+}
+
+.benchmark-line {
+  margin-top: 8px;
+  color: var(--text-color-regular);
+  font-size: 13px;
+}
+
+.evaluation-overview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding-bottom: 16px;
+}
+
+.honor-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 12px 24px;
+  margin: 0 0 20px;
+}
+
+.honor-facts > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--el-border-color-lighter);
+}
+
+.honor-facts dt {
+  flex-shrink: 0;
+  color: var(--text-color-regular);
+  white-space: nowrap;
+}
+
+.honor-facts dd {
+  flex-shrink: 0;
+  margin: 0;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.source-table {
+  width: 100%;
 }
 
 .batch-form-grid {
@@ -731,8 +1011,9 @@ onMounted(() => {
 }
 
 @media (max-width: 760px) {
-  .calculation-form-grid,
-  .batch-form-grid {
+  .assessment-grid,
+  .batch-form-grid,
+  .honor-facts {
     grid-template-columns: 1fr;
   }
 }

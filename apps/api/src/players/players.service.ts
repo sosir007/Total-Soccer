@@ -15,6 +15,7 @@ import {
   Prisma
 } from '@prisma/client';
 import { PrismaService } from '../database/prisma.service.js';
+import { parsePaSourceContext } from './pa-evaluation.js';
 import { resolvePagination, toNumber } from '../common/pagination.js';
 import { competitionScaleCoefficient } from '../honor-rules/competition-scale-coefficient.js';
 import { leagueThirdPlaceShareCoefficient } from '../honor-rules/league-third-place-share.js';
@@ -508,6 +509,13 @@ type PlayerPaAdjustmentBatchRecord = Prisma.PlayerPaAdjustmentBatchGetPayload<
   Record<string, never>
 >;
 type PlayerPaEvaluationData = {
+  suggestedPa?: number | null;
+  evidenceStatus?: string;
+  careerAssessment?: string | null;
+  honorAssessment?: string | null;
+  comparisonAssessment?: string | null;
+  evaluationReason?: string | null;
+  sourceContext?: Prisma.InputJsonObject;
   initialPa?: number | null;
   reincarnationPa?: string | null;
   superDiamondPa?: string | null;
@@ -574,8 +582,7 @@ type PlayerHonorSummarySortKey =
   | 'teamHonorScore'
   | 'totalScore';
 const PLAYER_PA_EVALUATION_INCLUDE = {
-  ...PLAYER_LIST_INCLUDE,
-  paEvaluation: true
+  ...PLAYER_LIST_SCORE_INCLUDE
 } satisfies Prisma.PlayerInclude;
 const PLAYER_PA_ADJUSTMENT_INCLUDE = {
   ...PLAYER_LIST_INCLUDE,
@@ -652,7 +659,7 @@ export class PlayersService {
   async findPaEvaluations(query: PlayerPaEvaluationQuery) {
     const pagination = resolvePagination(query);
     const where = this.buildHonorSummaryWhere(query);
-    const [items, total] = await this.prisma.$transaction([
+    const [items, total, awardRules, honorRules] = await this.prisma.$transaction([
       this.prisma.player.findMany({
         where,
         include: PLAYER_PA_EVALUATION_INCLUDE,
@@ -660,11 +667,27 @@ export class PlayersService {
         skip: pagination.skip,
         take: pagination.take
       }),
-      this.prisma.player.count({ where })
+      this.prisma.player.count({ where }),
+      this.prisma.awardRule.findMany({ where: { enabled: true } }),
+      this.prisma.honorRule.findMany({ where: { enabled: true }, include: { coefficients: true } })
     ]);
 
     return {
-      items: items.map((item) => this.toPaEvaluationRow(item)),
+      items: items.map((item) => {
+        const score = this.buildPlayerHonorSummaryRow(item, awardRules, honorRules);
+        return {
+          ...this.toPaEvaluationRow(item),
+          honorSummary: {
+            awardCount: score.awardCount,
+            teamHonorCount: score.teamHonorCount,
+            achievementCount: score.achievementCount,
+            personalAwardScore: score.personalAwardScore,
+            teamHonorScore: score.teamHonorScore,
+            achievementScore: score.achievementScore,
+            totalScore: score.totalScore
+          }
+        };
+      }),
       page: pagination.page,
       pageSize: pagination.pageSize,
       total
@@ -682,35 +705,101 @@ export class PlayersService {
     }
 
     const pa = Object.prototype.hasOwnProperty.call(body, 'pa')
-      ? this.optionalInteger(body.pa, 'PA', 0, 250)
+      ? this.optionalInteger(body.pa, 'PA', 0, 200)
       : undefined;
     const evaluationData = this.buildPaEvaluationData(body);
+    if (body.applySuggestedPa !== undefined && typeof body.applySuggestedPa !== 'boolean') {
+      throw new BadRequestException('采用建议值参数无效。');
+    }
 
-    await this.prisma.$transaction(async (tx) => {
-      const existingEvaluation = await tx.playerPaEvaluation.findUnique({
-        where: { playerId: id },
-        select: { initialPa: true }
-      });
-      const initialPa =
-        evaluationData.initialPa ?? existingEvaluation?.initialPa ?? player.pa ?? pa ?? null;
-
-      if (pa !== undefined) {
-        await tx.player.update({
+    await this.prisma.$transaction(
+      async (tx) => {
+        const currentPlayer = await tx.player.findUniqueOrThrow({
           where: { id },
-          data: { pa }
+          select: { pa: true, chineseName: true }
         });
-      }
+        const existingEvaluation = await tx.playerPaEvaluation.findUnique({
+          where: { playerId: id },
+          select: {
+            initialPa: true,
+            suggestedPa: true,
+            evaluationReason: true,
+            evidenceStatus: true,
+            careerAssessment: true,
+            honorAssessment: true,
+            comparisonAssessment: true
+          }
+        });
+        const suggestion =
+          evaluationData.suggestedPa !== undefined
+            ? evaluationData.suggestedPa
+            : existingEvaluation?.suggestedPa;
+        const reason =
+          evaluationData.evaluationReason !== undefined
+            ? evaluationData.evaluationReason
+            : existingEvaluation?.evaluationReason;
+        let status =
+          evaluationData.evidenceStatus ?? existingEvaluation?.evidenceStatus ?? 'UNREVIEWED';
+        if (suggestion !== null && suggestion !== undefined && !reason) {
+          throw new BadRequestException('填写建议值时须补充评定理由。');
+        }
+        const hasAssessment = !['careerAssessment', 'honorAssessment', 'comparisonAssessment'].some(
+          (key) => {
+            const field = key as 'careerAssessment' | 'honorAssessment' | 'comparisonAssessment';
+            return !(evaluationData[field] !== undefined
+              ? evaluationData[field]
+              : existingEvaluation?.[field]);
+          }
+        );
+        const hasProposal = suggestion !== null && suggestion !== undefined && Boolean(reason);
+        if (body.applySuggestedPa || status === 'VERIFIED') {
+          if (!hasProposal || !hasAssessment) {
+            throw new BadRequestException(
+              '确认评定前须填写建议值、评定理由及生涯、荣誉和标杆比较。'
+            );
+          }
+          status = 'VERIFIED';
+        } else if (status === 'UNREVIEWED' && hasProposal && hasAssessment) {
+          status = 'PARTIAL';
+        }
+        evaluationData.evidenceStatus = status;
+        const nextPa = body.applySuggestedPa ? suggestion : pa;
+        if (body.applySuggestedPa && pa !== undefined && pa !== suggestion) {
+          throw new BadRequestException('正式值与采用的建议值不一致。');
+        }
+        const initialPa =
+          evaluationData.initialPa ??
+          existingEvaluation?.initialPa ??
+          currentPlayer.pa ??
+          nextPa ??
+          null;
 
-      await tx.playerPaEvaluation.upsert({
-        where: { playerId: id },
-        create: {
-          playerId: id,
-          ...evaluationData,
-          initialPa
-        },
-        update: evaluationData
-      });
-    });
+        if (nextPa !== undefined && nextPa !== currentPlayer.pa) {
+          await tx.player.update({
+            where: { id },
+            data: { pa: nextPa }
+          });
+          await tx.playerPaAdjustmentBatch.create({
+            data: {
+              label: `${this.createPaAdjustmentBatchLabel()} ${currentPlayer.chineseName}`,
+              remark: body.applySuggestedPa ? '采用巨星演算建议' : '巨星演算正式值调整',
+              entries: { create: { playerId: id, pa: nextPa, remark: reason ?? null } }
+            }
+          });
+        }
+
+        await tx.playerPaEvaluation.upsert({
+          where: { playerId: id },
+          create: {
+            playerId: id,
+            ...evaluationData,
+            initialPa
+          },
+          update: evaluationData
+        });
+      },
+      { isolationLevel: Prisma.TransactionIsolationLevel.Serializable }
+    );
 
     const updated = await this.prisma.player.findUniqueOrThrow({
       where: { id },
@@ -765,7 +854,7 @@ export class PlayersService {
 
     const parsedItems = items.map((item) => {
       const playerId = this.requiredText(item.playerId, '球员');
-      const pa = this.optionalInteger(item.pa, 'PA', 0, 250);
+      const pa = this.optionalInteger(item.pa, 'PA', 0, 200);
 
       if (pa === null) {
         throw new BadRequestException('PA不能为空。');
@@ -1071,9 +1160,11 @@ export class PlayersService {
       })
     ]);
     const sortedRules = this.sortPlayerAwardRulesBySpecificity(awardRules);
+    const scoreRow = this.buildPlayerHonorSummaryRow(player, awardRules, honorRules);
 
     return {
       ...this.attachPlayerRelations(enrichedPlayer),
+      honorScore: scoreRow.totalScore,
       personalHonors: player.awardRecipients.map((recipient) => {
         const rule = this.findMatchingPlayerAwardRule(sortedRules, {
           scopeType: recipient.edition.award.scopeType,
@@ -2006,6 +2097,15 @@ export class PlayersService {
             coreEvaluation: player.paEvaluation.coreEvaluation,
             playerPositioning: player.paEvaluation.playerPositioning,
             teamContribution: player.paEvaluation.teamContribution,
+            suggestedPa: player.paEvaluation.suggestedPa,
+            evidenceStatus: player.paEvaluation.evidenceStatus,
+            careerAssessment: player.paEvaluation.careerAssessment,
+            honorAssessment: player.paEvaluation.honorAssessment,
+            comparisonAssessment: player.paEvaluation.comparisonAssessment,
+            evaluationReason: player.paEvaluation.evaluationReason,
+            sourceContext: player.paEvaluation.sourceContext
+              ? parsePaSourceContext(player.paEvaluation.sourceContext)
+              : null,
             createdAt: player.paEvaluation.createdAt.getTime(),
             updatedAt: player.paEvaluation.updatedAt.getTime()
           }
@@ -2045,8 +2145,37 @@ export class PlayersService {
   private buildPaEvaluationData(body: PlayerPaEvaluationPayload) {
     const data: PlayerPaEvaluationData = {};
 
+    if (Object.prototype.hasOwnProperty.call(body, 'suggestedPa')) {
+      data.suggestedPa = this.optionalInteger(body.suggestedPa, '建议能力值', 0, 200);
+    }
+    if (Object.prototype.hasOwnProperty.call(body, 'evidenceStatus')) {
+      if (!['UNREVIEWED', 'PARTIAL', 'VERIFIED'].includes(body.evidenceStatus ?? '')) {
+        throw new BadRequestException('评定状态无效。');
+      }
+      data.evidenceStatus = body.evidenceStatus;
+    }
+    for (const key of [
+      'careerAssessment',
+      'honorAssessment',
+      'comparisonAssessment',
+      'evaluationReason'
+    ] as const) {
+      if (Object.prototype.hasOwnProperty.call(body, key)) {
+        if (body[key] !== undefined && typeof body[key] !== 'string') {
+          throw new BadRequestException('评定说明须为文字。');
+        }
+        if ((body[key]?.length ?? 0) > 12000) {
+          throw new BadRequestException('单项评定说明不能超过12000字。');
+        }
+        data[key] = this.optionalText(body[key]);
+      }
+    }
+    if (Object.prototype.hasOwnProperty.call(body, 'sourceContext')) {
+      data.sourceContext = parsePaSourceContext(body.sourceContext);
+    }
+
     if (Object.prototype.hasOwnProperty.call(body, 'initialPa')) {
-      data.initialPa = this.optionalInteger(body.initialPa, '初始PA', 0, 250);
+      data.initialPa = this.optionalInteger(body.initialPa, '初始PA', 0, 200);
     }
 
     if (Object.prototype.hasOwnProperty.call(body, 'reincarnationPa')) {

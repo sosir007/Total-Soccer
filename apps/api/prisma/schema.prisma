@@ -200,6 +200,13 @@ model PlayerPaEvaluation {
   coreEvaluation     String?
   playerPositioning  String?
   teamContribution   String?
+  suggestedPa        Int?
+  evidenceStatus     String   @default("UNREVIEWED")
+  careerAssessment   String?
+  honorAssessment    String?
+  comparisonAssessment String?
+  evaluationReason   String?
+  sourceContext      Json?
   player             Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
   createdAt          DateTime @default(now())
   updatedAt          DateTime @default(now()) @updatedAt

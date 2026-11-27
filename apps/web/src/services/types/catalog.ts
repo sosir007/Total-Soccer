@@ -197,7 +197,30 @@ export interface PlayerHonorPayload {
   sortOrder?: number | string | null;
 }
 
+export type PaSourceContext = Partial<
+  Record<
+    | 'reincarnationPa'
+    | 'superDiamondPa'
+    | 'websitePa'
+    | 'doubaoPa'
+    | 'dpPa'
+    | 'yuanbaoPa'
+    | 'qianwenPa'
+    | 'geminiPa'
+    | 'codexPa',
+    { scope: 'UNKNOWN' | 'PEAK' | 'POTENTIAL' | 'CAREER'; url: string; note: string }
+  >
+>;
+
 export interface PlayerPaEvaluationPayload {
+  applySuggestedPa?: boolean;
+  suggestedPa?: number | null;
+  evidenceStatus?: 'UNREVIEWED' | 'PARTIAL' | 'VERIFIED';
+  careerAssessment?: string;
+  honorAssessment?: string;
+  comparisonAssessment?: string;
+  evaluationReason?: string;
+  sourceContext?: PaSourceContext;
   pa?: number | string | null;
   initialPa?: number | string | null;
   reincarnationPa?: string;
@@ -215,6 +238,13 @@ export interface PlayerPaEvaluationPayload {
 }
 
 export interface PlayerPaEvaluationRecord {
+  suggestedPa?: number | null;
+  evidenceStatus?: 'UNREVIEWED' | 'PARTIAL' | 'VERIFIED';
+  careerAssessment?: string | null;
+  honorAssessment?: string | null;
+  comparisonAssessment?: string | null;
+  evaluationReason?: string | null;
+  sourceContext?: PaSourceContext | null;
   id: string;
   playerId: string;
   initialPa?: number | null;
@@ -235,6 +265,15 @@ export interface PlayerPaEvaluationRecord {
 }
 
 export interface PlayerPaEvaluationRow {
+  honorSummary?: {
+    awardCount: number;
+    teamHonorCount: number;
+    achievementCount: number;
+    personalAwardScore: number;
+    teamHonorScore: number;
+    achievementScore: number;
+    totalScore: number;
+  };
   id: string;
   uid: string;
   chineseName: string;

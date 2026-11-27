@@ -1,3 +1,5 @@
+import type { PaSourceContext } from './pa-evaluation.js';
+
 interface NamedRef {
   id: string;
   uid?: string | null;
@@ -97,6 +99,14 @@ export interface PlayerPayload {
 }
 
 export interface PlayerPaEvaluationPayload {
+  applySuggestedPa?: boolean;
+  suggestedPa?: number | string | null;
+  evidenceStatus?: 'UNREVIEWED' | 'PARTIAL' | 'VERIFIED';
+  careerAssessment?: string;
+  honorAssessment?: string;
+  comparisonAssessment?: string;
+  evaluationReason?: string;
+  sourceContext?: PaSourceContext;
   pa?: number | string | null;
   initialPa?: number | string | null;
   reincarnationPa?: string;
@@ -171,6 +181,13 @@ export interface PlayerHonorPayload {
 }
 
 export interface PlayerPaEvaluationRecord {
+  suggestedPa?: number | null;
+  evidenceStatus?: string;
+  careerAssessment?: string | null;
+  honorAssessment?: string | null;
+  comparisonAssessment?: string | null;
+  evaluationReason?: string | null;
+  sourceContext?: PaSourceContext | null;
   id: string;
   playerId: string;
   initialPa?: number | null;
@@ -191,6 +208,15 @@ export interface PlayerPaEvaluationRecord {
 }
 
 export interface PlayerPaEvaluationRow {
+  honorSummary?: {
+    awardCount: number;
+    teamHonorCount: number;
+    achievementCount: number;
+    personalAwardScore: number;
+    teamHonorScore: number;
+    achievementScore: number;
+    totalScore: number;
+  };
   id: string;
   uid: string;
   chineseName: string;
