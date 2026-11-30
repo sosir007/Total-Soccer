@@ -36,6 +36,15 @@ export interface ChartColorGroup {
   colors: ChartColorToken[];
 }
 
+export type TextColorToken = Pick<ChartColorToken, 'key' | 'name' | 'varName' | 'description'>;
+
+export interface TextColorGroup {
+  key: string;
+  label: string;
+  description: string;
+  colors: TextColorToken[];
+}
+
 export type SemanticTagVariant =
   | 'neutral'
   | 'boolean-yes'
@@ -339,6 +348,28 @@ export const semanticColorGroups: SemanticColorGroup[] = [
       colorToken('ability-normal', '普通', 'PA/CA 111-119。'),
       colorToken('ability-basic', '基础', 'PA/CA 100-110。'),
       colorToken('ability-muted', '未分', '小于 100、空值或非法值。')
+    ]
+  }
+];
+
+export const numberColorGroups: TextColorGroup[] = [
+  {
+    key: 'number-change',
+    label: '数值变化',
+    description: '列表数字相对基准的上升和下降颜色，不表示成功或失败。',
+    colors: [
+      {
+        key: 'number-increase',
+        name: '数值上升',
+        varName: '--color-number-increase',
+        description: '所有列表数字高于比较基准时的统一文字色；相同或区间包含基准时不变色。'
+      },
+      {
+        key: 'number-decrease',
+        name: '数值下降',
+        varName: '--color-number-decrease',
+        description: '所有列表数字低于比较基准时的统一文字色；与成功状态色分开维护。'
+      }
     ]
   }
 ];

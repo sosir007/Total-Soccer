@@ -18,19 +18,26 @@ function fixture(failHistory = false) {
       createdAt: new Date(),
       updatedAt: new Date()
     },
-    history: [] as unknown[]
+    history: [] as Array<{ id: string; label: string; createdAt: Date }>,
+    entries: [] as Array<{ batchId: string; playerId: string; pa: number; remark?: string }>
   };
   const row = () => ({
     id: 'player',
     uid: 'test',
     chineseName: '测试球员',
     pa: state.pa,
-    paEvaluation: state.evaluation
+    paEvaluation: state.evaluation,
+    paAdjustmentEntries: state.entries.map((entry) => ({
+      ...entry,
+      batch: state.history.find((batch) => batch.id === entry.batchId)
+    }))
   });
   const models = {
     player: {
       findUnique: async () => row(),
       findUniqueOrThrow: async () => row(),
+      findMany: async () => [row()],
+      count: async () => 1,
       update: async ({ data }: { data: { pa: number } }) => {
         state.pa = data.pa;
       }
@@ -42,15 +49,39 @@ function fixture(failHistory = false) {
       }
     },
     playerPaAdjustmentBatch: {
-      create: async ({ data }: { data: unknown }) => {
+      findFirst: async ({ where }: { where: { label: string } }) =>
+        state.history.find((batch) => batch.label === where.label) ?? null,
+      findMany: async () => state.history,
+      findUniqueOrThrow: async ({ where }: { where: { id: string } }) =>
+        state.history.find((batch) => batch.id === where.id),
+      create: async ({ data }: { data: { label: string } }) => {
         if (failHistory) throw new Error('history unavailable');
-        state.history.push(data);
+        const batch = { ...data, id: `batch-${state.history.length}`, createdAt: new Date() };
+        state.history.push(batch);
+        return batch;
+      }
+    },
+    playerPaAdjustmentEntry: {
+      upsert: async ({
+        create,
+        update
+      }: {
+        create: { batchId: string; playerId: string; pa: number; remark?: string };
+        update: { pa: number; remark?: string };
+      }) => {
+        if (failHistory) throw new Error('history unavailable');
+        const existing = state.entries.find(
+          (entry) => entry.batchId === create.batchId && entry.playerId === create.playerId
+        );
+        if (existing) Object.assign(existing, update);
+        else state.entries.push(create);
       }
     }
   };
   const prisma = {
     ...models,
-    $transaction: async (run: (tx: typeof models) => Promise<void>) => {
+    $transaction: async (run: ((tx: typeof models) => Promise<void>) | Promise<unknown>[]) => {
+      if (Array.isArray(run)) return Promise.all(run);
       const before = structuredClone(state);
       try {
         await run(models);
@@ -137,6 +168,69 @@ test('缺少来源凭证不阻塞评定或确认', async () => {
   });
   assert.equal(state.evaluation.evidenceStatus, 'VERIFIED');
   assert.equal(state.pa, 196);
+});
+
+test('录入列固定展示，未调整显示初始值，不显示建议值', async () => {
+  const { service } = fixture();
+  await service.updatePaEvaluation('player', proposal);
+  const result = await service.findPaAdjustments({});
+  assert.deepEqual(
+    result.columns.map((column) => column.label),
+    ['初始', '录入']
+  );
+  assert.equal(result.items[0].initialPa, 197);
+  assert.equal(result.items[0].values.input, 197);
+});
+
+test('后续采用只更新同一录入列，初始值不变', async () => {
+  const { state, service } = fixture();
+  await service.updatePaEvaluation('player', { ...proposal, applySuggestedPa: true });
+  await service.updatePaEvaluation('player', { suggestedPa: 198, applySuggestedPa: true });
+  assert.equal(state.history.length, 1);
+  assert.equal(state.history[0].label, '录入');
+  assert.equal(state.entries.length, 1);
+  assert.equal(state.entries[0].pa, 198);
+  const result = await service.findPaAdjustments({});
+  assert.equal(result.items[0].initialPa, 197);
+  assert.equal(result.items[0].values.input, 198);
+});
+
+test('手动录入批次复用录入列，其他命名批次仍独立展示', async () => {
+  const { state, service } = fixture();
+  await service.createPaAdjustmentBatch({
+    label: '录入',
+    items: [{ playerId: 'player', pa: 196 }]
+  });
+  await service.createPaAdjustmentBatch({
+    label: '录入',
+    items: [{ playerId: 'player', pa: 195 }]
+  });
+  assert.equal(state.history.length, 1);
+  assert.equal(state.entries.length, 1);
+  await service.createPaAdjustmentBatch({
+    label: '战术调整',
+    items: [{ playerId: 'player', pa: 194 }]
+  });
+  const result = await service.findPaAdjustments({});
+  assert.deepEqual(
+    result.columns.map((column) => column.label),
+    ['初始', '录入', '战术调整']
+  );
+  assert.equal(result.items[0].values.input, 195);
+  assert.equal(result.items[0].initialPa, 197);
+  assert.equal(result.items[0].currentPa, 194);
+});
+
+test('录入记录更新失败时，已有正式值和录入值一起回滚', async () => {
+  const { state, service } = fixture(true);
+  state.history.push({ id: 'existing-input', label: '录入', createdAt: new Date() });
+  state.entries.push({ batchId: 'existing-input', playerId: 'player', pa: 197 });
+  await assert.rejects(
+    service.updatePaEvaluation('player', { ...proposal, applySuggestedPa: true })
+  );
+  assert.equal(state.pa, 197);
+  assert.equal(state.entries[0].pa, 197);
+  assert.equal(state.evaluation.suggestedPa, null);
 });
 
 test('越界、非整数和非法来源链接被拒绝', async () => {

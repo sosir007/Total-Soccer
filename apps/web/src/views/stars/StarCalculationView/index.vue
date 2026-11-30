@@ -21,6 +21,7 @@ import EntityNameCell from '@/components/EntityNameCell.vue';
 import IconFont from '@/components/IconFont.vue';
 import NoDataView from '@/components/NoDataView.vue';
 import PositionTags from '@/components/PositionTags.vue';
+import SemanticTag from '@/components/SemanticTag.vue';
 import {
   ClubSelect,
   ConfederationSelect,
@@ -244,6 +245,23 @@ function formatEvaluationValue(row: PlayerPaEvaluationRow, key: SourceFieldKey) 
   return formatPaValue(row.evaluation?.[key]);
 }
 
+function getEvaluationValueClass(
+  value: string | number | null | undefined,
+  officialPa: number | null | undefined
+) {
+  if (value == null || officialPa == null || !Number.isFinite(officialPa)) return '';
+  const match = String(value)
+    .trim()
+    .match(/^(\d+(?:\.\d+)?)\s*(?:[-–—~～至]\s*(\d+(?:\.\d+)?))?$/);
+  if (!match) return '';
+  const lower = Number(match[1]);
+  const upper = Number(match[2] ?? match[1]);
+  if (lower > upper) return '';
+  if (upper < officialPa) return 'is-down';
+  if (lower > officialPa) return 'is-up';
+  return '';
+}
+
 function formatLongText(value?: string | null) {
   return value?.trim() || '-';
 }
@@ -400,27 +418,6 @@ function resolveAdjustmentValue(row: PlayerPaAdjustmentRow, column: PlayerPaAdju
   return column.kind === 'initial' ? row.initialPa : row.values[column.key];
 }
 
-function resolvePreviousAdjustmentValue(
-  row: PlayerPaAdjustmentRow,
-  columnIndex: number
-): number | null {
-  for (let index = columnIndex - 1; index >= 0; index -= 1) {
-    const column = adjustmentColumns.value[index];
-
-    if (!column) {
-      continue;
-    }
-
-    const value = resolveAdjustmentValue(row, column);
-
-    if (value !== null && value !== undefined) {
-      return value;
-    }
-  }
-
-  return null;
-}
-
 function getAdjustmentValueClass(row: PlayerPaAdjustmentRow, columnIndex: number) {
   const column = adjustmentColumns.value[columnIndex];
 
@@ -434,13 +431,13 @@ function getAdjustmentValueClass(row: PlayerPaAdjustmentRow, columnIndex: number
     return 'is-muted';
   }
 
-  const previousValue = resolvePreviousAdjustmentValue(row, columnIndex);
+  const initialValue = row.initialPa;
 
-  if (previousValue === null || previousValue === undefined || value === previousValue) {
+  if (initialValue === null || initialValue === undefined || value === initialValue) {
     return 'is-muted';
   }
 
-  return value > previousValue ? 'is-up' : 'is-down';
+  return value > initialValue ? 'is-up' : 'is-down';
 }
 
 watch(
@@ -541,7 +538,7 @@ onBeforeUnmount(() => {
               </template>
             </el-table-column>
 
-            <el-table-column prop="pa" label="正式PA" width="90" fixed align="center" sortable>
+            <el-table-column prop="pa" label="正式PA" width="90" fixed align="center">
               <template #default="{ row }">
                 <AbilityBadge type="PA" :value="row.pa" size="small" />
               </template>
@@ -569,20 +566,33 @@ onBeforeUnmount(() => {
               </template>
             </el-table-column>
 
-            <el-table-column label="建议PA" width="90" align="center">
+            <el-table-column label="建议PA" width="80" align="center">
               <template #default="{ row }">
-                {{ formatPaValue(row.evaluation?.suggestedPa) }}
+                <span
+                  class="evaluation-value"
+                  :class="getEvaluationValueClass(row.evaluation?.suggestedPa, row.pa)"
+                >
+                  {{ formatPaValue(row.evaluation?.suggestedPa) }}
+                </span>
               </template>
             </el-table-column>
             <el-table-column label="评定状态" width="100" align="center">
               <template #default="{ row }">
-                {{
-                  evidenceStates.find((state) => state.value === row.evaluation?.evidenceStatus)
-                    ?.label || '未评定'
-                }}
+                <SemanticTag
+                  :variant="
+                    ['PARTIAL', 'VERIFIED'].includes(row.evaluation?.evidenceStatus ?? '')
+                      ? 'status-included'
+                      : 'status-excluded'
+                  "
+                >
+                  {{
+                    evidenceStates.find((state) => state.value === row.evaluation?.evidenceStatus)
+                      ?.label || '未评定'
+                  }}
+                </SemanticTag>
               </template>
             </el-table-column>
-            <el-table-column label="荣誉总分" width="110" align="right">
+            <el-table-column label="荣誉总分" width="90" align="center">
               <template #default="{ row }">{{ row.honorSummary?.totalScore ?? '-' }}</template>
             </el-table-column>
 
@@ -590,7 +600,7 @@ onBeforeUnmount(() => {
               v-for="field in sourceFields"
               :key="field.key"
               :label="field.label"
-              width="90"
+              width="80"
               align="center"
             >
               <template #default="{ row }">
@@ -601,7 +611,11 @@ onBeforeUnmount(() => {
                     )?.label || '口径待核实'
                   "
                 >
-                  <span>{{ formatEvaluationValue(row, field.key) }}</span>
+                  <span
+                    class="evaluation-value"
+                    :class="getEvaluationValueClass(row.evaluation?.[field.key], row.pa)"
+                    >{{ formatEvaluationValue(row, field.key) }}</span
+                  >
                 </el-tooltip>
               </template>
             </el-table-column>
@@ -688,7 +702,7 @@ onBeforeUnmount(() => {
               v-for="(column, columnIndex) in adjustmentColumns"
               :key="column.key"
               :label="column.label"
-              width="90"
+              :width="column.kind === 'initial' || column.key === 'input' ? 80 : 90"
               align="center"
             >
               <template #default="{ row }">
@@ -923,16 +937,22 @@ onBeforeUnmount(() => {
   font-weight: 700;
 }
 
-.adjustment-value.is-up {
-  color: #d92d20;
+.adjustment-value.is-up,
+.evaluation-value.is-up {
+  color: var(--color-number-increase);
 }
 
-.adjustment-value.is-down {
-  color: #52c41a;
+.adjustment-value.is-down,
+.evaluation-value.is-down {
+  color: var(--color-number-decrease);
 }
 
 .adjustment-value.is-muted {
   color: #8a9291;
+}
+
+.evaluation-value {
+  white-space: nowrap;
 }
 
 .pagination-row {

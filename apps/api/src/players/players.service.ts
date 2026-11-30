@@ -16,6 +16,7 @@ import {
 } from '@prisma/client';
 import { PrismaService } from '../database/prisma.service.js';
 import { parsePaSourceContext } from './pa-evaluation.js';
+import { findInitialClubCareer } from './initial-club.js';
 import { resolvePagination, toNumber } from '../common/pagination.js';
 import { competitionScaleCoefficient } from '../honor-rules/competition-scale-coefficient.js';
 import { leagueThirdPlaceShareCoefficient } from '../honor-rules/league-third-place-share.js';
@@ -779,12 +780,11 @@ export class PlayersService {
             where: { id },
             data: { pa: nextPa }
           });
-          await tx.playerPaAdjustmentBatch.create({
-            data: {
-              label: `${this.createPaAdjustmentBatchLabel()} ${currentPlayer.chineseName}`,
-              remark: body.applySuggestedPa ? '采用巨星演算建议' : '巨星演算正式值调整',
-              entries: { create: { playerId: id, pa: nextPa, remark: reason ?? null } }
-            }
+          const inputBatch = await this.getOrCreatePaInputBatch(tx);
+          await tx.playerPaAdjustmentEntry.upsert({
+            where: { batchId_playerId: { batchId: inputBatch.id, playerId: id } },
+            create: { batchId: inputBatch.id, playerId: id, pa: nextPa, remark: reason ?? null },
+            update: { pa: nextPa, remark: reason ?? null }
           });
         }
 
@@ -827,12 +827,15 @@ export class PlayersService {
     ]);
     const columns: PlayerPaAdjustmentColumn[] = [
       { key: 'initial', label: '初始', kind: 'initial' },
-      ...batches.map((batch) => ({
-        key: batch.id,
-        label: batch.label,
-        kind: 'batch' as const,
-        createdAt: batch.createdAt.getTime()
-      }))
+      { key: 'input', label: '录入', kind: 'batch' },
+      ...batches
+        .filter((batch) => batch.label !== '录入')
+        .map((batch) => ({
+          key: batch.id,
+          label: batch.label,
+          kind: 'batch' as const,
+          createdAt: batch.createdAt.getTime()
+        }))
     ];
 
     return {
@@ -883,88 +886,109 @@ export class PlayersService {
 
     const playerMap = new Map(players.map((player) => [player.id, player]));
 
-    return this.prisma.$transaction(async (tx) => {
-      const batch = await tx.playerPaAdjustmentBatch.create({
-        data: {
-          label,
-          remark: this.optionalText(body.remark)
-        }
-      });
+    return this.prisma.$transaction(
+      async (tx) => {
+        const batch =
+          label === '录入'
+            ? await this.getOrCreatePaInputBatch(tx)
+            : await tx.playerPaAdjustmentBatch.create({
+                data: {
+                  label,
+                  remark: this.optionalText(body.remark)
+                }
+              });
 
-      for (const item of parsedItems) {
-        const player = playerMap.get(item.playerId)!;
-        const existingEvaluation = await tx.playerPaEvaluation.findUnique({
-          where: { playerId: item.playerId },
-          select: { initialPa: true }
-        });
-
-        if (!existingEvaluation) {
-          await tx.playerPaEvaluation.create({
-            data: {
-              playerId: item.playerId,
-              initialPa: player.pa
-            }
-          });
-        } else if (existingEvaluation.initialPa === null) {
-          await tx.playerPaEvaluation.update({
+        for (const item of parsedItems) {
+          const player = playerMap.get(item.playerId)!;
+          const existingEvaluation = await tx.playerPaEvaluation.findUnique({
             where: { playerId: item.playerId },
-            data: { initialPa: player.pa }
+            select: { initialPa: true }
+          });
+
+          if (!existingEvaluation) {
+            await tx.playerPaEvaluation.create({
+              data: {
+                playerId: item.playerId,
+                initialPa: player.pa
+              }
+            });
+          } else if (existingEvaluation.initialPa === null) {
+            await tx.playerPaEvaluation.update({
+              where: { playerId: item.playerId },
+              data: { initialPa: player.pa }
+            });
+          }
+
+          await tx.playerPaAdjustmentEntry.upsert({
+            where: { batchId_playerId: { batchId: batch.id, playerId: item.playerId } },
+            create: {
+              batchId: batch.id,
+              playerId: item.playerId,
+              pa: item.pa,
+              remark: item.remark
+            },
+            update: { pa: item.pa, remark: item.remark }
+          });
+          await tx.player.update({
+            where: { id: item.playerId },
+            data: { pa: item.pa }
           });
         }
 
-        await tx.playerPaAdjustmentEntry.create({
-          data: {
-            batchId: batch.id,
-            playerId: item.playerId,
-            pa: item.pa,
-            remark: item.remark
-          }
-        });
-        await tx.player.update({
-          where: { id: item.playerId },
-          data: { pa: item.pa }
-        });
-      }
-
-      return tx.playerPaAdjustmentBatch.findUniqueOrThrow({
-        where: { id: batch.id },
-        include: {
-          entries: {
-            include: {
-              player: {
-                select: {
-                  id: true,
-                  uid: true,
-                  chineseName: true,
-                  englishName: true,
-                  birthDate: true,
-                  primaryRole: true,
-                  positions: true,
-                  country: {
-                    select: {
-                      id: true,
-                      uid: true,
-                      name: true,
-                      shortName: true
-                    }
-                  },
-                  club: {
-                    select: {
-                      id: true,
-                      uid: true,
-                      name: true,
-                      shortName: true,
-                      externalUrl: true,
-                      exists: true
+        return tx.playerPaAdjustmentBatch.findUniqueOrThrow({
+          where: { id: batch.id },
+          include: {
+            entries: {
+              include: {
+                player: {
+                  select: {
+                    id: true,
+                    uid: true,
+                    chineseName: true,
+                    englishName: true,
+                    birthDate: true,
+                    primaryRole: true,
+                    positions: true,
+                    country: {
+                      select: {
+                        id: true,
+                        uid: true,
+                        name: true,
+                        shortName: true
+                      }
+                    },
+                    club: {
+                      select: {
+                        id: true,
+                        uid: true,
+                        name: true,
+                        shortName: true,
+                        externalUrl: true,
+                        exists: true
+                      }
                     }
                   }
                 }
               }
             }
           }
-        }
-      });
+        });
+      },
+      { isolationLevel: Prisma.TransactionIsolationLevel.Serializable }
+    );
+  }
+
+  private async getOrCreatePaInputBatch(tx: Prisma.TransactionClient) {
+    const existing = await tx.playerPaAdjustmentBatch.findFirst({
+      where: { label: '录入' },
+      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }]
     });
+    return (
+      existing ??
+      tx.playerPaAdjustmentBatch.create({
+        data: { label: '录入', remark: '球员资料录入后确认的正式 PA，持续更新此列。' }
+      })
+    );
   }
 
   async findHonorSummary(query: PlayerHonorSummaryQuery) {
@@ -1236,6 +1260,8 @@ export class PlayersService {
       await this.replaceNationalities(tx, id, nationalityIds);
       if (careers) {
         await this.replaceCareers(tx, id, careers);
+      } else {
+        await this.syncInitialClub(tx, id);
       }
     });
 
@@ -2117,14 +2143,20 @@ export class PlayersService {
     player: PlayerPaAdjustmentPlayer,
     batches: PlayerPaAdjustmentBatchRecord[]
   ) {
-    const values = batches.reduce(
-      (accumulator, batch) => {
-        accumulator[batch.id] =
-          player.paAdjustmentEntries.find((entry) => entry.batchId === batch.id)?.pa ?? null;
-        return accumulator;
-      },
-      {} as Record<string, number | null>
-    );
+    const initialPa = player.paEvaluation?.initialPa ?? player.pa ?? null;
+    const inputEntry = [...player.paAdjustmentEntries]
+      .reverse()
+      .find((entry) => entry.batch.label === '录入' && entry.pa !== null);
+    const values = batches
+      .filter((batch) => batch.label !== '录入')
+      .reduce(
+        (accumulator, batch) => {
+          accumulator[batch.id] =
+            player.paAdjustmentEntries.find((entry) => entry.batchId === batch.id)?.pa ?? null;
+          return accumulator;
+        },
+        { input: inputEntry?.pa ?? initialPa } as Record<string, number | null>
+      );
 
     return {
       id: player.id,
@@ -2136,7 +2168,7 @@ export class PlayersService {
       positions: player.positions,
       country: player.country,
       club: player.club,
-      initialPa: player.paEvaluation?.initialPa ?? player.pa ?? null,
+      initialPa,
       currentPa: player.pa ?? null,
       values
     };
@@ -4058,6 +4090,23 @@ export class PlayersService {
         playerId
       }))
     });
+
+    await this.syncInitialClub(tx, playerId);
+  }
+
+  private async syncInitialClub(tx: Prisma.TransactionClient, playerId: string) {
+    const careers = await tx.playerCareer.findMany({
+      where: { playerId, careerType: PlayerCareerType.CLUB },
+      include: { club: { select: { id: true, name: true } } }
+    });
+    const initialCareer = findInitialClubCareer(careers);
+
+    if (initialCareer?.club) {
+      await tx.player.update({
+        where: { id: playerId },
+        data: { initialClubId: initialCareer.club.id, initialClub: initialCareer.club.name }
+      });
+    }
   }
 
   private attachCareerSummaries<
@@ -4068,6 +4117,7 @@ export class PlayersService {
     }
   >(player: T) {
     const careers = player.careers ?? [];
+    const initialClub = findInitialClubCareer(careers)?.club;
     const representativeClubCareer =
       careers.find(
         (career) => career.careerType === PlayerCareerType.CLUB && career.isRepresentative
@@ -4100,6 +4150,13 @@ export class PlayersService {
 
     return {
       ...player,
+      ...(initialClub
+        ? {
+            initialClubId: initialClub.id,
+            initialClub: initialClub.name,
+            initialClubRef: initialClub
+          }
+        : {}),
       representativeClubCareer,
       profileClubCareers,
       countryCareers,

@@ -15,6 +15,12 @@ export const CAMPEONATO_PAULISTA_PATCH_METADATA: CompetitionDataMetadata = {
       remark: '用于核对 1902-2015 年保利斯塔锦标赛冠军、亚军、季军、殿军。'
     },
     {
+      label: 'Campeão Paulista de 1931 - São Paulo FC',
+      url: 'https://www.saopaulofc.net/campeao-paulista-de-1931/',
+      remark:
+        '1931 年最终排名以官方历史档案为准：帕尔梅拉斯（时称 Palestra Itália）亚军、桑托斯季军；RSSSF 历届四强汇总表将两队列反。'
+    },
+    {
       label: 'São Paulo State - List of Champions - RSSSF',
       url: 'https://www.rsssf.org/tabless/splchamp.html',
       remark: '用于交叉核对早期并列冠军和赛事历史口径。'
@@ -34,6 +40,7 @@ export const CAMPEONATO_PAULISTA_PATCH_METADATA: CompetitionDataMetadata = {
   notes: [
     '保利斯塔锦标赛是巴西圣保罗州级顶级联赛，系统暂按俱乐部国内二级联赛计分。',
     '本补录只写入当前数据库已存在球队命中的 standings，库外球队对应名次留空。',
+    '1931 年亚军帕尔梅拉斯、季军桑托斯已按圣保罗官方历史档案核对，优先于 RSSSF 历届四强汇总表。',
     'RSSSF Brazil 四强表覆盖到 2015 年；2016-2026 年只补充稳定可核对的冠亚军，季军暂不强补。'
   ]
 };
@@ -304,11 +311,19 @@ const RAW_CAMPEONATO_PAULISTA_PATCHES: SeedCompetitionPatch[] = [
     remark: '巴西圣保罗州级顶级联赛，系统暂按俱乐部国内二级联赛计分。',
     standings: [
       { placement: CompetitionStandingPlacement.CHAMPION, standingOrder: 1, clubName: '圣保罗' },
-      { placement: CompetitionStandingPlacement.RUNNER_UP, standingOrder: 1, clubName: '桑托斯' },
+      {
+        placement: CompetitionStandingPlacement.RUNNER_UP,
+        standingOrder: 1,
+        clubName: '帕尔梅拉斯',
+        replacesClubName: '桑托斯',
+        remark: '按圣保罗官方 1931 年最终排名核对，Palestra Itália（现帕尔梅拉斯）为亚军。'
+      },
       {
         placement: CompetitionStandingPlacement.THIRD_PLACE,
         standingOrder: 1,
-        clubName: '帕尔梅拉斯'
+        clubName: '桑托斯',
+        replacesClubName: '帕尔梅拉斯',
+        remark: '按圣保罗官方 1931 年最终排名核对，桑托斯为季军。'
       }
     ]
   },

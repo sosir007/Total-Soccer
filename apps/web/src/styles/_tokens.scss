@@ -21,6 +21,10 @@
   --color-brand-primary: #1f8b55;
   --color-accent-gold: #c89436;
 
+  /* 列表数值变化：只表示高低，不表示成功或失败。 */
+  --color-number-increase: #d92d20;
+  --color-number-decrease: #52c41a;
+
   /* 图表色：用于 ECharts series，不用于业务标签。 */
   --chart-series-blue: #5470c6;
   --chart-series-green: #91cc75;

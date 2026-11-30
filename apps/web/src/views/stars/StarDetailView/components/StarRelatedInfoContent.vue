@@ -38,10 +38,19 @@ function formatBirthCityName() {
 
 const clubCareerLinks = computed(() => {
   const clubById = new Map<string, NonNullable<PlayerDetail['careers']>[number]['club']>();
+  const getStartYear = (career: NonNullable<PlayerDetail['careers']>[number]) => {
+    const year = career.startYear ?? Number(career.startSeason?.match(/^\s*(\d{4})/)?.[1]);
+    return Number.isFinite(year) ? year : Number.POSITIVE_INFINITY;
+  };
+  const clubCareers = (props.player.careers ?? [])
+    .filter((career) => career.careerType === 'CLUB')
+    .sort((left, right) => {
+      const leftYear = getStartYear(left);
+      const rightYear = getStartYear(right);
+      return leftYear === rightYear ? left.sortOrder - right.sortOrder : leftYear - rightYear;
+    });
 
-  (props.player.careers ?? []).forEach((career) => {
-    if (career.careerType !== 'CLUB') return;
-
+  clubCareers.forEach((career) => {
     if (career.club?.id && !clubById.has(career.club.id)) {
       clubById.set(career.club.id, career.club);
     }

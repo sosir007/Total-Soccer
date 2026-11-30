@@ -18,6 +18,11 @@ export const BRAZIL_SERIE_A_PATCH_METADATA: CompetitionDataMetadata = {
       label: 'List of Brazilian football champions - Wikipedia',
       url: 'https://en.wikipedia.org/wiki/List_of_Brazilian_football_champions',
       remark: '用于按 CBF 官方承认口径整理历届全国冠军、亚军、季军。'
+    },
+    {
+      label: '1996 Campeonato Brasileiro Série A - Wikipedia',
+      url: 'https://en.wikipedia.org/wiki/1996_Campeonato_Brasileiro_S%C3%A9rie_A',
+      remark: '用于核对葡萄牙人 1996 年亚军：决赛总比分 2–2，格雷米奥凭第一阶段成绩优势夺冠。'
     }
   ],
   lastVerifiedAt: '2026-07-15',
@@ -774,6 +779,11 @@ const RAW_BRAZIL_SERIE_A_PATCHES: SeedCompetitionPatch[] = [
       {
         placement: CompetitionStandingPlacement.CHAMPION,
         clubName: '格雷米奥'
+      },
+      {
+        placement: CompetitionStandingPlacement.RUNNER_UP,
+        clubName: '葡萄牙人',
+        remark: '1996 年巴甲亚军；决赛两回合总比分 2–2，格雷米奥凭第一阶段成绩优势夺冠。'
       },
       {
         placement: CompetitionStandingPlacement.THIRD_PLACE,

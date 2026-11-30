@@ -4,14 +4,16 @@ import NoDataView from '@/components/NoDataView.vue';
 import SemanticTag from '@/components/SemanticTag.vue';
 import {
   chartColorGroups,
+  numberColorGroups,
   semanticColorGroups,
   type ChartColorToken,
   type SemanticColorToken,
-  type SemanticTagTheme
+  type SemanticTagTheme,
+  type TextColorToken
 } from '@/utils/tag-theme';
 
 type ColorGroupKey = 'all' | string;
-type ColorRowKind = 'semantic' | 'chart';
+type ColorRowKind = 'semantic' | 'chart' | 'text';
 
 interface ColorSystemRow {
   name: string;
@@ -25,7 +27,7 @@ interface ColorSystemRow {
 const activeGroup = ref<ColorGroupKey>('all');
 const resolvedColors = ref<Record<string, SemanticTagTheme>>({});
 
-const colorGroups = [...semanticColorGroups, ...chartColorGroups];
+const colorGroups = [...semanticColorGroups, ...numberColorGroups, ...chartColorGroups];
 
 const colorTabs = computed(() => [
   {
@@ -93,7 +95,7 @@ function isValidColor(value: string) {
 }
 
 function normalizeColorRow(
-  color: SemanticColorToken | ChartColorToken,
+  color: SemanticColorToken | ChartColorToken | TextColorToken,
   groupLabel: string,
   groupKey: string
 ): ColorSystemRow {
@@ -110,7 +112,7 @@ function normalizeColorRow(
     variant: color.key,
     description: color.description,
     groupLabel,
-    kind: groupKey === 'chart' ? 'chart' : 'semantic',
+    kind: groupKey === 'chart' ? 'chart' : 'text',
     vars: {
       text: color.varName,
       border: '',
@@ -185,6 +187,12 @@ onMounted(() => {
             <SemanticTag v-if="row.kind === 'semantic'" :variant="row.variant">
               {{ row.name }}
             </SemanticTag>
+            <strong
+              v-else-if="row.kind === 'text'"
+              :style="{ color: getResolvedColor(row, 'text') }"
+            >
+              123
+            </strong>
             <span v-else class="chart-color-preview">
               <i :style="{ background: getResolvedColor(row, 'text') }" />
               <em>{{ row.name }}</em>
