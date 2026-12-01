@@ -20,6 +20,11 @@ export const BRAZIL_SERIE_A_PATCH_METADATA: CompetitionDataMetadata = {
       remark: '用于按 CBF 官方承认口径整理历届全国冠军、亚军、季军。'
     },
     {
+      label: 'Sport Club do Recife - Wikipedia',
+      url: 'https://en.wikipedia.org/wiki/Sport_Club_do_Recife',
+      remark: '2026-11-30 核对累西腓体育的 1987 年全国冠军，与赛事冠军表一致。'
+    },
+    {
       label: '1996 Campeonato Brasileiro Série A - Wikipedia',
       url: 'https://en.wikipedia.org/wiki/1996_Campeonato_Brasileiro_S%C3%A9rie_A',
       remark: '用于核对葡萄牙人 1996 年亚军：决赛总比分 2–2，格雷米奥凭第一阶段成绩优势夺冠。'
@@ -615,6 +620,11 @@ const RAW_BRAZIL_SERIE_A_PATCHES: SeedCompetitionPatch[] = [
     standingMode: CompetitionEditionStandingMode.LEAGUE_TOP_THREE,
     remark: '仅录 CBF 官方承认冠军口径。',
     standings: [
+      {
+        placement: CompetitionStandingPlacement.CHAMPION,
+        clubName: '累西腓体育',
+        remark: 'CBF 官方承认的 1987 年巴甲冠军；不与弗拉门戈的绿色模块冠军混同。'
+      },
       {
         placement: CompetitionStandingPlacement.THIRD_PLACE,
         clubName: '弗拉门戈'

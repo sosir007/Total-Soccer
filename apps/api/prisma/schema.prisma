@@ -476,6 +476,7 @@ model PlayerTeamHonor {
   careerId   String?
   sourceType PlayerTeamHonorSourceType @default(MANUAL)
   status     PlayerTeamHonorStatus     @default(CONFIRMED)
+  isScoring  Boolean                   @default(true)
   remark     String?
   player     Player                    @relation(fields: [playerId], references: [id], onDelete: Cascade)
   standing   CompetitionStanding       @relation(fields: [standingId], references: [id], onDelete: Cascade)

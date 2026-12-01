@@ -8,6 +8,7 @@ const selectedUids = new Set(
 );
 
 const SANTOS_UID = '335';
+const PALMEIRAS_UID = '329';
 const AC_MILAN_UID = '1099';
 const INTER_MILAN_UID = '1135';
 const SAARBRUCKEN_UID = '949';
@@ -168,6 +169,21 @@ const SANTOS_SEASON_LINKS = [
     season: '2019',
     externalUrl: 'https://en.wikipedia.org/wiki/2019_Santos_FC_season',
     remark: '俱乐部单季页'
+  }
+] as const;
+
+const PALMEIRAS_SEASON_LINKS = [
+  {
+    year: 1996,
+    season: '1996',
+    externalUrl: 'https://en.wikipedia.org/wiki/1996_Campeonato_Brasileiro_S%C3%A9rie_A',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1997,
+    season: '1997',
+    externalUrl: 'https://en.wikipedia.org/wiki/1997_Campeonato_Brasileiro_S%C3%A9rie_A',
+    remark: '赛事赛季页'
   }
 ] as const;
 
@@ -1846,6 +1862,10 @@ const CLUB_SEASON_LINK_SEEDS = [
   {
     uid: SANTOS_UID,
     links: SANTOS_SEASON_LINKS
+  },
+  {
+    uid: PALMEIRAS_UID,
+    links: PALMEIRAS_SEASON_LINKS
   },
   {
     uid: AC_MILAN_UID,

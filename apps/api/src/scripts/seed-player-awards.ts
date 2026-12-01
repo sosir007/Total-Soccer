@@ -4,6 +4,7 @@ import {
   CompetitionStandingPlacement,
   CompetitionEditionStandingMode,
   LifecycleStatus,
+  PlayerCareerType,
   PlayerTeamHonorSourceType,
   PlayerTeamHonorStatus
 } from '@prisma/client';
@@ -178,6 +179,10 @@ const FACCHETTI_NAME_KEYWORD = '法切蒂';
 const BREHME_NAME_KEYWORD = '布雷默';
 const DENIS_LAW_NAME_KEYWORD = '丹尼斯·劳';
 const SHEARER_UID = '65025628';
+const DJALMA_SANTOS_UID = '41023202';
+const WORLD_SOCCER_WORLD_XI_AWARD_CODE = 'WORLD_SOCCER_WORLD_XI';
+const WORLD_SOCCER_WORLD_XI_EXTERNAL_URL =
+  'https://beyondthelastman.com/2013/04/29/eric-battys-world-xis-the-sixties/';
 const ESM_TEAM_OF_THE_SEASON_AWARD_CODE = 'ESM_TEAM_OF_THE_SEASON';
 const ESM_TEAM_OF_THE_SEASON_EXTERNAL_URL = 'https://en.wikipedia.org/wiki/European_Sports_Media';
 const ESM_TEAM_OF_THE_SEASON_RESULTS = [
@@ -274,7 +279,7 @@ type EnglishLeagueAwardDefinition = {
 
 type PlayerAchievementSeed = {
   name: string;
-  season: string;
+  season: string | null;
   score: number;
   isScoring?: boolean;
   externalUrl: string;
@@ -288,6 +293,7 @@ type PlayerTeamHonorSeed = {
   teamName: string;
   careerTeamName: string;
   expectedPlacement: CompetitionStandingPlacement;
+  isScoring?: boolean;
   remark: string;
 };
 
@@ -1364,6 +1370,105 @@ const BARESI_TEAM_HONOR_RESULTS: PlayerTeamHonorSeed[] = [
     remark: '巴雷西 1981-82 赛季代表 AC米兰参加米特罗帕杯，球队获得冠军。'
   }
 ];
+
+const DJALMA_SANTOS_TEAM_HONOR_RESULTS: PlayerTeamHonorSeed[] = [
+  {
+    competitionCode: 'FIFA_WORLD_CUP',
+    teamName: '巴西',
+    editions: ['1958年', '1962年'],
+    expectedPlacement: CompetitionStandingPlacement.CHAMPION,
+    remark: '贾尔马·桑托斯为该届巴西世界杯冠军成员；1958 年虽只在决赛出场，仍属于冠军队成员。'
+  },
+  {
+    competitionCode: 'PANAMERICAN_CHAMPIONSHIP',
+    teamName: '巴西',
+    editions: ['1952年'],
+    expectedPlacement: CompetitionStandingPlacement.CHAMPION,
+    remark: 'RSSSF 正式国际赛明细确认参加 1952 年泛美锦标赛四场；不关联未入选的 1956、1960 届。'
+  },
+  {
+    competitionCode: 'TORNEIO_RIO_SAO_PAULO',
+    teamName: '葡萄牙人',
+    editions: ['1952', '1955'],
+    expectedPlacement: CompetitionStandingPlacement.CHAMPION,
+    remark: '贾尔马·桑托斯效力葡萄牙人期间获得里约-圣保罗锦标赛冠军，俱乐部官方生涯介绍确认。'
+  },
+  {
+    competitionCode: 'BRAZIL_SERIE_A',
+    teamName: '帕尔梅拉斯',
+    editions: ['1960', '1967（塔萨巴西尔）', '1967（罗伯托-戈麦斯-佩德罗萨）'],
+    expectedPlacement: CompetitionStandingPlacement.CHAMPION,
+    remark:
+      '按 CBF 全国冠军统一口径：1960 Taça Brasil、1967 Taça Brasil 与 Torneio Roberto Gomes Pedrosa；1967 两项独立冠军分别保留。'
+  },
+  {
+    competitionCode: 'CAMPEONATO_PAULISTA',
+    teamName: '帕尔梅拉斯',
+    editions: ['1959', '1963', '1966'],
+    expectedPlacement: CompetitionStandingPlacement.CHAMPION,
+    remark: '帕尔梅拉斯官方档案明确列出的州联赛冠军；1959-05-30 已代表该队首秀。'
+  },
+  {
+    competitionCode: 'TORNEIO_RIO_SAO_PAULO',
+    teamName: '帕尔梅拉斯',
+    editions: ['1965'],
+    expectedPlacement: CompetitionStandingPlacement.CHAMPION,
+    remark: '帕尔梅拉斯官方档案明确列出贾尔马·桑托斯为 1965 年里约-圣保罗锦标赛冠军成员。'
+  },
+  {
+    competitionCode: 'CAMPEONATO_PARANAENSE',
+    teamName: '巴拉纳竞技',
+    editions: ['1970'],
+    expectedPlacement: CompetitionStandingPlacement.CHAMPION,
+    remark: 'UOL 传记明确记载贾尔马·桑托斯参加巴拉纳竞技 1970 年州联赛冠军队。'
+  },
+  {
+    competitionCode: 'COPA_AMERICA',
+    teamName: '巴西',
+    editions: ['1953年', '1957年', '1959年 阿根廷'],
+    expectedPlacement: CompetitionStandingPlacement.RUNNER_UP,
+    remark: 'RSSSF 实际参赛明细确认的南美锦标赛亚军；1959 年只关联阿根廷届，不关联厄瓜多尔届。'
+  },
+  {
+    competitionCode: 'CONMEBOL_LIBERTADORES',
+    teamName: '帕尔梅拉斯',
+    editions: ['1961年', '1968年'],
+    expectedPlacement: CompetitionStandingPlacement.RUNNER_UP,
+    remark: '帕尔梅拉斯官方档案确认两次参加解放者杯决赛；1968 年决赛在其 7 月离队之前。'
+  },
+  {
+    competitionCode: 'CAMPEONATO_PAULISTA',
+    teamName: '帕尔梅拉斯',
+    editions: ['1961', '1964', '1965'],
+    expectedPlacement: CompetitionStandingPlacement.RUNNER_UP,
+    remark: 'RSSSF 圣保罗州历届名次确认帕尔梅拉斯亚军，均在贾尔马·桑托斯效力期间。'
+  },
+  {
+    competitionCode: 'CAMPEONATO_PARANAENSE',
+    teamName: '巴拉纳竞技',
+    editions: ['1968'],
+    expectedPlacement: CompetitionStandingPlacement.RUNNER_UP,
+    remark: 'UOL 传记明确记载贾尔马·桑托斯帮助巴拉纳竞技获得 1968 年州联赛亚军。'
+  },
+  {
+    competitionCode: 'CAMPEONATO_PAULISTA',
+    teamName: '葡萄牙人',
+    editions: ['1949', '1951', '1952'],
+    expectedPlacement: CompetitionStandingPlacement.THIRD_PLACE,
+    remark: 'RSSSF 圣保罗州历届名次确认葡萄牙人季军，均在其 1948–1959 年效力期间。'
+  },
+  {
+    competitionCode: 'COPA_AMERICA',
+    teamName: '巴西',
+    editions: ['1956年'],
+    expectedPlacement: CompetitionStandingPlacement.FOURTH_PLACE,
+    isScoring: false,
+    remark:
+      'RSSSF 确认参加当届全部五场，巴西最终第四；按本次确认的球员录入口径，仅展示不计分，不改变赛事整体计分。'
+  }
+].flatMap(({ editions, ...seed }) =>
+  editions.map((editionName) => ({ ...seed, editionName, careerTeamName: seed.teamName }))
+);
 
 const FACCHETTI_TEAM_HONOR_RESULTS: PlayerTeamHonorSeed[] = [
   {
@@ -3552,6 +3657,58 @@ const SHEARER_ACHIEVEMENT_RESULTS: PlayerAchievementSeed[] = [
   }
 ];
 
+const DJALMA_SANTOS_ACHIEVEMENT_RESULTS: PlayerAchievementSeed[] = [
+  {
+    name: '国际足联世界杯历史最佳阵容',
+    season: '1994',
+    score: 1,
+    isScoring: true,
+    externalUrl: 'https://www.palmeiras.com.br/craques/djalma-santos/',
+    remark:
+      '帕尔梅拉斯官方球员档案确认其于 1994 年入选 FIFA 历史最佳阵容；世界级历史阵容计分成就，与三届单届世界杯最佳阵容分开，计 1 分。',
+    sortOrder: 1
+  },
+  {
+    name: '入选 FIFA 100',
+    season: '2004',
+    score: 0,
+    isScoring: false,
+    externalUrl: 'https://www.theguardian.com/football/2004/mar/04/newsstory.sport15',
+    remark: '贝利为国际足联百年纪念挑选的 125 位在世球员名单，不设个人名次；仅展示，不计分。',
+    sortOrder: 2
+  },
+  {
+    name: '入选国际足联世界联队',
+    season: '1963',
+    score: 0,
+    isScoring: false,
+    externalUrl: 'https://www.rsssf.org/miscellaneous/fifa-xi.html',
+    remark:
+      '1963-10-23 在温布利代表 FIFA 世界联队首发参加英足总百年纪念赛，是该队唯一巴西球员；属于纪念赛阵容，仅展示，不按年度最佳阵容奖计分。',
+    sortOrder: 3
+  },
+  {
+    name: '贝尔福特·杜阿尔特公平竞赛奖',
+    season: null,
+    score: 0,
+    isScoring: false,
+    externalUrl: 'https://www.palmeiras.com.br/craques/djalma-santos/',
+    remark:
+      '帕尔梅拉斯官方档案确认获 Troféu Belfort Duarte，并记述其职业生涯从未被罚出场；获奖年份及奖牌级别未核准，年份留空，不采用同名 Madureira 业余球员的 1955 年日期。仅展示，不计分。',
+    sortOrder: 4
+  },
+  {
+    name: '入选巴西足球博物馆名人堂',
+    season: null,
+    score: 0,
+    isScoring: false,
+    externalUrl: 'https://app.museudofutebol.org.br/copas-pt',
+    remark:
+      '沿用巴西足球博物馆名人堂的通行称呼；博物馆官方导览 Anjos Barrocos 展示名单列有 DJALMA SANTOS 及生涯介绍。未核准独立颁奖届次或个人入选年份，年份留空；仅展示，不计分。',
+    sortOrder: 5
+  }
+];
+
 const GERRARD_LEGACY_ACHIEVEMENT_NAMES = [
   '利物浦队长纪录',
   '利物浦正式比赛出场 710 次、进球 186 个',
@@ -3566,6 +3723,25 @@ const GERRARD_LEGACY_ACHIEVEMENT_NAMES = [
 ];
 
 async function main() {
+  if (process.argv.includes('--djalma-achievements-only')) {
+    await seedDjalmaSantosAchievements();
+    const recalculation = await new AwardRulesService(prisma).recalculate();
+    console.log(`Recalculated player award scores: ${JSON.stringify(recalculation)}`);
+    return;
+  }
+
+  if (process.argv.includes('--djalma-awards-only')) {
+    await seedDjalmaSantosAwards();
+    const recalculation = await new AwardRulesService(prisma).recalculate();
+    console.log(`Recalculated player award scores: ${JSON.stringify(recalculation)}`);
+    return;
+  }
+
+  if (process.argv.includes('--djalma-team-honors-only')) {
+    await seedDjalmaSantosTeamHonors();
+    return;
+  }
+
   if (process.argv.includes('--shearer-full-members-cup-only')) {
     await seedShearerTeamHonors(ENGLAND_FULL_MEMBERS_CUP_COMPETITION_CODE);
     return;
@@ -3986,6 +4162,7 @@ async function main() {
   await seedPlayerTeamHonors(brehme.id, brehme.chineseName, BREHME_TEAM_HONOR_RESULTS);
   await seedPlayerTeamHonors(denisLaw.id, denisLaw.chineseName, DENIS_LAW_TEAM_HONOR_RESULTS);
   await seedShearerTeamHonors();
+  await seedDjalmaSantosTeamHonors();
   await seedShearerAwards();
   await seedUefaChampionsLeagueTopScorer(denisLaw.id, denisLaw.chineseName, uefaChampionsLeague.id);
   await seedEsmAwards(['2004697', '108658']);
@@ -8004,6 +8181,32 @@ async function seedShearerAchievements() {
   await seedPlayerAchievements(player.id, player.chineseName, SHEARER_ACHIEVEMENT_RESULTS);
 }
 
+async function seedDjalmaSantosAchievements() {
+  const players = await prisma.player.findMany({
+    where: { uid: DJALMA_SANTOS_UID, chineseName: '贾尔马·桑托斯' },
+    select: { id: true, chineseName: true }
+  });
+  if (players.length !== 1) throw new Error('需要唯一的贾尔马·桑托斯球员（UID 41023202）。');
+  const player = players[0];
+  const createdCount = await prisma.$transaction(async (tx) => {
+    let count = 0;
+    for (const achievement of DJALMA_SANTOS_ACHIEVEMENT_RESULTS) {
+      const existing = await tx.playerHonor.findMany({
+        where: { playerId: player.id, name: achievement.name, season: achievement.season }
+      });
+      if (existing.length > 1) throw new Error(`成就存在重复记录：${achievement.name}。`);
+      if (existing.length === 1) {
+        // Preserve subsequent manual edits rather than restoring seed values.
+        continue;
+      }
+      await tx.playerHonor.create({ data: { playerId: player.id, ...achievement } });
+      count += 1;
+    }
+    return count;
+  });
+  console.log(`Seeded ${player.chineseName} achievements: ${createdCount} created.`);
+}
+
 async function seedShearerTeamHonors(competitionCode?: string) {
   const players = await prisma.player.findMany({
     where: { uid: SHEARER_UID, chineseName: '阿兰·希勒' },
@@ -8019,6 +8222,253 @@ async function seedShearerTeamHonors(competitionCode?: string) {
     ? SHEARER_TEAM_HONOR_RESULTS.filter((result) => result.competitionCode === competitionCode)
     : SHEARER_TEAM_HONOR_RESULTS;
   await seedPlayerTeamHonors(player.id, player.chineseName, results);
+}
+
+async function seedDjalmaSantosAwards() {
+  const worldCupYears = [1954, 1958, 1962];
+  const worldSoccerYears = [1962, 1963, 1965];
+  const [players, worldCupAward, worldSoccerAward] = await Promise.all([
+    prisma.player.findMany({
+      where: { uid: DJALMA_SANTOS_UID, chineseName: '贾尔马·桑托斯' },
+      select: { id: true, chineseName: true }
+    }),
+    prisma.award.findUnique({
+      where: { code: FIFA_WORLD_CUP_ALL_STAR_TEAM_AWARD_CODE },
+      include: { competition: { include: { editions: true } }, editions: true }
+    }),
+    prisma.award.findUnique({ where: { code: WORLD_SOCCER_WORLD_XI_AWARD_CODE } })
+  ]);
+  if (players.length !== 1) throw new Error('需要唯一的贾尔马·桑托斯球员（UID 41023202）。');
+  const player = players[0];
+  if (
+    !worldCupAward ||
+    worldCupAward.targetType !== AwardTargetType.PLAYER ||
+    worldCupAward.scopeType !== AwardScopeType.WORLD ||
+    worldCupAward.category !== '世界杯二级阵容奖' ||
+    worldCupAward.competition?.code !== 'FIFA_WORLD_CUP'
+  ) {
+    throw new Error('世界杯最佳阵容的现有奖项或赛事关联不匹配。');
+  }
+  if (
+    worldSoccerAward &&
+    (worldSoccerAward.targetType !== AwardTargetType.PLAYER ||
+      worldSoccerAward.scopeType !== AwardScopeType.WORLD ||
+      worldSoccerAward.category !== null ||
+      worldSoccerAward.competitionId !== null)
+  ) {
+    throw new Error('World Soccer 年度最佳阵容须为国际范围、无计分类别的仅展示奖项。');
+  }
+  const preparedWorldCup = worldCupYears.map((year) => {
+    const matches = worldCupAward.competition!.editions.filter((edition) => edition.year === year);
+    if (matches.length !== 1) throw new Error(`世界杯赛事届次不唯一：${year}。`);
+    const competitionEdition = matches[0];
+    const existingEdition = worldCupAward.editions.find((edition) => edition.year === year);
+    if (
+      existingEdition &&
+      (existingEdition.name !== `${year}年` ||
+        existingEdition.competitionEditionId !== competitionEdition.id)
+    ) {
+      throw new Error(`世界杯最佳阵容届次关联不匹配：${year}。`);
+    }
+    return { year, competitionEditionId: competitionEdition.id };
+  });
+
+  await prisma.$transaction(async (tx) => {
+    for (const { year, competitionEditionId } of preparedWorldCup) {
+      const edition = await tx.awardEdition.upsert({
+        where: { awardId_name: { awardId: worldCupAward.id, name: `${year}年` } },
+        create: {
+          awardId: worldCupAward.id,
+          name: `${year}年`,
+          year,
+          competitionEditionId,
+          externalUrl: FIFA_WORLD_CUP_ALL_STAR_TEAM_EXTERNAL_URL
+        },
+        update: {}
+      });
+      const recipientData = {
+        rank: null,
+        placement: '入选',
+        externalUrl: 'https://www.palmeiras.com.br/craques/djalma-santos/',
+        remark: `${year}年国际足联世界杯最佳阵容，右后卫；帕尔梅拉斯官方球员档案记载其三届入选。`
+      };
+      await tx.awardRecipient.upsert({
+        where: {
+          editionId_targetType_playerId: {
+            editionId: edition.id,
+            targetType: AwardTargetType.PLAYER,
+            playerId: player.id
+          }
+        },
+        create: {
+          editionId: edition.id,
+          targetType: AwardTargetType.PLAYER,
+          playerId: player.id,
+          ...recipientData
+        },
+        update: recipientData
+      });
+    }
+
+    const metadata = {
+      dataComplete: false,
+      dataUpdatedAt: new Date('2026-11-30T00:00:00.000Z'),
+      dataRemark:
+        '仅补入贾尔马·桑托斯 1962、1963、1965 年三次入选，未补齐历年完整阵容；仅展示，不计分。'
+    };
+    const award = await tx.award.upsert({
+      where: { code: WORLD_SOCCER_WORLD_XI_AWARD_CODE },
+      create: {
+        code: WORLD_SOCCER_WORLD_XI_AWARD_CODE,
+        name: '《世界足球》年度最佳阵容',
+        englishName: 'World Soccer World XI (Eric Batty)',
+        shortName: '《世界足球》年度最佳阵容',
+        externalUrl: WORLD_SOCCER_WORLD_XI_EXTERNAL_URL,
+        targetType: AwardTargetType.PLAYER,
+        scopeType: AwardScopeType.WORLD,
+        category: null,
+        description:
+          'Eric Batty 于 1960–1992 年在《World Soccer》发表的年度世界十一人个人选阵，非 FIFPRO World 11；仅展示，不计分。',
+        lifecycleStatus: LifecycleStatus.DISCONTINUED,
+        enabled: true,
+        sortOrder: 2110,
+        ...metadata
+      },
+      update: metadata
+    });
+    for (const year of worldSoccerYears) {
+      const externalUrl = `https://beyondthelastman.com/wp-content/uploads/2012/09/${year}-version-2.jpeg`;
+      const edition = await tx.awardEdition.upsert({
+        where: { awardId_name: { awardId: award.id, name: `${year}年` } },
+        create: { awardId: award.id, name: `${year}年`, year, externalUrl },
+        update: { year, externalUrl }
+      });
+      const recipientData = {
+        rank: null,
+        placement: '入选',
+        externalUrl,
+        remark: `${year}年 Eric Batty 在《World Soccer》发表的年度世界十一人，右后卫，帕尔梅拉斯；仅展示，不计分。`
+      };
+      await tx.awardRecipient.upsert({
+        where: {
+          editionId_targetType_playerId: {
+            editionId: edition.id,
+            targetType: AwardTargetType.PLAYER,
+            playerId: player.id
+          }
+        },
+        create: {
+          editionId: edition.id,
+          targetType: AwardTargetType.PLAYER,
+          playerId: player.id,
+          ...recipientData
+        },
+        update: recipientData
+      });
+    }
+  });
+  console.log(
+    `Seeded ${player.chineseName}: 3 scoring World Cup selections and 3 display-only World Soccer selections.`
+  );
+}
+
+async function seedDjalmaSantosTeamHonors() {
+  const players = await prisma.player.findMany({
+    where: { uid: DJALMA_SANTOS_UID, chineseName: '贾尔马·桑托斯' },
+    include: { careers: { include: { club: true, country: true } } }
+  });
+  if (players.length !== 1) throw new Error('需要唯一的贾尔马·桑托斯球员（UID 41023202）。');
+  const player = players[0];
+  const clubs = await prisma.club.findMany({
+    where: { uid: '107206', name: '巴拉纳竞技' },
+    select: { id: true }
+  });
+  if (clubs.length !== 1) throw new Error('需要唯一的现有巴拉纳竞技俱乐部。');
+
+  const prepared: Array<{
+    seed: PlayerTeamHonorSeed;
+    standingId: string;
+    careerId: string | undefined;
+  }> = [];
+  for (const seed of DJALMA_SANTOS_TEAM_HONOR_RESULTS) {
+    const standings = await prisma.competitionStanding.findMany({
+      where: {
+        placement: seed.expectedPlacement,
+        edition: { name: seed.editionName, competition: { code: seed.competitionCode } },
+        OR: [{ club: { name: seed.teamName } }, { country: { name: seed.teamName } }]
+      },
+      select: { id: true, edition: { select: { year: true } } }
+    });
+    if (standings.length !== 1) {
+      throw new Error(
+        `需要唯一的赛事结果：${seed.competitionCode} / ${seed.editionName} / ${seed.teamName}`
+      );
+    }
+    const careers = player.careers.filter(
+      (career) => career.club?.name === seed.teamName || career.country?.name === seed.teamName
+    );
+    const canCreateCareer = seed.teamName === '巴拉纳竞技' && careers.length === 0;
+    if (careers.length !== 1 && !canCreateCareer) {
+      throw new Error(`需要唯一的球员经历：${seed.teamName}`);
+    }
+    const career = careers[0];
+    const year = standings[0].edition.year;
+    if (
+      career &&
+      year !== null &&
+      ((career.startYear !== null && career.startYear > year) ||
+        (career.endYear !== null && career.endYear < year))
+    ) {
+      throw new Error(`赛事超出人工维护的经历年份，先核对：${seed.teamName} / ${year}`);
+    }
+    prepared.push({ seed, standingId: standings[0].id, careerId: career?.id });
+  }
+
+  if (prepared.length !== 26 || new Set(prepared.map((item) => item.standingId)).size !== 26) {
+    throw new Error('贾尔马·桑托斯奖杯清单应为 26 条独立结果。');
+  }
+  if (process.argv.includes('--validate-only')) {
+    console.log('贾尔马·桑托斯预检通过：26 条奖杯（13 冠、9 亚、3 季、1 殿），未写入。');
+    return;
+  }
+
+  // 全量预检后一次关联，避免缺少某条结果时留下部分球员荣誉。
+  await prisma.$transaction(async (tx) => {
+    let paranaCareerId = player.careers.find((career) => career.clubId === clubs[0].id)?.id;
+    if (!paranaCareerId) {
+      const career = await tx.playerCareer.create({
+        data: {
+          playerId: player.id,
+          careerType: PlayerCareerType.CLUB,
+          clubId: clubs[0].id,
+          startYear: 1968,
+          endYear: 1971,
+          position: 'DR',
+          showInProfile: true,
+          sortOrder: Math.max(...player.careers.map((item) => item.sortOrder), -1) + 1,
+          remark:
+            '按英文 Djalma Santos 条目的 1968–1971 年经历补充，正文记退役日 1971-01-21；UOL 确认其参加 1968 州联赛亚军、1970 冠军。来源年份有差异，出场及进球数留空。https://en.wikipedia.org/wiki/Djalma_Santos'
+        }
+      });
+      paranaCareerId = career.id;
+    }
+
+    for (const { seed, standingId, careerId } of prepared) {
+      const data = {
+        careerId: careerId ?? paranaCareerId,
+        sourceType: PlayerTeamHonorSourceType.IMPORT,
+        status: PlayerTeamHonorStatus.CONFIRMED,
+        isScoring: seed.isScoring ?? true,
+        remark: seed.remark
+      };
+      await tx.playerTeamHonor.upsert({
+        where: { playerId_standingId: { playerId: player.id, standingId } },
+        create: { playerId: player.id, standingId, ...data },
+        update: data
+      });
+    }
+  });
+  console.log('贾尔马·桑托斯奖杯已关联：26 条（13 冠、9 亚、3 季、1 殿）。');
 }
 
 async function seedPlayerTeamHonors(

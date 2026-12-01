@@ -342,7 +342,7 @@ function normalizeScoreDetailText(value?: string | null) {
 }
 
 function formatTeamPeriod(period?: string | null) {
-  return period ? `（${period}）` : '';
+  return period ? `（${period.replace(/(\d{4})-\d{2}(\d{2})(?=$|、)/g, '$1-$2')}）` : '';
 }
 
 function formatTeamTagLabel(team: {
@@ -812,7 +812,7 @@ onMounted(() => {
               </template>
             </el-table-column>
 
-            <el-table-column label="球队" width="310" show-overflow-tooltip>
+            <el-table-column label="球队" width="321" show-overflow-tooltip>
               <template #default="{ row }">
                 <div v-if="row.trophyClubs.length" class="honor-team-list">
                   <template v-for="(team, index) in row.trophyClubs" :key="`${team.id}-${index}`">

@@ -11,6 +11,7 @@ import IconFont from '@/components/IconFont.vue';
 import HonorPlacementLabel from '@/components/honors/HonorPlacementLabel.vue';
 import NoDataView from '@/components/NoDataView.vue';
 import { formatEntityName } from '@/utils/entity-name';
+import { getBrazilTournamentName } from '@/utils/honor';
 import { getPlacementTextColor } from '@/utils/tag-theme';
 import type { PlacementField } from './types';
 
@@ -42,6 +43,7 @@ const placementOrder: CompetitionStandingPlacement[] = [
 ];
 
 const props = defineProps<{
+  competitionCode?: string;
   editions: CompetitionEdition[];
   placementFields: PlacementField[];
   standingModeLabels: Record<CompetitionEditionStandingMode, string>;
@@ -76,6 +78,7 @@ const statisticsPlacementColumns = computed(() =>
 );
 const statisticsRows = computed(() => buildStatisticsRows(props.editions));
 const editionMergeSpans = computed(() => buildEditionMergeSpans(props.editions));
+const isBrazilSerieA = computed(() => props.competitionCode === 'BRAZIL_SERIE_A');
 
 function buildEditionMergeSpans(editions: CompetitionEdition[]) {
   const spans = new Map<string, number>();
@@ -111,6 +114,10 @@ function buildEditionMergeSpans(editions: CompetitionEdition[]) {
 }
 
 function getEditionMergeKey(edition: CompetitionEdition) {
+  if (isBrazilSerieA.value && edition.year) {
+    return `brazil:${edition.year}`;
+  }
+
   if (!edition.championGroupKey || !edition.championShare || edition.championShare <= 1) {
     return null;
   }
@@ -281,6 +288,12 @@ function formatStatisticEditionLabel(edition: CompetitionEdition) {
   return label.endsWith('年') ? label.slice(0, -1) : label;
 }
 
+function formatTableEditionLabel(edition: CompetitionEdition) {
+  return isBrazilSerieA.value && edition.year
+    ? String(edition.year)
+    : formatStatisticEditionLabel(edition);
+}
+
 function getPlacementStyle(placement: CompetitionStandingPlacement) {
   return {
     '--edition-placement-color': getPlacementTextColor(placement)
@@ -325,9 +338,29 @@ function getPlacementStyle(placement: CompetitionStandingPlacement) {
             rel="noopener noreferrer"
             @click.stop
           >
-            {{ formatStatisticEditionLabel(row) }}
+            {{ formatTableEditionLabel(row) }}
           </a>
-          <span v-else>{{ formatStatisticEditionLabel(row) }}</span>
+          <span v-else>{{ formatTableEditionLabel(row) }}</span>
+        </template>
+      </el-table-column>
+      <el-table-column
+        v-if="isBrazilSerieA"
+        label="赛事"
+        min-width="240"
+        class-name="edition-tournament-column"
+      >
+        <template #default="{ row }">
+          <a
+            v-if="row.externalUrl && getBrazilTournamentName(row)"
+            class="edition-link"
+            :href="row.externalUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            @click.stop
+          >
+            {{ getBrazilTournamentName(row) }}
+          </a>
+          <span v-else>{{ getBrazilTournamentName(row) || '-' }}</span>
         </template>
       </el-table-column>
       <el-table-column prop="host" label="举办地" min-width="120" show-overflow-tooltip>
@@ -444,6 +477,12 @@ function getPlacementStyle(placement: CompetitionStandingPlacement) {
   &:hover {
     text-decoration: underline;
   }
+}
+
+:deep(.edition-tournament-column .cell) {
+  overflow-wrap: break-word;
+  white-space: normal;
+  word-break: normal;
 }
 
 .edition-statistics {

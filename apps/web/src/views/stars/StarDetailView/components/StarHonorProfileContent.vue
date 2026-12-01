@@ -308,7 +308,7 @@ function buildTeamHonorLine(honor: PlayerTeamHonor): HonorLine {
   const tone = resolveTeamPlacementTone(honor.standing.placement);
 
   return {
-    key: `team-${competition.id}-${honor.standing.placement}`,
+    key: `team-${competition.id}-${honor.standing.placement}${honor.isScoring === false ? '-non-scoring' : ''}`,
     subjectType: 'competition',
     subjectId: competition.id,
     subjectName: formatEntityName(competition),
@@ -319,6 +319,7 @@ function buildTeamHonorLine(honor: PlayerTeamHonor): HonorLine {
     placement,
     rank: null,
     awardScopeType: null,
+    isScoring: honor.isScoring,
     tone,
     periods: [period],
     sortYear: period.year ?? Number.MAX_SAFE_INTEGER
@@ -956,6 +957,14 @@ function hasGroupMeta(group: HonorGroupBase) {
                 <span v-else-if="line.placement" class="honor-profile-placement">
                   {{ line.placement }}
                 </span>
+                <SemanticTag
+                  v-if="line.isScoring === false"
+                  variant="status-excluded"
+                  class="honor-profile-inline-tag"
+                  size="small"
+                >
+                  仅展示
+                </SemanticTag>
                 <span v-if="lineIndex < subject.placements.length - 1" class="honor-profile-sep">
                   ，
                 </span>

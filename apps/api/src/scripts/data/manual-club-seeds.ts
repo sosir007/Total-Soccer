@@ -8,6 +8,33 @@ export type ManualClubSeed = Omit<SeedClub, 'uid'> & {
 
 export const MANUAL_CLUB_SEEDS: ManualClubSeed[] = [
   {
+    uid: '107303',
+    name: '大分三神',
+    englishName: 'Oita Trinita',
+    countryName: '日本',
+    confederationCode: 'AFC',
+    externalUrl: 'https://en.wikipedia.org/wiki/Oita_Trinita',
+    visibleInCatalog: false
+  },
+  {
+    uid: '1185',
+    name: '大阪樱花',
+    englishName: 'Cerezo Osaka',
+    countryName: '日本',
+    confederationCode: 'AFC',
+    externalUrl: 'https://en.wikipedia.org/wiki/Cerezo_Osaka',
+    visibleInCatalog: false
+  },
+  {
+    uid: '338',
+    name: '累西腓体育',
+    englishName: 'Sport Club do Recife',
+    countryName: '巴西',
+    confederationCode: 'CONMEBOL',
+    externalUrl: 'https://en.wikipedia.org/wiki/Sport_Club_do_Recife',
+    visibleInCatalog: false
+  },
+  {
     uid: '1742',
     name: '皇家社会',
     englishName: 'Real Sociedad',

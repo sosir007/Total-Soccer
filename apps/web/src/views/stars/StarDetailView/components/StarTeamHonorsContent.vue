@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import EntityLink from '@/components/EntityLink.vue';
+import SemanticTag from '@/components/SemanticTag.vue';
 import type { PlayerDetail } from '@/services/types/catalog';
 import { formatHonorEditionLabel } from '@/utils/honor';
 import { formatEntityName } from '@/utils/entity-name';
@@ -83,6 +84,9 @@ function formatSourceType(row: TeamHonor) {
           {{ formatTeamHonor(row) }}
         </a>
         <span v-else>{{ formatTeamHonor(row) }}</span>
+        <SemanticTag v-if="row.isScoring === false" variant="status-excluded" size="small">
+          仅展示
+        </SemanticTag>
       </template>
     </el-table-column>
     <el-table-column label="来源" width="110" align="center">

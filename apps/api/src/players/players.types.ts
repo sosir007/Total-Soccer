@@ -167,6 +167,7 @@ export interface PlayerTeamHonorPayload {
   careerId?: string | null;
   sourceType?: 'MANUAL' | 'CAREER_MATCH' | 'IMPORT';
   status?: 'CONFIRMED' | 'PENDING' | 'EXCLUDED';
+  isScoring?: boolean | string | null;
   remark?: string;
 }
 

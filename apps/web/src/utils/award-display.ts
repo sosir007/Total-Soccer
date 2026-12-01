@@ -24,7 +24,9 @@ export function isWorldCupGoldenBallAward(award?: AwardDisplayRef | null) {
 export function isLineupAward(award?: AwardDisplayRef | null) {
   return (
     award?.targetType === 'PLAYER' &&
-    (award.code === 'ESM_TEAM_OF_THE_SEASON' || Boolean(award.category?.includes('阵容奖')))
+    (award.code === 'ESM_TEAM_OF_THE_SEASON' ||
+      award.code === 'WORLD_SOCCER_WORLD_XI' ||
+      Boolean(award.category?.includes('阵容奖')))
   );
 }
 

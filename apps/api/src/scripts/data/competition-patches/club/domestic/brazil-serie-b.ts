@@ -22,6 +22,7 @@ export const BRAZIL_SERIE_B_PATCH_METADATA: CompetitionDataMetadata = {
   ],
   lastVerifiedAt: '2026-07-15',
   notes: [
+    '2026-11-30 补累西腓体育：1990 冠军，2006、2019 亚军，2013、2024 季军；以赛事历届排名核对，不将第四名升级席位作为季军。',
     '本补录只写入当前数据库里已存在的巴西俱乐部 standings，缺失俱乐部对应名次先留空。',
     '巴乙命中 CLUB_DOMESTIC_LEVEL_2_LEAGUE，结合巴西 0.75 系数后实际为冠军 1.5、亚军 0.6、季军 0.375。'
   ]
@@ -48,6 +49,10 @@ const RAW_BRAZIL_SERIE_B_PATCHES: SeedCompetitionPatch[] = [
     season: '1990',
     standingMode: CompetitionEditionStandingMode.LEAGUE_TOP_THREE,
     standings: [
+      {
+        placement: CompetitionStandingPlacement.CHAMPION,
+        clubName: '累西腓体育'
+      },
       {
         placement: CompetitionStandingPlacement.RUNNER_UP,
         clubName: '巴拉纳竞技'
@@ -146,6 +151,10 @@ const RAW_BRAZIL_SERIE_B_PATCHES: SeedCompetitionPatch[] = [
       {
         placement: CompetitionStandingPlacement.CHAMPION,
         clubName: '米内罗竞技'
+      },
+      {
+        placement: CompetitionStandingPlacement.RUNNER_UP,
+        clubName: '累西腓体育'
       }
     ]
   },
@@ -228,6 +237,10 @@ const RAW_BRAZIL_SERIE_B_PATCHES: SeedCompetitionPatch[] = [
       {
         placement: CompetitionStandingPlacement.CHAMPION,
         clubName: '帕尔梅拉斯'
+      },
+      {
+        placement: CompetitionStandingPlacement.THIRD_PLACE,
+        clubName: '累西腓体育'
       }
     ]
   },
@@ -289,6 +302,14 @@ const RAW_BRAZIL_SERIE_B_PATCHES: SeedCompetitionPatch[] = [
   },
   {
     competitionCode: 'BRAZIL_SERIE_B',
+    name: '2019',
+    year: 2019,
+    season: '2019',
+    standingMode: CompetitionEditionStandingMode.LEAGUE_TOP_THREE,
+    standings: [{ placement: CompetitionStandingPlacement.RUNNER_UP, clubName: '累西腓体育' }]
+  },
+  {
+    competitionCode: 'BRAZIL_SERIE_B',
     name: '2020',
     year: 2020,
     season: '2020',
@@ -344,6 +365,10 @@ const RAW_BRAZIL_SERIE_B_PATCHES: SeedCompetitionPatch[] = [
       {
         placement: CompetitionStandingPlacement.CHAMPION,
         clubName: '桑托斯'
+      },
+      {
+        placement: CompetitionStandingPlacement.THIRD_PLACE,
+        clubName: '累西腓体育'
       }
     ]
   },

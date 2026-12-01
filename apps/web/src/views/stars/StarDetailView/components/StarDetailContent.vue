@@ -8,6 +8,7 @@ import SemanticTag from '@/components/SemanticTag.vue';
 import type { PlayerDetail } from '@/services/types/catalog';
 import type { NamedRef } from '@/services/types/common';
 import { buildExternalUrl } from '@/utils/external-link';
+import { compareCareerStart } from '@/utils/career-order';
 import StarBasicInfoContent from './StarBasicInfoContent.vue';
 import StarCareerTableContent from './StarCareerTableContent.vue';
 import StarRelatedInfoContent from './StarRelatedInfoContent.vue';
@@ -51,7 +52,7 @@ const displayCareers = computed<CareerRow[]>(() => {
   for (const career of [
     ...(props.player.profileClubCareers ?? []),
     ...(props.player.countryCareers ?? [])
-  ]) {
+  ].sort(compareCareerStart)) {
     if (career.careerType === 'CLUB') {
       const clubId = career.club?.id ?? career.clubId ?? career.id;
       const periodText = formatCareerPeriod(career);
@@ -107,11 +108,7 @@ const displayCareers = computed<CareerRow[]>(() => {
     });
   }
 
-  return rows.sort((left, right) => {
-    if (left.sortOrder !== right.sortOrder) return left.sortOrder - right.sortOrder;
-
-    return (left.startYear ?? 0) - (right.startYear ?? 0);
-  });
+  return rows;
 });
 
 function sumNullable(left?: number | null, right?: number | null) {

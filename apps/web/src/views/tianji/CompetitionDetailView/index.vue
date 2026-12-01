@@ -809,6 +809,7 @@ onMounted(() => {
 
       <CompetitionEditionTable
         v-model:sort-ascending="sortAscending"
+        :competition-code="competition.code"
         :editions="sortedEditions"
         :placement-fields="editionTablePlacementFields"
         :standing-mode-labels="standingModeLabels"

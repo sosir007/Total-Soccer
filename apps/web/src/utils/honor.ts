@@ -28,17 +28,42 @@ export function formatHonorEditionLabel(
     name?: string | null;
     year?: number | null;
     month?: number | null;
+    remark?: string | null;
+    competition?: { code?: string | null } | null;
   } | null
 ) {
   if (!edition) {
     return '-';
   }
 
-  const label = normalizeHonorEditionLabel(
+  const period = normalizeHonorEditionLabel(
     edition.season || edition.name || (edition.year ? String(edition.year) : '-')
   );
+  const tournamentName =
+    edition.competition?.code === 'BRAZIL_SERIE_A' ? getBrazilTournamentName(edition) : '';
+  const label = tournamentName ? `${edition.year ?? period} ${tournamentName}` : period;
 
   return edition.month ? `${label} ${edition.month}月` : label;
+}
+
+export function getBrazilTournamentName(edition: { name?: string | null; remark?: string | null }) {
+  const text = `${edition.name ?? ''} ${edition.remark ?? ''}`;
+
+  if (/Taça Brasil|塔萨巴西尔/.test(text)) {
+    return 'Taça Brasil';
+  }
+
+  if (/Roberto Gomes Pedrosa|罗伯托-戈麦斯-佩德罗萨/.test(text)) {
+    return text.includes('Taça de Prata')
+      ? 'Torneio Roberto Gomes Pedrosa / Taça de Prata'
+      : 'Torneio Roberto Gomes Pedrosa';
+  }
+
+  if (text.includes('Copa dos Campeões Estaduais')) {
+    return 'Copa dos Campeões Estaduais';
+  }
+
+  return '';
 }
 
 export function formatHonorEdition(record: HonorRecord) {

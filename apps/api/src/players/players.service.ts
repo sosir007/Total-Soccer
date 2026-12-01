@@ -494,6 +494,7 @@ type PlayerHonorListEntry = {
   title: string;
   subjectName: string | null;
   periods: Array<{
+    sourceId?: string;
     label: string;
     sortYear: number;
     placement: string | null;
@@ -1748,6 +1749,7 @@ export class PlayersService {
       careerId,
       sourceType: this.parseTeamHonorSourceType(body.sourceType),
       status: this.parseTeamHonorStatus(body.status),
+      isScoring: this.optionalBoolean(body.isScoring) ?? undefined,
       remark: this.optionalText(body.remark)
     } satisfies Prisma.PlayerTeamHonorUncheckedUpdateInput;
   }
@@ -1977,7 +1979,7 @@ export class PlayersService {
       country: player.country,
       club: player.club,
       awardCount: player.awardRecipients.length,
-      teamHonorCount: player.teamHonors.length,
+      teamHonorCount: player.teamHonors.filter((honor) => honor.isScoring).length,
       achievementCount: scoringHonors.length,
       personalAwardScore: this.round(awardScore),
       achievementScore,
@@ -2037,6 +2039,7 @@ export class PlayersService {
     }
 
     for (const teamHonor of player.teamHonors) {
+      if (!teamHonor.isScoring) continue;
       const standing = teamHonor.standing;
       const competition = standing.edition.competition;
       if (
@@ -2053,6 +2056,7 @@ export class PlayersService {
         subjectName: this.resolveTeamHonorListSubject(player, teamHonor),
         periods: [
           {
+            sourceId: standing.edition.id,
             label: period,
             sortYear: standing.edition.year ?? this.resolveSortYear(period),
             placement: this.formatStandingPlacement(standing.placement)
@@ -2332,7 +2336,7 @@ export class PlayersService {
     const uniquePeriods = new Map<string, (typeof periods)[number]>();
 
     for (const period of periods) {
-      uniquePeriods.set(`${period.label}::${period.placement ?? ''}`, period);
+      uniquePeriods.set(`${period.sourceId ?? period.label}::${period.placement ?? ''}`, period);
     }
 
     return [...uniquePeriods.values()].sort(
@@ -2353,7 +2357,7 @@ export class PlayersService {
     }
 
     const segments = [...placementGroups.entries()].map(([placement, periods]) => {
-      const periodText = periods.map((period) => period.label).join('、');
+      const periodText = [...new Set(periods.map((period) => period.label))].join('、');
       const subjectText = this.formatHonorListSubject(entry.subjectName, periods.length);
       const placementText = placement ? ` ${placement}` : '';
       const honorText = `${subjectText}${title}`.trim();
@@ -2422,6 +2426,7 @@ export class PlayersService {
     const countryIds = new Set<string>();
 
     for (const teamHonor of player.teamHonors) {
+      if (!teamHonor.isScoring) continue;
       if (teamHonor.standing.placement !== CompetitionStandingPlacement.CHAMPION) {
         continue;
       }
@@ -2848,6 +2853,7 @@ export class PlayersService {
   private buildPlayerHonorListTrophyClubs(player: PlayerHonorSummaryPlayer) {
     const trophyClubIds = new Set(
       player.teamHonors
+        .filter((honor) => honor.isScoring)
         .map((teamHonor) => teamHonor.standing.club?.id)
         .filter((id): id is string => Boolean(id))
     );
@@ -2867,6 +2873,7 @@ export class PlayersService {
       }));
 
     for (const teamHonor of player.teamHonors) {
+      if (!teamHonor.isScoring) continue;
       const club = teamHonor.standing.club;
 
       if (!club || clubs.some((item) => item.id === club.id)) {
@@ -3176,6 +3183,7 @@ export class PlayersService {
     let total = 0;
 
     for (const teamHonor of teamHonors) {
+      if (!teamHonor.isScoring) continue;
       const standing = teamHonor.standing;
       const scoreDetail = this.resolveCompetitionStandingScoreDetail(
         honorRules,

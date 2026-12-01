@@ -177,6 +177,7 @@ export interface PlayerTeamHonor {
   careerId?: string | null;
   sourceType: PlayerTeamHonorSourceType;
   status: PlayerTeamHonorStatus;
+  isScoring?: boolean;
   remark?: string | null;
   standing: TeamHonorStandingOption;
   career?: PlayerCareer | null;

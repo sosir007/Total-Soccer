@@ -202,6 +202,17 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     scope: 'global'
   },
   {
+    key: 'j-league-cup-copa-sudamericana-championship',
+    label: 'J联赛杯/南美杯锦标赛',
+    file: 'src/scripts/seeds/competitions/club/global/seed-j-league-cup-copa-sudamericana-championship.ts',
+    dataFiles: [
+      'src/scripts/data/competition-results/club/global/j-league-cup-copa-sudamericana-championship.ts'
+    ],
+    dataKind: 'competition-results',
+    target: 'club',
+    scope: 'global'
+  },
+  {
     key: 'uefa-champions-league',
     label: '欧洲冠军联赛',
     file: 'src/scripts/seeds/competitions/club/confederation/seed-uefa-champions-league.ts',
@@ -360,6 +371,24 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     label: '南美杯',
     file: 'src/scripts/seeds/competitions/club/confederation/seed-copa-sudamericana.ts',
     dataFiles: ['src/scripts/data/competition-results/club/confederation/copa-sudamericana.ts'],
+    dataKind: 'competition-results',
+    target: 'club',
+    scope: 'confederation'
+  },
+  {
+    key: 'copa-mercosur',
+    label: '南方共同市场杯',
+    file: 'src/scripts/seeds/competitions/club/confederation/seed-copa-mercosur.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/confederation/copa-mercosur.ts'],
+    dataKind: 'competition-results',
+    target: 'club',
+    scope: 'confederation'
+  },
+  {
+    key: 'copa-merconorte',
+    label: '北方共同市场杯',
+    file: 'src/scripts/seeds/competitions/club/confederation/seed-copa-merconorte.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/confederation/copa-merconorte.ts'],
     dataKind: 'competition-results',
     target: 'club',
     scope: 'confederation'
@@ -746,6 +775,15 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     scope: 'domestic'
   },
   {
+    key: 'brazil-champions-cup',
+    label: '巴西冠军杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-brazil-champions-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/brazil-champions-cup.ts'],
+    dataKind: 'competition-results',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
     key: 'brazil-super-cup',
     label: '巴西超级杯',
     file: 'src/scripts/seeds/competitions/club/domestic/seed-brazil-super-cup.ts',
@@ -760,6 +798,15 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     file: 'src/scripts/seeds/competitions/club/domestic/seed-campeonato-paulista.ts',
     dataFiles: ['src/scripts/data/competition-results/club/domestic/campeonato-paulista.ts'],
     dataKind: 'competition-results',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'campeonato-paranaense',
+    label: '巴拉纳州锦标赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-campeonato-paranaense.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/campeonato-paranaense.ts'],
+    dataKind: 'competition-patches',
     target: 'club',
     scope: 'domestic'
   },

@@ -22,6 +22,7 @@ export const BRAZIL_CUP_PATCH_METADATA: CompetitionDataMetadata = {
   ],
   lastVerifiedAt: '2026-07-16',
   notes: [
+    '2026-11-30 按决赛记录补累西腓体育 1989 亚军、2008 冠军。',
     '本补录只写入当前数据库里已存在的巴西俱乐部 standings，缺失俱乐部对应名次先留空。',
     '巴西杯命中 CLUB_DOMESTIC_LEVEL_1_CUP，结合巴西 0.75 系数后实际为冠军 2.25、亚军 1.125。'
   ]
@@ -34,7 +35,10 @@ const RAW_BRAZIL_CUP_PATCHES: SeedCompetitionPatch[] = [
     year: 1989,
     season: '1989',
     standingMode: CompetitionEditionStandingMode.FINAL_ONLY,
-    standings: [{ placement: CompetitionStandingPlacement.CHAMPION, clubName: '格雷米奥' }]
+    standings: [
+      { placement: CompetitionStandingPlacement.CHAMPION, clubName: '格雷米奥' },
+      { placement: CompetitionStandingPlacement.RUNNER_UP, clubName: '累西腓体育' }
+    ]
   },
   {
     competitionCode: 'BRAZIL_CUP',
@@ -216,7 +220,10 @@ const RAW_BRAZIL_CUP_PATCHES: SeedCompetitionPatch[] = [
     year: 2008,
     season: '2008',
     standingMode: CompetitionEditionStandingMode.FINAL_ONLY,
-    standings: [{ placement: CompetitionStandingPlacement.RUNNER_UP, clubName: '科林蒂安' }]
+    standings: [
+      { placement: CompetitionStandingPlacement.CHAMPION, clubName: '累西腓体育' },
+      { placement: CompetitionStandingPlacement.RUNNER_UP, clubName: '科林蒂安' }
+    ]
   },
   {
     competitionCode: 'BRAZIL_CUP',

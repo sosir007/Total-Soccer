@@ -1,0 +1,2 @@
+ALTER TABLE "PlayerTeamHonor"
+ADD COLUMN "isScoring" BOOLEAN NOT NULL DEFAULT true;

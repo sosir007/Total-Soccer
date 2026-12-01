@@ -4,6 +4,7 @@ import EntityNameCell from '@/components/EntityNameCell.vue';
 import PositionTags from '@/components/PositionTags.vue';
 import SemanticTag from '@/components/SemanticTag.vue';
 import type { PlayerDetail } from '@/services/types/catalog';
+import { compareCareerStart } from '@/utils/career-order';
 import { getConfederationVariant } from '@/utils/tag-theme';
 
 type Career = NonNullable<PlayerDetail['careers']>[number];
@@ -28,25 +29,19 @@ const isGoalkeeperCareerTable = computed(
 );
 
 const displayCareers = computed(() => {
+  const careers = [...(props.careers ?? [])].sort(compareCareerStart);
   if (props.type !== 'mixed') {
-    return props.careers ?? [];
+    return careers;
   }
 
-  const careers = props.careers ?? [];
   const clubCareers = careers.filter((career) => career.careerType === 'CLUB');
+  const countryCareers = careers.filter((career) => career.careerType === 'COUNTRY');
 
   if (!clubCareers.length) {
     return careers;
   }
 
-  const firstCountryIndex = careers.findIndex((career) => career.careerType === 'COUNTRY');
-  const insertIndex = firstCountryIndex === -1 ? careers.length : firstCountryIndex;
-
-  return [
-    ...careers.slice(0, insertIndex),
-    buildClubSummaryCareer(clubCareers),
-    ...careers.slice(insertIndex)
-  ];
+  return [...clubCareers, buildClubSummaryCareer(clubCareers), ...countryCareers];
 });
 
 function formatCareerPeriod(career: {
