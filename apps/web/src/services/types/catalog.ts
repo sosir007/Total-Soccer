@@ -330,6 +330,13 @@ export interface PlayerPaAdjustmentResult {
   total: number;
 }
 
+export interface CareerPeriodRange {
+  startYear?: number | null;
+  endYear?: number | null;
+  startSeason?: string | null;
+  endSeason?: string | null;
+}
+
 export interface CareerProfileLine {
   id: string;
   player: {
@@ -346,6 +353,7 @@ export interface CareerProfileLine {
   position: string;
   positionGroup?: string | null;
   period?: string | null;
+  careerPeriods?: CareerPeriodRange[];
   appearances?: number | null;
   goals?: number | null;
   assists?: number | null;
@@ -569,6 +577,7 @@ export interface PlayerHonorListRow {
     name?: string | null;
     shortName?: string | null;
     federationRef?: NamedRef | null;
+    countryRef?: NamedRef | null;
     period?: string | null;
   }>;
   awardCount: number;
@@ -712,6 +721,7 @@ export type ClubDetail = ClubListItem & {
   honorGroups?: HonorGroupedRecord[];
   bonusHonorDetails?: TeamBonusHonorDetail[];
   seasonLinks?: ClubSeasonLinkGroup[];
+  seasonCalendar?: Array<{ season: string | null; year: number | null }>;
   careerTimeline?: CareerTimelineGroup[];
   lineupByPosition?: LineupPositionGroup[];
   representativeLineupByPosition?: LineupPositionGroup[];

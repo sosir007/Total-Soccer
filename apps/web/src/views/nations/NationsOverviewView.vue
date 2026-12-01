@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import SimpleTabs from '@/components/SimpleTabs.vue';
 import { computed, onMounted, reactive, ref, watch } from 'vue';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import { deleteCountry, fetchCountries, fetchCountryDetail } from '@/services/modules/catalog';
@@ -207,7 +208,7 @@ onMounted(() => {
           <ConfederationSelect v-model="filters.confederationId" />
         </el-form-item>
         <el-form-item label="列表范围">
-          <el-segmented
+          <SimpleTabs
             :model-value="filters.includeHidden ? 'all' : 'default'"
             :options="[
               { label: '默认国家', value: 'default' },
@@ -278,6 +279,9 @@ onMounted(() => {
             </template>
           </el-table-column>
           <el-table-column prop="playerCount" label="球员数" min-width="120" sortable />
+          <el-table-column prop="clubCount" label="俱乐部数" min-width="120" sortable="custom">
+            <template #default="{ row }">{{ formatNumber(row._count?.clubs) }}</template>
+          </el-table-column>
           <el-table-column prop="totalPa" label="总 PA" min-width="120" sortable="custom" />
           <el-table-column prop="averagePa" label="平均 PA" min-width="120" sortable="custom">
             <template #default="{ row }">{{ formatNumber(row.averagePa, 2) }}</template>

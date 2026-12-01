@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppTabs from '@/components/AppTabs.vue';
 import { toRef } from 'vue';
 import type { BaseConfigType } from '@/services/types/base-config';
 import IconFont from '@/components/IconFont.vue';
@@ -41,13 +42,14 @@ const filters = toRef(props, 'filters');
       <span class="status-pill">真实配置</span>
     </div>
 
-    <el-tabs
+    <AppTabs
       :model-value="activeType"
+      :options="configTabs.map((tab) => ({ label: tab.label, value: tab.type }))"
       class="base-config-tabs"
       @update:model-value="emit('update:activeType', $event as BaseConfigType)"
     >
       <el-tab-pane v-for="tab in configTabs" :key="tab.type" :label="tab.label" :name="tab.type" />
-    </el-tabs>
+    </AppTabs>
 
     <div class="base-config-intro">
       <strong>{{ activeTab.label }}</strong>

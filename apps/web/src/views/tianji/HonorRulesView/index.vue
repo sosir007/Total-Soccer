@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppTabs from '@/components/AppTabs.vue';
 import { computed, onMounted, reactive, ref, watch } from 'vue';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import {
@@ -756,7 +757,15 @@ onMounted(() => {
 
 <template>
   <section class="page-stack">
-    <el-tabs v-model="activeTab" class="rule-tabs">
+    <AppTabs
+      v-model="activeTab"
+      class="rule-tabs"
+      :options="[
+        { label: '赛事荣誉规则', value: 'competition' },
+        { label: '团队附加分规则', value: 'team-bonus' },
+        { label: '球员奖项规则', value: 'player-award' }
+      ]"
+    >
       <el-tab-pane label="赛事荣誉规则" name="competition">
         <div class="panel">
           <div class="panel-header">
@@ -1139,7 +1148,7 @@ onMounted(() => {
           @update:page-size="awardFilters.pageSize = $event"
         />
       </el-tab-pane>
-    </el-tabs>
+    </AppTabs>
 
     <HonorRuleDialog
       v-model:visible="dialogVisible"

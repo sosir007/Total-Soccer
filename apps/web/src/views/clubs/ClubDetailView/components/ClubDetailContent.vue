@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import CareerTimelineContent from '@/components/CareerTimelineContent.vue';
 import DetailHero from '@/components/DetailHero.vue';
 import TeamBonusHonorList from '@/components/honors/TeamBonusHonorList.vue';
 import IconFont from '@/components/IconFont.vue';
@@ -15,6 +14,7 @@ import ClubBasicInfoContent from './ClubBasicInfoContent.vue';
 import ClubDatabaseStatsContent from './ClubDatabaseStatsContent.vue';
 import ClubHonorDetailsContent from './ClubHonorDetailsContent.vue';
 import ClubSeasonLinksContent from './ClubSeasonLinksContent.vue';
+import ClubCareerTimeline from './ClubCareerTimeline.vue';
 import {
   mergeDutchTopFlightGroups,
   mergeEnglishSecondTierGroups,
@@ -160,16 +160,8 @@ const displayHonorGroups = computed(() =>
     <ClubSeasonLinksContent :groups="club.seasonLinks" />
   </SectionCard>
 
-  <SectionCard
-    title="时间线"
-    :badge="`${club.careerTimeline?.length ?? 0} 个年代`"
-    :empty="!club.careerTimeline?.length"
-    empty-text="暂无结构化俱乐部经历"
-  >
-    <CareerTimelineContent
-      :groups="club.careerTimeline"
-      @open-player="emit('openPlayer', $event)"
-    />
+  <SectionCard title="时间线">
+    <ClubCareerTimeline :key="club.id" :club="club" @open-player="emit('openPlayer', $event)" />
   </SectionCard>
 
   <div class="detail-grid">

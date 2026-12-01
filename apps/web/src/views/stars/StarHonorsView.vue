@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppTabs from '@/components/AppTabs.vue';
 import { computed, onMounted, reactive, ref, watch } from 'vue';
 import dayjs from 'dayjs';
 import { ElMessage } from 'element-plus';
@@ -24,7 +25,7 @@ import {
   PositionSelect
 } from '@/components/selects';
 import { formatEntityName } from '@/utils/entity-name';
-import { getConfederationVariant } from '@/utils/tag-theme';
+import { getConfederationVariant, getCountryVariant } from '@/utils/tag-theme';
 
 const loading = ref(false);
 const errorMessage = ref('');
@@ -367,6 +368,10 @@ function getTeamTagVariant(team: {
   return getConfederationVariant(team.federationRef?.name ?? team.federationRef?.code ?? '');
 }
 
+function getClubCountryTagVariant(team: PlayerHonorListRow['trophyClubs'][number]) {
+  return getCountryVariant(team.countryRef, team.federationRef?.name ?? team.federationRef?.code);
+}
+
 watch(
   () => [filters.page, filters.pageSize],
   () => {
@@ -433,7 +438,14 @@ onMounted(() => {
         <span class="status-pill">{{ total }} 名球员</span>
       </div>
 
-      <el-tabs v-model="activeTab" class="honor-tabs">
+      <AppTabs
+        v-model="activeTab"
+        class="honor-tabs"
+        :options="[
+          { label: '荣誉分矩阵', value: 'score' },
+          { label: '荣誉清单', value: 'list' }
+        ]"
+      >
         <el-tab-pane label="荣誉分矩阵" name="score">
           <el-skeleton v-if="loading && !hasSummaryRows" :rows="8" animated />
 
@@ -825,7 +837,7 @@ onMounted(() => {
                     >
                       <SemanticTag
                         class="honor-team-tag"
-                        :variant="getTeamTagVariant(team)"
+                        :variant="getClubCountryTagVariant(team)"
                         size="small"
                       >
                         {{ formatEntityName(team, true) }}{{ formatTeamPeriod(team.period) }}
@@ -869,7 +881,7 @@ onMounted(() => {
             </template>
           </el-table>
         </el-tab-pane>
-      </el-tabs>
+      </AppTabs>
 
       <template v-if="activeTab === 'score' ? hasSummaryRows : hasListRows">
         <div class="table-footer">
@@ -912,10 +924,6 @@ onMounted(() => {
 .player-honor-list-table :deep(.el-table__header .cell) {
   color: var(--text-color-regular);
   font-weight: 850;
-}
-
-.honor-tabs {
-  --el-tabs-header-height: 40px;
 }
 
 .score-cell {

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppTabs from '@/components/AppTabs.vue';
 import { computed, onMounted, ref } from 'vue';
 import NoDataView from '@/components/NoDataView.vue';
 import SemanticTag from '@/components/SemanticTag.vue';
@@ -143,13 +144,14 @@ onMounted(() => {
         <span class="status-pill">{{ totalColorCount }} 项颜色</span>
       </div>
 
-      <el-tabs
+      <AppTabs
         :model-value="activeGroup"
+        :options="colorTabs.map((tab) => ({ label: tab.label, value: tab.key }))"
         class="color-system-tabs"
         @update:model-value="activeGroup = $event as ColorGroupKey"
       >
         <el-tab-pane v-for="tab in colorTabs" :key="tab.key" :label="tab.label" :name="tab.key" />
-      </el-tabs>
+      </AppTabs>
 
       <div class="color-system-intro">
         <strong>{{ activeTab.label }}</strong>
@@ -182,7 +184,11 @@ onMounted(() => {
             <code>{{ row.variant }}</code>
           </template>
         </el-table-column>
-        <el-table-column label="预览" width="120" align="center">
+        <el-table-column
+          label="预览"
+          :width="activeGroup === 'country' || activeGroup === 'all' ? 170 : 120"
+          align="center"
+        >
           <template #default="{ row }">
             <SemanticTag v-if="row.kind === 'semantic'" :variant="row.variant">
               {{ row.name }}

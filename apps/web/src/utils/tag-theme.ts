@@ -45,6 +45,64 @@ export interface TextColorGroup {
   colors: TextColorToken[];
 }
 
+const countryTagDefinitions = {
+  'country-england': { name: '英格兰', aliases: ['英格兰', 'England'], color: '樱粉' },
+  'country-spain': { name: '西班牙', aliases: ['西班牙', 'Spain'], color: '赭金' },
+  'country-germany': { name: '德国', aliases: ['德国', 'Germany'], color: '石墨灰' },
+  'country-italy': { name: '意大利', aliases: ['意大利', 'Italy'], color: '蔚蓝' },
+  'country-france': { name: '法国', aliases: ['法国', 'France'], color: '紫罗兰' },
+  'country-netherlands': { name: '荷兰', aliases: ['荷兰', 'Netherlands'], color: '橙色' },
+  'country-portugal': { name: '葡萄牙', aliases: ['葡萄牙', 'Portugal'], color: '墨绿' },
+  'country-brazil': { name: '巴西', aliases: ['巴西', 'Brazil'], color: '黄绿' },
+  'country-argentina': { name: '阿根廷', aliases: ['阿根廷', 'Argentina'], color: '天青' },
+  'country-china': { name: '中国', aliases: ['中国', '中华人民共和国', 'China'], color: '正红' },
+  'country-usa': { name: '美国', aliases: ['美国', 'United States', 'USA'], color: '钢蓝灰' },
+  'country-japan': { name: '日本', aliases: ['日本', 'Japan'], color: '靛蓝' },
+  'country-belgium': { name: '比利时', aliases: ['比利时', 'Belgium'], color: '铜棕' },
+  'country-scotland': { name: '苏格兰', aliases: ['苏格兰', 'Scotland'], color: '雾蓝' },
+  'country-switzerland': { name: '瑞士', aliases: ['瑞士', 'Switzerland'], color: '淡粉' },
+  'country-mexico': { name: '墨西哥', aliases: ['墨西哥', 'Mexico'], color: '青绿' },
+  'country-uruguay': { name: '乌拉圭', aliases: ['乌拉圭', 'Uruguay'], color: '天空蓝' },
+  'country-saudi-arabia': {
+    name: '沙特阿拉伯',
+    aliases: ['沙特阿拉伯', '沙特', 'Saudi Arabia'],
+    color: '森林绿'
+  },
+  'country-austria': { name: '奥地利', aliases: ['奥地利', 'Austria'], color: '浅炭灰' },
+  'country-croatia': { name: '克罗地亚', aliases: ['克罗地亚', 'Croatia'], color: '陶土棕' },
+  'country-turkey': { name: '土耳其', aliases: ['土耳其', 'Turkey', 'Türkiye'], color: '深红' },
+  'country-russia': { name: '俄罗斯', aliases: ['俄罗斯', 'Russia'], color: '烟紫' },
+  'country-sweden': { name: '瑞典', aliases: ['瑞典', 'Sweden'], color: '浅金黄' },
+  'country-south-korea': {
+    name: '韩国',
+    aliases: ['韩国', '大韩民国', 'South Korea', 'Korea Republic'],
+    color: '淡红'
+  },
+  'country-serbia': { name: '塞尔维亚', aliases: ['塞尔维亚', 'Serbia'], color: '蓝紫' },
+  'country-chile': { name: '智利', aliases: ['智利', 'Chile'], color: '深海蓝' },
+  'country-greece': { name: '希腊', aliases: ['希腊', 'Greece'], color: '爱琴蓝' },
+  'country-czechoslovakia': {
+    name: '捷克斯洛伐克',
+    aliases: [
+      '捷克斯洛伐克',
+      '捷克',
+      '斯洛伐克',
+      'Czechoslovakia',
+      'Czechia',
+      'Czech Republic',
+      'Slovakia'
+    ],
+    color: '鼠尾草绿'
+  },
+  'country-other-africa': { name: '其他非洲国家', aliases: [], color: '沙棕' },
+  'country-other-europe': { name: '其他欧洲国家', aliases: [], color: '淡薰衣草紫' },
+  'country-other-asia': { name: '其他亚洲国家', aliases: [], color: '灰紫' },
+  'country-other-americas': { name: '其他美洲国家', aliases: [], color: '灰青' },
+  'country-other-oceania': { name: '其他大洋洲国家', aliases: [], color: '淡海蓝绿' }
+};
+
+export type CountryTagVariant = keyof typeof countryTagDefinitions;
+
 export type SemanticTagVariant =
   | 'neutral'
   | 'boolean-yes'
@@ -55,6 +113,7 @@ export type SemanticTagVariant =
   | 'confed-caf'
   | 'confed-concacaf'
   | 'confed-ofc'
+  | CountryTagVariant
   | 'position-forward'
   | 'position-midfield'
   | 'position-backfield'
@@ -137,6 +196,9 @@ export const semanticTagThemes: Record<SemanticTagVariant, SemanticTagTheme> = {
   'confed-caf': tagVars('confed-caf'),
   'confed-concacaf': tagVars('confed-concacaf'),
   'confed-ofc': tagVars('confed-ofc'),
+  ...(Object.fromEntries(
+    Object.keys(countryTagDefinitions).map((variant) => [variant, tagVars(variant)])
+  ) as Record<CountryTagVariant, SemanticTagTheme>),
   'position-forward': tagVars('position-forward'),
   'position-midfield': tagVars('position-midfield'),
   'position-backfield': tagVars('position-backfield'),
@@ -238,6 +300,22 @@ export const semanticColorGroups: SemanticColorGroup[] = [
       colorToken('confed-concacaf', '中北美足联', 'CONCACAF / 中北美及加勒比相关对象。'),
       colorToken('confed-ofc', '大洋足联', 'OFC / 大洋洲相关对象。')
     ]
+  },
+  {
+    key: 'country',
+    label: '国家',
+    description: '荣誉清单的俱乐部按所属国家配色；未单列国家按洲归类，南北美共用一色。',
+    colors: Object.entries(countryTagDefinitions).map(([variant, definition]) =>
+      colorToken(
+        variant as CountryTagVariant,
+        definition.name,
+        `${definition.color}；${
+          variant === 'country-czechoslovakia'
+            ? '捷克斯洛伐克、捷克和斯洛伐克共用。'
+            : `${definition.name}所属俱乐部。`
+        }`
+      )
+    )
   },
   {
     key: 'position',
@@ -426,11 +504,41 @@ export function getConfederationVariant(value?: string | null): SemanticTagVaria
   if (/亚足联|亚洲|AFC/i.test(value ?? '')) return 'confed-afc';
   if (/欧足联|欧洲|UEFA/i.test(value ?? '')) return 'confed-uefa';
   if (/南美|CONMEBOL/i.test(value ?? '')) return 'confed-conmebol';
-  if (/非足联|非洲|CAF/i.test(value ?? '')) return 'confed-caf';
   if (/中北美|北中美|加勒比|CONCACAF/i.test(value ?? '')) return 'confed-concacaf';
+  if (/非足联|非洲|CAF/i.test(value ?? '')) return 'confed-caf';
   if (/大洋足联|大洋洲|OFC/i.test(value ?? '')) return 'confed-ofc';
 
   return 'neutral';
+}
+
+export function getCountryVariant(
+  country?: { name?: string | null; shortName?: string | null } | null,
+  federation?: string | null
+): CountryTagVariant | 'neutral' {
+  const names = [country?.name, country?.shortName]
+    .filter((name): name is string => Boolean(name?.trim()))
+    .map((name) => name.trim().toLowerCase());
+  const match = Object.entries(countryTagDefinitions).find(([, definition]) =>
+    definition.aliases.some((alias) => names.includes(alias.toLowerCase()))
+  );
+
+  if (match) return match[0] as CountryTagVariant;
+
+  switch (getConfederationVariant(federation)) {
+    case 'confed-caf':
+      return 'country-other-africa';
+    case 'confed-uefa':
+      return 'country-other-europe';
+    case 'confed-afc':
+      return 'country-other-asia';
+    case 'confed-conmebol':
+    case 'confed-concacaf':
+      return 'country-other-americas';
+    case 'confed-ofc':
+      return 'country-other-oceania';
+    default:
+      return 'neutral';
+  }
 }
 
 export function getBooleanVariant(value?: boolean | null): SemanticTagVariant {

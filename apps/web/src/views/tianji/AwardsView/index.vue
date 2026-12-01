@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppTabs from '@/components/AppTabs.vue';
 import { computed, onMounted, reactive, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { ElMessage, ElMessageBox } from 'element-plus';
@@ -943,8 +944,11 @@ onMounted(() => {
       </div>
 
       <div class="panel management-list-panel">
-        <el-tabs
+        <AppTabs
           v-model="filters.targetType"
+          :options="
+            targetTypeOptions.map((tab) => ({ label: `${tab.label}奖项`, value: tab.value }))
+          "
           class="object-tabs"
           @tab-change="changeAwardTargetTab"
         >
@@ -954,7 +958,7 @@ onMounted(() => {
             :label="`${targetType.label}奖项`"
             :name="targetType.value"
           />
-        </el-tabs>
+        </AppTabs>
 
         <AwardListPanel
           :awards="awards"
@@ -1072,15 +1076,5 @@ onMounted(() => {
 .management-list-panel {
   display: grid;
   gap: 18px;
-}
-
-.object-tabs {
-  :deep(.el-tabs__header) {
-    margin: 0;
-  }
-
-  :deep(.el-tabs__nav-wrap::after) {
-    height: 0;
-  }
 }
 </style>

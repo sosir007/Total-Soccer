@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppTabs from '@/components/AppTabs.vue';
 import { computed, onActivated, onMounted, reactive, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import { ElMessage, ElMessageBox } from 'element-plus';
@@ -708,8 +709,9 @@ onActivated(() => {
     </div>
 
     <div class="panel management-list-panel">
-      <el-tabs
+      <AppTabs
         v-model="filters.targetType"
+        :options="targetTypeOptions.map((tab) => ({ label: `${tab.label}赛事`, value: tab.value }))"
         class="object-tabs"
         @tab-change="changeCompetitionTargetTab"
       >
@@ -719,7 +721,7 @@ onActivated(() => {
           :label="`${targetType.label}赛事`"
           :name="targetType.value"
         />
-      </el-tabs>
+      </AppTabs>
 
       <CompetitionListTable
         :competitions="competitions"
@@ -768,15 +770,5 @@ onActivated(() => {
   display: grid;
   gap: 18px;
   min-width: 0;
-}
-
-.object-tabs {
-  :deep(.el-tabs__header) {
-    margin: 0;
-  }
-
-  :deep(.el-tabs__nav-wrap::after) {
-    height: 0;
-  }
 }
 </style>

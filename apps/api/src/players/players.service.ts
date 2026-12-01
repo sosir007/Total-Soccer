@@ -2869,6 +2869,7 @@ export class PlayersService {
         name: career.club?.name ?? null,
         shortName: career.club?.shortName ?? null,
         federationRef: career.club?.federationRef ?? null,
+        countryRef: career.club?.countryRef ?? null,
         period: this.formatCompactCareerPeriod(career)
       }));
 
@@ -2885,6 +2886,7 @@ export class PlayersService {
         name: club.name,
         shortName: club.shortName,
         federationRef: club.federationRef ?? null,
+        countryRef: club.countryRef ?? null,
         period: teamHonor.career ? this.formatCompactCareerPeriod(teamHonor.career) : null
       });
     }
@@ -2961,12 +2963,8 @@ export class PlayersService {
     startSeason?: string | null;
     endSeason?: string | null;
   }) {
-    if (career.startSeason || career.endSeason) {
-      return [career.startSeason, career.endSeason].filter(Boolean).join('-') || null;
-    }
-
     if (!career.startYear && !career.endYear) {
-      return null;
+      return [career.startSeason, career.endSeason].filter(Boolean).join(' - ') || null;
     }
 
     if (career.startYear && career.endYear) {

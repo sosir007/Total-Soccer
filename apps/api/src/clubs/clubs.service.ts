@@ -212,6 +212,12 @@ type ClubCareerTimelineLine = {
   position: string;
   positionGroup?: string | null;
   period: string | null;
+  careerPeriods?: Array<{
+    startYear: number | null;
+    endYear: number | null;
+    startSeason: string | null;
+    endSeason: string | null;
+  }>;
   appearances?: number | null;
   goals?: number | null;
   assists?: number | null;
@@ -291,6 +297,7 @@ export class ClubsService {
       honorGroups: await this.getClubHonorGroups(club.id),
       bonusHonorDetails: (await this.getClubBonusHonorDetailMap([club.id])).get(club.id) ?? [],
       seasonLinks: await this.getClubSeasonLinkGroups(club.id),
+      seasonCalendar: await this.getClubSeasonCalendar(club.id, club.countryId),
       ...(await this.getClubCareerProfile(club.id))
     };
   }
@@ -1605,6 +1612,25 @@ export class ClubsService {
     });
   }
 
+  private async getClubSeasonCalendar(clubId: string, countryId: string | null) {
+    return this.prisma.competitionEdition.findMany({
+      where: {
+        competition: {
+          targetType: 'CLUB',
+          scopeType: 'COUNTRY',
+          category: '国内',
+          format: '联赛',
+          OR: [
+            ...(countryId ? [{ countryId }] : []),
+            { editions: { some: { standings: { some: { clubId } } } } }
+          ]
+        }
+      },
+      select: { season: true, year: true },
+      orderBy: [{ year: 'asc' }, { season: 'asc' }]
+    });
+  }
+
   private async getClubCareerProfile(clubId: string) {
     const careers = await this.prisma.playerCareer.findMany({
       where: {
@@ -1675,7 +1701,17 @@ export class ClubsService {
     for (const career of careers) {
       const decade = this.getPlayerDecade(career.player.birthDate);
       const bucket = map.get(decade) ?? { items: [], indexByKey: new Map<string, number>() };
-      const line = this.mapCareerLine(career);
+      const line = {
+        ...this.mapCareerLine(career),
+        careerPeriods: [
+          {
+            startYear: career.startYear,
+            endYear: career.endYear,
+            startSeason: career.startSeason,
+            endSeason: career.endSeason
+          }
+        ]
+      };
       const key = this.getCareerTimelineKey(career);
       const existingIndex = bucket.indexByKey.get(key);
 
@@ -1804,6 +1840,7 @@ export class ClubsService {
   private mergeCareerTimelineLine(left: ClubCareerTimelineLine, right: ClubCareerTimelineLine) {
     return {
       ...left,
+      careerPeriods: [...(left.careerPeriods ?? []), ...(right.careerPeriods ?? [])],
       period: this.mergeCareerPeriods(left.period, right.period),
       appearances: this.sumNullable(left.appearances, right.appearances),
       goals: this.sumNullable(left.goals, right.goals),

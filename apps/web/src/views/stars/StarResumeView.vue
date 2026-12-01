@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import AppTabs from '@/components/AppTabs.vue';
+import SimpleTabs from '@/components/SimpleTabs.vue';
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { ElMessage, ElMessageBox } from 'element-plus';
@@ -1551,7 +1553,18 @@ onMounted(() => {
       <el-skeleton :rows="12" animated />
     </div>
 
-    <el-tabs v-else v-model="activeTab" class="panel resume-tabs">
+    <AppTabs
+      v-else
+      v-model="activeTab"
+      class="panel resume-tabs"
+      :options="[
+        { label: '经历', value: 'careers' },
+        { label: '个人奖项', value: 'awards' },
+        { label: '关联荣誉', value: 'team-honors' },
+        { label: '成就', value: 'achievements' },
+        { label: '核对清单', value: 'candidates' }
+      ]"
+    >
       <el-tab-pane label="经历" name="careers">
         <div class="panel-header resume-tab-header">
           <div>
@@ -1870,7 +1883,7 @@ onMounted(() => {
           <p>第一版先维护确认后的关联荣誉，避免自动写入全局赛事结果。</p>
         </div>
       </el-tab-pane>
-    </el-tabs>
+    </AppTabs>
 
     <el-dialog
       v-model="careerDialogVisible"
@@ -1956,7 +1969,7 @@ onMounted(() => {
     <el-dialog v-model="awardDialogVisible" title="维护个人奖项" width="820px" destroy-on-close>
       <el-form class="resume-form-grid" label-position="top">
         <el-form-item label="奖项类型" class="resume-form-wide">
-          <el-segmented
+          <SimpleTabs
             v-model="awardMode"
             :options="[
               { label: '赛事奖项', value: 'EVENT' },

@@ -512,6 +512,7 @@ export class CountriesService {
     const allowedSorts = new Set([
       'honorScore',
       'playerCount',
+      'clubCount',
       'totalPa',
       'averagePa',
       'medalCount',
@@ -523,6 +524,10 @@ export class CountriesService {
 
     if (!allowedSorts.has(sortBy)) {
       return [{ honorScore: { sort: 'desc', nulls: 'last' } }, { name: 'asc' }];
+    }
+
+    if (sortBy === 'clubCount') {
+      return [{ clubs: { _count: sortOrder } }, { name: 'asc' }];
     }
 
     if (sortBy === 'uid') {

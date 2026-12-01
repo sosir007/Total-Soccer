@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppTabs from '@/components/AppTabs.vue';
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue';
 import dayjs from 'dayjs';
 import { ElMessage } from 'element-plus';
@@ -520,7 +521,14 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <el-tabs v-model="activeTab" class="calculation-tabs">
+      <AppTabs
+        v-model="activeTab"
+        class="calculation-tabs"
+        :options="[
+          { label: 'PA评定', value: 'evaluation' },
+          { label: 'PA调整', value: 'adjustment' }
+        ]"
+      >
         <el-tab-pane label="PA评定" name="evaluation">
           <el-skeleton v-if="loading && !hasEvaluationRows" :rows="8" animated />
           <NoDataView v-else-if="!hasEvaluationRows" text="暂无球员 PA 评定数据。" />
@@ -713,7 +721,7 @@ onBeforeUnmount(() => {
             </el-table-column>
           </el-table>
         </el-tab-pane>
-      </el-tabs>
+      </AppTabs>
 
       <div class="pagination-row">
         <el-pagination
@@ -746,7 +754,14 @@ onBeforeUnmount(() => {
         >
         <span>{{ benchmarkText }}</span>
       </div>
-      <el-tabs v-model="evaluationTab">
+      <AppTabs
+        v-model="evaluationTab"
+        :options="[
+          { label: '综合评定', value: 'assessment' },
+          { label: `来源参考（${referenceCount}）`, value: 'sources' },
+          { label: '定评摘要', value: 'summary' }
+        ]"
+      >
         <el-tab-pane label="综合评定" name="assessment">
           <dl class="honor-facts">
             <div v-for="fact in honorFacts" :key="fact.label">
@@ -844,7 +859,7 @@ onBeforeUnmount(() => {
             /></el-form-item>
           </el-form>
         </el-tab-pane>
-      </el-tabs>
+      </AppTabs>
 
       <template #footer>
         <el-button :disabled="saving" @click="editDialogVisible = false">取消</el-button>

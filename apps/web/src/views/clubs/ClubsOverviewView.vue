@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import SimpleTabs from '@/components/SimpleTabs.vue';
 import { computed, onMounted, reactive, ref, watch } from 'vue';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import { deleteClub, fetchClubDetail, fetchClubs } from '@/services/modules/catalog';
@@ -212,7 +213,7 @@ onMounted(() => {
           <CountrySelect v-model="filters.countryId" />
         </el-form-item>
         <el-form-item label="列表范围">
-          <el-segmented
+          <SimpleTabs
             :model-value="filters.includeHidden ? 'all' : 'default'"
             :options="[
               { label: '默认球队', value: 'default' },
