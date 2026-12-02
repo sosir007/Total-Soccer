@@ -298,6 +298,34 @@ test('Law, Brehme and Shearer verified spells handle mid-season arrivals and cup
   assert.equal(getSeasonPresence(shearer, 1987, 'year'), 'none');
 });
 
+test('Zamora verified seasons include early friendlies without extending later spells', () => {
+  const espanyol = player('zamora', [
+    { startYear: 1916, endYear: 1919, startSeason: '1915-16', endSeason: '1918-19' },
+    { startYear: 1922, endYear: 1930, startSeason: '1922-23', endSeason: '1929-30' }
+  ]);
+  assert.equal(getSeasonPresence(espanyol, 1914, 'season'), 'none');
+  assert.equal(getSeasonPresence(espanyol, 1915, 'season'), 'confirmed');
+  assert.equal(getSeasonPresence(espanyol, 1918, 'season'), 'confirmed');
+  assert.equal(getSeasonPresence(espanyol, 1919, 'season'), 'none');
+  assert.equal(getSeasonPresence(espanyol, 1922, 'season'), 'confirmed');
+  assert.equal(getSeasonPresence(espanyol, 1929, 'season'), 'confirmed');
+  assert.equal(getSeasonPresence(espanyol, 1930, 'season'), 'none');
+  assert.equal(formatTimelinePeriod(espanyol), '1916-19、1922-30');
+  for (const [startYear, endYear, startSeason, endSeason] of [
+    [1919, 1922, '1918-19', '1921-22'],
+    [1930, 1936, '1930-31', '1935-36']
+  ] as const) {
+    const item = player('zamora', [{ startYear, endYear, startSeason, endSeason }]);
+    const first = Number(startSeason.slice(0, 4));
+    const last = Number(endSeason.slice(0, 4));
+    assert.equal(getSeasonPresence(item, first - 1, 'season'), 'none');
+    assert.equal(getSeasonPresence(item, first, 'season'), 'confirmed');
+    assert.equal(getSeasonPresence(item, last, 'season'), 'confirmed');
+    assert.equal(getSeasonPresence(item, last + 1, 'season'), 'none');
+    assert.equal(formatTimelinePeriod(item), `${startYear}-${String(endYear).slice(-2)}`);
+  }
+});
+
 test('natural-year seasons and multiple records produce one player per group', () => {
   const item = player('calendar', [{ startSeason: '2011', endSeason: '2012' }]);
   assert.equal(getSeasonPresence(item, 2011, 'year'), 'confirmed');

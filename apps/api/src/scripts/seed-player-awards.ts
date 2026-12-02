@@ -2240,6 +2240,78 @@ const SHEARER_TEAM_HONOR_RESULTS: PlayerTeamHonorSeed[] = [
   }
 ];
 
+const RICARDO_ZAMORA_TEAM_HONOR_RESULTS: PlayerTeamHonorSeed[] = [
+  {
+    competitionCode: 'SPAIN_COPA_DEL_REY',
+    editionName: '1920',
+    teamName: '巴塞罗那',
+    careerTeamName: '巴塞罗那',
+    expectedPlacement: CompetitionStandingPlacement.CHAMPION,
+    remark:
+      '萨莫拉随巴塞罗那获得1920年国王杯冠军，并在决赛零封毕尔巴鄂竞技。来源：https://www.bdfutbol.com/en/j/j8405.html；https://en.wikipedia.org/wiki/Ricardo_Zamora#Honours'
+  },
+  {
+    competitionCode: 'SPAIN_COPA_DEL_REY',
+    editionName: '1922',
+    teamName: '巴塞罗那',
+    careerTeamName: '巴塞罗那',
+    expectedPlacement: CompetitionStandingPlacement.CHAMPION,
+    remark:
+      '萨莫拉随巴塞罗那获得1922年国王杯冠军，沿用库内自然年届次。来源：https://www.bdfutbol.com/en/j/j8405.html；https://en.wikipedia.org/wiki/Ricardo_Zamora#Honours'
+  },
+  {
+    competitionCode: 'SPAIN_COPA_DEL_REY',
+    editionName: '1928-29',
+    teamName: '西班牙人',
+    careerTeamName: '西班牙人',
+    expectedPlacement: CompetitionStandingPlacement.CHAMPION,
+    remark:
+      '萨莫拉在第二段西班牙人经历（1922-1930）随队获得1928-29国王杯冠军。来源：https://www.bdfutbol.com/en/j/j8405.html；https://en.wikipedia.org/wiki/Ricardo_Zamora#Honours'
+  },
+  ...['1931-32', '1932-33'].map((season) => ({
+    competitionCode: 'SPAIN_LA_LIGA',
+    editionName: season,
+    teamName: '皇家马德里',
+    careerTeamName: '皇家马德里',
+    expectedPlacement: CompetitionStandingPlacement.CHAMPION,
+    remark: `萨莫拉随皇家马德里获得${season}赛季西甲冠军，属于皇马队史前两座联赛冠军。来源：https://www.realmadrid.com/en-US/the-club/history/football-legends/ricardo-zamora-martinez`
+  })),
+  ...['1934', '1936'].map((year) => ({
+    competitionCode: 'SPAIN_COPA_DEL_REY',
+    editionName: year,
+    teamName: '皇家马德里',
+    careerTeamName: '皇家马德里',
+    expectedPlacement: CompetitionStandingPlacement.CHAMPION,
+    remark: `萨莫拉随皇家马德里获得${year}年西班牙杯冠军，统一归库内西班牙国王杯赛事。来源：https://www.bdfutbol.com/en/j/j8405.html；https://www.realmadrid.com/en-US/the-club/history/football-legends/ricardo-zamora-martinez`
+  })),
+  {
+    competitionCode: 'SPAIN_COPA_DEL_REY',
+    editionName: '1933',
+    teamName: '皇家马德里',
+    careerTeamName: '皇家马德里',
+    expectedPlacement: CompetitionStandingPlacement.RUNNER_UP,
+    remark:
+      '萨莫拉作为首发门将兼队长参加1933年杯赛决赛，皇家马德里1-2负于毕尔巴鄂竞技，获得亚军。来源：https://en.wikipedia.org/wiki/1933_Copa_del_Presidente_de_la_Rep%C3%BAblica_final'
+  },
+  ...['1933-34', '1934-35', '1935-36'].map((season, index) => ({
+    competitionCode: 'SPAIN_LA_LIGA',
+    editionName: season,
+    teamName: '皇家马德里',
+    careerTeamName: '皇家马德里',
+    expectedPlacement: CompetitionStandingPlacement.RUNNER_UP,
+    remark: `萨莫拉在${season}赛季西甲出场${[12, 16, 7][index]}次，皇家马德里获得联赛亚军。来源：https://www.bdfutbol.com/en/j/j8405.html；https://en.wikipedia.org/wiki/List_of_Real_Madrid_CF_seasons`
+  })),
+  {
+    competitionCode: 'OLYMPIC_MENS_FOOTBALL',
+    editionName: '1920年',
+    teamName: '西班牙',
+    careerTeamName: '西班牙',
+    expectedPlacement: CompetitionStandingPlacement.RUNNER_UP,
+    remark:
+      '萨莫拉代表西班牙参加1920年安特卫普奥运会男子足球赛，获得银牌；按最终奖牌结果记亚军。来源：https://www.olympedia.org/athletes/24965'
+  }
+];
+
 const GERRARD_PREMIER_LEAGUE_TEAM_HONOR_RESULTS: PlayerTeamHonorSeed[] = [
   {
     competitionCode: ENGLAND_PREMIER_LEAGUE_COMPETITION_CODE,
@@ -2814,6 +2886,53 @@ const NASL_ASSISTS_LEADER_PELE_RESULTS = [
   }
 ] as const;
 
+const WORLD_SOCCER_CENTURY_EXTERNAL_URL =
+  'https://www.rsssf.org/miscellaneous/best-x-players-of-y.html';
+// 1999年读者票选最终百大榜中当前库内的球员，不能使用同页左侧的最初候选名单。
+const WORLD_SOCCER_CENTURY_RESULTS = [
+  { uid: '141510', chineseName: '贝利（Pelé）', rank: 1, sharedRank: false },
+  { uid: '5626211', chineseName: '迭戈·马拉多纳', rank: 2, sharedRank: false },
+  { uid: '52', chineseName: '弗朗哥·巴雷西', rank: 19, sharedRank: false },
+  { uid: '41043757', chineseName: '加里·莱因克尔', rank: 36, sharedRank: false },
+  { uid: '65025628', chineseName: '阿兰·希勒', rank: 64, sharedRank: true },
+  { uid: '41016118', chineseName: '何塞·纳萨兹', rank: 75, sharedRank: true },
+  { uid: '40030289', chineseName: '里卡多·萨莫拉', rank: 79, sharedRank: false },
+  { uid: '7740170', chineseName: '贾琴托·法切蒂', rank: 90, sharedRank: false }
+] as const;
+
+const RICARDO_ZAMORA_ACHIEVEMENT_RESULTS: PlayerAchievementSeed[] = [
+  {
+    name: 'IFFHS二十世纪西班牙最佳门将（欧洲第4、世界第5）',
+    season: '1999',
+    score: 1,
+    isScoring: true,
+    externalUrl: 'https://www.rsssf.org/miscellaneous/iffhs-century.html#spankoy',
+    remark:
+      'IFFHS世纪门将评选：西班牙第1、欧洲第4（304分）、世界第5（443分）；西班牙榜是欧洲榜的国家子榜。以国家世纪最佳门将称号合并计1分，不将三个范围拆成三次成就，不按年度门将奖或第四、第五名另行计分。1999年见球员历史介绍：https://en.wikipedia.org/wiki/Ricardo_Zamora#Legacy。2026-12-02 按用户要求补录。',
+    sortOrder: 2
+  },
+  {
+    name: '西甲最佳门将奖“萨莫拉奖”以其命名',
+    season: '1958',
+    score: 0,
+    isScoring: false,
+    externalUrl: 'https://en.wikipedia.org/wiki/Ricardo_Zamora_Trophy',
+    remark:
+      '《马卡报》于1958年设立西甲最佳门将奖，以里卡多·萨莫拉命名；皇马官方档案也确认其命名来源。纪念与历史影响力成就，仅展示、不计分，与萨莫拉本人三次追溯获奖分别记录。官方档案：https://www.realmadrid.com/en-US/the-club/history/football-legends/ricardo-zamora-martinez',
+    sortOrder: 3
+  },
+  {
+    name: '入选国际足球名人堂（帕丘卡）',
+    season: '2012',
+    score: 0,
+    isScoring: false,
+    externalUrl: 'https://rfef.es/es/dos-leyendas-se-convierten-nuevos-integrantes-del-salon-fama',
+    remark:
+      '西班牙足协2017-04-04官方报道附表明确列出 Ricardo Zamora / Internacional / 2012。名人堂位于墨西哥帕丘卡；2012年为入选年份，2017年为报道年份。不写作FIFA自办名人堂；沿用名人堂统一口径，仅展示、不计分。',
+    sortOrder: 4
+  }
+];
+
 const MARADONA_ACHIEVEMENT_RESULTS: PlayerAchievementSeed[] = [
   {
     name: 'France Football 金球奖荣誉奖',
@@ -3100,9 +3219,9 @@ const BARESI_ACHIEVEMENT_RESULTS: PlayerAchievementSeed[] = [
     name: '入选 World Soccer 20 世纪百大球员第 19 位',
     season: '1999',
     score: 1,
-    isScoring: false,
-    externalUrl: 'https://en.wikipedia.org/wiki/Franco_Baresi',
-    remark: 'World Soccer 杂志 20 世纪百大球员历史排名第 19 位；仅展示，不计分。',
+    isScoring: true,
+    externalUrl: WORLD_SOCCER_CENTURY_EXTERNAL_URL,
+    remark: 'World Soccer 1999年读者票选二十世纪百大球员第19位；按已确认的同榜入选口径计1分。',
     sortOrder: 10
   }
 ];
@@ -3723,6 +3842,47 @@ const GERRARD_LEGACY_ACHIEVEMENT_NAMES = [
 ];
 
 async function main() {
+  if (process.argv.includes('--zamora-achievements-only')) {
+    await seedRicardoZamoraAchievements();
+    if (!process.argv.includes('--validate-only')) {
+      const recalculation = await new AwardRulesService(prisma).recalculate();
+      console.log(`Recalculated player award scores: ${JSON.stringify(recalculation)}`);
+    }
+    return;
+  }
+
+  if (process.argv.includes('--world-soccer-century-achievements-only')) {
+    await seedWorldSoccerCenturyAchievements();
+    if (!process.argv.includes('--validate-only')) {
+      const recalculation = await new AwardRulesService(prisma).recalculate();
+      console.log(`Recalculated player award scores: ${JSON.stringify(recalculation)}`);
+    }
+    return;
+  }
+
+  if (process.argv.includes('--zamora-la-liga-awards-only')) {
+    await seedRicardoZamoraLaLigaAwards();
+    if (!process.argv.includes('--validate-only')) {
+      const recalculation = await new AwardRulesService(prisma).recalculate();
+      console.log(`Recalculated player award scores: ${JSON.stringify(recalculation)}`);
+    }
+    return;
+  }
+
+  if (process.argv.includes('--zamora-world-cup-awards-only')) {
+    await seedRicardoZamoraWorldCupAwards();
+    if (!process.argv.includes('--validate-only')) {
+      const recalculation = await new AwardRulesService(prisma).recalculate();
+      console.log(`Recalculated player award scores: ${JSON.stringify(recalculation)}`);
+    }
+    return;
+  }
+
+  if (process.argv.includes('--zamora-team-honors-only')) {
+    await seedRicardoZamoraTeamHonors();
+    return;
+  }
+
   if (process.argv.includes('--djalma-achievements-only')) {
     await seedDjalmaSantosAchievements();
     const recalculation = await new AwardRulesService(prisma).recalculate();
@@ -4163,6 +4323,9 @@ async function main() {
   await seedPlayerTeamHonors(denisLaw.id, denisLaw.chineseName, DENIS_LAW_TEAM_HONOR_RESULTS);
   await seedShearerTeamHonors();
   await seedDjalmaSantosTeamHonors();
+  await seedRicardoZamoraTeamHonors();
+  await seedRicardoZamoraWorldCupAwards();
+  await seedRicardoZamoraLaLigaAwards();
   await seedShearerAwards();
   await seedUefaChampionsLeagueTopScorer(denisLaw.id, denisLaw.chineseName, uefaChampionsLeague.id);
   await seedEsmAwards(['2004697', '108658']);
@@ -4185,6 +4348,8 @@ async function main() {
   await seedPlayerAchievements(brehme.id, brehme.chineseName, BREHME_ACHIEVEMENT_RESULTS);
   await seedPlayerAchievements(denisLaw.id, denisLaw.chineseName, DENIS_LAW_ACHIEVEMENT_RESULTS);
   await seedShearerAchievements();
+  await seedWorldSoccerCenturyAchievements();
+  await seedRicardoZamoraAchievements();
 
   const awardRulesService = new AwardRulesService(prisma);
   const recalculation = await awardRulesService.recalculate();
@@ -8469,6 +8634,602 @@ async function seedDjalmaSantosTeamHonors() {
     }
   });
   console.log('贾尔马·桑托斯奖杯已关联：26 条（13 冠、9 亚、3 季、1 殿）。');
+}
+
+async function seedRicardoZamoraAchievements() {
+  const validateOnly = process.argv.includes('--validate-only');
+  const createdCount = await prisma.$transaction(async (tx) => {
+    const players = await tx.player.findMany({
+      where: { uid: '40030289' },
+      include: { honors: true }
+    });
+    if (players.length !== 1 || players[0].chineseName !== '里卡多·萨莫拉') {
+      throw new Error('需要唯一的里卡多·萨莫拉球员（UID 40030289）。');
+    }
+    const player = players[0];
+    const prepared = RICARDO_ZAMORA_ACHIEVEMENT_RESULTS.map((seed) => {
+      const matches = player.honors.filter((honor) => {
+        if (honor.name === seed.name) return true;
+        if (seed.name.startsWith('IFFHS')) {
+          return /IFFHS/i.test(honor.name) && /世纪/.test(honor.name) && /门将/.test(honor.name);
+        }
+        if (seed.name.includes('命名')) {
+          return /萨莫拉奖/.test(honor.name) && /命名|冠名/.test(honor.name);
+        }
+        return /名人堂/.test(honor.name) && /帕丘卡|国际.*足球/.test(honor.name);
+      });
+      if (
+        matches.length > 1 ||
+        (matches[0] &&
+          (matches[0].season !== seed.season ||
+            matches[0].isScoring !== seed.isScoring ||
+            matches[0].score !== seed.score))
+      ) {
+        throw new Error(`已有成就重复或计分口径不匹配，保留人工记录待核：${seed.name}。`);
+      }
+      return { seed, existing: matches[0] };
+    });
+    if (validateOnly) return 0;
+
+    let created = 0;
+    for (const { seed, existing } of prepared) {
+      // 仅补缺失项，不覆盖页面后续维护的名称、外链、排序或备注。
+      if (existing) continue;
+      await tx.playerHonor.create({ data: { playerId: player.id, ...seed } });
+      created += 1;
+    }
+    return created;
+  });
+  console.log(
+    validateOnly
+      ? '萨莫拉其他成就预检通过：1条计分、2条仅展示，未写入。'
+      : `萨莫拉其他成就已录入：新增${createdCount}条，保留${3 - createdCount}条既有记录。`
+  );
+}
+
+async function seedWorldSoccerCenturyAchievements() {
+  const validateOnly = process.argv.includes('--validate-only');
+  const result = await prisma.$transaction(async (tx) => {
+    const players = await tx.player.findMany({
+      where: { uid: { in: WORLD_SOCCER_CENTURY_RESULTS.map((seed) => seed.uid) } },
+      include: { honors: true }
+    });
+    const prepared = WORLD_SOCCER_CENTURY_RESULTS.map((seed) => {
+      const matches = players.filter((player) => player.uid === seed.uid);
+      if (matches.length !== 1 || matches[0].chineseName !== seed.chineseName) {
+        throw new Error(`需要唯一的榜单球员：${seed.chineseName}（UID ${seed.uid}）。`);
+      }
+      const player = matches[0];
+      const existing = player.honors.filter((honor) => {
+        const name = honor.name.replace(/\s+/g, '');
+        return (
+          /worldsoccer|世界足球/i.test(name) && /百大|世纪最佳球员|playerofthecentury/i.test(name)
+        );
+      });
+      if (existing.length > 1 || (existing[0] && existing[0].season !== '1999')) {
+        throw new Error(`同一榜单记录重复或年份不匹配，保留人工记录待核：${seed.chineseName}。`);
+      }
+      const placement = `${seed.sharedRank ? '并列' : ''}第${seed.rank}名`;
+      const note = `1999年《世界足球》（World Soccer）读者票选二十世纪百大球员${placement}。2026-12-02 用户确认：该最终榜单所有入选者统一按个人成就计1分，不按名次再折算；同一榜单的第一名称号与入选记录合并计一次，仍受个人成就总分10分封顶。`;
+      const previousRemark = existing[0]?.remark
+        ?.replace(/仅展示[，,、\s]*不计分[。.]?/g, '')
+        .trim();
+      const remark = previousRemark?.includes(note)
+        ? previousRemark
+        : [previousRemark, note].filter(Boolean).join('\n');
+      return {
+        player,
+        existing: existing[0],
+        name: `《世界足球》二十世纪百大球员${placement}`,
+        remark
+      };
+    });
+    if (validateOnly) return { created: 0, updated: 0, unchanged: 0 };
+
+    const counts = { created: 0, updated: 0, unchanged: 0 };
+    for (const { player, existing, name, remark } of prepared) {
+      const data = {
+        score: 1,
+        isScoring: true,
+        externalUrl: WORLD_SOCCER_CENTURY_EXTERNAL_URL,
+        remark
+      };
+      if (existing) {
+        if (
+          existing.score === data.score &&
+          existing.isScoring === data.isScoring &&
+          existing.externalUrl === data.externalUrl &&
+          existing.remark === data.remark
+        ) {
+          counts.unchanged += 1;
+          continue;
+        }
+        // 明确授权调整同榜计分，保留原有名称、年份、排序和记录ID，避免贝利第一名重复加分。
+        await tx.playerHonor.update({ where: { id: existing.id }, data });
+        counts.updated += 1;
+      } else {
+        await tx.playerHonor.create({
+          data: {
+            playerId: player.id,
+            name,
+            season: '1999',
+            sortOrder: Math.max(0, ...player.honors.map((honor) => honor.sortOrder)) + 1,
+            ...data
+          }
+        });
+        counts.created += 1;
+      }
+    }
+    return counts;
+  });
+  console.log(
+    validateOnly
+      ? `World Soccer世纪百大预检通过：${WORLD_SOCCER_CENTURY_RESULTS.length}位已有球员，均按同榜1分口径，未写入。`
+      : `World Soccer世纪百大已处理：${JSON.stringify(result)}`
+  );
+}
+
+async function seedRicardoZamoraLaLigaAwards() {
+  const validateOnly = process.argv.includes('--validate-only');
+  const code = 'SPAIN_LA_LIGA_BEST_GOALKEEPER';
+  const externalUrl = 'https://en.wikipedia.org/wiki/Ricardo_Zamora_Trophy';
+  const seeds = [
+    { name: '1929', year: 1929, teamName: '西班牙人', appearances: 15, conceded: 24 },
+    { name: '1931-32', year: 1932, teamName: '皇家马德里', appearances: 17, conceded: 15 },
+    { name: '1932-33', year: 1933, teamName: '皇家马德里', appearances: 18, conceded: 17 }
+  ];
+  const createdCount = await prisma.$transaction(async (tx) => {
+    const players = await tx.player.findMany({
+      where: { uid: '40030289' },
+      include: { careers: { include: { club: true } } }
+    });
+    if (players.length !== 1 || players[0].chineseName !== '里卡多·萨莫拉') {
+      throw new Error('需要唯一的里卡多·萨莫拉球员（UID 40030289）。');
+    }
+    const player = players[0];
+    const competition = await tx.competition.findUnique({
+      where: { code: 'SPAIN_LA_LIGA' },
+      include: { editions: { where: { year: { in: seeds.map((seed) => seed.year) } } } }
+    });
+    if (!competition) throw new Error('需要已有的西班牙足球甲级联赛赛事。');
+    const rule = await tx.awardRule.findUnique({
+      where: { code: 'LEAGUE_TOP_LEVEL_2_SPECIALTY_RANK_1' }
+    });
+    if (
+      !rule?.enabled ||
+      rule.scopeType !== AwardScopeType.LEAGUE ||
+      rule.category !== '国联二级专项奖' ||
+      rule.rank !== 1 ||
+      rule.baseScore !== 2 ||
+      rule.coefficient !== 1
+    ) {
+      throw new Error('现有国联二级专项奖第一名计分规则不匹配。');
+    }
+    const awards = await tx.award.findMany({
+      where: {
+        OR: [
+          { code },
+          { name: { contains: '萨莫拉' } },
+          { englishName: { contains: 'Zamora', mode: 'insensitive' } },
+          { competitionId: competition.id, name: { contains: '门将' } }
+        ]
+      },
+      include: {
+        editions: { include: { recipients: { where: { playerId: player.id } } } }
+      }
+    });
+    const existingAward = awards[0];
+    if (
+      awards.length > 1 ||
+      (existingAward &&
+        (existingAward.code !== code ||
+          existingAward.targetType !== AwardTargetType.PLAYER ||
+          existingAward.scopeType !== AwardScopeType.LEAGUE ||
+          existingAward.category !== '国联二级专项奖' ||
+          existingAward.competitionId !== competition.id ||
+          !existingAward.enabled))
+    ) {
+      throw new Error('已有西甲最佳门将奖项不唯一或分类不匹配，保留原值待核。');
+    }
+    const prepared = seeds.map((seed) => {
+      const matches = competition.editions.filter((edition) => edition.year === seed.year);
+      if (matches.length !== 1 || matches[0].name !== seed.name) {
+        throw new Error(`需要唯一的现有西甲届次：${seed.name}。`);
+      }
+      const competitionEdition = matches[0];
+      const careers = player.careers.filter(
+        (career) =>
+          career.careerType === PlayerCareerType.CLUB &&
+          career.club?.name === seed.teamName &&
+          career.startYear !== null &&
+          career.startYear <= seed.year &&
+          career.endYear !== null &&
+          career.endYear >= seed.year
+      );
+      if (careers.length !== 1) {
+        throw new Error(`需要唯一的球员俱乐部经历：${seed.teamName}/${seed.name}。`);
+      }
+      const editions =
+        existingAward?.editions.filter(
+          (edition) =>
+            edition.name === seed.name ||
+            edition.year === seed.year ||
+            edition.competitionEditionId === competitionEdition.id
+        ) ?? [];
+      const existingEdition = editions[0];
+      if (
+        editions.length > 1 ||
+        (existingEdition &&
+          (existingEdition.name !== seed.name ||
+            existingEdition.year !== seed.year ||
+            existingEdition.season !== competitionEdition.season ||
+            existingEdition.month !== null ||
+            existingEdition.competitionEditionId !== competitionEdition.id))
+      ) {
+        throw new Error(`已有西甲最佳门将届次关联不匹配：${seed.name}。`);
+      }
+      const recipient = existingEdition?.recipients[0];
+      if (
+        (existingEdition && existingEdition.recipients.length > 1) ||
+        (recipient &&
+          (recipient.targetType !== AwardTargetType.PLAYER ||
+            recipient.rank !== 1 ||
+            recipient.placement !== '获奖' ||
+            recipient.clubId !== null ||
+            recipient.countryId !== null))
+      ) {
+        throw new Error(`萨莫拉已有西甲最佳门将记录不匹配，保留人工记录待核：${seed.name}。`);
+      }
+      const sourceSeason = seed.name === '1929' ? '1928-29' : seed.name;
+      const remark = `${sourceSeason}赛季西甲最佳门将（萨莫拉奖追溯记录），${seed.teamName}；联赛出场${seed.appearances}次、失${seed.conceded}球，场均失球${(seed.conceded / seed.appearances).toFixed(2)}。奖项由《马卡报》于1958年设立，本项为设奖前按历史统计追溯认定，并非当年颁发同名奖杯；2026-12-02 按用户要求补录，沿用国联二级专项奖计分。来源：https://www.bdfutbol.com/en/j/j8405.html；${externalUrl}${seed.name === '1929' ? '；首项沿用库内1929届次（即1928-29）；皇马官方档案写作1930，保留来源差异，不改为1929-30。' : ''}`;
+      return { seed, competitionEdition, existingEdition, recipient, remark };
+    });
+    if (validateOnly) return 0;
+
+    const award =
+      existingAward ??
+      (await tx.award.create({
+        data: {
+          code,
+          name: '西班牙足球甲级联赛最佳门将（萨莫拉奖）',
+          shortName: '西甲最佳门将',
+          englishName: 'Ricardo Zamora Trophy',
+          externalUrl,
+          targetType: AwardTargetType.PLAYER,
+          scopeType: AwardScopeType.LEAGUE,
+          category: '国联二级专项奖',
+          level: '二级',
+          competitionId: competition.id,
+          description:
+            '《马卡报》于1958年设立的西甲最佳门将奖，以场均失球及最低出场要求评定；更早赛季为追溯统计，记录须注明，按国联二级专项奖计分。',
+          dataComplete: false,
+          dataUpdatedAt: new Date('2026-12-02T00:00:00.000Z'),
+          dataRemark: '仅补录萨莫拉1929、1931-32、1932-33三次追溯记录，未补齐历届获奖者。',
+          enabled: true,
+          sortOrder: 7330
+        }
+      }));
+    let created = 0;
+    for (const { seed, competitionEdition, existingEdition, recipient, remark } of prepared) {
+      if (recipient) continue;
+      const edition =
+        existingEdition ??
+        (await tx.awardEdition.create({
+          data: {
+            awardId: award.id,
+            name: seed.name,
+            season: competitionEdition.season,
+            year: seed.year,
+            competitionEditionId: competitionEdition.id,
+            externalUrl,
+            remark
+          }
+        }));
+      await tx.awardRecipient.create({
+        data: {
+          editionId: edition.id,
+          targetType: AwardTargetType.PLAYER,
+          playerId: player.id,
+          rank: 1,
+          placement: '获奖',
+          externalUrl,
+          remark
+        }
+      });
+      created += 1;
+    }
+    return created;
+  });
+  console.log(
+    validateOnly
+      ? '萨莫拉西甲最佳门将预检通过：1929、1931-32、1932-33三条追溯记录，未写入。'
+      : `萨莫拉西甲最佳门将已录入：新增${createdCount}条，保留${3 - createdCount}条既有记录。`
+  );
+}
+
+async function seedRicardoZamoraWorldCupAwards() {
+  const validateOnly = process.argv.includes('--validate-only');
+  const seeds = [
+    {
+      code: FIFA_WORLD_CUP_ALL_STAR_TEAM_AWARD_CODE,
+      name: '国际足联世界杯最佳阵容',
+      shortName: '世界杯最佳阵容',
+      englishName: 'FIFA World Cup All-Star Team',
+      category: '世界杯二级阵容奖',
+      rank: null,
+      placement: '入选',
+      sortOrder: 2200,
+      externalUrl:
+        'https://en.wikipedia.org/wiki/FIFA_World_Cup_awards#All-Star_Team_and_Dream_Team',
+      description: '世界杯赛事最佳阵容；早期历史阵容须保留具体评选来源。',
+      remark:
+        '1934年世界杯最佳阵容，门将。球员条目列有此荣誉；世界杯奖项总表将这份含萨莫拉的阵容归为 ESPN Deportes 历史回顾选择。2026-12-02 用户确认按历史赛事阵容计分，沿用世界杯二级阵容奖规则；不表述为1934年 FIFA 正式颁奖。球员来源：https://en.wikipedia.org/wiki/Ricardo_Zamora#Honours；ESPN 原页：http://www.espn.com.mx/futbol/mundial-1934/'
+    },
+    {
+      code: 'FIFA_WORLD_CUP_BEST_GOALKEEPER',
+      name: '国际足联世界杯最佳门将',
+      shortName: '世界杯最佳门将',
+      englishName: 'FIFA World Cup Best Goalkeeper',
+      category: '世界杯二级门将专项奖',
+      rank: 1,
+      placement: '获奖',
+      sortOrder: 2400,
+      externalUrl:
+        'https://www.espn.in/football/story/_/id/37336737/best-xi-world-cup-greatest-goalkeepers',
+      description:
+        '世界杯最佳门将荣誉。正式最佳门将奖于1994年设立，2010年改称金手套奖；更早届次按逐项确认的历史评选口径收录，并保留来源，不表示当年颁发了现代金手套奖。',
+      remark:
+        '1934年世界杯最佳门将。ESPN 的 James Horncastle 于2014-05-15发表的历史门将回顾明确记载萨莫拉被评为该届最佳门将，未说明评选主体或授奖程序。2026-12-02 用户确认按历史荣誉计分，沿用世界杯二级门将专项奖规则，并与同届最佳阵容适用专项奖折半；不记作1934年正式金手套奖或 FIFA 官方追授。球员来源：https://en.wikipedia.org/wiki/Ricardo_Zamora#Honours'
+    }
+  ];
+  const createdCount = await prisma.$transaction(async (tx) => {
+    const players = await tx.player.findMany({
+      where: { uid: '40030289' },
+      select: { id: true, chineseName: true }
+    });
+    if (players.length !== 1 || players[0].chineseName !== '里卡多·萨莫拉') {
+      throw new Error('需要唯一的里卡多·萨莫拉球员（UID 40030289）。');
+    }
+    const player = players[0];
+    const competition = await tx.competition.findUnique({
+      where: { code: 'FIFA_WORLD_CUP' },
+      include: { editions: { where: { year: 1934 } } }
+    });
+    if (!competition || competition.editions.length !== 1) {
+      throw new Error('需要唯一的1934年世界杯赛事届次。');
+    }
+    const competitionEdition = competition.editions[0];
+    const rules = await tx.awardRule.findMany({
+      where: {
+        enabled: true,
+        scopeType: AwardScopeType.WORLD,
+        category: { in: seeds.map((seed) => seed.category) }
+      }
+    });
+    const prepared = [];
+    for (const seed of seeds) {
+      if (
+        !rules.some(
+          (rule) =>
+            rule.category === seed.category &&
+            rule.rank === seed.rank &&
+            rule.placement === null &&
+            rule.baseScore === 6 &&
+            rule.coefficient === 1 &&
+            !rule.topAward
+        )
+      ) {
+        throw new Error(`现有世界杯计分规则不匹配：${seed.category}。`);
+      }
+      const awards = await tx.award.findMany({
+        where: {
+          OR: [
+            { code: seed.code },
+            { name: seed.name },
+            { competitionId: competition.id, category: seed.category }
+          ]
+        },
+        include: {
+          editions: {
+            where: {
+              OR: [
+                { year: 1934 },
+                { name: '1934年' },
+                { competitionEditionId: competitionEdition.id }
+              ]
+            },
+            include: { recipients: { where: { playerId: player.id } } }
+          }
+        }
+      });
+      const award = awards[0];
+      if (
+        awards.length > 1 ||
+        (!award && seed.code === FIFA_WORLD_CUP_ALL_STAR_TEAM_AWARD_CODE) ||
+        (award &&
+          (award.code !== seed.code ||
+            award.targetType !== AwardTargetType.PLAYER ||
+            award.scopeType !== AwardScopeType.WORLD ||
+            award.category !== seed.category ||
+            award.competitionId !== competition.id ||
+            !award.enabled))
+      ) {
+        throw new Error(`现有世界杯奖项不唯一或分类不匹配，保留原值待核：${seed.name}。`);
+      }
+      const edition = award?.editions[0];
+      if (
+        (award && award.editions.length > 1) ||
+        (edition &&
+          (edition.name !== '1934年' ||
+            edition.year !== 1934 ||
+            edition.season !== null ||
+            edition.month !== null ||
+            edition.competitionEditionId !== competitionEdition.id))
+      ) {
+        throw new Error(`已有1934年奖项届次关联不匹配：${seed.name}。`);
+      }
+      const recipient = edition?.recipients[0];
+      if (
+        (edition && edition.recipients.length > 1) ||
+        (recipient &&
+          (recipient.targetType !== AwardTargetType.PLAYER ||
+            recipient.rank !== seed.rank ||
+            recipient.placement !== seed.placement ||
+            recipient.clubId !== null ||
+            recipient.countryId !== null))
+      ) {
+        throw new Error(`萨莫拉已有奖项记录不匹配，保留人工记录待核：${seed.name}。`);
+      }
+      prepared.push({ seed, award, recipient });
+    }
+    if (validateOnly) return 0;
+
+    let created = 0;
+    for (const { seed, award: existingAward, recipient } of prepared) {
+      if (recipient) continue;
+      const award =
+        existingAward ??
+        (await tx.award.create({
+          data: {
+            code: seed.code,
+            name: seed.name,
+            englishName: seed.englishName,
+            shortName: seed.shortName,
+            externalUrl: seed.externalUrl,
+            targetType: AwardTargetType.PLAYER,
+            scopeType: AwardScopeType.WORLD,
+            category: seed.category,
+            level: '二级',
+            competitionId: competition.id,
+            description: seed.description,
+            dataComplete: false,
+            dataUpdatedAt: new Date('2026-12-02T00:00:00.000Z'),
+            dataRemark: '仅补录萨莫拉1934年历史最佳门将荣誉，未补齐其他球员及历届获奖者。',
+            enabled: true,
+            sortOrder: seed.sortOrder
+          }
+        }));
+      const edition = await tx.awardEdition.upsert({
+        where: { awardId_name: { awardId: award.id, name: '1934年' } },
+        create: {
+          awardId: award.id,
+          name: '1934年',
+          year: 1934,
+          competitionEditionId: competitionEdition.id,
+          externalUrl: seed.externalUrl,
+          remark: seed.remark
+        },
+        update: {}
+      });
+      await tx.awardRecipient.create({
+        data: {
+          editionId: edition.id,
+          targetType: AwardTargetType.PLAYER,
+          playerId: player.id,
+          rank: seed.rank,
+          placement: seed.placement,
+          externalUrl: seed.externalUrl,
+          remark: seed.remark
+        }
+      });
+      created += 1;
+    }
+    return created;
+  });
+  console.log(
+    validateOnly
+      ? '萨莫拉1934年世界杯奖项预检通过：最佳阵容与最佳门将，均按已确认历史口径计分，未写入。'
+      : `萨莫拉1934年世界杯奖项已录入：新增${createdCount}条，保留${2 - createdCount}条既有记录。`
+  );
+}
+
+async function seedRicardoZamoraTeamHonors() {
+  const validateOnly = process.argv.includes('--validate-only');
+  const createdCount = await prisma.$transaction(async (tx) => {
+    const players = await tx.player.findMany({
+      where: { uid: '40030289', chineseName: '里卡多·萨莫拉' },
+      include: { careers: true, teamHonors: true }
+    });
+    if (players.length !== 1) throw new Error('需要唯一的里卡多·萨莫拉球员（UID 40030289）。');
+    const player = players[0];
+    const prepared = [];
+
+    for (const seed of RICARDO_ZAMORA_TEAM_HONOR_RESULTS) {
+      const standings = await tx.competitionStanding.findMany({
+        where: {
+          placement: seed.expectedPlacement,
+          edition: { name: seed.editionName, competition: { code: seed.competitionCode } },
+          OR: [{ club: { name: seed.teamName } }, { country: { name: seed.teamName } }]
+        },
+        select: { id: true, clubId: true, countryId: true, edition: { select: { year: true } } }
+      });
+      if (standings.length !== 1) {
+        throw new Error(
+          `需要唯一的赛事结果：${seed.competitionCode}/${seed.editionName}/${seed.teamName}`
+        );
+      }
+      const standing = standings[0];
+      const year = standing.edition.year;
+      if (year === null) throw new Error(`赛事年份未明确：${seed.editionName}`);
+      // 同队多段经历按年份匹配，不能将1929年奖杯关联到1916-1919年的经历。
+      const careers = player.careers.filter(
+        (career) =>
+          (standing.clubId
+            ? career.careerType === PlayerCareerType.CLUB && career.clubId === standing.clubId
+            : career.careerType === PlayerCareerType.COUNTRY &&
+              career.countryId === standing.countryId) &&
+          career.startYear !== null &&
+          career.startYear <= year &&
+          career.endYear !== null &&
+          career.endYear >= year
+      );
+      if (careers.length !== 1) {
+        throw new Error(`需要唯一的对应年份经历：${seed.teamName}/${seed.editionName}`);
+      }
+      const careerId = careers[0].id;
+      const existing = player.teamHonors.find((honor) => honor.standingId === standing.id);
+      if (
+        existing &&
+        (existing.careerId !== careerId ||
+          existing.status !== PlayerTeamHonorStatus.CONFIRMED ||
+          !existing.isScoring)
+      ) {
+        throw new Error(
+          `已有荣誉与清单不一致，保留人工记录待核：${seed.teamName}/${seed.editionName}`
+        );
+      }
+      prepared.push({ seed, standingId: standing.id, careerId, existing });
+    }
+
+    if (prepared.length !== 12 || new Set(prepared.map((item) => item.standingId)).size !== 12) {
+      throw new Error('萨莫拉核心奖杯应为12条独立结果（7冠、5亚）。');
+    }
+    if (validateOnly) return 0;
+
+    let created = 0;
+    for (const { seed, standingId, careerId, existing } of prepared) {
+      // 重跑只补缺失项，不覆盖页面已维护的来源和备注。
+      if (existing) continue;
+      await tx.playerTeamHonor.create({
+        data: {
+          playerId: player.id,
+          standingId,
+          careerId,
+          sourceType: PlayerTeamHonorSourceType.IMPORT,
+          status: PlayerTeamHonorStatus.CONFIRMED,
+          isScoring: true,
+          remark: seed.remark
+        }
+      });
+      created += 1;
+    }
+    return created;
+  });
+  console.log(
+    validateOnly
+      ? '萨莫拉奖杯预检通过：12条（7个俱乐部冠军、4个俱乐部亚军、1个奥运亚军），未写入。'
+      : `萨莫拉奖杯已关联：新增${createdCount}条，保留${12 - createdCount}条既有记录。`
+  );
 }
 
 async function seedPlayerTeamHonors(

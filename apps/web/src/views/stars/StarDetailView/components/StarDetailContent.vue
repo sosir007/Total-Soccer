@@ -35,7 +35,7 @@ function formatCareerPeriod(career: {
   endYear?: number | null;
 }) {
   if (career.startSeason || career.endSeason) {
-    return [career.startSeason, career.endSeason].filter(Boolean).join(' - ') || '-';
+    return [...new Set([career.startSeason, career.endSeason].filter(Boolean))].join('、') || '-';
   }
 
   if (career.startYear || career.endYear) {

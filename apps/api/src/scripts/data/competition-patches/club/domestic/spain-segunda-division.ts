@@ -6,6 +6,7 @@ type RawStandingRow = {
   season: string;
   champions: string[];
   runnerUp?: string | null;
+  runnerUpRemark?: string;
   thirdPlace?: string | null;
   previousThirdPlace?: string;
   remark?: string | null;
@@ -29,18 +30,29 @@ export const SPAIN_SEGUNDA_DIVISION_PATCH_METADATA: CompetitionDataMetadata = {
     {
       label: 'Segunda División - Wikipedia',
       url: 'https://en.wikipedia.org/wiki/Segunda_Divisi%C3%B3n',
-      remark: '用于核对 1929-2019 赛季表里的冠军、亚军和第三名/其他升级队。'
+      remark: '用于核对历届名次；第三名须查具体赛季积分榜，不能将其他升级队直接视为季军。'
     },
     {
       label: 'Spain 2020-24 season tables - RSSSF',
       url: 'https://www.rsssf.org/tabless/',
       remark: '用于核对 2020-21 至 2023-24 的第二级别最终积分榜前三。'
+    },
+    {
+      label: '1962–63 Segunda División - Wikipedia',
+      url: 'https://en.wikipedia.org/wiki/1962%E2%80%9363_Segunda_Divisi%C3%B3n',
+      remark: '西班牙人为北组第二名，不能记作联赛季军。'
+    },
+    {
+      label: '1989–90 Segunda División - Wikipedia',
+      url: 'https://en.wikipedia.org/wiki/1989%E2%80%9390_Segunda_Divisi%C3%B3n',
+      remark: '第三名为毕尔巴鄂竞技B队；西班牙人联赛第五，通过附加赛升级。'
     }
   ],
-  lastVerifiedAt: '2026-08-03',
+  lastVerifiedAt: '2026-12-01',
   notes: [
     '1929-2019 以维基赛季表为主；1949-50 至 1967-68 为南北组赛制，按双冠军录入并分摊冠军分。',
     '2019-20 以后按单季最终积分榜前三录入；缺失季军的赛季先保留冠亚军。',
+    '2026-12-01 定向复核 1962-63 和 1989-90：补录西班牙人北组亚军，撤销将升级队误记为季军的记录。',
     '本补录只写入当前数据库里已存在的西班牙俱乐部 standings，缺失俱乐部对应名次先留空。'
   ]
 };
@@ -313,7 +325,9 @@ const RAW_SEGUNDA_DIVISION_ROWS: RawStandingRow[] = [
   {
     season: '1962-63',
     champions: ['Pontevedra', 'Murcia'],
-    remark: '分南北组双冠军，冠军分按 1/2 分摊。'
+    runnerUp: 'Espanyol',
+    runnerUpRemark: '北组亚军；30场39分，通过升级附加赛升入西甲，并非全国统一排名的第二名。',
+    remark: '分南北组双冠军，冠军分按 1/2 分摊。西班牙人亚军记录为北组第二名。'
   },
   {
     season: '1963-64',
@@ -470,7 +484,10 @@ const RAW_SEGUNDA_DIVISION_ROWS: RawStandingRow[] = [
     season: '1989-90',
     champions: ['Real Burgos'],
     runnerUp: 'Betis',
-    thirdPlace: 'Espanyol'
+    thirdPlace: 'Bilbao Athletic',
+    previousThirdPlace: 'Espanyol',
+    remark:
+      '按联赛最终积分榜录入；毕尔巴鄂竞技B队为第三名，西班牙人为第五名，通过升级附加赛升入西甲。'
   },
   {
     season: '1990-91',
@@ -712,7 +729,8 @@ function buildStanding(
   placement: CompetitionStandingPlacement,
   standingOrder: number,
   rawClubName: string | null | undefined,
-  previousRawClubName?: string
+  previousRawClubName?: string,
+  remark?: string
 ): SeedCompetitionPatch['standings'][number] | null {
   if (!rawClubName) return null;
 
@@ -723,7 +741,8 @@ function buildStanding(
     placement,
     standingOrder,
     clubName,
-    replacesClubName: previousRawClubName ? normalizeClubName(previousRawClubName) : undefined
+    replacesClubName: previousRawClubName ? normalizeClubName(previousRawClubName) : undefined,
+    remark
   };
 }
 
@@ -736,7 +755,13 @@ export const SPAIN_SEGUNDA_DIVISION_PATCHES: SeedCompetitionPatch[] = RAW_SEGUND
       ...row.champions.map((clubName, index) =>
         buildStanding(CompetitionStandingPlacement.CHAMPION, index + 1, clubName)
       ),
-      buildStanding(CompetitionStandingPlacement.RUNNER_UP, 1, row.runnerUp),
+      buildStanding(
+        CompetitionStandingPlacement.RUNNER_UP,
+        1,
+        row.runnerUp,
+        undefined,
+        row.runnerUpRemark
+      ),
       buildStanding(
         CompetitionStandingPlacement.THIRD_PLACE,
         1,

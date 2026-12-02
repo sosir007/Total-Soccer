@@ -11,6 +11,7 @@ const SANTOS_UID = '335';
 const PALMEIRAS_UID = '329';
 const AC_MILAN_UID = '1099';
 const INTER_MILAN_UID = '1135';
+const REAL_MADRID_UID = '1736';
 const SAARBRUCKEN_UID = '949';
 const KAISERSLAUTERN_UID = '945';
 const BAYERN_MUNICH_UID = '915';
@@ -30,6 +31,171 @@ const NEWCASTLE_UNITED_UID = '688';
 const JUVENTUS_UID = '1139';
 const FULHAM_UID = '654';
 const AJAX_UID = '992';
+
+const REAL_MADRID_SEASON_LINKS = [
+  {
+    year: 1986,
+    season: '1985-86',
+    externalUrl: 'https://en.wikipedia.org/wiki/1985%E2%80%9386_Real_Madrid_CF_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1987,
+    season: '1986-87',
+    externalUrl: 'https://en.wikipedia.org/wiki/1986%E2%80%9387_Real_Madrid_CF_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1988,
+    season: '1987-88',
+    externalUrl: 'https://en.wikipedia.org/wiki/1987%E2%80%9388_Real_Madrid_CF_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1989,
+    season: '1988-89',
+    externalUrl: 'https://en.wikipedia.org/wiki/1988%E2%80%9389_Real_Madrid_CF_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1990,
+    season: '1989-90',
+    externalUrl: 'https://en.wikipedia.org/wiki/1989%E2%80%9390_Real_Madrid_CF_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1991,
+    season: '1990-91',
+    externalUrl: 'https://en.wikipedia.org/wiki/1990%E2%80%9391_Real_Madrid_CF_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1992,
+    season: '1991-92',
+    externalUrl: 'https://en.wikipedia.org/wiki/1991%E2%80%9392_Real_Madrid_CF_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1995,
+    season: '1994-95',
+    externalUrl: 'https://en.wikipedia.org/wiki/1994%E2%80%9395_Real_Madrid_CF_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1996,
+    season: '1995-96',
+    externalUrl: 'https://en.wikipedia.org/wiki/1995%E2%80%9396_Real_Madrid_CF_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1997,
+    season: '1996-97',
+    externalUrl: 'https://en.wikipedia.org/wiki/1996%E2%80%9397_Real_Madrid_CF_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1998,
+    season: '1997-98',
+    externalUrl: 'https://en.wikipedia.org/wiki/1997%E2%80%9398_Real_Madrid_CF_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1999,
+    season: '1998-99',
+    externalUrl: 'https://en.wikipedia.org/wiki/1998%E2%80%9399_Real_Madrid_CF_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2000,
+    season: '1999-00',
+    externalUrl: 'https://en.wikipedia.org/wiki/1999%E2%80%932000_Real_Madrid_CF_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2007,
+    season: '2006-07',
+    externalUrl: 'https://en.wikipedia.org/wiki/2006%E2%80%9307_La_Liga',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 2008,
+    season: '2007-08',
+    externalUrl: 'https://en.wikipedia.org/wiki/2007%E2%80%9308_La_Liga',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 2009,
+    season: '2008-09',
+    externalUrl: 'https://en.wikipedia.org/wiki/2008%E2%80%9309_La_Liga',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 2010,
+    season: '2009-10',
+    externalUrl: 'https://en.wikipedia.org/wiki/2009%E2%80%9310_La_Liga',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 2012,
+    season: '2011-12',
+    externalUrl: 'https://en.wikipedia.org/wiki/2011%E2%80%9312_Real_Madrid_CF_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2013,
+    season: '2012-13',
+    externalUrl: 'https://en.wikipedia.org/wiki/2012%E2%80%9313_Real_Madrid_CF_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2014,
+    season: '2013-14',
+    externalUrl: 'https://en.wikipedia.org/wiki/2013%E2%80%9314_Real_Madrid_CF_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2015,
+    season: '2014-15',
+    externalUrl: 'https://en.wikipedia.org/wiki/2014%E2%80%9315_Real_Madrid_CF_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2016,
+    season: '2015-16',
+    externalUrl: 'https://en.wikipedia.org/wiki/2015%E2%80%9316_Real_Madrid_CF_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2017,
+    season: '2016-17',
+    externalUrl: 'https://en.wikipedia.org/wiki/2016%E2%80%9317_Real_Madrid_CF_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2018,
+    season: '2017-18',
+    externalUrl: 'https://en.wikipedia.org/wiki/2017%E2%80%9318_Real_Madrid_CF_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2019,
+    season: '2018-19',
+    externalUrl: 'https://en.wikipedia.org/wiki/2018%E2%80%9319_Real_Madrid_CF_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2020,
+    season: '2019-20',
+    externalUrl: 'https://en.wikipedia.org/wiki/2019%E2%80%9320_Real_Madrid_CF_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2021,
+    season: '2020-21',
+    externalUrl: 'https://en.wikipedia.org/wiki/2020%E2%80%9321_Real_Madrid_CF_season',
+    remark: '俱乐部单季页'
+  }
+] as const;
 
 const SANTOS_SEASON_LINKS = [
   {
@@ -1874,6 +2040,10 @@ const CLUB_SEASON_LINK_SEEDS = [
   {
     uid: INTER_MILAN_UID,
     links: INTER_MILAN_SEASON_LINKS
+  },
+  {
+    uid: REAL_MADRID_UID,
+    links: REAL_MADRID_SEASON_LINKS
   },
   {
     uid: LA_GALAXY_UID,

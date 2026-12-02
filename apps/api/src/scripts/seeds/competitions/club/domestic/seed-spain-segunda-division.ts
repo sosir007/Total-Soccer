@@ -1,16 +1,35 @@
 import {
   CompetitionScopeType,
+  CompetitionStandingPlacement,
   CompetitionTargetType,
   LifecycleStatus,
   PrismaClient
 } from '@prisma/client';
-import { runCompetitionSeed, runSeed } from '../../../../helpers/competition-seed.js';
+import {
+  runCompetitionPatchSeed,
+  runCompetitionSeed,
+  runSeed
+} from '../../../../helpers/competition-seed.js';
 import { CONFEDERATION_SEEDS, pickSeedCountries } from '../../../../helpers/seed-data.js';
 import { SPAIN_SEGUNDA_DIVISION_RESULTS } from '../../../../data/competition-results/club/domestic/spain-segunda-division.js';
+import { SPAIN_SEGUNDA_DIVISION_PATCHES } from '../../../../data/competition-patches/club/domestic/spain-segunda-division.js';
 
 const prisma = new PrismaClient();
 
 async function main() {
+  const validateOnly = process.argv.includes('--validate-only');
+  const obsoleteStandings = await prisma.competitionStanding.findMany({
+    where: {
+      edition: { competition: { code: 'SPAIN_SEGUNDA_DIVISION' }, name: '1989-90' },
+      placement: CompetitionStandingPlacement.THIRD_PLACE,
+      club: { uid: '1725', name: '西班牙人' }
+    },
+    select: { id: true, _count: { select: { playerTeamHonors: true } } }
+  });
+  if (obsoleteStandings.some((standing) => standing._count.playerTeamHonors > 0)) {
+    throw new Error('1989-90 西班牙人旧季军已关联球员奖杯，须先核对个人归属。');
+  }
+
   await runCompetitionSeed({
     prisma,
     confederations: CONFEDERATION_SEEDS,
@@ -65,8 +84,37 @@ async function main() {
       editions: 0,
       standings: 0
     },
+    validateOnly,
     completedMessage: 'Spain Segunda Division seed completed.'
   });
+
+  // 只补本次核实的两届，保留其他赛季和既有名次 ID。
+  await runCompetitionPatchSeed({
+    prisma,
+    patches: SPAIN_SEGUNDA_DIVISION_PATCHES.filter((patch) =>
+      ['1962-63', '1989-90'].includes(patch.name ?? '')
+    ),
+    validateOnly,
+    completedMessage: '西班牙人西乙北组亚军及升级名次口径已修正。'
+  });
+  if (validateOnly) return;
+
+  // 实际第三名为库内尚无的毕尔巴鄂竞技B队；patch 空项不会撤销旧记录。
+  if (obsoleteStandings.length) {
+    const removed = await prisma.competitionStanding.deleteMany({
+      where: {
+        id: { in: obsoleteStandings.map((standing) => standing.id) },
+        edition: { competition: { code: 'SPAIN_SEGUNDA_DIVISION' }, name: '1989-90' },
+        placement: CompetitionStandingPlacement.THIRD_PLACE,
+        club: { uid: '1725', name: '西班牙人' },
+        playerTeamHonors: { none: {} }
+      }
+    });
+    if (removed.count !== obsoleteStandings.length) {
+      throw new Error('1989-90 西班牙人旧季军记录状态已变更，请核对后重试。');
+    }
+    console.log(`已撤销 ${removed.count} 条西班牙人 1989-90 错误季军记录。`);
+  }
 }
 
 void runSeed(prisma, main);
