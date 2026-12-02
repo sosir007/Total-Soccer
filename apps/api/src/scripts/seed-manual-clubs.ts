@@ -5,10 +5,39 @@ import { runSeed } from './helpers/competition-seed.js';
 const prisma = new PrismaClient();
 
 async function main() {
+  const selectedUids = process.argv
+    .filter((arg) => arg.startsWith('--uid='))
+    .map((arg) => arg.slice('--uid='.length));
+  const unknownUids = selectedUids.filter(
+    (uid) => !MANUAL_CLUB_SEEDS.some((club) => club.uid === uid)
+  );
+  if (unknownUids.length) throw new Error(`Unknown manual club UIDs: ${unknownUids.join(', ')}`);
+  const clubs = selectedUids.length
+    ? MANUAL_CLUB_SEEDS.filter((club) => selectedUids.includes(club.uid))
+    : MANUAL_CLUB_SEEDS;
+  const validateOnly = process.argv.includes('--validate-only');
+  for (const club of clubs) {
+    const matches = await prisma.club.findMany({
+      where: {
+        OR: club.uid === '-' ? [{ name: club.name }] : [{ uid: club.uid }, { name: club.name }]
+      },
+      select: { uid: true, name: true }
+    });
+    if (
+      matches.length > 1 ||
+      matches.some((match) => match.uid !== club.uid || match.name !== club.name)
+    ) {
+      throw new Error(`Club UID/name conflict: ${club.name} (${club.uid})`);
+    }
+  }
+  if (validateOnly) {
+    console.log(`Manual club validation passed. clubs=${clubs.length}`);
+    return;
+  }
   let created = 0;
   let updated = 0;
 
-  for (const club of MANUAL_CLUB_SEEDS) {
+  for (const club of clubs) {
     const result = await upsertManualClub(prisma, club);
 
     if (result === 'created') {

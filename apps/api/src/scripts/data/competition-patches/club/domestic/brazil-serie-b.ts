@@ -10,6 +10,11 @@ export const BRAZIL_SERIE_B_PATCH_METADATA: CompetitionDataMetadata = {
   scope: 'domestic',
   sources: [
     {
+      label: 'Paysandu Sport Club - Wikipedia',
+      url: 'https://en.wikipedia.org/wiki/Paysandu_Sport_Club',
+      remark: '交叉核对派桑杜 1991、2001 年巴乙冠军。'
+    },
+    {
       label: 'Campeonato Brasileiro Serie B - Wikipedia',
       url: 'https://en.wikipedia.org/wiki/Campeonato_Brasileiro_S%C3%A9rie_B',
       remark: '用于核对官方赛季冠军与亚军。'
@@ -20,8 +25,9 @@ export const BRAZIL_SERIE_B_PATCH_METADATA: CompetitionDataMetadata = {
       remark: '用于补充核对近年积分榜前三。'
     }
   ],
-  lastVerifiedAt: '2026-07-15',
+  lastVerifiedAt: '2026-12-02',
   notes: [
+    '2026-12-02 补派桑杜 1991、2001 冠军；1987 白色组成绩不作为全国巴乙亚军录入。',
     '2026-11-30 补累西腓体育：1990 冠军，2006、2019 亚军，2013、2024 季军；以赛事历届排名核对，不将第四名升级席位作为季军。',
     '本补录只写入当前数据库里已存在的巴西俱乐部 standings，缺失俱乐部对应名次先留空。',
     '巴乙命中 CLUB_DOMESTIC_LEVEL_2_LEAGUE，结合巴西 0.75 系数后实际为冠军 1.5、亚军 0.6、季军 0.375。'
@@ -67,6 +73,10 @@ const RAW_BRAZIL_SERIE_B_PATCHES: SeedCompetitionPatch[] = [
     standingMode: CompetitionEditionStandingMode.LEAGUE_TOP_THREE,
     standings: [
       {
+        placement: CompetitionStandingPlacement.CHAMPION,
+        clubName: '派桑杜'
+      },
+      {
         placement: CompetitionStandingPlacement.RUNNER_UP,
         clubName: '瓜拉尼'
       }
@@ -110,6 +120,14 @@ const RAW_BRAZIL_SERIE_B_PATCHES: SeedCompetitionPatch[] = [
         clubName: '博塔弗戈'
       }
     ]
+  },
+  {
+    competitionCode: 'BRAZIL_SERIE_B',
+    name: '2001',
+    year: 2001,
+    season: '2001',
+    standingMode: CompetitionEditionStandingMode.LEAGUE_TOP_THREE,
+    standings: [{ placement: CompetitionStandingPlacement.CHAMPION, clubName: '派桑杜' }]
   },
   {
     competitionCode: 'BRAZIL_SERIE_B',

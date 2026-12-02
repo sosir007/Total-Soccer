@@ -19,7 +19,7 @@ export const J_LEAGUE_CUP_COPA_SUDAMERICANA_CHAMPIONSHIP_METADATA: CompetitionDa
     {
       label: '日本足协：2019 年赛事官网',
       url: 'https://www.jfa.jp/eng/match/j_conmebol_2019/',
-      remark: '核对更名后的赛事名称及巴拉纳竞技击败湘南海洋夺冠。'
+      remark: '核对更名后的赛事名称及巴拉纳竞技击败湘南比马夺冠。'
     },
     {
       label: 'J.League Cup / Copa Sudamericana Championship - Wikipedia',
@@ -27,19 +27,19 @@ export const J_LEAGUE_CUP_COPA_SUDAMERICANA_CHAMPIONSHIP_METADATA: CompetitionDa
       remark: '核对赛事沿革、12 届冠亚军、2019 决赛比分及停办情况。'
     }
   ],
-  lastVerifiedAt: '2026-11-30',
+  lastVerifiedAt: '2026-12-02',
   notes: [
     '2008 至 2019 共实际举办 12 届，2008 至 2018 使用骏河银行杯冠名，2019 更名，统一为一个赛事。',
     '日本 J 联赛杯冠军对阵南美杯冠军，在日本单场决胜；不是日本国内的 J 联赛杯，也不是南美杯本身。',
     '2020 年起未再举办，2023 年终止；未举办年份不创建届次或荣誉。',
-    '仅新增用户指定的大分三神（107303）和大阪樱花（1185），两队列表隐藏；其他缺失俱乐部不建档。',
-    '库内 17 家俱乐部关联 21 条荣誉（10 冠、11 亚）；2010 冠军 FC东京、2011 冠军磐田喜悦、2019 亚军湘南海洋暂不关联，史实保留在届次备注。',
+    '新增球队均由用户指定且列表隐藏：大分三神、大阪樱花、FC东京、磐田喜悦、湘南比马（别名湘南海洋）。',
+    '库内 20 家俱乐部关联完整 24 条荣誉（12 冠、12 亚），含 FC东京 2010 冠军、磐田喜悦 2011 冠军、湘南比马 2019 亚军。',
     '按项目国际四级杯赛计分：冠军 2 分、亚军 1 分，不叠加单一足联系数；级别为项目权重，不是官方定级。',
     '每届两队，只录冠亚军，无季军、殿军；俱乐部荣誉不自动关联到球员。'
   ]
 };
 
-const NEW_CLUB_UIDS = new Set(['107303', '1185']);
+const NEW_CLUB_UIDS = new Set(['107303', '1185', '107313', '1188', '1184']);
 
 export const J_LEAGUE_CUP_COPA_SUDAMERICANA_CHAMPIONSHIP_REQUIRED_CLUBS: SeedClub[] = [
   ...MANUAL_CLUB_SEEDS.filter((club) => NEW_CLUB_UIDS.has(club.uid)).map((club) => ({
@@ -79,7 +79,7 @@ const FINALS = [
   [2016, '圣塔菲独立', '鹿岛鹿角', '1-0'],
   [2017, '浦和红钻', '沙佩科恩斯', '1-0'],
   [2018, '独立竞技', '大阪樱花', '1-0'],
-  [2019, '巴拉纳竞技', '湘南海洋', '4-0']
+  [2019, '巴拉纳竞技', '湘南比马', '4-0']
 ] as const;
 
 export const J_LEAGUE_CUP_COPA_SUDAMERICANA_CHAMPIONSHIP_RESULTS: FinalOnlyCompetitionResult[] =

@@ -31,9 +31,9 @@ async function main() {
       '巴西足协组织的全国性杯赛，2000-2002 共举办三届，主要由地区赛事优胜球队参加，冠军取得次年南美解放者杯资格。',
     lifecycleStatus: LifecycleStatus.DISCONTINUED,
     dataComplete: false,
-    dataUpdatedAt: new Date('2026-11-30T00:00:00.000Z'),
+    dataUpdatedAt: new Date('2026-12-02T00:00:00.000Z'),
     dataRemark:
-      '三届已录库内球队冠亚军及四强；2001 四强科里蒂巴、2002 冠军派桑杜未入库。无季军争夺赛。',
+      '三届已录库内球队冠亚军及四强，含派桑杜 2002 冠军；2001 四强科里蒂巴未入库。无季军争夺赛。',
     enabled: true,
     includeInStats: true,
     sortOrder: 16513
@@ -65,8 +65,8 @@ async function main() {
   await runCompetitionPatchSeed({
     prisma,
     patches: BRAZIL_CHAMPIONS_CUP_PATCHES,
-    expected: { editions: 3, standings: 10 },
-    completedMessage: 'Brazil Champions Cup: 3 editions / 10 existing-club standings completed.'
+    expected: { editions: 3, standings: 11 },
+    completedMessage: 'Brazil Champions Cup: 3 editions / 11 existing-club standings completed.'
   });
 }
 

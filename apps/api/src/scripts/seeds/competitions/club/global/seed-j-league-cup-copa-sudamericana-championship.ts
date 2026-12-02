@@ -29,23 +29,22 @@ const profile = {
   description:
     '日本足协、J联赛与南美足联组织的跨洲冠军对抗赛，由上一年度J联赛杯冠军与南美杯冠军在日本单场决胜。2008至2018年称骏河银行杯，2019年更名；共实际举办12届，2020年起未再举办，2023年终止。',
   lifecycleStatus: LifecycleStatus.DISCONTINUED,
-  dataComplete: false,
-  dataUpdatedAt: new Date('2026-12-01T00:00:00.000Z'),
-  dataRemark:
-    '2008至2019共12届，已关联库内俱乐部10冠、11亚；缺2010冠军FC东京、2011冠军磐田喜悦和2019亚军湘南海洋，不新建这些俱乐部，缺项史实保留在届次备注。',
+  dataComplete: true,
+  dataUpdatedAt: new Date('2026-12-02T00:00:00.000Z'),
+  dataRemark: '2008至2019共12届，20家库内俱乐部的12冠、12亚已全部关联；每届仅两队，无季军、殿军。',
   enabled: true,
   includeInStats: true,
   sortOrder: 6
 };
 
 async function main() {
-  // 仅允许新增用户指定的两队，其余球队必须先在库内且 UID、名称一一对应。
+  // 仅允许新增用户指定的球队，其余球队必须先在库内且 UID、名称一一对应。
   for (const club of J_LEAGUE_CUP_COPA_SUDAMERICANA_CHAMPIONSHIP_REQUIRED_CLUBS) {
     const matches = await prisma.club.findMany({
       where: { OR: [{ uid: club.uid }, { name: club.name }] },
       select: { uid: true, name: true }
     });
-    const canCreate = club.uid === '107303' || club.uid === '1185';
+    const canCreate = ['107303', '1185', '107313', '1188', '1184'].includes(club.uid ?? '');
     if (
       matches.length > 1 ||
       (!matches.length && !canCreate) ||
@@ -68,8 +67,7 @@ async function main() {
     scope: { confederationCodes: ['AFC', 'CONMEBOL'] },
     editions: withStandingMode(J_LEAGUE_CUP_COPA_SUDAMERICANA_CHAMPIONSHIP_RESULTS),
     buildStandings: buildJLeagueCupCopaSudamericanaChampionshipStandings,
-    expected: { editions: 12, standings: 21 },
-    allowPartialStandings: true,
+    expected: { editions: 12, standings: 24 },
     completedMessage: 'J.League Cup / Copa Sudamericana Championship seed completed.'
   });
 }

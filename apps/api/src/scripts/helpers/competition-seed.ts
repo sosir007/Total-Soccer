@@ -385,8 +385,8 @@ const COMPETITION_DATA_COMPLETENESS_BY_CODE = new Map<string, CompetitionDataCom
     'BRAZIL_SERIE_B',
     {
       dataComplete: false,
-      dataUpdatedAt: null,
-      dataRemark: '缺 23 个届次的完整名次，主要为 1981、1990、1991、1995、1997 等年份缺冠亚季。'
+      dataUpdatedAt: new Date('2026-12-02T00:00:00.000Z'),
+      dataRemark: '已补派桑杜 1991、2001 冠军；其他库外球队名次仍留空，未重新全量核对。'
     }
   ],
   [

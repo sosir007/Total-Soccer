@@ -20,10 +20,10 @@ export const BRAZIL_CHAMPIONS_CUP_PATCH_METADATA: CompetitionDataMetadata = {
       remark: '交叉核对 2002 年决赛总比分 5–5，派桑杜点球 3–0 获胜。'
     }
   ],
-  lastVerifiedAt: '2026-11-30',
+  lastVerifiedAt: '2026-12-02',
   notes: [
     'CBF 举办的全国性杯赛，2000-2002 共三届，冠军取得次年南美解放者杯资格。',
-    '只关联当前库内球队。2001 四强科里蒂巴、2002 冠军派桑杜缺失，不创建俱乐部或替代荣誉。',
+    '只关联当前库内球队，已补派桑杜 2002 冠军；2001 四强科里蒂巴缺失，不创建俱乐部或替代荣誉。',
     '没有季军争夺赛，半决赛失利者使用 SEMI_FINALIST，不能按总表顺序推定季军、殿军。',
     '按 CLUB_DOMESTIC_LEVEL_2_CUP 计分，巴西系数 0.75 后冠军 1.5、亚军 0.75，四强仅展示。'
   ]
@@ -81,8 +81,9 @@ export const BRAZIL_CHAMPIONS_CUP_PATCHES: SeedCompetitionPatch[] = [
     quantity: 16,
     standingMode: CompetitionEditionStandingMode.SEMI_FINALISTS,
     externalUrl: 'https://en.wikipedia.org/wiki/2002_Copa_dos_Campe%C3%B5es',
-    remark: '冠军派桑杜暂未入库；决赛总比分 5–5，派桑杜点球 3–0 克鲁塞罗。',
+    remark: '决赛总比分 5–5，派桑杜点球 3–0 克鲁塞罗夺冠。',
     standings: [
+      { placement: CompetitionStandingPlacement.CHAMPION, clubName: '派桑杜' },
       { placement: CompetitionStandingPlacement.RUNNER_UP, clubName: '克鲁塞罗' },
       {
         placement: CompetitionStandingPlacement.SEMI_FINALIST,
