@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import EntityNameCell from '@/components/EntityNameCell.vue';
+import OverflowTooltip from '@/components/OverflowTooltip.vue';
 import SemanticTag from '@/components/SemanticTag.vue';
 import type { ClubDetail } from '@/services/types/catalog';
 import type { NamedRef } from '@/services/types/common';
@@ -63,7 +64,7 @@ function formatText(value?: string | number | null) {
     </div>
     <div>
       <dt>备注</dt>
-      <dd>{{ formatText(club.remark) }}</dd>
+      <dd><OverflowTooltip :content="club.remark" :lines="2" /></dd>
     </div>
   </dl>
 </template>

@@ -140,6 +140,7 @@ export type SemanticTagVariant =
   | 'status-success'
   | 'status-failed'
   | 'status-representative'
+  | 'status-loan'
   | 'status-legend'
   | 'status-top-award'
   | 'object-country'
@@ -238,6 +239,7 @@ export const semanticTagThemes: Record<SemanticTagVariant, SemanticTagTheme> = {
   'status-success': tagVars('status-success'),
   'status-failed': tagVars('status-failed'),
   'status-representative': tagVars('status-representative'),
+  'status-loan': tagVars('status-loan'),
   'status-legend': tagVars('status-legend'),
   'status-top-award': tagVars('status-top-award'),
   'object-country': tagVars('object-country'),
@@ -382,6 +384,7 @@ export const semanticColorGroups: SemanticColorGroup[] = [
       colorToken('status-success', '成功', '成功结果或审计记录。'),
       colorToken('status-failed', '失败', '失败结果或异常记录。'),
       colorToken('status-representative', '代表', '代表人物、代表阵容等。'),
+      colorToken('status-loan', '租借', '球员某一段俱乐部经历属于租借。'),
       colorToken('status-legend', '传奇', '传奇、名宿、重点标识。'),
       colorToken('status-top-award', '顶级奖项', '顶级奖项和重要荣誉标签。')
     ]

@@ -150,6 +150,7 @@ export interface PlayerCareer {
   position?: string | null;
   positionGroup?: string | null;
   showInProfile: boolean;
+  isLoan: boolean;
   isRepresentative: boolean;
   isLegend: boolean;
   sortOrder: number;
@@ -861,7 +862,7 @@ export interface ClubPayload {
   countryId?: string;
   confederationId?: string;
   exists: boolean;
-  visibleInCatalog: boolean;
+  visibleInCatalog?: boolean;
   externalUrl?: string;
   remark?: string;
 }
@@ -925,6 +926,7 @@ export interface PlayerCareerPayload {
   position?: string;
   positionGroup?: string;
   showInProfile?: boolean;
+  isLoan?: boolean;
   isRepresentative?: boolean;
   isLegend?: boolean;
   sortOrder?: number | null;

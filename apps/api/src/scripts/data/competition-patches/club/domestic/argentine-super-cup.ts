@@ -60,8 +60,11 @@ export const ARGENTINE_SUPER_CUP_PATCHES: SeedCompetitionPatch[] = [
     season: '2014',
     standingMode: CompetitionEditionStandingMode.FINAL_ONLY,
     externalUrl: 'https://en.wikipedia.org/wiki/2014_Supercopa_Argentina',
-    standings: [{ placement: CompetitionStandingPlacement.RUNNER_UP, clubName: '河床竞技' }],
-    remark: '冠军为飓风，当前数据库暂无对应俱乐部，暂不录 standings。'
+    standings: [
+      { placement: CompetitionStandingPlacement.CHAMPION, clubName: '飓风' },
+      { placement: CompetitionStandingPlacement.RUNNER_UP, clubName: '河床竞技' }
+    ],
+    remark: '飓风1-0河床竞技；比赛于2015年举行，届次仍为2014。'
   },
   {
     competitionCode: 'ARGENTINE_SUPER_CUP',

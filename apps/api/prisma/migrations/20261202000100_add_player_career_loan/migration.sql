@@ -1,0 +1,2 @@
+ALTER TABLE "PlayerCareer"
+ADD COLUMN "isLoan" BOOLEAN NOT NULL DEFAULT false;

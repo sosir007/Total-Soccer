@@ -18,8 +18,9 @@ export const ARGENTINE_PRIMERA_NACIONAL_PATCH_METADATA: CompetitionDataMetadata 
       remark: '用于核对 1986-87 以来冠军、亚军和季军表。'
     }
   ],
-  lastVerifiedAt: '2026-07-30',
+  lastVerifiedAt: '2026-12-02',
   notes: [
+    '2026-12-02补飓风1989-90、1999-00冠军与2004-05、2006-07最终总排名第三；不混入Huracán Corrientes或Huracán Tres Arroyos。2005-06总排名第四，不录季军。',
     '本补录只写入当前数据库已存在的阿根廷俱乐部 standings，库外球队对应名次先留空。',
     '2014 赛季无冠军，2019-20 赛季中断/取消冠军，均不写入冠军 standing。',
     '阿乙命中 CLUB_DOMESTIC_LEVEL_2_LEAGUE，结合阿根廷 0.75 系数后实际为冠军 1.5、亚军 0.6、季军 0.375。'
@@ -32,6 +33,7 @@ const CLUB_NAME_MAP: Record<string, string> = {
   'Defensa y Justicia': '国防与司法',
   'Estudiantes (LP)': '拉普拉塔大学生',
   Independiente: '独立竞技',
+  Huracán: '飓风',
   Lanus: '拉努斯',
   Lanús: '拉努斯',
   'River Plate': '河床竞技',

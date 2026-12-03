@@ -34,14 +34,24 @@ export const CAMPEONATO_PAULISTA_PATCH_METADATA: CompetitionDataMetadata = {
       label: 'Palmeiras campeao do Paulistao Sicredi 2026 - FPF',
       url: 'https://futebolpaulista.com.br/Noticias/Detalhe.aspx?Noticia=32284',
       remark: '用于核对 2026 年冠军帕尔梅拉斯、亚军诺沃里桑蒂诺。'
+    },
+    {
+      label: '2023 Campeonato Paulista - final ranking',
+      url: 'https://en.wikipedia.org/wiki/2023_Campeonato_Paulista',
+      remark: '布拉甘蒂诺红牛最终排名第三，并非小组排名。'
+    },
+    {
+      label: '2024 Campeonato Paulista - final ranking',
+      url: 'https://en.wikipedia.org/wiki/2024_Campeonato_Paulista',
+      remark: '布拉甘蒂诺红牛最终排名第三；2022第四、2025第七、2026第六不录前三。'
     }
   ],
-  lastVerifiedAt: '2026-07-23',
+  lastVerifiedAt: '2026-12-02',
   notes: [
     '保利斯塔锦标赛是巴西圣保罗州级顶级联赛，系统暂按俱乐部国内二级联赛计分。',
     '本补录只写入当前数据库已存在球队命中的 standings，库外球队对应名次留空。',
     '1931 年亚军帕尔梅拉斯、季军桑托斯已按圣保罗官方历史档案核对，优先于 RSSSF 历届四强汇总表。',
-    'RSSSF Brazil 四强表覆盖到 2015 年；2016-2026 年只补充稳定可核对的冠亚军，季军暂不强补。'
+    'RSSSF Brazil 四强表覆盖到 2015 年；2016-2026 年以稳定可核对的冠亚军为主。2026-12-02按届次最终总排名补布拉甘蒂诺红牛2023、2024季军，不使用小组排名。'
   ]
 };
 
@@ -1310,6 +1320,12 @@ const RAW_CAMPEONATO_PAULISTA_PATCHES: SeedCompetitionPatch[] = [
     remark: '巴西圣保罗州级顶级联赛，系统暂按俱乐部国内二级联赛计分。',
     standings: [
       {
+        placement: CompetitionStandingPlacement.CHAMPION,
+        standingOrder: 1,
+        clubName: '布拉甘蒂诺红牛',
+        remark: '当时名称为布拉甘蒂诺（Clube Atlético Bragantino）。'
+      },
+      {
         placement: CompetitionStandingPlacement.THIRD_PLACE,
         standingOrder: 1,
         clubName: '科林蒂安'
@@ -1826,9 +1842,18 @@ const RAW_CAMPEONATO_PAULISTA_PATCHES: SeedCompetitionPatch[] = [
     season: '2023',
     standingMode: CompetitionEditionStandingMode.LEAGUE_TOP_THREE,
     remark:
-      '巴西圣保罗州级顶级联赛，系统暂按俱乐部国内二级联赛计分；2016 年以后只补充已确认冠亚军。',
+      '巴西圣保罗州级顶级联赛，系统暂按俱乐部国内二级联赛计分；布拉甘蒂诺红牛按最终总排名为第三，非小组名次。',
     standings: [
-      { placement: CompetitionStandingPlacement.CHAMPION, standingOrder: 1, clubName: '帕尔梅拉斯' }
+      {
+        placement: CompetitionStandingPlacement.CHAMPION,
+        standingOrder: 1,
+        clubName: '帕尔梅拉斯'
+      },
+      {
+        placement: CompetitionStandingPlacement.THIRD_PLACE,
+        standingOrder: 1,
+        clubName: '布拉甘蒂诺红牛'
+      }
     ]
   },
   {
@@ -1838,14 +1863,19 @@ const RAW_CAMPEONATO_PAULISTA_PATCHES: SeedCompetitionPatch[] = [
     season: '2024',
     standingMode: CompetitionEditionStandingMode.LEAGUE_TOP_THREE,
     remark:
-      '巴西圣保罗州级顶级联赛，系统暂按俱乐部国内二级联赛计分；2016 年以后只补充已确认冠亚军。',
+      '巴西圣保罗州级顶级联赛，系统暂按俱乐部国内二级联赛计分；布拉甘蒂诺红牛按最终总排名为第三，非小组名次。',
     standings: [
       {
         placement: CompetitionStandingPlacement.CHAMPION,
         standingOrder: 1,
         clubName: '帕尔梅拉斯'
       },
-      { placement: CompetitionStandingPlacement.RUNNER_UP, standingOrder: 1, clubName: '桑托斯' }
+      { placement: CompetitionStandingPlacement.RUNNER_UP, standingOrder: 1, clubName: '桑托斯' },
+      {
+        placement: CompetitionStandingPlacement.THIRD_PLACE,
+        standingOrder: 1,
+        clubName: '布拉甘蒂诺红牛'
+      }
     ]
   },
   {

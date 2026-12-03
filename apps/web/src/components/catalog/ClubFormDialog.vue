@@ -26,7 +26,6 @@ const form = reactive({
   alias: '',
   countryId: '',
   exists: true,
-  visibleInCatalog: true,
   externalUrl: '',
   remark: ''
 });
@@ -46,7 +45,6 @@ watch(
     form.alias = props.club?.alias ?? '';
     form.countryId = props.club?.countryRef?.id ?? '';
     form.exists = props.club?.exists ?? true;
-    form.visibleInCatalog = props.club?.visibleInCatalog ?? true;
     form.externalUrl = props.club?.externalUrl ?? '';
     form.remark = props.club?.remark ?? '';
   },
@@ -71,7 +69,6 @@ async function submit() {
       alias: form.alias.trim() || undefined,
       countryId: form.countryId || undefined,
       exists: form.exists,
-      visibleInCatalog: form.visibleInCatalog,
       externalUrl: form.externalUrl.trim() || undefined,
       remark: form.remark.trim() || undefined
     };
@@ -123,9 +120,6 @@ async function submit() {
         </el-form-item>
         <el-form-item label="是否存在">
           <el-switch v-model="form.exists" active-text="存在" inactive-text="已不存在" />
-        </el-form-item>
-        <el-form-item label="列表展示">
-          <el-switch v-model="form.visibleInCatalog" active-text="显示" inactive-text="隐藏" />
         </el-form-item>
         <el-form-item label="外部链接">
           <el-input v-model="form.externalUrl" placeholder="https://..." />

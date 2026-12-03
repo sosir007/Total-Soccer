@@ -22,10 +22,17 @@ export const ARGENTINE_PRIMERA_DIVISION_PATCH_METADATA: CompetitionDataMetadata 
       label: 'Argentina - List of Champions - RSSSF',
       url: 'https://www.rsssf.org/tablesa/argchamp.html',
       remark: '用于交叉核对阿根廷甲级联赛职业时代赛制沿革和冠军列表。'
+    },
+    {
+      label: 'Argentina professional tables - RSSSF',
+      url: 'https://www.rsssf.org/tablesa/arghist-pro1950s.html',
+      remark:
+        '2026-12-02核对飓风职业时代名次；1952与独立竞技并列第三，1936只取Copa de Honor亚军，不把小组名次或资格赛当最终名次。'
     }
   ],
-  lastVerifiedAt: '2026-07-29',
+  lastVerifiedAt: '2026-12-02',
   notes: [
+    '2026-12-02补飓风职业时代11条前三名；1952与独立竞技并列第三，1936 Copa de Honor、1975/1976 Metropolitano、1994/2009 Clausura、2025 Apertura为亚军。',
     '本补录只写入当前数据库已存在的阿根廷俱乐部冠军 standings，库外球队对应冠军留空。',
     '原始行保留 AFA 职业时代 1931 年以来全部冠军，用于计算同届冠军数量；实际导出的 patches 只包含能映射到库内俱乐部的冠军。',
     'Metropolitano / Nacional、Apertura / Clausura、2012/13 过渡赛制和 2025 三冠军赛制按 CompetitionEdition.championShare 分摊冠军分。',
@@ -40,6 +47,7 @@ const CLUB_NAME_MAP: Record<string, string> = {
   Estudiantes: '拉普拉塔大学生',
   'Estudiantes de La Plata': '拉普拉塔大学生',
   Independiente: '独立竞技',
+  Huracán: '飓风',
   Lanus: '拉努斯',
   Lanús: '拉努斯',
   'Newells Old Boys': '纽维尔老男孩',
@@ -422,14 +430,22 @@ export const ARGENTINE_PRIMERA_DIVISION_PATCHES: SeedCompetitionPatch[] = RAW_CH
       });
     }
 
-    if (extraStanding?.thirdPlace) {
+    const thirdPlaces = Array.isArray(extraStanding?.thirdPlace)
+      ? extraStanding.thirdPlace
+      : extraStanding?.thirdPlace
+        ? [extraStanding.thirdPlace]
+        : [];
+    thirdPlaces.forEach((clubName, index) => {
       standings.push({
         placement: CompetitionStandingPlacement.THIRD_PLACE,
-        standingOrder: 3,
-        clubName: extraStanding.thirdPlace,
-        remark: buildRemark(champion, championShare)
+        standingOrder: 3 + index,
+        clubName,
+        remark:
+          thirdPlaces.length > 1
+            ? '1952年与独立竞技、飓风并列第三，按双季军规则分摊季军分。'
+            : buildRemark(champion, championShare)
       });
-    }
+    });
 
     if (!standings.length) return [];
 
@@ -443,7 +459,10 @@ export const ARGENTINE_PRIMERA_DIVISION_PATCHES: SeedCompetitionPatch[] = RAW_CH
         quantity: null,
         championGroupKey: championShare > 1 ? champion.championGroupKey : null,
         championShare: championShare > 1 ? championShare : null,
-        standingMode: CompetitionEditionStandingMode.LEAGUE_TOP_THREE,
+        standingMode:
+          thirdPlaces.length > 1
+            ? CompetitionEditionStandingMode.DOUBLE_THIRD_PLACE
+            : CompetitionEditionStandingMode.LEAGUE_TOP_THREE,
         remark: buildRemark(champion, championShare),
         standings
       }

@@ -22,15 +22,15 @@ function formatNumber(value?: number | null, digits = 0) {
 <template>
   <dl class="detail-list">
     <div>
-      <dt>存在 / 展示</dt>
+      <dt>存在 / 默认球队</dt>
       <dd>
         <span class="club-status-tags">
           <SemanticTag :variant="getBooleanVariant(club.exists)">
             {{ getBooleanLabel(club.exists) }}
           </SemanticTag>
           <span class="club-status-separator">/</span>
-          <SemanticTag :variant="getBooleanVariant(club.visibleInCatalog)">
-            {{ getBooleanLabel(club.visibleInCatalog) }}
+          <SemanticTag :variant="getBooleanVariant((club.lineupPlayerCount ?? 0) > 0)">
+            {{ getBooleanLabel((club.lineupPlayerCount ?? 0) > 0) }}
           </SemanticTag>
         </span>
       </dd>

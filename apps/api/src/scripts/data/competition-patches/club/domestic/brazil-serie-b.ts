@@ -27,6 +27,7 @@ export const BRAZIL_SERIE_B_PATCH_METADATA: CompetitionDataMetadata = {
   ],
   lastVerifiedAt: '2026-12-02',
   notes: [
+    '2026-12-02补布拉甘蒂诺红牛（旧名布拉甘蒂诺）1989、2019冠军，福塔莱萨2018冠军及2002、2004亚军。',
     '2026-12-02 补派桑杜 1991、2001 冠军；1987 白色组成绩不作为全国巴乙亚军录入。',
     '2026-11-30 补累西腓体育：1990 冠军，2006、2019 亚军，2013、2024 季军；以赛事历届排名核对，不将第四名升级席位作为季军。',
     '本补录只写入当前数据库里已存在的巴西俱乐部 standings，缺失俱乐部对应名次先留空。',
@@ -35,6 +36,44 @@ export const BRAZIL_SERIE_B_PATCH_METADATA: CompetitionDataMetadata = {
 };
 
 const RAW_BRAZIL_SERIE_B_PATCHES: SeedCompetitionPatch[] = [
+  {
+    competitionCode: 'BRAZIL_SERIE_B',
+    name: '1989',
+    year: 1989,
+    season: '1989',
+    standingMode: CompetitionEditionStandingMode.LEAGUE_TOP_THREE,
+    standings: [
+      {
+        placement: CompetitionStandingPlacement.CHAMPION,
+        clubName: '布拉甘蒂诺红牛',
+        remark: '当时名称为布拉甘蒂诺（Clube Atlético Bragantino）。'
+      }
+    ]
+  },
+  {
+    competitionCode: 'BRAZIL_SERIE_B',
+    name: '2002',
+    year: 2002,
+    season: '2002',
+    standingMode: CompetitionEditionStandingMode.LEAGUE_TOP_THREE,
+    standings: [{ placement: CompetitionStandingPlacement.RUNNER_UP, clubName: '福塔莱萨' }]
+  },
+  {
+    competitionCode: 'BRAZIL_SERIE_B',
+    name: '2004',
+    year: 2004,
+    season: '2004',
+    standingMode: CompetitionEditionStandingMode.LEAGUE_TOP_THREE,
+    standings: [{ placement: CompetitionStandingPlacement.RUNNER_UP, clubName: '福塔莱萨' }]
+  },
+  {
+    competitionCode: 'BRAZIL_SERIE_B',
+    name: '2018',
+    year: 2018,
+    season: '2018',
+    standingMode: CompetitionEditionStandingMode.LEAGUE_TOP_THREE,
+    standings: [{ placement: CompetitionStandingPlacement.CHAMPION, clubName: '福塔莱萨' }]
+  },
   {
     competitionCode: 'BRAZIL_SERIE_B',
     name: '1981',
@@ -324,7 +363,14 @@ const RAW_BRAZIL_SERIE_B_PATCHES: SeedCompetitionPatch[] = [
     year: 2019,
     season: '2019',
     standingMode: CompetitionEditionStandingMode.LEAGUE_TOP_THREE,
-    standings: [{ placement: CompetitionStandingPlacement.RUNNER_UP, clubName: '累西腓体育' }]
+    standings: [
+      {
+        placement: CompetitionStandingPlacement.CHAMPION,
+        clubName: '布拉甘蒂诺红牛',
+        remark: '2019年仍以布拉甘蒂诺名称参赛，2020年更名。'
+      },
+      { placement: CompetitionStandingPlacement.RUNNER_UP, clubName: '累西腓体育' }
+    ]
   },
   {
     competitionCode: 'BRAZIL_SERIE_B',

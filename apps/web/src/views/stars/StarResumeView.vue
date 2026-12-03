@@ -71,6 +71,8 @@ interface CareerForm {
   countryId: string;
   startYear: string;
   endYear: string;
+  startSeason: string;
+  endSeason: string;
   appearances?: number;
   goals?: number;
   assists?: number;
@@ -78,6 +80,7 @@ interface CareerForm {
   goalsConceded?: number;
   position: string;
   showInProfile: boolean;
+  isLoan: boolean;
   isRepresentative: boolean;
   isLegend: boolean;
   sortOrder: number;
@@ -250,6 +253,8 @@ const careerForm = reactive<CareerForm>({
   countryId: '',
   startYear: '',
   endYear: '',
+  startSeason: '',
+  endSeason: '',
   appearances: undefined,
   goals: undefined,
   assists: undefined,
@@ -257,6 +262,7 @@ const careerForm = reactive<CareerForm>({
   goalsConceded: undefined,
   position: '',
   showInProfile: true,
+  isLoan: false,
   isRepresentative: false,
   isLegend: false,
   sortOrder: 0,
@@ -591,6 +597,8 @@ function careerToForm(career: PlayerCareer, index: number): CareerForm {
     countryId: career.country?.id ?? career.countryId ?? '',
     startYear: career.startYear ? String(career.startYear) : '',
     endYear: career.endYear ? String(career.endYear) : '',
+    startSeason: career.startSeason ?? '',
+    endSeason: career.endSeason ?? '',
     appearances: career.appearances ?? undefined,
     goals: career.goals ?? undefined,
     assists: career.assists ?? undefined,
@@ -598,6 +606,7 @@ function careerToForm(career: PlayerCareer, index: number): CareerForm {
     goalsConceded: career.goalsConceded ?? undefined,
     position: career.position ?? '',
     showInProfile: career.showInProfile,
+    isLoan: career.isLoan ?? false,
     isRepresentative: career.isRepresentative,
     isLegend: career.isLegend,
     sortOrder: career.sortOrder ?? index,
@@ -612,6 +621,8 @@ function createCareerForm(careerType: PlayerCareerType): CareerForm {
     countryId: careerType === 'COUNTRY' ? (player.value?.country?.id ?? '') : '',
     startYear: '',
     endYear: '',
+    startSeason: '',
+    endSeason: '',
     appearances: undefined,
     goals: undefined,
     assists: undefined,
@@ -619,6 +630,7 @@ function createCareerForm(careerType: PlayerCareerType): CareerForm {
     goalsConceded: undefined,
     position: player.value?.primaryRole ?? '',
     showInProfile: true,
+    isLoan: false,
     isRepresentative: false,
     isLegend: false,
     sortOrder: careerForms.value.length,
@@ -698,6 +710,8 @@ function buildCareerPayload(careers = careerForms.value): PlayerCareerPayload[] 
         countryId: career.careerType === 'COUNTRY' ? career.countryId : null,
         startYear: parseYear(career.startYear),
         endYear: parseYear(career.endYear),
+        startSeason: career.startSeason.trim() || undefined,
+        endSeason: career.endSeason.trim() || undefined,
         appearances: career.appearances ?? null,
         goals: career.goals ?? null,
         assists: career.assists ?? null,
@@ -705,6 +719,7 @@ function buildCareerPayload(careers = careerForms.value): PlayerCareerPayload[] 
         goalsConceded: career.goalsConceded ?? null,
         position: career.position.trim() || undefined,
         showInProfile: career.careerType === 'CLUB' ? career.showInProfile : true,
+        isLoan: career.careerType === 'CLUB' ? career.isLoan : false,
         isRepresentative: career.careerType === 'CLUB' ? career.isRepresentative : false,
         isLegend: career.careerType === 'CLUB' ? career.isLegend : false,
         sortOrder: career.sortOrder ?? index,
@@ -1627,10 +1642,11 @@ onMounted(() => {
           <el-table-column v-if="isGoalkeeperPlayer" label="失球" width="80" align="center">
             <template #default="{ row }">{{ formatCareerStat(row.goalsConceded) }}</template>
           </el-table-column>
-          <el-table-column label="标记" width="190" align="center">
+          <el-table-column label="标记" width="250" align="center">
             <template #default="{ row }">
               <div class="career-tags">
                 <SemanticTag v-if="row.showInProfile" variant="status-enabled">展示</SemanticTag>
+                <SemanticTag v-if="row.isLoan" variant="status-loan">租借</SemanticTag>
                 <SemanticTag v-if="row.isRepresentative" variant="status-representative">
                   代表
                 </SemanticTag>
@@ -1951,6 +1967,7 @@ onMounted(() => {
         </div>
         <div v-if="careerForm.careerType === 'CLUB'" class="resume-switch-row">
           <el-checkbox v-model="careerForm.showInProfile">俱乐部展示</el-checkbox>
+          <el-checkbox v-model="careerForm.isLoan">是否租借</el-checkbox>
           <el-checkbox v-model="careerForm.isRepresentative">代表俱乐部</el-checkbox>
           <el-checkbox v-model="careerForm.isLegend">俱乐部名宿</el-checkbox>
         </div>

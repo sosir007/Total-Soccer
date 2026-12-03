@@ -61,6 +61,7 @@ interface CareerForm {
   position: string;
   positionGroup: string;
   showInProfile: boolean;
+  isLoan: boolean;
   isRepresentative: boolean;
   isLegend: boolean;
   sortOrder: number;
@@ -173,6 +174,7 @@ function careerToForm(career: PlayerCareer, index: number): CareerForm {
     position: career.position ?? '',
     positionGroup: career.positionGroup ?? '',
     showInProfile: career.showInProfile,
+    isLoan: career.isLoan ?? false,
     isRepresentative: career.isRepresentative,
     isLegend: career.isLegend,
     sortOrder: career.sortOrder ?? index,
@@ -197,6 +199,7 @@ function createCareerForm(careerType: PlayerCareerType): CareerForm {
     position: form.primaryRole,
     positionGroup: '',
     showInProfile: true,
+    isLoan: false,
     isRepresentative: false,
     isLegend: false,
     sortOrder: form.careers.length,
@@ -235,6 +238,7 @@ function buildCareers(): PlayerCareerPayload[] {
         position: career.position.trim() || undefined,
         positionGroup: career.positionGroup.trim() || undefined,
         showInProfile: career.careerType === 'CLUB' ? career.showInProfile : true,
+        isLoan: career.careerType === 'CLUB' ? career.isLoan : false,
         isRepresentative: career.careerType === 'CLUB' ? career.isRepresentative : false,
         isLegend: career.careerType === 'CLUB' ? career.isLegend : false,
         sortOrder: career.sortOrder ?? index,
@@ -578,6 +582,9 @@ async function submit() {
             </el-form-item>
             <el-form-item v-if="career.careerType === 'CLUB'" label="代表俱乐部">
               <el-switch v-model="career.isRepresentative" active-text="是" inactive-text="否" />
+            </el-form-item>
+            <el-form-item v-if="career.careerType === 'CLUB'" label="是否租借">
+              <el-checkbox v-model="career.isLoan">租借</el-checkbox>
             </el-form-item>
             <el-form-item v-if="career.careerType === 'CLUB'" label="俱乐部名宿">
               <el-switch v-model="career.isLegend" active-text="是" inactive-text="否" />

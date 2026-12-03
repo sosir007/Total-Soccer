@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import EntityLink from '@/components/EntityLink.vue';
+import OverflowTooltip from '@/components/OverflowTooltip.vue';
 import SemanticTag from '@/components/SemanticTag.vue';
 import type { PlayerDetail } from '@/services/types/catalog';
 import type { NamedRef } from '@/services/types/common';
@@ -155,19 +156,19 @@ const clubCareerLinks = computed(() => {
     </div>
     <div>
       <dt>核心定评</dt>
-      <dd>{{ formatText(player.paEvaluation?.coreEvaluation) }}</dd>
+      <dd><OverflowTooltip :content="player.paEvaluation?.coreEvaluation" :lines="2" /></dd>
     </div>
     <div>
       <dt>球员定位</dt>
-      <dd>{{ formatText(player.paEvaluation?.playerPositioning) }}</dd>
+      <dd><OverflowTooltip :content="player.paEvaluation?.playerPositioning" :lines="2" /></dd>
     </div>
     <div>
       <dt>球队贡献</dt>
-      <dd>{{ formatText(player.paEvaluation?.teamContribution) }}</dd>
+      <dd><OverflowTooltip :content="player.paEvaluation?.teamContribution" :lines="2" /></dd>
     </div>
     <div>
       <dt>备注</dt>
-      <dd>{{ formatText(player.remark) }}</dd>
+      <dd><OverflowTooltip :content="player.remark" :lines="2" /></dd>
     </div>
   </dl>
 </template>

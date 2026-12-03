@@ -449,6 +449,7 @@ model PlayerCareer {
   position         String?
   positionGroup    String?
   showInProfile    Boolean           @default(true)
+  isLoan           Boolean           @default(false)
   isRepresentative Boolean           @default(false)
   isLegend         Boolean           @default(false)
   sortOrder        Int               @default(0)

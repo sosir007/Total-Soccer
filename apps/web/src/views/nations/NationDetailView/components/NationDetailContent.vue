@@ -131,14 +131,13 @@ function countLineupItems(groups?: LineupPositionGroup[]) {
     <TeamBonusHonorList :details="country.bonusHonorDetails" />
   </SectionCard>
 
-  <SectionCard
-    title="时间线"
-    :badge="`${country.careerTimeline?.length ?? 0} 个年代`"
-    :empty="!country.careerTimeline?.length"
-    empty-text="暂无结构化国家队经历"
-  >
+  <SectionCard title="时间线">
     <CareerTimelineContent
+      :key="country.id"
+      :entity-id="country.id"
       :groups="country.careerTimeline"
+      :lineup-by-position="country.lineupByPosition"
+      decades-only
       @open-player="emit('openPlayer', $event)"
     />
   </SectionCard>

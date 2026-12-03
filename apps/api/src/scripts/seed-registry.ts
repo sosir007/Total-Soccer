@@ -233,6 +233,15 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     scope: 'confederation'
   },
   {
+    key: 'concacaf-giants-cup',
+    label: '中北美洲及加勒比海巨人杯',
+    file: 'src/scripts/seeds/competitions/club/confederation/seed-concacaf-giants-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/confederation/concacaf-giants-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'confederation'
+  },
+  {
     key: 'uefa-europa-league',
     label: '欧足联欧洲联赛',
     file: 'src/scripts/seeds/competitions/club/confederation/seed-uefa-europa-league.ts',
@@ -368,7 +377,7 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
   },
   {
     key: 'copa-sudamericana',
-    label: '南美杯',
+    label: '南美足联杯',
     file: 'src/scripts/seeds/competitions/club/confederation/seed-copa-sudamericana.ts',
     dataFiles: ['src/scripts/data/competition-results/club/confederation/copa-sudamericana.ts'],
     dataKind: 'competition-results',
@@ -582,10 +591,128 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     scope: 'domestic'
   },
   {
+    key: 'austria-2-liga',
+    label: '奥地利足球乙级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-austria-2-liga.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/austria-2-liga.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'austria-cup',
+    label: '奥地利杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-austria-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/austria-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'austria-bundesliga',
+    label: '奥地利足球超级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-austria-bundesliga.ts',
+    dataFiles: [
+      'src/scripts/data/competition-results/club/domestic/austria-bundesliga.ts',
+      'src/scripts/data/competition-results/club/domestic/austria-top-flight-shared.ts',
+      'src/scripts/data/competition-results/club/domestic/austria-top-flight-rows.ts'
+    ],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'austria-football-championship',
+    label: '奥地利足球锦标赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-austria-football-championship.ts',
+    dataFiles: [
+      'src/scripts/data/competition-results/club/domestic/austria-football-championship.ts',
+      'src/scripts/data/competition-results/club/domestic/austria-top-flight-shared.ts',
+      'src/scripts/data/competition-results/club/domestic/austria-top-flight-rows.ts'
+    ],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
     key: 'netherlands-eredivisie',
     label: '荷兰足球甲级联赛',
     file: 'src/scripts/seeds/competitions/club/domestic/seed-netherlands-eredivisie.ts',
     dataFiles: ['src/scripts/data/competition-results/club/domestic/netherlands-eredivisie.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'mexico-liga-mx',
+    label: '墨西哥超级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-mexico-liga-mx.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/mexico-liga-mx.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'mexico-copa-mx',
+    label: '墨西哥杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-mexico-copa-mx.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/mexico-copa-mx.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'mexico-campeon-de-campeones',
+    label: '墨西哥冠军杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-mexico-campeon-de-campeones.ts',
+    dataFiles: [
+      'src/scripts/data/competition-results/club/domestic/mexico-campeon-de-campeones.ts'
+    ],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'mexico-supercopa-mx',
+    label: '墨西哥超级杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-mexico-supercopa-mx.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/mexico-supercopa-mx.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'mexico-liga-mx-supercup',
+    label: '墨西哥联赛超级杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-mexico-liga-mx-supercup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/mexico-liga-mx-supercup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'mexico-segunda-division',
+    label: '墨西哥足球乙级联赛（旧墨乙）',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-mexico-segunda-division.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/mexico-segunda-division.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'mexico-ascenso-mx',
+    label: '墨西哥升甲联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-mexico-ascenso-mx.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/mexico-ascenso-mx.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'mexico-liga-expansion',
+    label: '墨西哥扩展联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-mexico-liga-expansion.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/mexico-liga-expansion.ts'],
     dataKind: 'competition-patches',
     target: 'club',
     scope: 'domestic'

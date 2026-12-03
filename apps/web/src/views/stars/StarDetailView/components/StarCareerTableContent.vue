@@ -5,6 +5,7 @@ import PositionTags from '@/components/PositionTags.vue';
 import SemanticTag from '@/components/SemanticTag.vue';
 import type { PlayerDetail } from '@/services/types/catalog';
 import { compareCareerStart } from '@/utils/career-order';
+import { formatPlayerCareerPeriod } from '@/utils/player-detail-careers';
 import { getConfederationVariant } from '@/utils/tag-theme';
 
 type Career = NonNullable<PlayerDetail['careers']>[number];
@@ -37,8 +38,8 @@ const displayCareers = computed(() => {
   const clubCareers = careers.filter((career) => career.careerType === 'CLUB');
   const countryCareers = careers.filter((career) => career.careerType === 'COUNTRY');
 
-  if (!clubCareers.length) {
-    return careers;
+  if (clubCareers.length <= 1) {
+    return [...clubCareers, ...countryCareers];
   }
 
   return [...clubCareers, buildClubSummaryCareer(clubCareers), ...countryCareers];
@@ -55,15 +56,7 @@ function formatCareerPeriod(career: {
     return career.periodText;
   }
 
-  if (career.startSeason || career.endSeason) {
-    return [...new Set([career.startSeason, career.endSeason].filter(Boolean))].join('、') || '-';
-  }
-
-  if (career.startYear || career.endYear) {
-    return [career.startYear, career.endYear].filter(Boolean).join(' - ');
-  }
-
-  return '-';
+  return formatPlayerCareerPeriod(career);
 }
 
 function formatCareerStat(value?: number | null) {
@@ -100,6 +93,7 @@ function buildClubSummaryCareer(clubCareers: CareerRow[]): CareerRow {
     position: summaryPosition,
     positionGroup: summaryPosition,
     showInProfile: false,
+    isLoan: false,
     isRepresentative: false,
     isLegend: false,
     sortOrder: Number.MAX_SAFE_INTEGER,
@@ -112,11 +106,7 @@ function buildClubSummaryPeriod(clubCareers: CareerRow[]) {
   const startYear = minNullable(clubCareers.map((career) => career.startYear));
   const endYear = maxNullable(clubCareers.map((career) => career.endYear));
 
-  if (!startYear && !endYear) {
-    return '-';
-  }
-
-  return [startYear, endYear].filter(Boolean).join(' - ');
+  return formatPlayerCareerPeriod({ startYear, endYear });
 }
 
 function minNullable(values: Array<number | null | undefined>) {
@@ -276,15 +266,18 @@ function isGoalkeeperPosition(position?: string | null) {
     <el-table-column v-if="isGoalkeeperCareerTable" label="失球" width="80" align="center">
       <template #default="{ row }">{{ formatCareerStat(row.goalsConceded) }}</template>
     </el-table-column>
-    <el-table-column label="标记" width="190">
+    <el-table-column label="标记" width="250">
       <template #default="{ row }">
         <div class="career-tags">
           <SemanticTag v-if="row.showInProfile" variant="status-enabled">展示</SemanticTag>
+          <SemanticTag v-if="row.isLoan" variant="status-loan">租借</SemanticTag>
           <SemanticTag v-if="row.isRepresentative" variant="status-representative">
             代表
           </SemanticTag>
           <SemanticTag v-if="row.isLegend" variant="status-legend">传奇</SemanticTag>
-          <span v-if="!row.showInProfile && !row.isRepresentative && !row.isLegend">-</span>
+          <span v-if="!row.showInProfile && !row.isLoan && !row.isRepresentative && !row.isLegend">
+            -
+          </span>
         </div>
       </template>
     </el-table-column>

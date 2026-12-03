@@ -426,8 +426,9 @@ const COMPETITION_DATA_COMPLETENESS_BY_CODE = new Map<string, CompetitionDataCom
     'COPA_INTERAMERICANA',
     {
       dataComplete: false,
-      dataUpdatedAt: null,
-      dataRemark: '缺 10 个届次的完整名次，主要为 1969、1973、1974、1976、1979 等年份缺亚军。'
+      dataUpdatedAt: new Date('2026-12-02T00:00:00.000Z'),
+      dataRemark:
+        '1968-1998共18届32条冠亚军，按所属届次归档；1974穆尼斯帕尔、1979 FAS、1985国防军、1994卡塔吉内斯未入库，亚军留空。'
     }
   ],
   [
@@ -471,8 +472,9 @@ const COMPETITION_DATA_COMPLETENESS_BY_CODE = new Map<string, CompetitionDataCom
     'COPA_SUDAMERICANA',
     {
       dataComplete: false,
-      dataUpdatedAt: null,
-      dataRemark: '缺 10 个届次的完整名次，主要为 2004、2005、2010、2012、2013 等年份缺亚军。'
+      dataUpdatedAt: new Date('2026-12-02T00:00:00.000Z'),
+      dataRemark:
+        '2002-2026共25届45条冠亚军；2004玻利瓦尔、2010戈亚斯、2012蒂格雷、2013庞特普雷塔、2019阿根廷科隆未入库，亚军留空。'
     }
   ],
   [

@@ -8,6 +8,54 @@ export type ManualClubSeed = Omit<SeedClub, 'uid'> & {
 
 export const MANUAL_CLUB_SEEDS: ManualClubSeed[] = [
   {
+    uid: '88',
+    name: '飓风',
+    englishName: 'Club Atlético Huracán',
+    countryName: '阿根廷',
+    confederationCode: 'CONMEBOL',
+    externalUrl: 'https://en.wikipedia.org/wiki/Club_Atl%C3%A9tico_Hurac%C3%A1n',
+    visibleInCatalog: false
+  },
+  {
+    uid: '419',
+    name: '巴兰基亚青年',
+    englishName: 'Junior de Barranquilla',
+    alias: 'Atlético Junior',
+    countryName: '哥伦比亚',
+    confederationCode: 'CONMEBOL',
+    externalUrl: 'https://en.wikipedia.org/wiki/Atl%C3%A9tico_Junior',
+    visibleInCatalog: false
+  },
+  {
+    uid: '317',
+    name: '布拉甘蒂诺红牛',
+    englishName: 'Red Bull Bragantino',
+    formerName: '布拉甘蒂诺、Clube Atlético Bragantino',
+    countryName: '巴西',
+    confederationCode: 'CONMEBOL',
+    externalUrl: 'https://en.wikipedia.org/wiki/Red_Bull_Bragantino',
+    remark: '沿用布拉甘蒂诺的历史荣誉；不合并另一实体红牛巴西（现布拉甘蒂诺红牛二队）的成绩。',
+    visibleInCatalog: false
+  },
+  {
+    uid: '104750',
+    name: '福塔莱萨',
+    englishName: 'Fortaleza Esporte Clube',
+    countryName: '巴西',
+    confederationCode: 'CONMEBOL',
+    externalUrl: 'https://en.wikipedia.org/wiki/Fortaleza_Esporte_Clube',
+    visibleInCatalog: false
+  },
+  {
+    uid: '136021',
+    name: '蒂华纳',
+    englishName: 'Club Tijuana',
+    countryName: '墨西哥',
+    confederationCode: 'CONCACAF',
+    externalUrl: 'https://en.wikipedia.org/wiki/Club_Tijuana',
+    visibleInCatalog: false
+  },
+  {
     uid: '331',
     name: '派桑杜',
     englishName: 'Paysandu Sport Club',

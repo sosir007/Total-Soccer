@@ -71,8 +71,11 @@ export const ARGENTINE_CUP_PATCHES: SeedCompetitionPatch[] = [
     season: '2013-14',
     standingMode: CompetitionEditionStandingMode.FINAL_ONLY,
     externalUrl: 'https://en.wikipedia.org/wiki/2013%E2%80%9314_Copa_Argentina',
-    standings: [{ placement: CompetitionStandingPlacement.RUNNER_UP, clubName: '罗萨里奥中央' }],
-    remark: '冠军为飓风，当前数据库暂无对应俱乐部，暂不录 standings。'
+    standings: [
+      { placement: CompetitionStandingPlacement.CHAMPION, clubName: '飓风' },
+      { placement: CompetitionStandingPlacement.RUNNER_UP, clubName: '罗萨里奥中央' }
+    ],
+    remark: '飓风在点球大战中击败罗萨里奥中央，获得2013-14届冠军。'
   },
   {
     competitionCode: 'ARGENTINE_CUP',

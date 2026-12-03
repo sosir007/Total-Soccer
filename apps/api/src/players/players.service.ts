@@ -3870,6 +3870,10 @@ export class PlayersService {
         position: this.optionalText(career.position),
         positionGroup: this.optionalText(career.positionGroup),
         showInProfile,
+        isLoan:
+          careerType === PlayerCareerType.CLUB
+            ? (this.optionalBoolean(career.isLoan) ?? false)
+            : false,
         isRepresentative,
         isLegend,
         sortOrder: this.optionalInteger(career.sortOrder, '排序', 0, 9999) ?? index,

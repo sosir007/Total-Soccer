@@ -204,6 +204,12 @@ type CountryCareerTimelineLine = {
   position: string;
   positionGroup?: string | null;
   period: string | null;
+  careerPeriods: Array<{
+    startYear: number | null;
+    endYear: number | null;
+    startSeason: string | null;
+    endSeason: string | null;
+  }>;
   appearances?: number | null;
   goals?: number | null;
   assists?: number | null;
@@ -392,21 +398,12 @@ export class CountriesService {
       andConditions.push({ federationId: query.confederationId });
     }
 
-    if (includeHistorical) {
-      andConditions.push({
-        OR: [
-          {
-            isHistorical: false,
-            ...(includeHidden ? {} : { visibleInCatalog: true })
-          },
-          { isHistorical: true }
-        ]
-      });
-    } else {
-      andConditions.push({
-        isHistorical: false,
-        ...(includeHidden ? {} : { visibleInCatalog: true })
-      });
+    if (!includeHistorical) {
+      andConditions.push({ isHistorical: false });
+    }
+
+    if (!includeHidden) {
+      andConditions.push({ players: { some: {} } });
     }
 
     return andConditions.length ? { AND: andConditions } : {};
@@ -443,7 +440,7 @@ export class CountriesService {
       remark: this.optionalText(body.remark),
       federation: confederation?.name ?? null,
       federationId: confederation?.id ?? null,
-      visibleInCatalog: body.visibleInCatalog ?? true
+      ...(body.visibleInCatalog === undefined ? {} : { visibleInCatalog: body.visibleInCatalog })
     };
   }
 
@@ -1774,6 +1771,14 @@ export class CountriesService {
       position: this.resolveCareerPosition(career),
       positionGroup: career.positionGroup,
       period: this.formatCareerPeriod(career),
+      careerPeriods: [
+        {
+          startYear: career.startYear,
+          endYear: career.endYear,
+          startSeason: career.startSeason,
+          endSeason: career.endSeason
+        }
+      ],
       appearances: career.appearances,
       goals: career.goals,
       assists: career.assists,
@@ -1789,6 +1794,7 @@ export class CountriesService {
   ) {
     return {
       ...left,
+      careerPeriods: [...left.careerPeriods, ...right.careerPeriods],
       period: this.mergeCareerPeriods(left.period, right.period),
       appearances: this.sumNullable(left.appearances, right.appearances),
       goals: this.sumNullable(left.goals, right.goals),

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import SemanticTag from '@/components/SemanticTag.vue';
+import OverflowTooltip from '@/components/OverflowTooltip.vue';
 import type { CountryDetail } from '@/services/types/catalog';
 import type { NamedRef } from '@/services/types/common';
 import { getBooleanLabel, getBooleanVariant, getConfederationVariant } from '@/utils/tag-theme';
@@ -40,16 +41,16 @@ function formatText(value?: string | number | null) {
       </dd>
     </div>
     <div>
-      <dt>列表展示</dt>
+      <dt>默认球队</dt>
       <dd>
-        <SemanticTag :variant="getBooleanVariant(country.visibleInCatalog !== false)">
-          {{ getBooleanLabel(country.visibleInCatalog !== false) }}
+        <SemanticTag :variant="getBooleanVariant((country.playerCount ?? 0) > 0)">
+          {{ getBooleanLabel((country.playerCount ?? 0) > 0) }}
         </SemanticTag>
       </dd>
     </div>
     <div>
       <dt>备注</dt>
-      <dd>{{ formatText(country.remark) }}</dd>
+      <dd><OverflowTooltip :content="country.remark" :lines="2" /></dd>
     </div>
   </dl>
 </template>

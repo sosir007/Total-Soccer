@@ -407,7 +407,13 @@ export class ClubsService {
     const keyword = query.keyword?.trim();
 
     return {
-      ...(query.includeHidden === 'true' ? {} : { visibleInCatalog: true }),
+      ...(query.includeHidden === 'true'
+        ? {}
+        : {
+            playerCareers: {
+              some: { careerType: PlayerCareerType.CLUB, showInProfile: true }
+            }
+          }),
       ...(keyword
         ? {
             OR: [
@@ -463,7 +469,7 @@ export class ClubsService {
       externalUrl: this.optionalText(body.externalUrl),
       remark: this.optionalText(body.remark),
       exists: body.exists ?? true,
-      visibleInCatalog: body.visibleInCatalog ?? true,
+      ...(body.visibleInCatalog === undefined ? {} : { visibleInCatalog: body.visibleInCatalog }),
       country: country?.name ?? null,
       countryId: country?.id ?? null,
       countryUid: country?.uid ?? null,

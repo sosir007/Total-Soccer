@@ -139,6 +139,7 @@ export interface PlayerCareerPayload {
   position?: string;
   positionGroup?: string;
   showInProfile?: boolean | string | null;
+  isLoan?: boolean | string | null;
   isRepresentative?: boolean | string | null;
   isLegend?: boolean | string | null;
   sortOrder?: number | string | null;

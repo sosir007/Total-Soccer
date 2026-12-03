@@ -30,8 +30,9 @@ export const BRAZIL_SERIE_A_PATCH_METADATA: CompetitionDataMetadata = {
       remark: '用于核对葡萄牙人 1996 年亚军：决赛总比分 2–2，格雷米奥凭第一阶段成绩优势夺冠。'
     }
   ],
-  lastVerifiedAt: '2026-07-15',
+  lastVerifiedAt: '2026-12-02',
   notes: [
+    '2026-12-02补福塔莱萨1960及1968 Taça Brasil亚军，布拉甘蒂诺红牛（当时称布拉甘蒂诺）1991亚军；不混入同年另一全国赛。',
     '本补录只写入当前仓库里已被其他 seed/patch 明确引用过的巴西俱乐部 standings。',
     '缺失俱乐部对应名次先留空，不自动创建新俱乐部，方便后续按 UID 再补库。',
     '巴西国内一级联赛命中 CLUB_DOMESTIC_LEVEL_1_LEAGUE，结合巴西 0.75 系数后实际为冠军 6、亚军 2.4、季军 1.5。'
@@ -87,6 +88,7 @@ const RAW_BRAZIL_SERIE_A_PATCHES: SeedCompetitionPatch[] = [
         placement: CompetitionStandingPlacement.CHAMPION,
         clubName: '帕尔梅拉斯'
       },
+      { placement: CompetitionStandingPlacement.RUNNER_UP, clubName: '福塔莱萨' },
       {
         placement: CompetitionStandingPlacement.THIRD_PLACE,
         clubName: '弗鲁米嫩塞'
@@ -253,6 +255,7 @@ const RAW_BRAZIL_SERIE_A_PATCHES: SeedCompetitionPatch[] = [
         placement: CompetitionStandingPlacement.CHAMPION,
         clubName: '博塔弗戈'
       },
+      { placement: CompetitionStandingPlacement.RUNNER_UP, clubName: '福塔莱萨' },
       {
         placement: CompetitionStandingPlacement.THIRD_PLACE,
         clubName: '克鲁塞罗'
@@ -693,6 +696,11 @@ const RAW_BRAZIL_SERIE_A_PATCHES: SeedCompetitionPatch[] = [
     season: '1991',
     standingMode: CompetitionEditionStandingMode.LEAGUE_TOP_THREE,
     standings: [
+      {
+        placement: CompetitionStandingPlacement.RUNNER_UP,
+        clubName: '布拉甘蒂诺红牛',
+        remark: '当时名称为布拉甘蒂诺（Clube Atlético Bragantino）。'
+      },
       {
         placement: CompetitionStandingPlacement.CHAMPION,
         clubName: '圣保罗'
