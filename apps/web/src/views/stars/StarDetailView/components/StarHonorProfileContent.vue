@@ -162,7 +162,11 @@ function buildHonorGroups(player: PlayerDetail): HonorGroupView[] {
         ...group,
         trophies: groupHonorLines(
           group.trophies,
-          shouldSortClubCompetitionHonors ? 'clubCompetitionHonors' : 'default'
+          shouldSortClubCompetitionHonors
+            ? 'clubCompetitionHonors'
+            : group.type === 'country'
+              ? 'countryCompetitionHonors'
+              : 'default'
         ),
         awards,
         awardScopeGroups:
@@ -410,7 +414,7 @@ function sortAchievementLines(lines: AchievementLine[]) {
 
 function groupHonorLines(
   lines: HonorLine[],
-  sortMode: 'default' | 'clubCompetitionHonors' = 'default'
+  sortMode: 'default' | 'clubCompetitionHonors' | 'countryCompetitionHonors' = 'default'
 ) {
   const map = new Map<string, HonorSubjectGroup>();
 
@@ -450,9 +454,13 @@ function groupHonorLines(
       placements: sortHonorPlacements(group.placements)
     }))
     .sort((left, right) => {
-      if (sortMode === 'clubCompetitionHonors') {
-        const leftCategory = clubCompetitionHonorCategorySortValue(left);
-        const rightCategory = clubCompetitionHonorCategorySortValue(right);
+      if (sortMode !== 'default') {
+        const categorySortValue =
+          sortMode === 'clubCompetitionHonors'
+            ? clubCompetitionHonorCategorySortValue
+            : countryCompetitionHonorCategorySortValue;
+        const leftCategory = categorySortValue(left);
+        const rightCategory = categorySortValue(right);
 
         if (leftCategory !== rightCategory) {
           return leftCategory - rightCategory;
@@ -503,6 +511,17 @@ function clubCompetitionHonorCategorySortValue(group: HonorSubjectGroup) {
   if (group.subjectCategory === '其他') return 6;
 
   return 99;
+}
+
+function countryCompetitionHonorCategorySortValue(group: HonorSubjectGroup) {
+  const order: Record<string, number> = {
+    国际: 1,
+    洲际: 2,
+    国内: 3,
+    其他: 4
+  };
+
+  return group.subjectCategory ? (order[group.subjectCategory] ?? 99) : 99;
 }
 
 function competitionLevelSortValue(level?: string | null) {

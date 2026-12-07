@@ -697,6 +697,51 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     scope: 'domestic'
   },
   {
+    key: 'uruguay-primera-division',
+    label: '乌拉圭足球甲级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-uruguay-primera-division.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/uruguay-primera-division.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'uruguay-segunda-division',
+    label: '乌拉圭足球乙级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-uruguay-segunda-division.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/uruguay-segunda-division.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'uruguay-cup',
+    label: '乌拉圭杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-uruguay-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/uruguay-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'uruguay-liguilla',
+    label: '乌拉圭联赛杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-uruguay-liguilla.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/uruguay-liguilla.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'uruguay-super-cup',
+    label: '乌拉圭超级杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-uruguay-super-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/uruguay-super-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
     key: 'mexico-liga-mx',
     label: '墨西哥超级联赛',
     file: 'src/scripts/seeds/competitions/club/domestic/seed-mexico-liga-mx.ts',
