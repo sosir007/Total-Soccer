@@ -557,6 +557,7 @@ onBeforeUnmount(() => {
                 <EntityNameCell
                   :id="row.country?.id"
                   type="country"
+                  :entity="row.country"
                   :title="formatEntityName(row.country)"
                   :subtitle="`UID ${row.country?.uid || '-'}`"
                 />
@@ -689,6 +690,7 @@ onBeforeUnmount(() => {
                 <EntityNameCell
                   :id="row.country?.id"
                   type="country"
+                  :entity="row.country"
                   :title="formatEntityName(row.country)"
                   :subtitle="`UID ${row.country?.uid || '-'}`"
                 />

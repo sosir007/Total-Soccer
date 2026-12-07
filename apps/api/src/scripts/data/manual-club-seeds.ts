@@ -8,6 +8,19 @@ export type ManualClubSeed = Omit<SeedClub, 'uid'> & {
 
 export const MANUAL_CLUB_SEEDS: ManualClubSeed[] = [
   {
+    uid: '-',
+    name: '圣迭戈袜队',
+    englishName: 'San Diego Sockers',
+    alias: '圣地亚哥袜队、San Diego Sockers (1978-1996)',
+    countryName: '美国',
+    confederationCode: 'CONCACAF',
+    externalUrl: 'https://en.wikipedia.org/wiki/San_Diego_Sockers_(1978%E2%80%931996)',
+    exists: false,
+    visibleInCatalog: false,
+    remark:
+      '历史俱乐部，圣迭戈袜队时期为1978-1996年，1996年解散；特许经营前身可追溯至1974年巴尔的摩彗星。与2001-2004、2009年起同名球队及现代San Diego FC分别建档，不自动继承其成绩。乌戈·桑切斯1979、1980年夏季由墨西哥美洲狮租借参加室外NASL。无已知FM UID，以-占位；室内足球荣誉不混入十一人制荣誉计分，本次仅录球队与租借经历，不录荣誉。'
+  },
+  {
     uid: '88',
     name: '飓风',
     englishName: 'Club Atlético Huracán',

@@ -95,12 +95,9 @@ function formatAge(player: PlayerListItem) {
   return dayjs().diff(birthDate, 'year');
 }
 
-function formatNationality(player: PlayerListItem) {
-  const names = player.nationalities
-    ?.map((item) => (item.country ? formatEntityName(item.country) : ''))
-    .filter(Boolean);
-
-  return names?.length ? names.join('、') : formatText(player.nationality);
+function getNationalities(player: PlayerListItem) {
+  if (player.nationalities?.length) return player.nationalities.map((item) => item.country);
+  return (player.nationality?.split('、') ?? []).filter(Boolean).map((name) => ({ id: '', name }));
 }
 
 function formatBirthCity(player: PlayerListItem) {
@@ -301,6 +298,7 @@ function openExternalLink(row: PlayerListItem) {
               v-if="row.country"
               :id="row.country.id"
               type="country"
+              :entity="{ ...row.country, federationRef: row.confederationRef }"
               :title="formatEntityName(row.country)"
               :subtitle="`UID ${row.country.uid || row.countryUid || '-'}`"
             />
@@ -308,6 +306,7 @@ function openExternalLink(row: PlayerListItem) {
               v-else
               type="country"
               :title="row.representedCountry || '-'"
+              :entity="{ name: row.representedCountry, federationRef: row.confederationRef }"
               :subtitle="`UID ${row.countryUid || '-'}`"
               muted
             />
@@ -315,22 +314,24 @@ function openExternalLink(row: PlayerListItem) {
         </el-table-column>
         <el-table-column label="国籍" min-width="160" show-overflow-tooltip>
           <template #default="{ row }">
-            <div v-if="row.nationalities?.length" class="inline-entity-list">
+            <div v-if="getNationalities(row).length" class="inline-entity-list">
               <EntityLink
-                v-for="item in row.nationalities"
-                :id="item.country.id"
-                :key="item.country.id"
+                v-for="country in getNationalities(row)"
+                :id="country.id"
+                :key="country.id || country.name"
                 type="country"
-                :name="formatEntityName(item.country)"
+                :entity="country"
+                :name="formatEntityName(country)"
               />
             </div>
-            <span v-else>{{ formatNationality(row) }}</span>
+            <span v-else>-</span>
           </template>
         </el-table-column>
         <el-table-column label="出生城市" min-width="220" show-overflow-tooltip>
           <template #default="{ row }">
             <EntityNameCell
               type="country"
+              appearance="text"
               :title="formatBirthCity(row)"
               :subtitle="`UID ${formatBirthCityUid(row)}`"
               class="plain-name-cell"
@@ -344,6 +345,7 @@ function openExternalLink(row: PlayerListItem) {
               v-if="getRepresentativeClub(row)"
               :id="getRepresentativeClub(row)?.id"
               type="club"
+              :entity="getRepresentativeClub(row)"
               :title="formatRepresentativeClubName(row)"
               :subtitle="`UID ${formatRepresentativeClubUid(row)}`"
             />
@@ -362,6 +364,7 @@ function openExternalLink(row: PlayerListItem) {
               v-if="getInitialClub(row)"
               :id="getInitialClub(row)?.id"
               type="club"
+              :entity="getInitialClub(row)"
               :title="formatInitialClubName(row)"
               :subtitle="`UID ${formatInitialClubUid(row)}`"
             />

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { CompetitionListItem } from '@/services/types/competitions';
 import IconFont from '@/components/IconFont.vue';
+import EntityLink from '@/components/EntityLink.vue';
 import EntityNameCell from '@/components/EntityNameCell.vue';
 import NoDataView from '@/components/NoDataView.vue';
 import SemanticTag from '@/components/SemanticTag.vue';
@@ -57,6 +58,15 @@ function formatCompetitionSubtitle(row: CompetitionListItem) {
   const base = row.alias ? `${row.code} · ${row.alias}` : row.code;
 
   return row.englishName ? `${base} · ${row.englishName}` : base;
+}
+
+function getScopeCountries(row: CompetitionListItem) {
+  if (row.scopeType !== 'COUNTRY') return [];
+  return row.scopeCountries?.length
+    ? row.scopeCountries.map((scope) => scope.country)
+    : row.country
+      ? [row.country]
+      : [];
 }
 
 function formatScore(value?: number | null) {
@@ -123,7 +133,19 @@ function formatDataUpdatedAt(value?: string | null) {
           </template>
         </el-table-column>
         <el-table-column label="适用范围" min-width="160" show-overflow-tooltip>
-          <template #default="{ row }">{{ formatScope(row) }}</template>
+          <template #default="{ row }">
+            <div v-if="getScopeCountries(row).length" class="inline-entity-list">
+              <EntityLink
+                v-for="country in getScopeCountries(row)"
+                :id="country.id"
+                :key="country.id"
+                type="country"
+                :entity="country"
+                :name="formatEntityName(country)"
+              />
+            </div>
+            <span v-else>{{ formatScope(row) }}</span>
+          </template>
         </el-table-column>
         <el-table-column label="分类" width="90" align="center" header-align="center">
           <template #default="{ row }">

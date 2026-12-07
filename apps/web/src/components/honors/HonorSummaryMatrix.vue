@@ -1085,6 +1085,7 @@ function openScoreDialog(row: HonorSummaryRow) {
         <EntityNameCell
           :id="row.countryRef?.id"
           type="country"
+          :entity="{ ...row.countryRef, federationRef: row.federationRef }"
           :title="formatEntityName(row.countryRef)"
           :subtitle="`UID ${row.countryRef?.uid || '-'}`"
         />
@@ -1096,6 +1097,7 @@ function openScoreDialog(row: HonorSummaryRow) {
         <EntityNameCell
           :id="row.id"
           type="country"
+          :entity="row"
           :title="row.name"
           :subtitle="`UID ${row.uid || '-'}`"
         />
@@ -1107,6 +1109,7 @@ function openScoreDialog(row: HonorSummaryRow) {
         <EntityNameCell
           :id="row.id"
           type="club"
+          :entity="row"
           :title="formatEntityName(row)"
           :subtitle="`UID ${row.uid || '-'}`"
         />

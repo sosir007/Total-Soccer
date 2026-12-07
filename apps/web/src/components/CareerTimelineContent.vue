@@ -42,7 +42,12 @@ const selectedYear = ref<number>();
 const selectedDecade = ref<number>();
 const players = computed(() => collectTimelinePlayers(props.groups));
 const serviceGroups = computed(() => buildServiceDecades(players.value));
-const groups = computed(() => (mode.value === 'birth' ? props.groups : serviceGroups.value));
+const groups = computed(() =>
+  (mode.value === 'birth' ? props.groups : serviceGroups.value).map((group) => ({
+    ...group,
+    items: [...group.items].sort((a, b) => (b.player.pa ?? 0) - (a.player.pa ?? 0))
+  }))
+);
 const calendar = computed(() => props.calendar);
 const calendarYears = computed(() => buildTimelineCalendarYears(players.value, calendar.value));
 const seasonGroups = computed(() =>

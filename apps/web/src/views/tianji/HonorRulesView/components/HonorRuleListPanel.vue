@@ -6,6 +6,7 @@ import type {
   HonorRulePlacementScope
 } from '@/services/types/honor-rules';
 import IconFont from '@/components/IconFont.vue';
+import EntityLink from '@/components/EntityLink.vue';
 import NoDataView from '@/components/NoDataView.vue';
 import SemanticTag from '@/components/SemanticTag.vue';
 import { formatEntityName } from '@/utils/entity-name';
@@ -180,7 +181,16 @@ function getScoreStyle(
         </el-table-column>
         <el-table-column prop="format" label="赛制" width="90" align="center" />
         <el-table-column label="适用范围" width="90" align="center">
-          <template #default="{ row }">{{ formatScope(row) }}</template>
+          <template #default="{ row }">
+            <EntityLink
+              v-if="row.scopeType === 'COUNTRY' && row.country"
+              :id="row.country.id"
+              type="country"
+              :entity="row.country"
+              :name="formatEntityName(row.country)"
+            />
+            <span v-else>{{ formatScope(row) }}</span>
+          </template>
         </el-table-column>
         <el-table-column label="典型命中赛事" min-width="160" show-overflow-tooltip>
           <template #default="{ row }">{{ formatTypicalCompetitions(row) }}</template>

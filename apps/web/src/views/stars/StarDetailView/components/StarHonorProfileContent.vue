@@ -13,6 +13,7 @@ import { formatAwardRecipientPlacementDisplay } from '@/utils/award-display';
 import { formatEntityName } from '@/utils/entity-name';
 import { formatHonorEditionLabel } from '@/utils/honor';
 import { placementLabels } from '@/utils/honor';
+import { formatPlayerCareerPeriod } from '@/utils/player-detail-careers';
 import { getConfederationVariant, getPlacementTextColor } from '@/utils/tag-theme';
 
 type TeamType = 'club' | 'country' | 'personal';
@@ -71,6 +72,7 @@ type HonorGroup = {
   type: TeamType;
   teamId?: string | null;
   teamName: string;
+  countryId?: string | null;
   countryName?: string | null;
   federationName?: string | null;
   period?: string;
@@ -88,6 +90,7 @@ type HonorGroupBase = Pick<
   | 'type'
   | 'teamId'
   | 'teamName'
+  | 'countryId'
   | 'countryName'
   | 'federationName'
   | 'period'
@@ -102,6 +105,7 @@ type HonorGroupView = Omit<HonorGroup, 'trophies' | 'awards'> & {
   awardScopeGroups: HonorAwardScopeGroup[];
 };
 type GroupMeta = {
+  countryId?: string | null;
   countryName?: string | null;
   federationName?: string | null;
 };
@@ -111,6 +115,18 @@ const props = defineProps<{
 }>();
 
 const honorGroups = computed<HonorGroupView[]>(() => buildHonorGroups(props.player));
+const honorSections = computed(() =>
+  (['personal', 'club', 'country'] as const)
+    .map((type) => ({
+      type,
+      title: type === 'club' ? '俱乐部荣誉' : type === 'country' ? '国家队荣誉' : '',
+      groups: honorGroups.value.filter((group) => group.type === type)
+    }))
+    .filter((section) => section.groups.length)
+);
+const hasBothTeamTypes = computed(() =>
+  ['club', 'country'].every((type) => honorSections.value.some((section) => section.type === type))
+);
 
 function buildHonorGroups(player: PlayerDetail): HonorGroupView[] {
   const groupMap = new Map<string, HonorGroup>();
@@ -205,6 +221,7 @@ function ensureCareerGroup(groupMap: Map<string, HonorGroup>, career: PlayerCare
   const federationRef = team?.federationRef;
   const countryRef = career.careerType === 'CLUB' ? career.club?.countryRef : career.country;
   const meta = {
+    countryId: teamType === 'club' ? countryRef?.id : null,
     countryName: teamType === 'club' ? formatOptionalEntityName(countryRef) : null,
     federationName: federationRef?.name ?? federationRef?.code ?? null
   };
@@ -221,9 +238,10 @@ function ensureCareerGroup(groupMap: Map<string, HonorGroup>, career: PlayerCare
     type: teamType,
     teamId: team?.id,
     teamName: formatEntityName(team, true),
+    countryId: meta.countryId,
     countryName: meta.countryName,
     federationName: meta.federationName,
-    period: formatCareerPeriod(career),
+    period: formatPlayerCareerPeriod(career),
     appearances: career.appearances,
     goals: career.goals,
     assists: career.assists,
@@ -247,11 +265,16 @@ function resolveTeamHonorGroup(groupMap: Map<string, HonorGroup>, honor: PlayerT
   const federationRef = team?.federationRef;
   const countryRef = honor.standing.club?.countryRef ?? honor.standing.country ?? null;
   const meta = {
+    countryId: teamType === 'club' ? countryRef?.id : null,
     countryName: teamType === 'club' ? formatOptionalEntityName(countryRef) : null,
     federationName: federationRef?.name ?? federationRef?.code ?? null
   };
   const key = `${teamType}-${team?.id ?? team?.name ?? 'unknown'}`;
-  const existing = groupMap.get(key);
+  const existing =
+    groupMap.get(key) ??
+    (teamType === 'country' && team?.id
+      ? [...groupMap.values()].find((group) => group.type === 'country' && group.teamId === team.id)
+      : undefined);
 
   if (existing) {
     fillGroupMeta(existing, meta);
@@ -263,6 +286,7 @@ function resolveTeamHonorGroup(groupMap: Map<string, HonorGroup>, honor: PlayerT
     type: teamType,
     teamId: team?.id,
     teamName: formatEntityName(team, true),
+    countryId: meta.countryId,
     countryName: meta.countryName,
     federationName: meta.federationName,
     trophies: [],
@@ -805,6 +829,7 @@ function placementSortValue(line: HonorLine) {
 }
 
 function fillGroupMeta(group: HonorGroupBase, meta: GroupMeta) {
+  group.countryId = group.countryId || meta.countryId || null;
   group.countryName = group.countryName || meta.countryName || null;
   group.federationName = group.federationName || meta.federationName || null;
 }
@@ -829,13 +854,6 @@ function getGroupTypeLabel(group: HonorGroupBase) {
 
 function normalizePlacementKey(value?: string | null) {
   return (value ?? '').replace(/\s+/g, '').trim();
-}
-
-function formatCareerPeriod(career: PlayerCareer) {
-  const start = career.startSeason || career.startYear;
-  const end = career.endSeason || career.endYear;
-
-  return [start, end].filter(Boolean).join('-');
 }
 
 function isCareerInYear(career: PlayerCareer, year?: number | null) {
@@ -870,228 +888,274 @@ function hasGroupMeta(group: HonorGroupBase) {
 </script>
 
 <template>
-  <div class="star-honor-profile">
-    <section
-      v-for="group in honorGroups"
-      :key="group.key"
-      class="honor-profile-group"
-      :class="`is-${group.type}`"
+  <div class="star-honor-profile" :class="{ 'is-split': hasBothTeamTypes }">
+    <div
+      v-for="section in honorSections"
+      :key="section.type"
+      class="honor-profile-section"
+      :class="`is-${section.type}`"
     >
-      <div class="honor-profile-group__header">
-        <div class="honor-profile-group__title">
-          <EntityLink
-            v-if="group.type !== 'personal'"
-            :id="group.teamId"
-            :type="group.type"
-            :name="group.teamName"
-          />
-          <strong v-else>{{ group.teamName }}</strong>
-          <span v-if="hasGroupMeta(group)" class="honor-profile-group__meta">
-            {{ formatGroupMeta(group) }}
-          </span>
-          <span v-if="group.type !== 'personal'" class="honor-profile-group__tags">
-            <SemanticTag
-              v-if="group.type === 'club' && group.countryName"
-              :variant="getGroupCountryVariant(group)"
-              size="small"
-            >
-              {{ group.countryName }}
-            </SemanticTag>
-            <SemanticTag
-              v-if="group.type === 'country' && group.federationName"
-              :variant="getGroupCountryVariant(group)"
-              size="small"
-            >
-              {{ group.federationName }}
-            </SemanticTag>
-            <SemanticTag :variant="getGroupTypeVariant(group)" size="small">
-              {{ getGroupTypeLabel(group) }}
-            </SemanticTag>
-          </span>
-        </div>
-      </div>
-
-      <div v-if="group.trophies.length" class="honor-profile-block">
-        <div class="honor-profile-block__title">奖杯</div>
-        <ul class="honor-profile-list">
-          <li v-for="subject in group.trophies" :key="subject.key" class="honor-profile-line">
-            <span class="honor-profile-subject-wrap">
+      <h4 v-if="section.title" class="honor-profile-section__title">{{ section.title }}</h4>
+      <section
+        v-for="group in section.groups"
+        :key="group.key"
+        class="honor-profile-group"
+        :class="`is-${group.type}`"
+      >
+        <div class="honor-profile-group__header">
+          <div class="honor-profile-group__title">
+            <EntityLink
+              v-if="group.type !== 'personal'"
+              :id="group.teamId"
+              :type="group.type"
+              :name="group.teamName"
+            />
+            <strong v-else>{{ group.teamName }}</strong>
+            <span v-if="hasGroupMeta(group)" class="honor-profile-group__meta">
+              {{ formatGroupMeta(group) }}
+            </span>
+            <span v-if="group.type !== 'personal'" class="honor-profile-group__tags">
               <EntityLink
-                :id="subject.subjectId"
-                :type="subject.subjectType"
-                :name="subject.subjectName"
+                v-if="group.type === 'club' && group.countryName"
+                :id="group.countryId"
+                type="country"
+                :entity="{ name: group.countryName, federation: group.federationName }"
+                :name="group.countryName"
               />
-              <span class="honor-profile-subject-sep">：</span>
-            </span>
-            <span class="honor-profile-placements">
-              <span
-                v-for="(line, lineIndex) in subject.placements"
-                :key="line.key"
-                class="honor-profile-placement-line"
-                :style="getLineStyle(line)"
+              <SemanticTag
+                v-if="group.type === 'country' && group.federationName"
+                :variant="getGroupCountryVariant(group)"
+                size="small"
               >
-                <span class="honor-profile-periods">
-                  <template
-                    v-for="(period, periodIndex) in line.periods"
-                    :key="`${line.key}-${period.label}-${periodIndex}`"
-                  >
-                    <a
-                      v-if="period.externalUrl"
-                      class="external-text-link"
-                      :href="period.externalUrl"
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {{ period.label }}
-                    </a>
-                    <span v-else>{{ period.label }}</span>
-                    <span v-if="periodIndex < line.periods.length - 1">、</span>
-                  </template>
-                </span>
-                <template v-if="formatLineCount(line)">
-                  <span class="honor-profile-count">{{ formatLineCount(line) }}</span
-                  ><span v-if="line.placement" class="honor-profile-placement is-attached">
-                    {{ line.placement }}
-                  </span>
-                </template>
-                <span v-else-if="line.placement" class="honor-profile-placement">
-                  {{ line.placement }}
-                </span>
-                <SemanticTag
-                  v-if="line.isScoring === false"
-                  variant="status-excluded"
-                  class="honor-profile-inline-tag"
-                  size="small"
-                >
-                  仅展示
-                </SemanticTag>
-                <span v-if="lineIndex < subject.placements.length - 1" class="honor-profile-sep">
-                  ，
-                </span>
-              </span>
+                {{ group.federationName }}
+              </SemanticTag>
+              <SemanticTag :variant="getGroupTypeVariant(group)" size="small">
+                {{ getGroupTypeLabel(group) }}
+              </SemanticTag>
             </span>
-          </li>
-        </ul>
-      </div>
-
-      <div v-if="group.awards.length" class="honor-profile-block">
-        <div class="honor-profile-block__title">奖项</div>
-        <div class="honor-profile-scope-list" :class="{ 'is-flat': group.type !== 'personal' }">
-          <div
-            v-for="scopeGroup in group.awardScopeGroups"
-            :key="scopeGroup.key"
-            class="honor-profile-scope-group"
-          >
-            <div v-if="group.type === 'personal'" class="honor-profile-scope-title">
-              {{ scopeGroup.label }}：
-            </div>
-            <ul class="honor-profile-list">
-              <li
-                v-for="subject in scopeGroup.awards"
-                :key="subject.key"
-                class="honor-profile-line"
-              >
-                <span class="honor-profile-subject-wrap">
-                  <EntityLink
-                    :id="subject.subjectId"
-                    :type="subject.subjectType"
-                    :name="subject.subjectName"
-                  />
-                  <span class="honor-profile-subject-sep">：</span>
-                </span>
-                <span class="honor-profile-placements">
-                  <span
-                    v-for="(line, lineIndex) in subject.placements"
-                    :key="line.key"
-                    class="honor-profile-placement-line"
-                    :style="getLineStyle(line)"
-                  >
-                    <span class="honor-profile-periods">
-                      <template
-                        v-for="(period, periodIndex) in line.periods"
-                        :key="`${line.key}-${period.label}-${periodIndex}`"
-                      >
-                        <a
-                          v-if="period.externalUrl"
-                          class="external-text-link"
-                          :href="period.externalUrl"
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          {{ period.label }}
-                        </a>
-                        <span v-else>{{ period.label }}</span>
-                        <span v-if="periodIndex < line.periods.length - 1">、</span>
-                      </template>
-                    </span>
-                    <template v-if="formatLineCount(line)">
-                      <span class="honor-profile-count">{{ formatLineCount(line) }}</span
-                      ><span v-if="line.placement" class="honor-profile-placement is-attached">
-                        {{ line.placement }}
-                      </span>
-                    </template>
-                    <span v-else-if="line.placement" class="honor-profile-placement">
-                      {{ line.placement }}
-                    </span>
-                    <SemanticTag
-                      v-if="line.isScoring === false"
-                      variant="status-excluded"
-                      size="small"
-                      class="honor-profile-score-tag"
-                    >
-                      仅展示
-                    </SemanticTag>
-                    <span
-                      v-if="lineIndex < subject.placements.length - 1"
-                      class="honor-profile-sep"
-                    >
-                      ，
-                    </span>
-                  </span>
-                </span>
-              </li>
-            </ul>
           </div>
         </div>
-      </div>
 
-      <div v-if="group.achievements.length" class="honor-profile-block">
-        <div class="honor-profile-block__title">成就</div>
-        <ul class="honor-profile-list is-numbered">
-          <li
-            v-for="(achievement, achievementIndex) in group.achievements"
-            :key="achievement.id"
-            class="honor-profile-line"
-            :class="{ 'is-display-only': !achievement.isScoring }"
-          >
-            <span class="honor-profile-number">{{ achievementIndex + 1 }}.</span>
-            <a
-              v-if="achievement.externalUrl"
-              class="external-text-link"
-              :href="achievement.externalUrl"
-              target="_blank"
-              rel="noreferrer"
+        <div v-if="group.trophies.length" class="honor-profile-block">
+          <div class="honor-profile-block__title">奖杯</div>
+          <ul class="honor-profile-list">
+            <li v-for="subject in group.trophies" :key="subject.key" class="honor-profile-line">
+              <span class="honor-profile-subject-wrap">
+                <EntityLink
+                  :id="subject.subjectId"
+                  :type="subject.subjectType"
+                  :name="subject.subjectName"
+                />
+                <span class="honor-profile-subject-sep">：</span>
+              </span>
+              <span class="honor-profile-placements">
+                <span
+                  v-for="(line, lineIndex) in subject.placements"
+                  :key="line.key"
+                  class="honor-profile-placement-line"
+                  :style="getLineStyle(line)"
+                >
+                  <span class="honor-profile-periods">
+                    <template
+                      v-for="(period, periodIndex) in line.periods"
+                      :key="`${line.key}-${period.label}-${periodIndex}`"
+                    >
+                      <a
+                        v-if="period.externalUrl"
+                        class="external-text-link"
+                        :href="period.externalUrl"
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {{ period.label }}
+                      </a>
+                      <span v-else>{{ period.label }}</span>
+                      <span v-if="periodIndex < line.periods.length - 1">、</span>
+                    </template>
+                  </span>
+                  <template v-if="formatLineCount(line)">
+                    <span class="honor-profile-count">{{ formatLineCount(line) }}</span
+                    ><span v-if="line.placement" class="honor-profile-placement is-attached">
+                      {{ line.placement }}
+                    </span>
+                  </template>
+                  <span v-else-if="line.placement" class="honor-profile-placement">
+                    {{ line.placement }}
+                  </span>
+                  <SemanticTag
+                    v-if="line.isScoring === false"
+                    variant="status-excluded"
+                    class="honor-profile-inline-tag"
+                    size="small"
+                  >
+                    仅展示
+                  </SemanticTag>
+                  <span v-if="lineIndex < subject.placements.length - 1" class="honor-profile-sep">
+                    ，
+                  </span>
+                </span>
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <div v-if="group.awards.length" class="honor-profile-block">
+          <div class="honor-profile-block__title">奖项</div>
+          <div class="honor-profile-scope-list" :class="{ 'is-flat': group.type !== 'personal' }">
+            <div
+              v-for="scopeGroup in group.awardScopeGroups"
+              :key="scopeGroup.key"
+              class="honor-profile-scope-group"
             >
-              {{ achievement.label }}
-            </a>
-            <span v-else>{{ achievement.label }}</span>
-            <SemanticTag
-              :variant="achievement.isScoring ? 'status-included' : 'status-excluded'"
-              size="small"
+              <div v-if="group.type === 'personal'" class="honor-profile-scope-title">
+                {{ scopeGroup.label }}：
+              </div>
+              <ul class="honor-profile-list">
+                <li
+                  v-for="subject in scopeGroup.awards"
+                  :key="subject.key"
+                  class="honor-profile-line"
+                >
+                  <span class="honor-profile-subject-wrap">
+                    <EntityLink
+                      :id="subject.subjectId"
+                      :type="subject.subjectType"
+                      :name="subject.subjectName"
+                    />
+                    <span class="honor-profile-subject-sep">：</span>
+                  </span>
+                  <span class="honor-profile-placements">
+                    <span
+                      v-for="(line, lineIndex) in subject.placements"
+                      :key="line.key"
+                      class="honor-profile-placement-line"
+                      :style="getLineStyle(line)"
+                    >
+                      <span class="honor-profile-periods">
+                        <template
+                          v-for="(period, periodIndex) in line.periods"
+                          :key="`${line.key}-${period.label}-${periodIndex}`"
+                        >
+                          <a
+                            v-if="period.externalUrl"
+                            class="external-text-link"
+                            :href="period.externalUrl"
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            {{ period.label }}
+                          </a>
+                          <span v-else>{{ period.label }}</span>
+                          <span v-if="periodIndex < line.periods.length - 1">、</span>
+                        </template>
+                      </span>
+                      <template v-if="formatLineCount(line)">
+                        <span class="honor-profile-count">{{ formatLineCount(line) }}</span
+                        ><span v-if="line.placement" class="honor-profile-placement is-attached">
+                          {{ line.placement }}
+                        </span>
+                      </template>
+                      <span v-else-if="line.placement" class="honor-profile-placement">
+                        {{ line.placement }}
+                      </span>
+                      <SemanticTag
+                        v-if="line.isScoring === false"
+                        variant="status-excluded"
+                        size="small"
+                        class="honor-profile-score-tag"
+                      >
+                        仅展示
+                      </SemanticTag>
+                      <span
+                        v-if="lineIndex < subject.placements.length - 1"
+                        class="honor-profile-sep"
+                      >
+                        ，
+                      </span>
+                    </span>
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div v-if="group.achievements.length" class="honor-profile-block">
+          <div class="honor-profile-block__title">成就</div>
+          <ul class="honor-profile-list is-numbered">
+            <li
+              v-for="(achievement, achievementIndex) in group.achievements"
+              :key="achievement.id"
+              class="honor-profile-line"
+              :class="{ 'is-display-only': !achievement.isScoring }"
             >
-              {{ achievement.isScoring ? '计分' : '仅展示' }}
-            </SemanticTag>
-          </li>
-        </ul>
-      </div>
-    </section>
+              <span class="honor-profile-number">{{ achievementIndex + 1 }}.</span>
+              <a
+                v-if="achievement.externalUrl"
+                class="external-text-link"
+                :href="achievement.externalUrl"
+                target="_blank"
+                rel="noreferrer"
+              >
+                {{ achievement.label }}
+              </a>
+              <span v-else>{{ achievement.label }}</span>
+              <SemanticTag
+                :variant="achievement.isScoring ? 'status-included' : 'status-excluded'"
+                size="small"
+              >
+                {{ achievement.isScoring ? '计分' : '仅展示' }}
+              </SemanticTag>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </div>
   </div>
 </template>
 
 <style scoped lang="scss">
 .star-honor-profile {
   display: grid;
+  gap: 28px;
+  align-items: start;
+
+  &.is-split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.honor-profile-section {
+  display: grid;
   gap: 16px;
+  min-width: 0;
+
+  &.is-personal {
+    grid-column: 1 / -1;
+  }
+}
+
+.star-honor-profile.is-split > .honor-profile-section.is-country {
+  padding-left: 28px;
+  border-left: 1px solid var(--color-border-default);
+}
+
+.honor-profile-section__title {
+  margin: 0;
+  color: var(--text-color-primary);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+@media (max-width: 1180px) {
+  .star-honor-profile.is-split {
+    grid-template-columns: 1fr;
+  }
+
+  .star-honor-profile.is-split > .honor-profile-section.is-country {
+    padding-left: 0;
+    border-left: 0;
+  }
 }
 
 .honor-profile-group {
@@ -1121,6 +1185,10 @@ function hasGroupMeta(group: HonorGroupBase) {
   color: var(--text-color-primary);
   font-size: 15px;
   font-weight: 800;
+
+  > strong {
+    font-weight: inherit;
+  }
 
   > span:not(.honor-profile-group__tags):not(.honor-profile-group__meta) {
     color: var(--text-color-secondary);
@@ -1197,10 +1265,7 @@ function hasGroupMeta(group: HonorGroupBase) {
   --honor-placement-color: var(--text-color-regular);
 
   position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  align-items: baseline;
+  display: block;
   padding-left: 13px;
   color: var(--text-color-regular);
   font-size: 14px;
@@ -1234,6 +1299,10 @@ function hasGroupMeta(group: HonorGroupBase) {
 
 .honor-profile-list.is-numbered {
   .honor-profile-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: baseline;
     padding-left: 0;
 
     &::before {
@@ -1248,9 +1317,7 @@ function hasGroupMeta(group: HonorGroupBase) {
 }
 
 .honor-profile-subject-wrap {
-  display: inline-flex;
-  gap: 0;
-  align-items: baseline;
+  display: inline;
   color: var(--color-brand-primary);
   font-weight: 800;
 }
@@ -1261,18 +1328,12 @@ function hasGroupMeta(group: HonorGroupBase) {
 }
 
 .honor-profile-placements {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 0;
-  align-items: baseline;
+  display: inline;
   margin-left: 4px;
 }
 
 .honor-profile-placement-line {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 0;
-  align-items: baseline;
+  display: inline;
 }
 
 .honor-profile-subject-sep,
@@ -1290,6 +1351,7 @@ function hasGroupMeta(group: HonorGroupBase) {
 .honor-profile-placement {
   color: inherit;
   font-weight: 750;
+  white-space: nowrap;
 }
 
 .honor-profile-count {
@@ -1304,7 +1366,8 @@ function hasGroupMeta(group: HonorGroupBase) {
   margin-left: 0;
 }
 
-.honor-profile-score-tag {
+.honor-profile-score-tag,
+.honor-profile-inline-tag {
   margin-left: 6px;
 }
 </style>

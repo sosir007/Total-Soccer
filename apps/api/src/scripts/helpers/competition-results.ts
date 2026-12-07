@@ -28,6 +28,13 @@ export type TopThreeCompetitionResult = CompetitionResultBase & {
   thirdPlace: string;
 };
 
+export type DoubleChampionCompetitionResult = CompetitionResultBase & {
+  mode: typeof CompetitionEditionStandingMode.THIRD_PLACE_MATCH;
+  sharedChampions: [string, string];
+  thirdPlace: string;
+  fourthPlace: string;
+};
+
 export type DoubleRunnerUpCompetitionResult = CompetitionResultBase & {
   mode: typeof CompetitionEditionStandingMode.LEAGUE_TOP_THREE;
   champion: string;
@@ -57,6 +64,7 @@ export type DoubleThirdCompetitionResult = CompetitionResultBase & {
 export type CompetitionResult =
   | TopFourCompetitionResult
   | TopThreeCompetitionResult
+  | DoubleChampionCompetitionResult
   | DoubleRunnerUpCompetitionResult
   | FinalOnlyCompetitionResult
   | SemiFinalistCompetitionResult
@@ -85,6 +93,18 @@ export function buildCompetitionResultStandings(result: CompetitionResult) {
       return buildDoubleThirdPlaceStandings(result);
     case CompetitionEditionStandingMode.THIRD_PLACE_MATCH:
     case undefined:
+      if ('sharedChampions' in result) {
+        return [
+          ...result.sharedChampions.map((countryName, index) => ({
+            placement: CompetitionStandingPlacement.CHAMPION,
+            countryName,
+            standingOrder: index + 1
+          })),
+          { placement: CompetitionStandingPlacement.THIRD_PLACE, countryName: result.thirdPlace },
+          { placement: CompetitionStandingPlacement.FOURTH_PLACE, countryName: result.fourthPlace }
+        ];
+      }
+
       return buildTopFourStandings(result);
     default:
       throw new Error('Unsupported competition result mode.');

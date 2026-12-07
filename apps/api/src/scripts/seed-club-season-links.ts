@@ -31,6 +31,14 @@ const NEWCASTLE_UNITED_UID = '688';
 const JUVENTUS_UID = '1139';
 const FULHAM_UID = '654';
 const AJAX_UID = '992';
+const BLAU_WEISS_LINZ_UID = '137962';
+const PUMAS_UNAM_UID = '1260';
+const CLUB_AMERICA_UID = '1253';
+const FC_DALLAS_UID = '1905';
+const ATLANTE_UID = '102356';
+const CELAYA_UID = '51008732';
+const ATLETICO_MADRID_UID = '1687';
+const RAYO_VALLECANO_UID = '1729';
 
 const REAL_MADRID_SEASON_LINKS = [
   {
@@ -2024,6 +2032,162 @@ const AJAX_SEASON_LINKS = [
   }
 ] as const;
 
+const BLAU_WEISS_LINZ_SEASON_LINKS = [
+  {
+    year: 1996,
+    season: '1995-96',
+    externalUrl:
+      'https://de.wikipedia.org/wiki/%C3%96sterreichische_Fu%C3%9Fballmeisterschaft_1995/96#Zweite_Leistungsstufe_%E2%80%93_2._Division',
+    remark: '赛事赛季页（二级联赛）；时名FC Linz，沿用库内历史合并口径'
+  }
+] as const;
+
+const PUMAS_UNAM_SEASON_LINKS = [
+  {
+    year: 1977,
+    season: '1976-77',
+    externalUrl:
+      'https://en.wikipedia.org/wiki/1976%E2%80%9377_Mexican_Primera_Divisi%C3%B3n_season',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1978,
+    season: '1977-78',
+    externalUrl:
+      'https://en.wikipedia.org/wiki/1977%E2%80%9378_Mexican_Primera_Divisi%C3%B3n_season',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1979,
+    season: '1978-79',
+    externalUrl:
+      'https://en.wikipedia.org/wiki/1978%E2%80%9379_Mexican_Primera_Divisi%C3%B3n_season',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1980,
+    season: '1979-80',
+    externalUrl:
+      'https://en.wikipedia.org/wiki/1979%E2%80%9380_Mexican_Primera_Divisi%C3%B3n_season',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1981,
+    season: '1980-81',
+    externalUrl:
+      'https://en.wikipedia.org/wiki/1980%E2%80%9381_Mexican_Primera_Divisi%C3%B3n_season',
+    remark: '赛事赛季页'
+  }
+] as const;
+
+const CLUB_AMERICA_SEASON_LINKS = [
+  {
+    year: 1993,
+    season: '1992-93',
+    externalUrl: 'https://en.wikipedia.org/wiki/1992%E2%80%9393_Club_Am%C3%A9rica_season',
+    remark: '俱乐部单季页'
+  }
+] as const;
+
+const FC_DALLAS_SEASON_LINKS = [
+  {
+    year: 1996,
+    season: '1996',
+    externalUrl: 'https://en.wikipedia.org/wiki/1996_Dallas_Burn_season',
+    remark: '俱乐部单季页；时名Dallas Burn'
+  }
+] as const;
+
+const ATLANTE_SEASON_LINKS = [
+  {
+    year: 1995,
+    season: '1994-95',
+    externalUrl: 'https://en.wikipedia.org/wiki/1994%E2%80%9395_Atlante_F.C._season',
+    remark: '俱乐部单季页'
+  }
+] as const;
+
+const CELAYA_SEASON_LINKS = [
+  {
+    year: 1997,
+    season: '1996-97',
+    externalUrl: 'https://en.wikipedia.org/wiki/1996%E2%80%9397_Atletico_Celaya_season',
+    remark: '俱乐部单季页；时名Atlético Celaya，沿用库内历史合并口径'
+  }
+] as const;
+
+const ATLETICO_MADRID_SEASON_LINKS = [
+  {
+    year: 1982,
+    season: '1981-82',
+    externalUrl: 'https://en.wikipedia.org/wiki/1981%E2%80%9382_Atl%C3%A9tico_Madrid_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1983,
+    season: '1982-83',
+    externalUrl: 'https://en.wikipedia.org/wiki/1982%E2%80%9383_Atl%C3%A9tico_Madrid_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1984,
+    season: '1983-84',
+    externalUrl: 'https://en.wikipedia.org/wiki/1983%E2%80%9384_Atl%C3%A9tico_Madrid_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1985,
+    season: '1984-85',
+    externalUrl: 'https://en.wikipedia.org/wiki/1984%E2%80%9385_Atl%C3%A9tico_Madrid_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1995,
+    season: '1994-95',
+    externalUrl: 'https://en.wikipedia.org/wiki/1994%E2%80%9395_Atl%C3%A9tico_Madrid_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1996,
+    season: '1995-96',
+    externalUrl: 'https://en.wikipedia.org/wiki/1995%E2%80%9396_Atl%C3%A9tico_Madrid_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1997,
+    season: '1996-97',
+    externalUrl: 'https://en.wikipedia.org/wiki/1996%E2%80%9397_Atl%C3%A9tico_Madrid_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2004,
+    season: '2003-04',
+    externalUrl: 'https://en.wikipedia.org/wiki/2003%E2%80%9304_Atl%C3%A9tico_Madrid_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2005,
+    season: '2004-05',
+    externalUrl: 'https://en.wikipedia.org/wiki/2004%E2%80%9305_Atl%C3%A9tico_Madrid_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2017,
+    season: '2016-17',
+    externalUrl: 'https://en.wikipedia.org/wiki/2016%E2%80%9317_Atl%C3%A9tico_Madrid_season',
+    remark: '俱乐部单季页'
+  }
+] as const;
+
+const RAYO_VALLECANO_SEASON_LINKS = [
+  {
+    year: 1994,
+    season: '1993-94',
+    externalUrl: 'https://en.wikipedia.org/wiki/1993%E2%80%9394_Rayo_Vallecano_season',
+    remark: '俱乐部单季页'
+  }
+] as const;
+
 const CLUB_SEASON_LINK_SEEDS = [
   {
     uid: SANTOS_UID,
@@ -2120,6 +2284,38 @@ const CLUB_SEASON_LINK_SEEDS = [
   {
     uid: AJAX_UID,
     links: AJAX_SEASON_LINKS
+  },
+  {
+    uid: BLAU_WEISS_LINZ_UID,
+    links: BLAU_WEISS_LINZ_SEASON_LINKS
+  },
+  {
+    uid: PUMAS_UNAM_UID,
+    links: PUMAS_UNAM_SEASON_LINKS
+  },
+  {
+    uid: CLUB_AMERICA_UID,
+    links: CLUB_AMERICA_SEASON_LINKS
+  },
+  {
+    uid: FC_DALLAS_UID,
+    links: FC_DALLAS_SEASON_LINKS
+  },
+  {
+    uid: ATLANTE_UID,
+    links: ATLANTE_SEASON_LINKS
+  },
+  {
+    uid: CELAYA_UID,
+    links: CELAYA_SEASON_LINKS
+  },
+  {
+    uid: ATLETICO_MADRID_UID,
+    links: ATLETICO_MADRID_SEASON_LINKS
+  },
+  {
+    uid: RAYO_VALLECANO_UID,
+    links: RAYO_VALLECANO_SEASON_LINKS
   }
 ] as const;
 

@@ -77,6 +77,7 @@ const defaultAwardCategoryScores: Record<string, string> = {
   洲际一级综合奖: '4.00 / 2.00 / 1.20',
   洲际二级阵容奖: '4.00',
   洲际二级门将专项奖: '4.00 / 2.00 / 1.20',
+  洲际二级专项奖: '4.00（仅获奖者）',
   洲际三级补充奖: '2.00 / 1.00 / 0.60',
   洲联一级综合奖: '4.00 / 2.00 / 1.20',
   洲联二级阵容奖: '4.00',
@@ -230,6 +231,13 @@ const awardRuleSummaryGroups = computed(() => [
         supplement: { category: '洲际三级补充奖', typical: '最佳新人 / 年度最佳进球' },
         topAward: '不计入',
         reduction: '门将专项 + 洲际最佳阵容时，门将专项折半'
+      }),
+      summaryRow({
+        name: '洲际年度射手奖',
+        scopeType: 'CONFEDERATION',
+        specialty: { category: '洲际二级专项奖', typical: '欧洲金靴奖' },
+        topAward: '不计入',
+        reduction: '共享第一各计4分；同范围同赛季计分最佳阵容并存时专项奖折半'
       }),
       summaryRow({
         name: '洲联个人奖',

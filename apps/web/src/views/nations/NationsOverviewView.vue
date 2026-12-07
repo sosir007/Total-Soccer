@@ -273,6 +273,7 @@ onMounted(() => {
               <EntityNameCell
                 :id="row.id"
                 type="country"
+                :entity="row"
                 :title="row.name"
                 :subtitle="formatCountrySubtitle(row)"
               />

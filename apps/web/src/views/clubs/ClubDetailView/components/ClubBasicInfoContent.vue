@@ -45,6 +45,7 @@ function formatText(value?: string | number | null) {
           v-if="club.countryRef"
           :id="club.countryRef.id"
           type="country"
+          :entity="{ ...club.countryRef, federationRef: club.federationRef }"
           :title="formatEntityName(club.countryRef)"
         />
         <span v-else>-</span>

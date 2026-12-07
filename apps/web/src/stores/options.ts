@@ -91,6 +91,20 @@ export const useOptionStore = defineStore('options', () => {
     cities: false
   });
   const pending: Partial<Record<OptionType, Promise<void>>> = {};
+  const countriesById = computed(
+    () => new Map(countries.value.map((country) => [country.id, country]))
+  );
+  const countriesByName = computed(
+    () =>
+      new Map(
+        countries.value.flatMap((country) =>
+          [country.name, country.shortName, country.englishName]
+            .filter((name): name is string => Boolean(name))
+            .map((name) => [name.trim().toLowerCase(), country] as const)
+        )
+      )
+  );
+  const clubsById = computed(() => new Map(clubs.value.map((club) => [club.id, club])));
 
   const countryOptions = computed(() =>
     countries.value
@@ -245,6 +259,9 @@ export const useOptionStore = defineStore('options', () => {
   return {
     countries,
     clubs,
+    countriesById,
+    countriesByName,
+    clubsById,
     competitions,
     awards,
     confederations,

@@ -291,7 +291,12 @@ onBeforeUnmount(() => {
               >
                 <strong>{{ index + 1 }}</strong>
                 <div>
-                  <EntityLink :id="country.id" type="country" :name="formatEntityName(country)" />
+                  <EntityLink
+                    :id="country.id"
+                    type="country"
+                    :entity="country"
+                    :name="formatEntityName(country)"
+                  />
                   <em>{{ formatRankMeta(country, 'country') }}</em>
                 </div>
               </div>
@@ -308,7 +313,12 @@ onBeforeUnmount(() => {
               <div v-for="(club, index) in overview.topClubs" :key="club.id" class="rank-item">
                 <strong>{{ index + 1 }}</strong>
                 <div>
-                  <EntityLink :id="club.id" type="club" :name="formatEntityName(club)" />
+                  <EntityLink
+                    :id="club.id"
+                    type="club"
+                    :entity="club"
+                    :name="formatEntityName(club)"
+                  />
                   <em>{{ formatRankMeta(club, 'club') }}</em>
                 </div>
               </div>

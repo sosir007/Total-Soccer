@@ -7,6 +7,8 @@ import type {
   AwardTargetType
 } from '@/services/types/awards';
 import SemanticTag from '@/components/SemanticTag.vue';
+import EntityLink from '@/components/EntityLink.vue';
+import { formatEntityName } from '@/utils/entity-name';
 import {
   getCompetitionLevelVariant,
   getConfederationVariant,
@@ -144,7 +146,14 @@ const infoFields = computed<InfoField[]>(() => [
       <div v-for="field in infoFields" :key="field.label" :class="{ 'form-wide': field.spanFull }">
         <dt>{{ field.label }}</dt>
         <dd>
-          <SemanticTag v-if="field.kind === 'tag'" :variant="field.variant ?? 'neutral'">
+          <EntityLink
+            v-if="field.label === '范围' && award.scopeType === 'COUNTRY' && award.country"
+            :id="award.country.id"
+            type="country"
+            :entity="award.country"
+            :name="formatEntityName(award.country)"
+          />
+          <SemanticTag v-else-if="field.kind === 'tag'" :variant="field.variant ?? 'neutral'">
             {{ field.value }}
           </SemanticTag>
           <template v-else>

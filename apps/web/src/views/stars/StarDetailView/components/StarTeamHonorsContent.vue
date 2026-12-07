@@ -59,7 +59,12 @@ function formatSourceType(row: TeamHonor) {
   <el-table :data="honors" border>
     <el-table-column label="球队 / 国家队" min-width="150" show-overflow-tooltip>
       <template #default="{ row }">
-        <EntityLink :id="getTeamId(row)" :type="getTeamType(row)" :name="getTeamName(row)" />
+        <EntityLink
+          :id="getTeamId(row)"
+          :type="getTeamType(row)"
+          :entity="row.standing.club ?? row.standing.country"
+          :name="getTeamName(row)"
+        />
       </template>
     </el-table-column>
     <el-table-column label="赛事" min-width="180" show-overflow-tooltip>

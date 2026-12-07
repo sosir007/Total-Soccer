@@ -2,6 +2,8 @@
 import { computed } from 'vue';
 import type { CompetitionDetail, CompetitionTargetType } from '@/services/types/competitions';
 import SemanticTag from '@/components/SemanticTag.vue';
+import EntityLink from '@/components/EntityLink.vue';
+import { formatEntityName } from '@/utils/entity-name';
 import {
   getCompetitionCategoryVariant,
   getCompetitionLevelVariant,
@@ -28,6 +30,15 @@ const props = defineProps<{
   formatText: (value?: string | number | boolean | null) => string | number | boolean;
   formatCompetitionFormat: (item: CompetitionDetail) => string;
 }>();
+
+const scopeCountries = computed(() => {
+  if (props.competition.scopeType !== 'COUNTRY') return [];
+  return props.competition.scopeCountries?.length
+    ? props.competition.scopeCountries.map((scope) => scope.country)
+    : props.competition.country
+      ? [props.competition.country]
+      : [];
+});
 
 function getTargetTypeVariant(targetType: CompetitionTargetType): SemanticTagVariant {
   return targetType === 'CLUB' ? 'object-club' : 'object-country';
@@ -117,7 +128,20 @@ const infoFields = computed<InfoField[]>(() => [
       <div v-for="field in infoFields" :key="field.label" :class="{ 'form-wide': field.spanFull }">
         <dt>{{ field.label }}</dt>
         <dd>
-          <SemanticTag v-if="field.kind === 'tag'" :variant="field.variant ?? 'neutral'">
+          <div
+            v-if="field.label === '适用范围' && scopeCountries.length"
+            class="inline-entity-list"
+          >
+            <EntityLink
+              v-for="country in scopeCountries"
+              :id="country.id"
+              :key="country.id"
+              type="country"
+              :entity="country"
+              :name="formatEntityName(country)"
+            />
+          </div>
+          <SemanticTag v-else-if="field.kind === 'tag'" :variant="field.variant ?? 'neutral'">
             {{ field.value }}
           </SemanticTag>
           <template v-else>

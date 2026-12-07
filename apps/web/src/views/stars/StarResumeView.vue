@@ -46,6 +46,7 @@ import type {
 import { ClubSelect, CountrySelect, PositionSelect } from '@/components/selects';
 import BaseOptionSelect from '@/components/selects/BaseOptionSelect.vue';
 import EntityNameCell from '@/components/EntityNameCell.vue';
+import EntityLink from '@/components/EntityLink.vue';
 import IconFont from '@/components/IconFont.vue';
 import NoDataView from '@/components/NoDataView.vue';
 import PositionTags from '@/components/PositionTags.vue';
@@ -1690,7 +1691,14 @@ onMounted(() => {
           <el-table-column type="index" label="序号" width="60" align="center" />
           <el-table-column label="范围" width="110" align="center" header-align="center">
             <template #default="{ row }">
-              <SemanticTag :variant="getAwardScopeVariant(row.award)">
+              <EntityLink
+                v-if="row.award.scopeType === 'COUNTRY' && row.award.country"
+                :id="row.award.country.id"
+                type="country"
+                :entity="row.award.country"
+                :name="formatEntityName(row.award.country)"
+              />
+              <SemanticTag v-else :variant="getAwardScopeVariant(row.award)">
                 {{ getAwardScopeLabel(row.award) }}
               </SemanticTag>
             </template>

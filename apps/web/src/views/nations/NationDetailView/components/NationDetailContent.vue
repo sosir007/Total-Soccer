@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computed } from 'vue';
 import CareerTimelineContent from '@/components/CareerTimelineContent.vue';
 import DetailHero from '@/components/DetailHero.vue';
 import HonorGroupList from '@/components/honors/HonorGroupList.vue';
@@ -23,6 +24,14 @@ const emit = defineEmits<{
   back: [];
   openPlayer: [id?: string | null];
 }>();
+
+const internationalHonorGroups = computed(() =>
+  (props.country.honorGroups ?? []).filter((group) => group.competition.category === '国际')
+);
+const hasInternationalHonorGroups = computed(() => internationalHonorGroups.value.length > 0);
+const otherHonorGroups = computed(() =>
+  (props.country.honorGroups ?? []).filter((group) => group.competition.category !== '国际')
+);
 
 function formatNumber(value?: number | null, digits = 0) {
   if (value === null || value === undefined) {
@@ -124,7 +133,22 @@ function countLineupItems(groups?: LineupPositionGroup[]) {
   </div>
 
   <SectionCard title="荣誉明细" :badge="`${country.honorGroups?.length ?? 0} 项赛事`">
-    <HonorGroupList :groups="country.honorGroups" />
+    <div
+      class="nation-honor-layout"
+      :class="{ 'nation-honor-layout--split': hasInternationalHonorGroups }"
+    >
+      <div class="nation-honor-section">
+        <div v-if="hasInternationalHonorGroups" class="nation-honor-section-title">
+          洲际与其他荣誉
+        </div>
+        <HonorGroupList :groups="otherHonorGroups" />
+      </div>
+
+      <div v-if="hasInternationalHonorGroups" class="nation-honor-section">
+        <div class="nation-honor-section-title">国际荣誉</div>
+        <HonorGroupList :groups="internationalHonorGroups" />
+      </div>
+    </div>
   </SectionCard>
 
   <SectionCard title="团队附加分" :badge="`${country.bonusHonorDetails?.length ?? 0} 项奖项`">
@@ -157,6 +181,33 @@ function countLineupItems(groups?: LineupPositionGroup[]) {
 </template>
 
 <style scoped lang="scss">
+.nation-honor-layout {
+  display: grid;
+  gap: 22px;
+}
+
+.nation-honor-layout--split {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.nation-honor-section {
+  min-width: 0;
+}
+
+.nation-honor-layout--split .nation-honor-section + .nation-honor-section {
+  padding-left: 28px;
+  border-left: 1px solid var(--color-border-default);
+}
+
+.nation-honor-section-title {
+  margin-bottom: 16px;
+  color: var(--text-color-primary);
+  font-size: 18px;
+  font-weight: 850;
+}
+
 .metric-split-value {
   display: flex;
   align-items: baseline;
@@ -182,5 +233,16 @@ function countLineupItems(groups?: LineupPositionGroup[]) {
 .metric-card.gold .metric-split-value > .metric-separator,
 .metric-card.gold .metric-split-value > .medal-count {
   color: var(--text-color-primary);
+}
+
+@media (max-width: 1180px) {
+  .nation-honor-layout--split {
+    grid-template-columns: 1fr;
+  }
+
+  .nation-honor-layout--split .nation-honor-section + .nation-honor-section {
+    padding-left: 0;
+    border-left: 0;
+  }
 }
 </style>

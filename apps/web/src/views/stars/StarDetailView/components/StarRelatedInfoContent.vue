@@ -70,6 +70,7 @@ const clubCareerLinks = computed(() => {
           <EntityLink
             :id="player.country?.id"
             type="country"
+            :entity="{ ...player.country, federationRef: player.confederationRef }"
             :name="formatText(player.representedCountry || player.country?.name)"
           />
           <SemanticTag
@@ -90,6 +91,7 @@ const clubCareerLinks = computed(() => {
             :id="item.country.id"
             :key="item.country.id"
             type="country"
+            :entity="item.country"
             :name="formatEntityName(item.country, true)"
           />
         </span>
@@ -102,6 +104,7 @@ const clubCareerLinks = computed(() => {
         <EntityLink
           :id="player.representativeClubCareer?.club?.id ?? player.club?.id"
           type="club"
+          :entity="player.representativeClubCareer?.club ?? player.club"
           :name="
             player.representativeClubCareer?.club
               ? formatEntityName(player.representativeClubCareer.club)
@@ -116,6 +119,7 @@ const clubCareerLinks = computed(() => {
         <EntityLink
           :id="player.initialClubRef?.id"
           type="club"
+          :entity="player.initialClubRef"
           :name="
             player.initialClubRef ? formatEntityName(player.initialClubRef) : player.initialClub
           "
@@ -127,8 +131,7 @@ const clubCareerLinks = computed(() => {
       <dd>
         <span v-if="clubCareerLinks.length" class="related-club-links">
           <template v-for="(club, index) in clubCareerLinks" :key="club?.id ?? index">
-            <span v-if="index > 0">、</span>
-            <EntityLink :id="club?.id" type="club" :name="formatEntityName(club)" />
+            <EntityLink :id="club?.id" type="club" :entity="club" :name="formatEntityName(club)" />
           </template>
         </span>
         <span v-else>{{ formatText(player.clubs) }}</span>
@@ -137,16 +140,16 @@ const clubCareerLinks = computed(() => {
     <div>
       <dt>出生城市</dt>
       <dd>
-        <template v-if="birthCityName">
+        <span v-if="birthCityName" class="birth-city-with-country">
           {{ formatBirthCityName() }}
-          <template v-if="birthCityCountry">
-            （<EntityLink
-              :id="birthCityCountry.id"
-              type="country"
-              :name="formatEntityName(birthCityCountry, true)"
-            />）
-          </template>
-        </template>
+          <EntityLink
+            v-if="birthCityCountry"
+            :id="birthCityCountry.id"
+            type="country"
+            :entity="birthCityCountry"
+            :name="formatEntityName(birthCityCountry, true)"
+          />
+        </span>
         <span v-else>-</span>
       </dd>
     </div>
@@ -174,14 +177,12 @@ const clubCareerLinks = computed(() => {
 </template>
 
 <style scoped lang="scss">
-.country-with-federation {
+.country-with-federation,
+.related-club-links,
+.birth-city-with-country {
   display: inline-flex;
   flex-wrap: wrap;
   gap: 6px;
   align-items: center;
-}
-
-.related-club-links {
-  display: inline;
 }
 </style>

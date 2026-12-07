@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { AwardListItem, AwardTargetType } from '@/services/types/awards';
 import IconFont from '@/components/IconFont.vue';
+import EntityLink from '@/components/EntityLink.vue';
 import EntityNameCell from '@/components/EntityNameCell.vue';
 import NoDataView from '@/components/NoDataView.vue';
 import SemanticTag from '@/components/SemanticTag.vue';
@@ -131,7 +132,14 @@ function formatDataUpdatedAt(value?: string | null) {
         </el-table-column>
         <el-table-column label="范围" width="100" align="center" header-align="center">
           <template #default="{ row }">
-            <SemanticTag :variant="getScopeVariant(row)">
+            <EntityLink
+              v-if="row.scopeType === 'COUNTRY' && row.country"
+              :id="row.country.id"
+              type="country"
+              :entity="row.country"
+              :name="formatEntityName(row.country)"
+            />
+            <SemanticTag v-else :variant="getScopeVariant(row)">
               {{ formatScope(row) }}
             </SemanticTag>
           </template>

@@ -2,6 +2,7 @@
 import { toRef } from 'vue';
 import type { BaseConfigItem } from '@/services/types/base-config';
 import IconFont from '@/components/IconFont.vue';
+import EntityLink from '@/components/EntityLink.vue';
 import NoDataView from '@/components/NoDataView.vue';
 import SemanticTag from '@/components/SemanticTag.vue';
 import { formatEntityName } from '@/utils/entity-name';
@@ -56,7 +57,14 @@ const filters = toRef(props, 'filters');
           <template #default="{ row }">{{ row.name || '-' }}</template>
         </el-table-column>
         <el-table-column v-if="isCity" label="管理国家" min-width="120">
-          <template #default="{ row }">{{ formatEntityName(row.country) }}</template>
+          <template #default="{ row }">
+            <EntityLink
+              :id="row.country?.id"
+              type="country"
+              :entity="row.country"
+              :name="formatEntityName(row.country)"
+            />
+          </template>
         </el-table-column>
         <el-table-column v-if="isPosition" prop="group" label="位置组" width="100">
           <template #default="{ row }">{{ row.group || '-' }}</template>

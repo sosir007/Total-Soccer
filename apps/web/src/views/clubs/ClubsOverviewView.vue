@@ -278,6 +278,7 @@ onMounted(() => {
               <EntityNameCell
                 :id="row.countryRef?.id"
                 type="country"
+                :entity="{ ...row.countryRef, federationRef: row.federationRef }"
                 :title="formatRef(row.countryRef)"
                 :subtitle="`UID ${row.countryRef?.uid || '-'}`"
               />
@@ -288,6 +289,7 @@ onMounted(() => {
               <EntityNameCell
                 :id="row.id"
                 type="club"
+                :entity="row"
                 :title="formatEntityName(row)"
                 :subtitle="formatClubSubtitle(row)"
               />

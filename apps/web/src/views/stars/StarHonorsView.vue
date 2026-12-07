@@ -17,7 +17,6 @@ import EntityNameCell from '@/components/EntityNameCell.vue';
 import IconFont from '@/components/IconFont.vue';
 import NoDataView from '@/components/NoDataView.vue';
 import PositionTags from '@/components/PositionTags.vue';
-import SemanticTag from '@/components/SemanticTag.vue';
 import {
   ClubSelect,
   ConfederationSelect,
@@ -25,7 +24,6 @@ import {
   PositionSelect
 } from '@/components/selects';
 import { formatEntityName } from '@/utils/entity-name';
-import { getConfederationVariant, getCountryVariant } from '@/utils/tag-theme';
 
 const loading = ref(false);
 const errorMessage = ref('');
@@ -362,16 +360,6 @@ function formatCountryTeamTagLabel(team: {
   return `${formatEntityName(team, true)}${formatTeamPeriod(team.period)}`;
 }
 
-function getTeamTagVariant(team: {
-  federationRef?: { name?: string | null; code?: string | null } | null;
-}) {
-  return getConfederationVariant(team.federationRef?.name ?? team.federationRef?.code ?? '');
-}
-
-function getClubCountryTagVariant(team: PlayerHonorListRow['trophyClubs'][number]) {
-  return getCountryVariant(team.countryRef, team.federationRef?.name ?? team.federationRef?.code);
-}
-
 watch(
   () => [filters.page, filters.pageSize],
   () => {
@@ -484,6 +472,7 @@ onMounted(() => {
                 <EntityNameCell
                   :id="row.country?.id"
                   type="country"
+                  :entity="row.country"
                   :title="formatEntityName(row.country)"
                   :subtitle="`UID ${row.country?.uid || '-'}`"
                 />
@@ -807,17 +796,10 @@ onMounted(() => {
                       :id="team.id"
                       class="honor-team-tag-link"
                       type="country"
+                      :entity="team"
                       :name="formatCountryTeamTagLabel(team)"
                       :title="formatTeamTagLabel(team)"
-                    >
-                      <SemanticTag
-                        class="honor-team-tag"
-                        :variant="getTeamTagVariant(team)"
-                        size="small"
-                      >
-                        {{ formatCountryTeamTagLabel(team) }}
-                      </SemanticTag>
-                    </EntityLink>
+                    />
                   </template>
                 </div>
                 <span v-else>-</span>
@@ -832,17 +814,10 @@ onMounted(() => {
                       :id="team.id"
                       class="honor-team-tag-link"
                       type="club"
-                      :name="formatEntityName(team, true)"
+                      :entity="team"
+                      :name="`${formatEntityName(team, true)}${formatTeamPeriod(team.period)}`"
                       :title="formatTeamTagLabel(team)"
-                    >
-                      <SemanticTag
-                        class="honor-team-tag"
-                        :variant="getClubCountryTagVariant(team)"
-                        size="small"
-                      >
-                        {{ formatEntityName(team, true) }}{{ formatTeamPeriod(team.period) }}
-                      </SemanticTag>
-                    </EntityLink>
+                    />
                   </template>
                 </div>
                 <span v-else>-</span>
@@ -1016,9 +991,5 @@ onMounted(() => {
   display: inline-flex;
   min-width: 0;
   flex: 0 0 auto;
-}
-
-.honor-team-tag {
-  max-width: none;
 }
 </style>

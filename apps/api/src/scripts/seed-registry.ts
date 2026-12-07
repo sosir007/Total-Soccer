@@ -124,6 +124,59 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     scope: 'custom'
   },
   {
+    key: 'concacaf-nations-league',
+    label: '中北美洲及加勒比海国家联赛',
+    file: 'src/scripts/seeds/competitions/national-team/global/seed-concacaf-nations-league.ts',
+    dataFiles: [
+      'src/scripts/data/competition-results/national-team/global/concacaf-nations-league.ts'
+    ],
+    dataKind: 'competition-results',
+    target: 'national-team',
+    scope: 'custom'
+  },
+  {
+    key: 'nafc-championship',
+    label: '北美足球锦标赛',
+    file: 'src/scripts/seeds/competitions/national-team/global/seed-nafc-championship.ts',
+    dataFiles: ['src/scripts/data/competition-results/national-team/global/nafc-championship.ts'],
+    dataKind: 'competition-results',
+    target: 'national-team',
+    scope: 'custom'
+  },
+  {
+    key: 'north-american-nations-cup',
+    label: '北美国家杯',
+    file: 'src/scripts/seeds/competitions/national-team/global/seed-north-american-nations-cup.ts',
+    dataFiles: [
+      'src/scripts/data/competition-results/national-team/global/north-american-nations-cup.ts'
+    ],
+    dataKind: 'competition-results',
+    target: 'national-team',
+    scope: 'custom'
+  },
+  {
+    key: 'pan-american-games-mens-football',
+    label: '泛美运动会男子足球赛',
+    file: 'src/scripts/seeds/competitions/national-team/global/seed-pan-american-games-mens-football.ts',
+    dataFiles: [
+      'src/scripts/data/competition-results/national-team/global/pan-american-games-mens-football.ts'
+    ],
+    dataKind: 'competition-results',
+    target: 'national-team',
+    scope: 'custom'
+  },
+  {
+    key: 'central-american-caribbean-games-mens-football',
+    label: '中美洲和加勒比海运动会男子足球赛',
+    file: 'src/scripts/seeds/competitions/national-team/global/seed-central-american-caribbean-games-mens-football.ts',
+    dataFiles: [
+      'src/scripts/data/competition-results/national-team/global/central-american-caribbean-games-mens-football.ts'
+    ],
+    dataKind: 'competition-results',
+    target: 'national-team',
+    scope: 'custom'
+  },
+  {
     key: 'central-european-international-cup',
     label: '中欧国际杯',
     file: 'src/scripts/seeds/competitions/national-team/global/seed-central-european-international-cup.ts',

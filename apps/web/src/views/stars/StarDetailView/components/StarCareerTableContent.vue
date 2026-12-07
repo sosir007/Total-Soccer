@@ -227,6 +227,7 @@ function isGoalkeeperPosition(position?: string | null) {
           v-if="getCareerCountry(row)"
           :id="getCareerCountry(row)?.id"
           type="country"
+          :entity="{ ...getCareerCountry(row), federationRef: getCareerFederation(row) }"
           :title="getCareerCountry(row)?.name"
           :subtitle="getCareerCountry(row)?.uid ? `UID ${getCareerCountry(row)?.uid}` : undefined"
         />
@@ -238,6 +239,7 @@ function isGoalkeeperPosition(position?: string | null) {
         <EntityNameCell
           :id="getCareerEntityId(row)"
           :type="getCareerEntityType(row)"
+          :entity="row.careerType === 'CLUB' ? row.club : row.country"
           :title="getCareerEntityName(row)"
           :subtitle="getCareerEntitySubtitle(row)"
         />
@@ -246,7 +248,7 @@ function isGoalkeeperPosition(position?: string | null) {
     <el-table-column label="年份" min-width="200">
       <template #default="{ row }">{{ formatCareerPeriod(row) }}</template>
     </el-table-column>
-    <el-table-column label="位置" width="100" align="center">
+    <el-table-column label="位置" width="90" align="center">
       <template #default="{ row }">
         <PositionTags :value="row.position" />
       </template>

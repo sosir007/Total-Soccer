@@ -282,6 +282,20 @@ export const DEFAULT_AWARD_RULES: AwardRuleDefaultDefinition[] = [
     baseScore: 4,
     sortOrder: 4020
   }),
+  {
+    code: 'CONFEDERATION_ANNUAL_LEVEL_2_SCORER_RANK_1',
+    name: '洲际年度射手专项奖第一名',
+    scopeType: AwardScopeType.CONFEDERATION,
+    category: '洲际二级专项奖',
+    rank: 1,
+    baseScore: 4,
+    coefficient: 1,
+    topAward: false,
+    enabled: true,
+    sortOrder: 4025,
+    remark:
+      '欧洲金靴等洲际年度射手奖；只计正式获奖者，共享第一各计完整分，不把统计榜第二、第三视为获奖。与同范围同赛季计分最佳阵容并存时沿用专项奖折半；不叠加所属联赛国家系数。'
+  },
   ...rankedCategory({
     codePrefix: 'CONFEDERATION_ANNUAL_LEVEL_3_SUPPLEMENT',
     namePrefix: '洲际三级补充奖',

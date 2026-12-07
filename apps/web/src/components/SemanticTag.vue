@@ -48,7 +48,7 @@ const tagStyle = computed(() => getSemanticTagStyle(props.variant));
   white-space: nowrap;
 
   &--small {
-    height: 22px;
+    height: 24px;
     padding: 0 8px;
     font-size: 12px;
   }
