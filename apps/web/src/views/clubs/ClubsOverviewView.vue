@@ -13,7 +13,7 @@ import SemanticTag from '@/components/SemanticTag.vue';
 import { ConfederationSelect, CountrySelect } from '@/components/selects';
 import { useOptionStore } from '@/stores/options';
 import { formatEntityName } from '@/utils/entity-name';
-import { getConfederationVariant } from '@/utils/tag-theme';
+import { getBooleanLabel, getBooleanVariant, getConfederationVariant } from '@/utils/tag-theme';
 
 const optionStore = useOptionStore();
 const loading = ref(false);
@@ -293,6 +293,19 @@ onMounted(() => {
                 :title="formatEntityName(row)"
                 :subtitle="formatClubSubtitle(row)"
               />
+            </template>
+          </el-table-column>
+          <el-table-column
+            prop="exists"
+            label="是否存在"
+            width="90"
+            align="center"
+            header-align="center"
+          >
+            <template #default="{ row }">
+              <SemanticTag :variant="getBooleanVariant(row.exists)">
+                {{ getBooleanLabel(row.exists) }}
+              </SemanticTag>
             </template>
           </el-table-column>
           <el-table-column

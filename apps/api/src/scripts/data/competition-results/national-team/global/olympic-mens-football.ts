@@ -1,5 +1,7 @@
-import { CompetitionEditionStandingMode } from '@prisma/client';
+import { CompetitionEditionStandingMode, type CompetitionStandingPlacement } from '@prisma/client';
 import {
+  buildCompetitionResultStandings,
+  type TopThreeCompetitionResult,
   type TopFourCompetitionResult,
   type DoubleThirdCompetitionResult
 } from '../../../../helpers/competition-results.js';
@@ -16,7 +18,19 @@ export const OLYMPIC_MENS_FOOTBALL_METADATA: CompetitionDataMetadata = {
     {
       label: 'Football at the Summer Olympics - Wikipedia men results table',
       url: 'https://en.wikipedia.org/wiki/Football_at_the_Summer_Olympics',
-      remark: '用于交叉核对 1908-2024 男足正式结果、奖牌/第四名、主办地和参赛队数量。'
+      remark: '用于交叉核对 1900-2024 男足奖牌/第四名、主办地和参赛队数量。'
+    },
+    {
+      label: '1900巴黎：三支代表队、追认奖牌及比利时铜牌归属',
+      url: 'https://en.wikipedia.org/wiki/Football_at_the_1900_Summer_Olympics',
+      remark:
+        '英国Upton Park、法国Club Français、比利时布鲁塞尔大学选拔队；铜牌曾归混合队，现按比利时归档。'
+    },
+    {
+      label: '1904圣路易斯：加拿大金牌、两支美国队分获银铜牌',
+      url: 'https://en.wikipedia.org/wiki/Football_at_the_1904_Summer_Olympics',
+      remark:
+        'Galt FC、Christian Brothers College与St. Rose Parish共三队，无殿军；IOC承认，FIFA不按国家队赛事承认。'
     },
     {
       label: 'Football at the 1972 Summer Olympics - Wikipedia',
@@ -29,14 +43,16 @@ export const OLYMPIC_MENS_FOOTBALL_METADATA: CompetitionDataMetadata = {
       remark: '用于核对最近一届奥运男足名次。'
     }
   ],
-  lastVerifiedAt: '2026-08-27',
+  lastVerifiedAt: '2026-12-07',
   notes: [
-    '本 seed 从 1908 开始录入正式国家队/奥运代表队时代结果，不录入 1900、1904 俱乐部/混合代表队口径和 1932 未举办届次。',
+    '按用户确认补入IOC承认的1900、1904两届，1900-2024共28届110条最终名次；1896未办正式赛事、1906届间运动会及1932未举办届次不纳入。',
+    '1900、1904由俱乐部、学校或临时队代表参赛，按奥运奖牌所属国家关联，不能认作成年A队出场或自动关联球员。两届各3队，只录冠亚季军，LEAGUE_TOP_THREE在这里表示三条最终名次，不推定完整循环赛或三四名赛。',
+    '1900英国为Upton Park FC（不是西汉姆联），法国为Club Français，比利时为Université de Bruxelles选拔队，含英国和荷兰球员；铜牌曾列混合队，按现行比利时归属保留说明。1904加拿大为Galt FC，美国Christian Brothers College银牌、St. Rose Parish铜牌，同国两队分别记录，不去重、不分摊。',
     '1920 决赛后通过附加赛决定银牌和铜牌名次，最终口径为西班牙亚军、荷兰季军、意大利殿军；不是普通淘汰赛三四名赛口径。',
     '1972 使用并列季军口径，苏联与东德均按季军录入，不录殿军。',
     '2020 届次保留年份 2020，并在届次备注中说明实际于 2021 年举办。',
     '英国奥运队独立统计，不归并英格兰；东德、德国联队继承到德国；苏联、西德、捷克斯洛伐克、南斯拉夫、阿拉伯联合共和国沿用系统历史国家继承口径。',
-    '奥运荣誉分按 OLYMPIC_STAGE 年份阶段换算，不做频率/规模换算。'
+    '奥运荣誉分按 OLYMPIC_STAGE 年份阶段换算，1900、1904沿用1928年及以前系数3，冠亚季军12/6/3.6分，不做频率/规模换算；不改动1908年起既有分值。'
   ]
 };
 
@@ -53,6 +69,7 @@ export const REQUIRED_COUNTRIES = pickSeedCountries([
   '澳大利亚',
   '洪都拉斯',
   '墨西哥',
+  '加拿大',
   '美国',
   '奥地利',
   '比利时',
@@ -92,7 +109,48 @@ export const HISTORICAL_COUNTRIES = pickHistoricalCountries([
   '阿拉伯联合共和国'
 ]);
 
-export const OLYMPIC_RESULTS: Array<TopFourCompetitionResult | DoubleThirdCompetitionResult> = [
+type OlympicResult = (
+  | TopThreeCompetitionResult
+  | TopFourCompetitionResult
+  | DoubleThirdCompetitionResult
+) & { standingRemarks?: Partial<Record<CompetitionStandingPlacement, string>> };
+
+export const OLYMPIC_RESULTS: OlympicResult[] = [
+  {
+    year: 1900,
+    host: '法国',
+    quantity: 3,
+    mode: CompetitionEditionStandingMode.LEAGUE_TOP_THREE,
+    remark:
+      '巴黎，三支俱乐部或临时代表队参赛，仅两场比赛，无独立决赛或三四名赛，无殿军。按IOC追认的奖牌归属录入英国金牌、法国银牌、比利时铜牌，FIFA不将本届认作国家队正式赛事。英国由Upton Park FC代表（非西汉姆联），法国由Club Français代表，比利时由Université de Bruxelles选拔队代表，含英国及荷兰球员；铜牌曾归混合队，2024改归比利时。',
+    champion: '英国',
+    runnerUp: '法国',
+    thirdPlace: '比利时',
+    standingRemarks: {
+      CHAMPION:
+        '英国由Upton Park FC代表，按IOC奥运金牌归档，不并给英格兰，不关联西汉姆联或推定成年A队荣誉。',
+      RUNNER_UP: '法国由Club Français代表，按IOC奥运银牌归档，非成年国家队。',
+      THIRD_PLACE:
+        'Université de Bruxelles选拔队，含英国及荷兰球员；铜牌曾归混合队，按现行IOC奖牌归属关联比利时，不同时重复录给混合队。'
+    }
+  },
+  {
+    year: 1904,
+    host: '美国',
+    quantity: 3,
+    mode: CompetitionEditionStandingMode.LEAGUE_TOP_THREE,
+    remark:
+      '圣路易斯，Galt FC代表加拿大夺金；Christian Brothers College与St. Rose Parish两支美国球队分获银、铜牌。三队循环赛，美国两队战平后重赛，无殿军。IOC承认本届奥运奖牌，FIFA不按成年国家队正式赛事承认；美国银铜牌是两支不同球队的成绩，分别保留，不去重、不分摊，不自动关联球员。',
+    champion: '加拿大',
+    runnerUp: '美国',
+    thirdPlace: '美国',
+    standingRemarks: {
+      CHAMPION: 'Galt FC代表加拿大获得奥运金牌，非加拿大成年国家队。',
+      RUNNER_UP: 'Christian Brothers College代表美国获得奥运银牌，与铜牌队为不同球队，单独记录。',
+      THIRD_PLACE:
+        'St. Rose Parish代表美国获得奥运铜牌，与银牌队为不同球队，单独记录，不是同队兼得两名次。'
+    }
+  },
   {
     year: 1908,
     host: '英国',
@@ -357,3 +415,10 @@ export const OLYMPIC_RESULTS: Array<TopFourCompetitionResult | DoubleThirdCompet
     fourthPlace: '埃及'
   }
 ];
+
+export function buildOlympicMensFootballStandings(result: OlympicResult) {
+  return buildCompetitionResultStandings(result).map((standing) => ({
+    ...standing,
+    remark: result.standingRemarks?.[standing.placement] ?? null
+  }));
+}

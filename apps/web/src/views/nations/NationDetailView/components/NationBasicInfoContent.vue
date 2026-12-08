@@ -3,7 +3,7 @@ import SemanticTag from '@/components/SemanticTag.vue';
 import OverflowTooltip from '@/components/OverflowTooltip.vue';
 import type { CountryDetail } from '@/services/types/catalog';
 import type { NamedRef } from '@/services/types/common';
-import { getBooleanLabel, getBooleanVariant, getConfederationVariant } from '@/utils/tag-theme';
+import { getConfederationVariant } from '@/utils/tag-theme';
 
 defineProps<{
   country: CountryDetail;
@@ -38,14 +38,6 @@ function formatText(value?: string | number | null) {
           {{ formatRef(country.federationRef) }}
         </SemanticTag>
         <span v-else>-</span>
-      </dd>
-    </div>
-    <div>
-      <dt>默认球队</dt>
-      <dd>
-        <SemanticTag :variant="getBooleanVariant((country.playerCount ?? 0) > 0)">
-          {{ getBooleanLabel((country.playerCount ?? 0) > 0) }}
-        </SemanticTag>
       </dd>
     </div>
     <div>

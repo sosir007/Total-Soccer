@@ -806,7 +806,7 @@ onMounted(() => {
               </template>
             </el-table-column>
 
-            <el-table-column label="球队" width="321" show-overflow-tooltip>
+            <el-table-column label="球队" width="332" show-overflow-tooltip>
               <template #default="{ row }">
                 <div v-if="row.trophyClubs.length" class="honor-team-list">
                   <template v-for="(team, index) in row.trophyClubs" :key="`${team.id}-${index}`">

@@ -39,6 +39,10 @@ const ATLANTE_UID = '102356';
 const CELAYA_UID = '51008732';
 const ATLETICO_MADRID_UID = '1687';
 const RAYO_VALLECANO_UID = '1729';
+const TRABZONSPOR_UID = '1879';
+const BEVEREN_UID = '539089';
+const LIERSE_UID = '18008817';
+const NACIONAL_UID = '1921';
 
 const REAL_MADRID_SEASON_LINKS = [
   {
@@ -2188,6 +2192,130 @@ const RAYO_VALLECANO_SEASON_LINKS = [
   }
 ] as const;
 
+const TRABZONSPOR_SEASON_LINKS = [
+  {
+    year: 1990,
+    season: '1989-90',
+    externalUrl: 'https://en.wikipedia.org/wiki/1989%E2%80%9390_1.Lig',
+    remark: '赛事赛季页'
+  }
+] as const;
+
+const BEVEREN_SEASON_LINKS = [
+  {
+    year: 1972,
+    season: '1971-72',
+    externalUrl: 'https://en.wikipedia.org/wiki/1971%E2%80%9372_Belgian_First_Division',
+    remark: '赛事赛季页；历史KSK贝弗伦，沿用库内已确认的队史合并口径'
+  },
+  {
+    year: 1974,
+    season: '1973-74',
+    externalUrl: 'https://en.wikipedia.org/wiki/1973%E2%80%9374_Belgian_First_Division',
+    remark: '赛事赛季页；历史KSK贝弗伦，沿用库内已确认的队史合并口径'
+  },
+  {
+    year: 1975,
+    season: '1974-75',
+    externalUrl: 'https://en.wikipedia.org/wiki/1974%E2%80%9375_Belgian_First_Division',
+    remark: '赛事赛季页；历史KSK贝弗伦，沿用库内已确认的队史合并口径'
+  },
+  {
+    year: 1976,
+    season: '1975-76',
+    externalUrl: 'https://en.wikipedia.org/wiki/1975%E2%80%9376_Belgian_First_Division',
+    remark: '赛事赛季页；历史KSK贝弗伦，沿用库内已确认的队史合并口径'
+  },
+  {
+    year: 1977,
+    season: '1976-77',
+    externalUrl: 'https://en.wikipedia.org/wiki/1976%E2%80%9377_Belgian_First_Division',
+    remark: '赛事赛季页；历史KSK贝弗伦，沿用库内已确认的队史合并口径'
+  },
+  {
+    year: 1978,
+    season: '1977-78',
+    externalUrl: 'https://en.wikipedia.org/wiki/1977%E2%80%9378_Belgian_First_Division',
+    remark: '赛事赛季页；历史KSK贝弗伦，沿用库内已确认的队史合并口径'
+  },
+  {
+    year: 1979,
+    season: '1978-79',
+    externalUrl: 'https://en.wikipedia.org/wiki/1978%E2%80%9379_Belgian_First_Division',
+    remark: '赛事赛季页；历史KSK贝弗伦，沿用库内已确认的队史合并口径'
+  },
+  {
+    year: 1980,
+    season: '1979-80',
+    externalUrl: 'https://en.wikipedia.org/wiki/1979%E2%80%9380_Belgian_First_Division',
+    remark: '赛事赛季页；历史KSK贝弗伦，沿用库内已确认的队史合并口径'
+  },
+  {
+    year: 1981,
+    season: '1980-81',
+    externalUrl: 'https://en.wikipedia.org/wiki/1980%E2%80%9381_Belgian_First_Division',
+    remark: '赛事赛季页；历史KSK贝弗伦，沿用库内已确认的队史合并口径'
+  },
+  {
+    year: 1982,
+    season: '1981-82',
+    externalUrl: 'https://en.wikipedia.org/wiki/1981%E2%80%9382_Belgian_First_Division',
+    remark: '赛事赛季页；历史KSK贝弗伦，沿用库内已确认的队史合并口径'
+  }
+] as const;
+
+const LIERSE_SEASON_LINKS = [
+  {
+    year: 1989,
+    season: '1988-89',
+    externalUrl: 'https://en.wikipedia.org/wiki/1988%E2%80%9389_Belgian_First_Division',
+    remark: '赛事赛季页；对应1906年成立的旧利尔斯'
+  }
+] as const;
+
+const NACIONAL_SEASON_LINKS = [
+  {
+    year: 1996,
+    season: '1996',
+    externalUrl: 'https://en.wikipedia.org/wiki/1996_Uruguayan_Primera_Divisi%C3%B3n',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1997,
+    season: '1997',
+    externalUrl: 'https://en.wikipedia.org/wiki/1997_Uruguayan_Primera_Divisi%C3%B3n',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 2012,
+    season: '2011-12',
+    externalUrl:
+      'https://en.wikipedia.org/wiki/2011%E2%80%9312_Uruguayan_Primera_Divisi%C3%B3n_season',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 2013,
+    season: '2012-13',
+    externalUrl:
+      'https://en.wikipedia.org/wiki/2012%E2%80%9313_Uruguayan_Primera_Divisi%C3%B3n_season',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 2014,
+    season: '2013-14',
+    externalUrl:
+      'https://en.wikipedia.org/wiki/2013%E2%80%9314_Uruguayan_Primera_Divisi%C3%B3n_season',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 2015,
+    season: '2014-15',
+    externalUrl:
+      'https://en.wikipedia.org/wiki/2014%E2%80%9315_Uruguayan_Primera_Divisi%C3%B3n_season',
+    remark: '赛事赛季页'
+  }
+] as const;
+
 const CLUB_SEASON_LINK_SEEDS = [
   {
     uid: SANTOS_UID,
@@ -2316,6 +2444,22 @@ const CLUB_SEASON_LINK_SEEDS = [
   {
     uid: RAYO_VALLECANO_UID,
     links: RAYO_VALLECANO_SEASON_LINKS
+  },
+  {
+    uid: TRABZONSPOR_UID,
+    links: TRABZONSPOR_SEASON_LINKS
+  },
+  {
+    uid: BEVEREN_UID,
+    links: BEVEREN_SEASON_LINKS
+  },
+  {
+    uid: LIERSE_UID,
+    links: LIERSE_SEASON_LINKS
+  },
+  {
+    uid: NACIONAL_UID,
+    links: NACIONAL_SEASON_LINKS
   }
 ] as const;
 

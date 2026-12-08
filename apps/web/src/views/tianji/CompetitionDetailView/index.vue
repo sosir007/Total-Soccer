@@ -32,6 +32,7 @@ import CompetitionHeroPanel from './components/CompetitionHeroPanel.vue';
 import CompetitionInfoPanel from './components/CompetitionInfoPanel.vue';
 import CompetitionResultDialog from './components/CompetitionResultDialog.vue';
 import type { EditionRow, PlacementField, StandingForm } from './components/types';
+import { getEditionStanding } from './components/edition-standings';
 
 defineOptions({
   name: 'CompetitionDetailView'
@@ -626,28 +627,6 @@ function getStandingFieldKey(
   }
 
   return placement;
-}
-
-function getEditionStanding(edition: CompetitionEdition, field: PlacementField) {
-  const exactStanding = edition.standings.find(
-    (item) => item.placement === field.placement && item.standingOrder === field.standingOrder
-  );
-
-  if (exactStanding) {
-    return exactStanding;
-  }
-
-  if (field.standingOrder === 1) {
-    return edition.standings.find(
-      (item) => item.placement === field.placement && !item.standingOrder
-    );
-  }
-
-  if (field.standingOrder === 0) {
-    return edition.standings.find((item) => item.placement === field.placement);
-  }
-
-  return undefined;
 }
 
 function getStandingEntityType(edition: CompetitionEdition, field: PlacementField) {

@@ -697,6 +697,107 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     scope: 'domestic'
   },
   {
+    key: 'belgium-second-division',
+    label: '比利时足球乙级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-belgium-second-division.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/belgium-second-division.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'belgium-challenger-pro-league',
+    label: '比利时挑战者职业联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-belgium-challenger-pro-league.ts',
+    dataFiles: [
+      'src/scripts/data/competition-results/club/domestic/belgium-challenger-pro-league.ts'
+    ],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'turkey-prime-ministers-cup',
+    label: '土耳其总理杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-turkey-prime-ministers-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/turkey-prime-ministers-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'turkey-second-division',
+    label: '土耳其足球乙级联赛（旧）',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-turkey-second-division.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/turkey-second-division.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'turkey-first-league',
+    label: '土耳其足球甲级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-turkey-first-league.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/turkey-first-league.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'turkey-super-cup',
+    label: '土耳其超级杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-turkey-super-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/turkey-super-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'turkey-cup',
+    label: '土耳其杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-turkey-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/turkey-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'turkey-super-lig',
+    label: '土耳其足球超级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-turkey-super-lig.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/turkey-super-lig.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'belgium-super-cup',
+    label: '比利时超级杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-belgium-super-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/belgium-super-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'belgium-cup',
+    label: '比利时杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-belgium-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/belgium-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'belgium-pro-league',
+    label: '比利时足球甲级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-belgium-pro-league.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/belgium-pro-league.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
     key: 'uruguay-primera-division',
     label: '乌拉圭足球甲级联赛',
     file: 'src/scripts/seeds/competitions/club/domestic/seed-uruguay-primera-division.ts',

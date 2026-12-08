@@ -252,7 +252,7 @@ export class CountriesService {
   async findOne(id: string) {
     const country = await this.prisma.country.findFirst({
       where: {
-        OR: [{ id }, { uid: id }]
+        OR: [{ id }, ...(id.trim() && id !== '-' ? [{ uid: id }] : [])]
       },
       include: COUNTRY_INCLUDE
     });
@@ -550,9 +550,11 @@ export class CountriesService {
     const groups = new Map<string, T[]>();
 
     for (const item of items) {
-      const group = groups.get(item.uid) ?? [];
+      // “-”只表示没有外部UID，不能据此合并英国、南越等不同实体。
+      const key = item.uid.trim() && item.uid !== '-' ? `uid:${item.uid}` : `id:${item.id}`;
+      const group = groups.get(key) ?? [];
       group.push(item);
-      groups.set(item.uid, group);
+      groups.set(key, group);
     }
 
     return [...groups.values()].map((group) => this.pickPreferredCountry(group));
@@ -578,6 +580,10 @@ export class CountriesService {
   private async resolveCanonicalCountry<
     T extends { id: string; uid: string; shortName?: string | null }
   >(country: T) {
+    if (!country.uid.trim() || country.uid === '-') {
+      return country;
+    }
+
     const sameUidCountries = await this.prisma.country.findMany({
       where: { uid: country.uid },
       include: COUNTRY_INCLUDE

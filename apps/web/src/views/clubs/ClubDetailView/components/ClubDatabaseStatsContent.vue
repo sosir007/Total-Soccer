@@ -22,17 +22,11 @@ function formatNumber(value?: number | null, digits = 0) {
 <template>
   <dl class="detail-list">
     <div>
-      <dt>存在 / 默认球队</dt>
+      <dt>是否存在</dt>
       <dd>
-        <span class="club-status-tags">
-          <SemanticTag :variant="getBooleanVariant(club.exists)">
-            {{ getBooleanLabel(club.exists) }}
-          </SemanticTag>
-          <span class="club-status-separator">/</span>
-          <SemanticTag :variant="getBooleanVariant((club.lineupPlayerCount ?? 0) > 0)">
-            {{ getBooleanLabel((club.lineupPlayerCount ?? 0) > 0) }}
-          </SemanticTag>
-        </span>
+        <SemanticTag :variant="getBooleanVariant(club.exists)">
+          {{ getBooleanLabel(club.exists) }}
+        </SemanticTag>
       </dd>
     </div>
     <div>
@@ -61,16 +55,3 @@ function formatNumber(value?: number | null, digits = 0) {
     </div>
   </dl>
 </template>
-
-<style scoped lang="scss">
-.club-status-tags {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-.club-status-separator {
-  color: var(--text-color-secondary);
-}
-</style>
