@@ -14,6 +14,12 @@ import { formatEntityName } from '@/utils/entity-name';
 import { formatHonorEditionLabel } from '@/utils/honor';
 import { placementLabels } from '@/utils/honor';
 import { formatPlayerCareerPeriod } from '@/utils/player-detail-careers';
+import {
+  findPlayerMediaAwardCareer,
+  getPlayerAwardProfileScope,
+  isPlayerMediaExtraAward,
+  GUERIN_SERIE_A_LINEUP_CODE
+} from '@/utils/player-award-profile';
 import { getConfederationVariant, getPlacementTextColor } from '@/utils/tag-theme';
 
 type TeamType = 'club' | 'country' | 'personal';
@@ -36,6 +42,7 @@ type HonorLine = {
   placement: string;
   rank?: number | null;
   awardScopeType?: AwardScopeType | null;
+  isMediaExtra?: boolean;
   isScoring?: boolean;
   tone: PlacementTone;
   periods: HonorPeriod[];
@@ -51,6 +58,7 @@ type HonorSubjectGroup = {
   subjectFormat?: string | null;
   subjectSortOrder?: number | null;
   awardScopeType?: AwardScopeType | null;
+  isMediaExtra?: boolean;
   placements: HonorLine[];
   sortYear: number;
 };
@@ -311,7 +319,12 @@ function resolvePersonalHonorGroup(
   const competition = honor.edition.award.competition;
 
   if (!competition) {
-    return null;
+    const career = findPlayerMediaAwardCareer(
+      honor.edition.award,
+      honor.edition.year,
+      player.profileClubCareers ?? []
+    );
+    return career ? ensureCareerGroup(groupMap, career) : null;
   }
 
   const year = honor.edition.year ?? honor.edition.competitionEdition?.year ?? null;
@@ -359,19 +372,22 @@ function buildAwardHonorLine(honor: AwardRecipientRecord): HonorLine {
   const competition = award.competition;
   const period = buildAwardHonorPeriod(honor);
   const placementInfo = formatAwardPlacement(honor);
+  const isGuerinLeagueLineup =
+    award.scopeType === 'MEDIA' && award.code === GUERIN_SERIE_A_LINEUP_CODE;
 
   return {
     key: `award-${award.id}-${normalizePlacementKey(placementInfo.text)}${honor.isScoring === false ? '-non-scoring' : ''}`,
     subjectType: 'award',
     subjectId: award.id,
     subjectName: formatEntityName(award),
-    subjectCategory: competition?.category ?? null,
-    subjectLevel: competition?.level ?? null,
-    subjectFormat: competition?.format ?? null,
+    subjectCategory: competition?.category ?? (isGuerinLeagueLineup ? '国内' : null),
+    subjectLevel: competition?.level ?? (isGuerinLeagueLineup ? '一级' : null),
+    subjectFormat: competition?.format ?? (isGuerinLeagueLineup ? '联赛' : null),
     subjectSortOrder: award.sortOrder,
     placement: placementInfo.text,
     rank: honor.rank,
-    awardScopeType: award.scopeType,
+    awardScopeType: getPlayerAwardProfileScope(award),
+    isMediaExtra: isPlayerMediaExtraAward(award),
     isScoring: honor.isScoring,
     tone: placementInfo.tone,
     periods: [period],
@@ -433,6 +449,7 @@ function groupHonorLines(
         subjectFormat: line.subjectFormat,
         subjectSortOrder: line.subjectSortOrder,
         awardScopeType: line.awardScopeType,
+        isMediaExtra: line.isMediaExtra,
         placements: [line],
         sortYear: line.sortYear
       });
@@ -1093,6 +1110,14 @@ function hasGroupMeta(group: HonorGroupBase) {
                       </span>
                     </span>
                   </span>
+                  <SemanticTag
+                    v-if="subject.isMediaExtra"
+                    variant="source-media"
+                    size="small"
+                    class="honor-profile-inline-tag"
+                  >
+                    媒体
+                  </SemanticTag>
                 </li>
               </ul>
             </div>
@@ -1321,7 +1346,7 @@ function hasGroupMeta(group: HonorGroupBase) {
     display: flex;
     flex-wrap: wrap;
     gap: 4px;
-    align-items: baseline;
+    align-items: center;
     padding-left: 0;
 
     &::before {
@@ -1339,6 +1364,7 @@ function hasGroupMeta(group: HonorGroupBase) {
   display: inline;
   color: var(--color-brand-primary);
   font-weight: 800;
+  vertical-align: middle;
 }
 
 .honor-profile-subject-wrap :deep(.entity-link),
@@ -1349,6 +1375,7 @@ function hasGroupMeta(group: HonorGroupBase) {
 .honor-profile-placements {
   display: inline;
   margin-left: 4px;
+  vertical-align: middle;
 }
 
 .honor-profile-placement-line {

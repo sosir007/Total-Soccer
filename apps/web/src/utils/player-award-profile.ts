@@ -1,0 +1,49 @@
+import type { AwardListItem } from '../services/types/awards';
+import type { PlayerCareer } from '../services/types/catalog';
+
+export const GUERIN_SERIE_A_LINEUP_CODE = 'GUERIN_SPORTIVO_SERIE_A_TEAM_OF_THE_YEAR';
+
+type ProfileAward = Pick<AwardListItem, 'code' | 'scopeType'>;
+
+export function isPlayerMediaExtraAward(
+  award: Pick<AwardListItem, 'targetType' | 'scopeType' | 'category'>
+) {
+  return (
+    award.targetType === 'PLAYER' &&
+    award.scopeType === 'MEDIA' &&
+    award.category?.trim() === '附加分'
+  );
+}
+
+// Display placement is independent of the stored scoring scope.
+export function getPlayerAwardProfileScope(award: ProfileAward) {
+  if (award.scopeType === 'MEDIA') {
+    if (award.code === 'GUERIN_SPORTIVO_WORLD_TEAM_OF_THE_YEAR') return 'WORLD';
+    if (award.code === 'ONZE_TEAM_OF_THE_YEAR') return 'CONFEDERATION';
+    if (award.code === GUERIN_SERIE_A_LINEUP_CODE) return 'LEAGUE';
+  }
+
+  return award.scopeType;
+}
+
+export function findPlayerMediaAwardCareer(
+  award: ProfileAward,
+  year: number | null | undefined,
+  careers: PlayerCareer[]
+) {
+  if (award.scopeType !== 'MEDIA' || award.code !== GUERIN_SERIE_A_LINEUP_CODE || !year) {
+    return null;
+  }
+
+  const matches = careers.filter(
+    (career) =>
+      career.careerType === 'CLUB' &&
+      career.club?.id &&
+      career.startYear !== null &&
+      career.startYear !== undefined &&
+      year >= career.startYear &&
+      year <= (career.endYear ?? Number.MAX_SAFE_INTEGER)
+  );
+
+  return matches.length === 1 ? matches[0] : null;
+}

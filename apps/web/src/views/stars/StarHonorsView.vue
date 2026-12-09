@@ -24,6 +24,7 @@ import {
   PositionSelect
 } from '@/components/selects';
 import { formatEntityName } from '@/utils/entity-name';
+import { vStickyTableHeader } from '@/directives/sticky-table-header';
 
 const loading = ref(false);
 const errorMessage = ref('');
@@ -444,6 +445,7 @@ onMounted(() => {
 
           <el-table
             v-else
+            v-sticky-table-header
             :data="summaryRows"
             border
             class="player-honor-summary-table"
@@ -746,7 +748,13 @@ onMounted(() => {
             text="暂无荣誉清单，可以先在履历管理中录入个人奖项或确认团队荣誉。"
           />
 
-          <el-table v-else :data="listRows" border class="player-honor-list-table">
+          <el-table
+            v-else
+            v-sticky-table-header
+            :data="listRows"
+            border
+            class="player-honor-list-table"
+          >
             <el-table-column label="序号" width="60" fixed align="center">
               <template #default="{ $index }">
                 {{ rowIndex($index) }}

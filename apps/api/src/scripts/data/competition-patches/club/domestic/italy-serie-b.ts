@@ -48,6 +48,16 @@ export const ITALY_SERIE_B_PATCH_METADATA: CompetitionDataMetadata = {
       label: 'Serie B - Wikipedia',
       url: 'https://en.wikipedia.org/wiki/Serie_B',
       remark: '用于交叉核对 Serie B 基础资料、当前状态和 2025-26 最新届次。'
+    },
+    {
+      label: '1976–77 Serie B - Wikipedia',
+      url: 'https://en.wikipedia.org/wiki/1976%E2%80%9377_Serie_B#Final_classification',
+      remark: '1976-77 联赛积分榜列佩斯卡拉第二、亚特兰大第三；本届采用这一名次口径。'
+    },
+    {
+      label: 'Italy 1976/77 - RSSSF',
+      url: 'https://www.rsssf.org/tablesi/ital77.html',
+      remark: '交叉核对 1976-77 联赛积分榜，并与升级附加赛小循环排名区分。'
     }
   ],
   lastVerifiedAt: '2026-08-05',
@@ -221,8 +231,10 @@ const RAW_SERIE_B_ROWS: RawStandingRow[] = [
   {
     season: '1976-77',
     champions: ['Lanerossi Vicenza'],
-    runnerUp: 'Atalanta',
-    thirdPlace: 'Pescara'
+    runnerUp: 'Pescara',
+    thirdPlace: 'Atalanta',
+    remark:
+      '本届采用英文赛季页及 RSSSF 联赛积分榜口径：佩斯卡拉亚军、亚特兰大季军。意文资料另列亚特兰大第二，项目不采用该口径。'
   },
   { season: '1977-78', champions: ['Ascoli'], runnerUp: 'Catanzaro', thirdPlace: 'Avellino' },
   { season: '1978-79', champions: ['Udinese'], runnerUp: 'Cagliari', thirdPlace: 'Pescara' },

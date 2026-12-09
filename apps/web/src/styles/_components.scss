@@ -49,6 +49,18 @@
   font-weight: 850;
 }
 
+/* Clip without a scroll container; keep native header/body horizontal synchronization. */
+.el-table.has-sticky-header {
+  overflow: clip;
+
+  > .el-table__inner-wrapper > .el-table__header-wrapper {
+    position: sticky;
+    top: var(--workspace-sticky-top, 0);
+    z-index: 4;
+    background: var(--el-table-header-bg-color);
+  }
+}
+
 .el-dialog__body {
   max-height: min(640px, calc(100vh - 220px));
   overflow: auto;
@@ -76,7 +88,11 @@
   border-radius: 50%;
   color: var(--color-brand-primary);
   font-size: 28px;
-  background: linear-gradient(145deg, var(--color-surface-default), var(--color-surface-brand-soft));
+  background: linear-gradient(
+    145deg,
+    var(--color-surface-default),
+    var(--color-surface-brand-soft)
+  );
 }
 
 .upload-title {
@@ -150,7 +166,11 @@
 .sheet-card.active,
 .sheet-card:hover {
   border-color: var(--color-border-brand-hover);
-  background: linear-gradient(145deg, var(--color-surface-default), var(--color-surface-brand-soft));
+  background: linear-gradient(
+    145deg,
+    var(--color-surface-default),
+    var(--color-surface-brand-soft)
+  );
   box-shadow: var(--shadow-soft);
 }
 

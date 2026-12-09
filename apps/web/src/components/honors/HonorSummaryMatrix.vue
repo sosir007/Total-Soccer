@@ -12,6 +12,7 @@ import type { CompetitionStandingPlacement } from '@/services/types/competitions
 import { placementLabels } from '@/utils/honor';
 import { formatEntityName } from '@/utils/entity-name';
 import { getConfederationVariant, getPlacementTextColor } from '@/utils/tag-theme';
+import { vStickyTableHeader } from '@/directives/sticky-table-header';
 import HonorPlacementLabel from './HonorPlacementLabel.vue';
 
 const placements = [
@@ -1060,7 +1061,13 @@ function openScoreDialog(row: HonorSummaryRow) {
 </script>
 
 <template>
-  <el-table :data="rows" border class="honor-summary-table" @sort-change="handleSortChange">
+  <el-table
+    v-sticky-table-header
+    :data="rows"
+    border
+    class="honor-summary-table"
+    @sort-change="handleSortChange"
+  >
     <el-table-column label="序号" width="60" fixed align="center">
       <template #default="{ $index }">
         {{ rowIndex($index) }}

@@ -1,0 +1,111 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import type { PlayerCareer } from '../src/services/types/catalog.ts';
+import {
+  findPlayerMediaAwardCareer,
+  getPlayerAwardProfileScope,
+  isPlayerMediaExtraAward,
+  GUERIN_SERIE_A_LINEUP_CODE
+} from '../src/utils/player-award-profile.ts';
+import { getSemanticTagStyle, semanticColorGroups } from '../src/utils/tag-theme.ts';
+
+function career(id: string, startYear: number, endYear: number | null) {
+  return { id, careerType: 'CLUB', club: { id }, startYear, endYear } as PlayerCareer;
+}
+
+const guerin = { code: GUERIN_SERIE_A_LINEUP_CODE, scopeType: 'MEDIA' as const };
+
+test('媒体标签只标记球员媒体附加奖，不误标常规媒体主办奖或团队奖', () => {
+  assert.equal(
+    isPlayerMediaExtraAward({ targetType: 'PLAYER', scopeType: 'MEDIA', category: '附加分' }),
+    true
+  );
+  assert.equal(
+    isPlayerMediaExtraAward({ targetType: 'PLAYER', scopeType: 'MEDIA', category: ' 附加分 ' }),
+    true
+  );
+  assert.equal(
+    isPlayerMediaExtraAward({ targetType: 'CLUB', scopeType: 'MEDIA', category: '附加分' }),
+    false
+  );
+  assert.equal(
+    isPlayerMediaExtraAward({
+      targetType: 'COUNTRY',
+      scopeType: 'MEDIA',
+      category: '年度最佳团队'
+    }),
+    false
+  );
+  assert.equal(
+    isPlayerMediaExtraAward({
+      targetType: 'PLAYER',
+      scopeType: 'CONFEDERATION',
+      category: '洲际一级综合奖'
+    }),
+    false
+  );
+  assert.equal(
+    isPlayerMediaExtraAward({ targetType: 'PLAYER', scopeType: 'MEDIA', category: null }),
+    false
+  );
+});
+
+test('只调整指定媒体阵容的详情展示范围，不修改原始计分范围', () => {
+  const onze = { code: 'ONZE_TEAM_OF_THE_YEAR', scopeType: 'MEDIA' as const };
+  assert.equal(getPlayerAwardProfileScope(onze), 'CONFEDERATION');
+  assert.equal(getPlayerAwardProfileScope(guerin), 'LEAGUE');
+  assert.equal(
+    getPlayerAwardProfileScope({
+      code: 'GUERIN_SPORTIVO_WORLD_TEAM_OF_THE_YEAR',
+      scopeType: 'MEDIA'
+    }),
+    'WORLD'
+  );
+  assert.equal(guerin.scopeType, 'MEDIA');
+  assert.equal(onze.scopeType, 'MEDIA');
+  assert.equal(getPlayerAwardProfileScope({ code: 'OTHER', scopeType: 'MEDIA' }), 'MEDIA');
+  assert.equal(
+    getPlayerAwardProfileScope({ code: 'ONZE_DOR', scopeType: 'CONFEDERATION' }),
+    'CONFEDERATION'
+  );
+});
+
+test('按各次获奖年份匹配俱乐部，未知或转会年歧义不猜测归属', () => {
+  const juve = career('juve', 1976, 1989);
+  const bologna = career('bologna', 1989, 1991);
+  const careers = [bologna, juve];
+  for (const year of [1982, 1984, 1986]) {
+    assert.equal(findPlayerMediaAwardCareer(guerin, year, careers), juve);
+  }
+  assert.equal(findPlayerMediaAwardCareer(guerin, 1990, careers), bologna);
+  assert.equal(findPlayerMediaAwardCareer(guerin, 1989, careers), null);
+  assert.equal(findPlayerMediaAwardCareer(guerin, 1970, careers), null);
+  assert.equal(findPlayerMediaAwardCareer(guerin, null, careers), null);
+  assert.equal(findPlayerMediaAwardCareer(guerin, 1982, []), null);
+  assert.equal(
+    findPlayerMediaAwardCareer(
+      { code: 'ONZE_TEAM_OF_THE_YEAR', scopeType: 'MEDIA' },
+      1982,
+      careers
+    ),
+    null
+  );
+  assert.equal(
+    findPlayerMediaAwardCareer(guerin, 1982, [{ ...juve, careerType: 'COUNTRY' }]),
+    null
+  );
+  assert.equal(findPlayerMediaAwardCareer(guerin, 1982, [{ ...juve, startYear: null }]), null);
+});
+
+test('媒体标签使用颜色系统变量并出现在色彩体系目录', () => {
+  assert.deepEqual(getSemanticTagStyle('source-media'), {
+    color: 'var(--tag-source-media-text)',
+    borderColor: 'var(--tag-source-media-border)',
+    background: 'var(--tag-source-media-bg)'
+  });
+  assert.ok(
+    semanticColorGroups.some((group) =>
+      group.colors.some((color) => color.variant === 'source-media' && color.name === '媒体')
+    )
+  );
+});

@@ -73,47 +73,25 @@ export class CatalogStatsService {
     );
   }
 
-  async getClubParticipationStats(clubIds: string[]) {
-    const groups = await this.prisma.player.groupBy({
-      by: ['clubId'],
-      where: {
-        clubId: {
-          in: clubIds
-        }
-      },
-      _count: {
-        _all: true
-      },
-      _sum: {
-        pa: true
-      },
-      _avg: {
-        pa: true
-      }
-    });
-
-    return new Map(
-      groups
-        .filter((group) => group.clubId)
-        .map((group) => [
-          group.clubId as string,
-          {
-            playerCount: group._count._all,
-            totalPa: group._sum.pa,
-            averagePa: group._avg.pa
-          }
-        ])
-    );
+  async getClubParticipationStats(clubIds?: string[]) {
+    return this.getClubCareerParticipationStats(clubIds, true);
   }
 
   async getClubLineupParticipationStats(clubIds: string[]) {
+    return this.getClubCareerParticipationStats(clubIds);
+  }
+
+  private async getClubCareerParticipationStats(clubIds?: string[], legendsOnly = false) {
+    if (clubIds?.length === 0) {
+      return new Map<string, ParticipationStats>();
+    }
+
     const careers = await this.prisma.playerCareer.findMany({
       where: {
-        clubId: {
-          in: clubIds
-        },
+        clubId: clubIds ? { in: clubIds } : { not: null },
         careerType: PlayerCareerType.CLUB,
-        showInProfile: true
+        showInProfile: true,
+        ...(legendsOnly ? { isLegend: true } : {})
       },
       select: {
         clubId: true,

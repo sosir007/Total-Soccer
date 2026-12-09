@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref, watch } from 'vue';
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router';
 import IconFont from '@/components/IconFont.vue';
 import appLogo from '@/assets/images/app-logo.svg';
@@ -12,6 +12,9 @@ const router = useRouter();
 const routeTabsStore = useRouteTabsStore();
 const navRef = ref<HTMLElement | null>(null);
 const routeTabListRef = ref<HTMLElement | null>(null);
+const workspaceHeaderRef = ref<HTMLElement | null>(null);
+const workspaceHeaderHeight = ref(0);
+let headerResizeObserver: ResizeObserver | undefined;
 
 const navItems = [
   {
@@ -136,9 +139,20 @@ watch(
 );
 
 onMounted(() => {
+  const header = workspaceHeaderRef.value;
+  if (header) {
+    const updateHeaderHeight = () => {
+      workspaceHeaderHeight.value = header.getBoundingClientRect().height;
+    };
+    updateHeaderHeight();
+    headerResizeObserver = new ResizeObserver(updateHeaderHeight);
+    headerResizeObserver.observe(header);
+  }
   scrollActiveNavIntoView();
   scrollActiveTabIntoView();
 });
+
+onBeforeUnmount(() => headerResizeObserver?.disconnect());
 </script>
 
 <template>
@@ -179,53 +193,55 @@ onMounted(() => {
       </div>
     </aside>
 
-    <main class="workspace">
-      <header class="global-header">
-        <div>
-          <div class="eyebrow">WORLD FOOTBALL ARCHIVE</div>
-          <h1>{{ pageTitle }}</h1>
-        </div>
-        <div class="global-header-actions">
-          <div class="search-box">搜索巨星 / 国家 / 豪门</div>
-          <button class="icon-button" type="button" title="全局搜索">
-            <IconFont name="search" title="全局搜索" :decorative="false" />
-          </button>
-          <button class="header-tool" type="button" title="切换语言">
-            <IconFont name="translate" />
-            中文
-          </button>
-          <div class="avatar-placeholder" title="当前用户">
-            <IconFont name="user" />
+    <main class="workspace" :style="{ '--workspace-sticky-top': `${workspaceHeaderHeight}px` }">
+      <div ref="workspaceHeaderRef" class="workspace-header">
+        <header class="global-header">
+          <div>
+            <div class="eyebrow">WORLD FOOTBALL ARCHIVE</div>
+            <h1>{{ pageTitle }}</h1>
           </div>
-        </div>
-      </header>
-
-      <div class="route-tabs">
-        <div ref="routeTabListRef" class="route-tab-list">
-          <button
-            v-for="tab in routeTabsStore.tabs"
-            :key="tab.fullPath"
-            class="route-tab"
-            :class="{ active: tab.fullPath === currentTabPath, fixed: tab.fixed }"
-            type="button"
-            @click="openTab(tab.fullPath)"
-          >
-            <span>{{ tab.title }}</span>
-            <button
-              v-if="!tab.fixed"
-              class="route-tab-close"
-              type="button"
-              title="关闭"
-              @click.stop="closeTab(tab.fullPath)"
-            >
-              <IconFont name="close" title="关闭" :decorative="false" :size="12" />
+          <div class="global-header-actions">
+            <div class="search-box">搜索巨星 / 国家 / 豪门</div>
+            <button class="icon-button" type="button" title="全局搜索">
+              <IconFont name="search" title="全局搜索" :decorative="false" />
             </button>
-          </button>
-        </div>
+            <button class="header-tool" type="button" title="切换语言">
+              <IconFont name="translate" />
+              中文
+            </button>
+            <div class="avatar-placeholder" title="当前用户">
+              <IconFont name="user" />
+            </div>
+          </div>
+        </header>
 
-        <div class="route-tab-actions">
-          <button type="button" @click="closeOtherTabs">关闭其他</button>
-          <button type="button" @click="closeAllTabs">关闭全部</button>
+        <div class="route-tabs">
+          <div ref="routeTabListRef" class="route-tab-list">
+            <button
+              v-for="tab in routeTabsStore.tabs"
+              :key="tab.fullPath"
+              class="route-tab"
+              :class="{ active: tab.fullPath === currentTabPath, fixed: tab.fixed }"
+              type="button"
+              @click="openTab(tab.fullPath)"
+            >
+              <span>{{ tab.title }}</span>
+              <button
+                v-if="!tab.fixed"
+                class="route-tab-close"
+                type="button"
+                title="关闭"
+                @click.stop="closeTab(tab.fullPath)"
+              >
+                <IconFont name="close" title="关闭" :decorative="false" :size="12" />
+              </button>
+            </button>
+          </div>
+
+          <div class="route-tab-actions">
+            <button type="button" @click="closeOtherTabs">关闭其他</button>
+            <button type="button" @click="closeAllTabs">关闭全部</button>
+          </div>
         </div>
       </div>
 

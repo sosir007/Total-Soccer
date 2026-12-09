@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import SimpleTabs from '@/components/SimpleTabs.vue';
+import { vStickyTableHeader } from '@/directives/sticky-table-header';
 import { computed, onMounted, reactive, ref, watch } from 'vue';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import { deleteClub, fetchClubDetail, fetchClubs } from '@/services/modules/catalog';
@@ -254,6 +255,7 @@ onMounted(() => {
 
       <template v-else>
         <el-table
+          v-sticky-table-header
           :data="clubs"
           border
           :default-sort="{ prop: 'totalPa', order: 'descending' }"

@@ -9,6 +9,7 @@ import type {
 import { getCompetitionLevelVariant, type SemanticTagVariant } from '@/utils/tag-theme';
 import IconFont from '@/components/IconFont.vue';
 import { formatEntityName } from '@/utils/entity-name';
+import { isPlayerMediaExtraAward } from '@/utils/player-award-profile';
 
 defineProps<{
   award: AwardDetail;
@@ -41,6 +42,7 @@ function getTargetTypeVariant(targetType: AwardTargetType): SemanticTagVariant {
       <p v-if="award.englishName" class="detail-subtitle">{{ award.englishName }}</p>
       <p>{{ formatScope(award) }}</p>
       <div class="detail-tags">
+        <SemanticTag v-if="isPlayerMediaExtraAward(award)" variant="source-media">媒体</SemanticTag>
         <span class="award-category-text">{{ award.category || '未分类' }}</span>
         <SemanticTag :variant="getCompetitionLevelVariant(award.level)">
           {{ award.level || '未分级' }}

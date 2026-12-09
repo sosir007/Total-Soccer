@@ -14,6 +14,7 @@ import { ConfederationSelect } from '@/components/selects';
 import { useOptionStore } from '@/stores/options';
 import { formatEntityName } from '@/utils/entity-name';
 import { getConfederationVariant } from '@/utils/tag-theme';
+import { vStickyTableHeader } from '@/directives/sticky-table-header';
 
 const optionStore = useOptionStore();
 const loading = ref(false);
@@ -249,6 +250,7 @@ onMounted(() => {
 
       <template v-else>
         <el-table
+          v-sticky-table-header
           :data="countries"
           border
           :default-sort="{ prop: 'totalPa', order: 'descending' }"

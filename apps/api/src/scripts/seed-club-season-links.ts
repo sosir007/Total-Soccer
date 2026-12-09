@@ -43,6 +43,7 @@ const TRABZONSPOR_UID = '1879';
 const BEVEREN_UID = '539089';
 const LIERSE_UID = '18008817';
 const NACIONAL_UID = '1921';
+const TENERIFE_UID = '1680';
 
 const REAL_MADRID_SEASON_LINKS = [
   {
@@ -2316,6 +2317,33 @@ const NACIONAL_SEASON_LINKS = [
   }
 ] as const;
 
+const TENERIFE_SEASON_LINKS = [
+  {
+    year: 1991,
+    season: '1990-91',
+    externalUrl: 'https://en.wikipedia.org/wiki/1990%E2%80%9391_La_Liga',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1992,
+    season: '1991-92',
+    externalUrl: 'https://en.wikipedia.org/wiki/1991%E2%80%9392_La_Liga',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1993,
+    season: '1992-93',
+    externalUrl: 'https://en.wikipedia.org/wiki/1992%E2%80%9393_La_Liga',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1994,
+    season: '1993-94',
+    externalUrl: 'https://en.wikipedia.org/wiki/1993%E2%80%9394_La_Liga',
+    remark: '赛事赛季页'
+  }
+] as const;
+
 const CLUB_SEASON_LINK_SEEDS = [
   {
     uid: SANTOS_UID,
@@ -2460,6 +2488,10 @@ const CLUB_SEASON_LINK_SEEDS = [
   {
     uid: NACIONAL_UID,
     links: NACIONAL_SEASON_LINKS
+  },
+  {
+    uid: TENERIFE_UID,
+    links: TENERIFE_SEASON_LINKS
   }
 ] as const;
 

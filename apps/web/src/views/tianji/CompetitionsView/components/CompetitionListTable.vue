@@ -15,6 +15,7 @@ import {
   type SemanticTagVariant
 } from '@/utils/tag-theme';
 import { formatEntityName } from '@/utils/entity-name';
+import { vStickyTableHeader } from '@/directives/sticky-table-header';
 
 withDefaults(
   defineProps<{
@@ -111,7 +112,7 @@ function formatDataUpdatedAt(value?: string | null) {
     />
 
     <template v-else>
-      <el-table :data="competitions" border>
+      <el-table v-sticky-table-header :data="competitions" border>
         <el-table-column label="序号" width="60" align="center" fixed="left">
           <template #default="{ $index }">{{ getRowSequence(page, pageSize, $index) }}</template>
         </el-table-column>
@@ -264,7 +265,7 @@ function formatDataUpdatedAt(value?: string | null) {
 .competition-list-table {
   min-width: 0;
   max-width: 100%;
-  overflow: hidden;
+  overflow: clip;
 }
 
 .competition-list-table :deep(.el-table) {

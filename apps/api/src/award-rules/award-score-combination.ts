@@ -2,6 +2,7 @@ import { AwardScopeType } from '@prisma/client';
 
 const DOMESTIC_LEAGUE_PRIMARY_COMPREHENSIVE_CATEGORY = '国联一级综合奖';
 const DOMESTIC_LEAGUE_MONTHLY_CATEGORY = '国联月度奖';
+export const ONZE_TEAM_OF_THE_YEAR_CODE = 'ONZE_TEAM_OF_THE_YEAR';
 
 export type LeagueComprehensiveAwardCandidate = {
   recipientId: string;
@@ -121,9 +122,40 @@ export function selectScoringMonthlyAwardRecipientIds<T extends MonthlyAwardCand
   return new Set([...winnerByGroup.values()].map((candidate) => candidate.recipientId));
 }
 
+export function selectNonScoringOnzeRecipientIds<
+  T extends Pick<
+    LeagueComprehensiveAwardCandidate,
+    'recipientId' | 'playerId' | 'period' | 'score' | 'awardSortOrder' | 'awardCode'
+  >
+>(candidates: T[]) {
+  const winnerByGroup = new Map<string, T>();
+  const excluded = new Set<string>();
+
+  for (const candidate of candidates) {
+    if (!['ONZE_DOR', ONZE_TEAM_OF_THE_YEAR_CODE].includes(candidate.awardCode)) continue;
+    const period = candidate.period.trim().replace(/年$/, '');
+    if (!period || period === '-' || !candidate.playerId) continue;
+    const key = `${candidate.playerId}|onze:${period}`;
+    const winner = winnerByGroup.get(key);
+    if (!winner) winnerByGroup.set(key, candidate);
+    else if (compareCandidates(candidate, winner) < 0) {
+      excluded.add(winner.recipientId);
+      winnerByGroup.set(key, candidate);
+    } else excluded.add(candidate.recipientId);
+  }
+
+  return excluded;
+}
+
 function compareCandidates(
-  left: LeagueComprehensiveAwardCandidate,
-  right: LeagueComprehensiveAwardCandidate
+  left: Pick<
+    LeagueComprehensiveAwardCandidate,
+    'score' | 'awardSortOrder' | 'awardCode' | 'recipientId'
+  >,
+  right: Pick<
+    LeagueComprehensiveAwardCandidate,
+    'score' | 'awardSortOrder' | 'awardCode' | 'recipientId'
+  >
 ) {
   return (
     right.score - left.score ||

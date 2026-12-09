@@ -31,6 +31,7 @@ import {
 } from '@/components/selects';
 import { useAppStore } from '@/stores/app';
 import { formatEntityName } from '@/utils/entity-name';
+import { vStickyTableHeader } from '@/directives/sticky-table-header';
 
 type ActiveTab = 'evaluation' | 'adjustment';
 type SourceFieldKey =
@@ -533,7 +534,13 @@ onBeforeUnmount(() => {
           <el-skeleton v-if="loading && !hasEvaluationRows" :rows="8" animated />
           <NoDataView v-else-if="!hasEvaluationRows" text="暂无球员 PA 评定数据。" />
 
-          <el-table v-else :data="evaluationRows" border class="calculation-table">
+          <el-table
+            v-else
+            v-sticky-table-header
+            :data="evaluationRows"
+            border
+            class="calculation-table"
+          >
             <el-table-column label="序号" width="60" fixed align="center">
               <template #default="{ $index }">
                 {{ rowIndex($index) }}
@@ -666,7 +673,13 @@ onBeforeUnmount(() => {
           <el-skeleton v-if="loading && !hasAdjustmentRows" :rows="8" animated />
           <NoDataView v-else-if="!hasAdjustmentRows" text="暂无 PA 调整记录。" />
 
-          <el-table v-else :data="adjustmentRows" border class="calculation-table adjustment-table">
+          <el-table
+            v-else
+            v-sticky-table-header
+            :data="adjustmentRows"
+            border
+            class="calculation-table adjustment-table"
+          >
             <el-table-column label="序号" width="60" fixed align="center">
               <template #default="{ $index }">
                 {{ rowIndex($index) }}

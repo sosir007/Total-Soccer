@@ -13,6 +13,7 @@ import {
   buildLeagueComprehensiveAwardGroupKey,
   buildMonthlyAwardGroupKey,
   selectHighestLeagueComprehensiveAwardRecipientIds,
+  selectNonScoringOnzeRecipientIds,
   selectScoringMonthlyAwardRecipientIds
 } from './award-score-combination.js';
 import { DEFAULT_AWARD_RULES, type AwardRuleDefaultDefinition } from './default-award-rules.js';
@@ -247,6 +248,7 @@ export class AwardRulesService {
     const highestLeagueComprehensiveAwardRecipientIds =
       selectHighestLeagueComprehensiveAwardRecipientIds(scoredRecipients);
     const scoringMonthlyAwardRecipientIds = selectScoringMonthlyAwardRecipientIds(scoredRecipients);
+    const nonScoringOnzeRecipientIds = selectNonScoringOnzeRecipientIds(scoredRecipients);
 
     for (const recipient of scoredRecipients) {
       const stats = statsByPlayer.get(recipient.playerId) ?? this.emptyStats();
@@ -257,7 +259,9 @@ export class AwardRulesService {
         recipient.monthlyAwardGroupKey !== null &&
         !scoringMonthlyAwardRecipientIds.has(recipient.recipientId);
       const score =
-        isLowerScoringLeagueComprehensiveAward || isRepeatedMonthlyAward
+        isLowerScoringLeagueComprehensiveAward ||
+        isRepeatedMonthlyAward ||
+        nonScoringOnzeRecipientIds.has(recipient.recipientId)
           ? 0
           : this.isSpecialtyRule(recipient.rule) && lineupGroups.has(recipient.groupKey)
             ? recipient.score * 0.5

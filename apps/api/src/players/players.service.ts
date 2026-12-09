@@ -24,6 +24,7 @@ import {
   buildLeagueComprehensiveAwardGroupKey,
   buildMonthlyAwardGroupKey,
   selectHighestLeagueComprehensiveAwardRecipientIds,
+  selectNonScoringOnzeRecipientIds,
   selectScoringMonthlyAwardRecipientIds
 } from '../award-rules/award-score-combination.js';
 import type {
@@ -1049,7 +1050,7 @@ export class PlayersService {
         const scoreRow = this.buildPlayerHonorSummaryRow(player, awardRules, honorRules);
 
         return {
-          ...this.buildPlayerHonorListRow(player),
+          ...this.buildPlayerHonorListRow(player, awardRules, honorRules),
           awardCount: scoreRow.awardCount,
           teamHonorCount: scoreRow.teamHonorCount,
           achievementCount: scoreRow.achievementCount,
@@ -1064,7 +1065,7 @@ export class PlayersService {
 
     return {
       items: sortedRows.slice(pagination.skip, pagination.skip + pagination.take),
-      columns: PLAYER_HONOR_LIST_COLUMNS,
+      columns: PLAYER_HONOR_LIST_COLUMNS.filter((column) => column.key !== 'mediaAward'),
       page: pagination.page,
       pageSize: pagination.pageSize,
       total: sortedRows.length
@@ -1991,29 +1992,46 @@ export class PlayersService {
     };
   }
 
-  private buildPlayerHonorListRow(player: PlayerHonorSummaryPlayer) {
+  private buildPlayerHonorListRow(
+    player: PlayerHonorSummaryPlayer,
+    awardRules: PlayerAwardRule[],
+    honorRules: PlayerHonorRule[]
+  ) {
     const entryMap = this.createEmptyPlayerHonorListEntryMap();
+    const sortedRules = this.sortPlayerAwardRulesBySpecificity(awardRules);
     const primaryDomesticLeagueChampionCountryIds =
       this.resolvePrimaryDomesticLeagueChampionCountryIds(player);
     const visibleAwardRecipients = player.awardRecipients.filter(
       (recipient) =>
+        this.isHonorListScoringAward(recipient, sortedRules, honorRules) &&
         !this.shouldHideHonorListAward(
           recipient.edition.award,
           primaryDomesticLeagueChampionCountryIds
         )
     );
+    const nonMediaRecipients = visibleAwardRecipients.filter(
+      (recipient) => !this.isMediaExtraAward(recipient.edition.award)
+    );
+    const columnsWithNonMediaAwards = new Set(
+      nonMediaRecipients.map((recipient) =>
+        this.resolveHonorListAwardDisplayColumn(recipient.edition.award)
+      )
+    );
     const columnsWithOtherAwards = new Set(
-      visibleAwardRecipients
+      nonMediaRecipients
         .filter(
           (recipient) =>
             recipient.edition.award.category?.trim() !== DOMESTIC_LEAGUE_MONTHLY_AWARD_CATEGORY
         )
-        .map((recipient) => this.resolveHonorListAwardColumn(recipient.edition.award))
+        .map((recipient) => this.resolveHonorListAwardDisplayColumn(recipient.edition.award))
     );
 
     for (const recipient of visibleAwardRecipients) {
       const award = recipient.edition.award;
-      const column = this.resolveHonorListAwardColumn(award);
+      const column = this.resolveHonorListAwardDisplayColumn(award);
+      if (this.isMediaExtraAward(award) && columnsWithNonMediaAwards.has(column)) {
+        continue;
+      }
       if (
         award.category?.trim() === DOMESTIC_LEAGUE_MONTHLY_AWARD_CATEGORY &&
         columnsWithOtherAwards.has(column)
@@ -2066,7 +2084,7 @@ export class PlayersService {
       });
     }
 
-    for (const honor of player.honors.filter((item) => item.isScoring)) {
+    for (const honor of player.honors.filter((item) => item.isScoring && item.score > 0)) {
       this.addPlayerHonorListEntry(entryMap, 'achievement', {
         title: honor.name,
         subjectName: null,
@@ -2622,6 +2640,51 @@ export class PlayersService {
     return prefix.length >= 2 ? prefix : '';
   }
 
+  private isMediaExtraAward(award: PlayerAwardRecipientRecord['edition']['award']) {
+    return award.scopeType === AwardScopeType.MEDIA && award.category?.trim() === '附加分';
+  }
+
+  private isHonorListScoringAward(
+    recipient: PlayerAwardRecipientRecord,
+    sortedRules: PlayerAwardRule[],
+    honorRules: PlayerHonorRule[]
+  ) {
+    const rule = this.findMatchingPlayerAwardRule(sortedRules, {
+      scopeType: recipient.edition.award.scopeType,
+      category: recipient.edition.award.category,
+      placement: recipient.placement,
+      rank: recipient.rank
+    });
+    if (!rule) return false;
+
+    // Match the detail's scoring eligibility, before same-year award combinations and caps.
+    const coefficient = this.resolveEventAwardCoefficient({
+      competition: recipient.edition.award.competition,
+      competitionEdition: recipient.edition.competitionEdition,
+      honorRules
+    });
+    return (
+      rule.baseScore *
+        rule.coefficient *
+        coefficient.competitionCoefficient *
+        coefficient.editionShareCoefficient >
+      0
+    );
+  }
+
+  private resolveHonorListAwardDisplayColumn(
+    award: PlayerAwardRecipientRecord['edition']['award']
+  ): PlayerHonorListColumnKey {
+    if (this.isMediaExtraAward(award)) {
+      if (award.code === 'ONZE_TEAM_OF_THE_YEAR') return 'continentalAward';
+      if (award.code === 'GUERIN_SPORTIVO_WORLD_TEAM_OF_THE_YEAR') return 'worldAward';
+      if (award.code === 'GUERIN_SPORTIVO_SERIE_A_TEAM_OF_THE_YEAR') return 'domesticLeagueAward';
+    }
+
+    const column = this.resolveHonorListAwardColumn(award);
+    return column === 'mediaAward' ? 'otherClubAward' : column;
+  }
+
   private resolveHonorListAwardColumn(
     award: PlayerAwardRecipientRecord['edition']['award']
   ): PlayerHonorSummaryScoreKey {
@@ -2802,7 +2865,12 @@ export class PlayersService {
 
     if (
       standing.country?.name &&
-      !this.hasSingleRepresentativeCountry(player, standing.country.id)
+      !this.hasSingleRepresentativeCountry(
+        player,
+        teamHonor.career?.careerType === PlayerCareerType.COUNTRY
+          ? (teamHonor.career.countryId ?? standing.country.id)
+          : standing.country.id
+      )
     ) {
       return standing.country.name;
     }
@@ -3139,6 +3207,7 @@ export class PlayersService {
     const highestLeagueComprehensiveAwardRecipientIds =
       selectHighestLeagueComprehensiveAwardRecipientIds(scoredAwards);
     const scoringMonthlyAwardRecipientIds = selectScoringMonthlyAwardRecipientIds(scoredAwards);
+    const nonScoringOnzeRecipientIds = selectNonScoringOnzeRecipientIds(scoredAwards);
 
     for (const award of scoredAwards) {
       const isLowerScoringLeagueComprehensiveAward =
@@ -3148,7 +3217,9 @@ export class PlayersService {
         award.monthlyAwardGroupKey !== null &&
         !scoringMonthlyAwardRecipientIds.has(award.recipientId);
       const combinationCoefficient =
-        isLowerScoringLeagueComprehensiveAward || isRepeatedMonthlyAward
+        isLowerScoringLeagueComprehensiveAward ||
+        isRepeatedMonthlyAward ||
+        nonScoringOnzeRecipientIds.has(award.recipientId)
           ? 0
           : this.isPlayerAwardSpecialtyRule(award.rule) && lineupGroups.has(award.groupKey)
             ? 0.5
@@ -3164,7 +3235,9 @@ export class PlayersService {
           ? `${award.detail.ruleName}（同届国联一级综合奖仅最高项计分）`
           : isRepeatedMonthlyAward
             ? `${award.detail.ruleName}（同赛季月度奖仅计一次）`
-            : award.detail.ruleName
+            : nonScoringOnzeRecipientIds.has(award.recipientId)
+              ? `${award.detail.ruleName}（同年Onze奖项仅最高项计分）`
+              : award.detail.ruleName
       });
       total += score;
     }

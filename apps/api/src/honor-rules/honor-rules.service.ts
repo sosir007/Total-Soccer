@@ -13,6 +13,7 @@ import {
   type TeamHonorRule
 } from '@prisma/client';
 import { resolvePagination } from '../common/pagination.js';
+import { CatalogStatsService } from '../common/catalog-stats.service.js';
 import { PrismaService } from '../database/prisma.service.js';
 import type {
   HonorRuleDefaultDefinition,
@@ -511,7 +512,10 @@ const DEFAULT_RULES: HonorRuleDefaultDefinition[] = [
 
 @Injectable()
 export class HonorRulesService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly catalogStats: CatalogStatsService
+  ) {}
 
   async findTeamSummaries(): Promise<TeamHonorRuleSummaryItem[]> {
     await this.ensureDefaultTeamHonorRules();
@@ -1561,26 +1565,7 @@ export class HonorRulesService {
   }
 
   private async getClubParticipationStats() {
-    const groups = await this.prisma.player.groupBy({
-      by: ['clubId'],
-      where: { clubId: { not: null } },
-      _count: { _all: true },
-      _sum: { pa: true },
-      _avg: { pa: true }
-    });
-
-    return new Map(
-      groups
-        .filter((group) => group.clubId)
-        .map((group) => [
-          group.clubId as string,
-          {
-            playerCount: group._count._all,
-            totalPa: group._sum.pa,
-            averagePa: group._avg.pa
-          }
-        ])
-    );
+    return this.catalogStats.getClubParticipationStats();
   }
 
   private parseTargetType(value: CompetitionTargetType | undefined) {

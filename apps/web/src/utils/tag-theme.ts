@@ -148,6 +148,7 @@ export type SemanticTagVariant =
   | 'object-player'
   | 'object-competition'
   | 'object-award'
+  | 'source-media'
   | PlacementTagVariant
   | AbilityTagVariant;
 
@@ -247,6 +248,7 @@ export const semanticTagThemes: Record<SemanticTagVariant, SemanticTagTheme> = {
   'object-player': tagVars('object-player'),
   'object-competition': tagVars('object-competition'),
   'object-award': tagVars('object-award'),
+  'source-media': tagVars('source-media'),
   'placement-champion': tagVars('placement-champion'),
   'placement-runner-up': tagVars('placement-runner-up'),
   'placement-third-place': tagVars('placement-third-place'),
@@ -400,6 +402,12 @@ export const semanticColorGroups: SemanticColorGroup[] = [
       colorToken('object-competition', '赛事', '赛事对象。'),
       colorToken('object-award', '奖项', '奖项对象。')
     ]
+  },
+  {
+    key: 'honor-source',
+    label: '荣誉来源',
+    description: '标明荣誉的评选来源，不代表计分范围或赛事级别。',
+    colors: [colorToken('source-media', '媒体', '杂志、报刊等媒体评选的荣誉。')]
   },
   {
     key: 'placement',

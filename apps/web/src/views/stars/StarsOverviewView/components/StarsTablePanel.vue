@@ -10,6 +10,7 @@ import PositionTags from '@/components/PositionTags.vue';
 import SemanticTag from '@/components/SemanticTag.vue';
 import type { PlayerListItem } from '@/services/types/catalog';
 import type { NamedRef } from '@/services/types/common';
+import { vStickyTableHeader } from '@/directives/sticky-table-header';
 import { formatEntityName } from '@/utils/entity-name';
 import {
   getCareerStatusLabel,
@@ -206,7 +207,7 @@ function openExternalLink(row: PlayerListItem) {
     />
 
     <template v-else>
-      <el-table :data="players" border>
+      <el-table v-sticky-table-header :data="players" border>
         <el-table-column label="序号" width="60" align="center" fixed>
           <template #default="{ $index }">{{ rowIndex($index) }}</template>
         </el-table-column>
