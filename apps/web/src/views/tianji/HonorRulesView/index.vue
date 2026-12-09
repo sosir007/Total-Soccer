@@ -65,6 +65,7 @@ const defaultAwardCategoryScores: Record<string, string> = {
   世界杯二级专项奖: '6.00 / 3.00 / 1.80',
   世界杯二级门将专项奖: '6.00 / 3.00 / 1.80',
   世界杯三级补充奖: '3.00 / 1.50 / 0.90',
+  国家队国际二级赛事综合奖: '3.00（仅获奖者）',
   洲际杯一级综合奖: '5.00 / 2.50 / 1.50',
   洲际杯二级阵容奖: '5.00',
   洲际杯二级专项奖: '5.00 / 2.50 / 1.50',
@@ -192,6 +193,13 @@ const awardRuleSummaryGroups = computed(() => [
         supplement: { category: '世界杯三级补充奖', typical: '最佳年轻球员' },
         topAward: '不计入',
         reduction: '金靴 / 金手套 + 世界杯最佳阵容时，专项奖折半'
+      }),
+      summaryRow({
+        name: '国家队国际二级赛事个人奖',
+        scopeType: 'WORLD',
+        overall: { category: '国家队国际二级赛事综合奖', typical: '联合会杯金球奖' },
+        topAward: '不计入',
+        reduction: '乘对应赛事完整系数；仅收有授奖依据的获奖者'
       }),
       summaryRow({
         name: '洲际杯个人奖',

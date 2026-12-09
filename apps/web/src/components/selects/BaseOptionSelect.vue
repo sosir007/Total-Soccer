@@ -131,6 +131,9 @@ function isConfederation(value?: string | null) {
     collapse-tags-tooltip
     :popper-class="popperClass"
   >
+    <template v-if="$slots.label" #label="{ value, label }">
+      <slot name="label" :value="value" :label="label" />
+    </template>
     <el-option
       v-for="option in visibleOptions"
       :key="option.value"
@@ -143,7 +146,9 @@ function isConfederation(value?: string | null) {
         :style="{ '--option-accent-color': optionAccentVar(option) }"
       >
         <div class="select-option-main">
-          <strong>{{ option.label }}</strong>
+          <slot name="option-label" :option="option">
+            <strong>{{ option.label }}</strong>
+          </slot>
           <span v-if="optionMeta(option)">{{ optionMeta(option) }}</span>
         </div>
         <span v-if="chipLabel(option)" class="select-option-chip" :style="optionChipStyle(option)">

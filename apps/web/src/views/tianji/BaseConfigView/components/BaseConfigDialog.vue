@@ -68,7 +68,12 @@ const form = toRef(props, 'form');
       </el-form-item>
 
       <el-form-item v-if="isCity" label="管理国家">
-        <CountrySelect v-model="form.countryId" placeholder="请选择管理国家" />
+        <CountrySelect
+          v-model="form.countryId"
+          placeholder="请选择管理国家"
+          include-hidden
+          include-historical
+        />
       </el-form-item>
 
       <el-form-item v-if="isPosition" label="位置组">

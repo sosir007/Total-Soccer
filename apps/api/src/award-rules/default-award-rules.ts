@@ -183,6 +183,21 @@ export const DEFAULT_AWARD_RULES: AwardRuleDefaultDefinition[] = [
     sortOrder: 2040
   }),
 
+  {
+    code: 'COUNTRY_GLOBAL_LEVEL_2_OVERALL_RANK_1',
+    name: '国家队国际二级赛事综合奖第一名',
+    scopeType: AwardScopeType.WORLD,
+    category: '国家队国际二级赛事综合奖',
+    rank: 1,
+    baseScore: 3,
+    coefficient: 1,
+    topAward: false,
+    enabled: true,
+    sortOrder: 2500,
+    remark:
+      '2026-12-09用户确认联合会杯金球奖基础3分，绑定赛事及届次后乘赛事完整系数；仅收有授奖依据的获奖者，不自动补银球、铜球。'
+  },
+
   ...rankedCategory({
     codePrefix: 'CONFEDERATION_CUP_LEVEL_1_OVERALL',
     namePrefix: '洲际杯一级综合奖',

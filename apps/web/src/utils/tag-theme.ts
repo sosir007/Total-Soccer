@@ -55,7 +55,29 @@ const countryTagDefinitions = {
   'country-portugal': { name: '葡萄牙', aliases: ['葡萄牙', 'Portugal'], color: '墨绿' },
   'country-brazil': { name: '巴西', aliases: ['巴西', 'Brazil'], color: '黄绿' },
   'country-argentina': { name: '阿根廷', aliases: ['阿根廷', 'Argentina'], color: '天青' },
-  'country-china': { name: '中国', aliases: ['中国', '中华人民共和国', 'China'], color: '正红' },
+  'country-china': {
+    name: '中国',
+    aliases: [
+      '中国',
+      '中华人民共和国',
+      'China',
+      '中国香港',
+      '香港',
+      'Hong Kong',
+      'Hong Kong, China',
+      'Hong Kong (China)',
+      '中国台北',
+      '台北',
+      'Chinese Taipei',
+      '中国澳门',
+      '澳门',
+      'Macau',
+      'Macao',
+      'Macau, China',
+      'Macao, China'
+    ],
+    color: '正红'
+  },
   'country-usa': { name: '美国', aliases: ['美国', 'United States', 'USA'], color: '钢蓝灰' },
   'country-japan': { name: '日本', aliases: ['日本', 'Japan'], color: '靛蓝' },
   'country-belgium': { name: '比利时', aliases: ['比利时', 'Belgium'], color: '铜棕' },
@@ -314,9 +336,11 @@ export const semanticColorGroups: SemanticColorGroup[] = [
         variant as CountryTagVariant,
         definition.name,
         `${definition.color}；${
-          variant === 'country-czechoslovakia'
-            ? '捷克斯洛伐克、捷克和斯洛伐克共用。'
-            : `${definition.name}所属俱乐部。`
+          variant === 'country-china'
+            ? '中国、中国香港、中国台北和中国澳门共用。'
+            : variant === 'country-czechoslovakia'
+              ? '捷克斯洛伐克、捷克和斯洛伐克共用。'
+              : `${definition.name}所属俱乐部。`
         }`
       )
     )

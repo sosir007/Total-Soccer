@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { toRef } from 'vue';
 import dayjs from 'dayjs';
+import CityTag from '@/components/CityTag.vue';
 import IconFont from '@/components/IconFont.vue';
 import AbilityBadge from '@/components/AbilityBadge.vue';
 import EntityLink from '@/components/EntityLink.vue';
@@ -99,22 +100,6 @@ function formatAge(player: PlayerListItem) {
 function getNationalities(player: PlayerListItem) {
   if (player.nationalities?.length) return player.nationalities.map((item) => item.country);
   return (player.nationality?.split('、') ?? []).filter(Boolean).map((name) => ({ id: '', name }));
-}
-
-function formatBirthCity(player: PlayerListItem) {
-  const city = player.birthCityRef?.name ?? player.birthCity;
-  const countryRef = player.birthCityRef?.country ?? player.birthCountry;
-  const country = countryRef ? formatEntityName(countryRef) : '';
-
-  if (!city) {
-    return '-';
-  }
-
-  return country ? `${city}（${country}）` : city;
-}
-
-function formatBirthCityUid(player: PlayerListItem) {
-  return player.birthCityRef?.uid ?? player.birthCityUid ?? '-';
 }
 
 function getRepresentativeClub(player: PlayerListItem) {
@@ -330,14 +315,7 @@ function openExternalLink(row: PlayerListItem) {
         </el-table-column>
         <el-table-column label="出生城市" min-width="220" show-overflow-tooltip>
           <template #default="{ row }">
-            <EntityNameCell
-              type="country"
-              appearance="text"
-              :title="formatBirthCity(row)"
-              :subtitle="`UID ${formatBirthCityUid(row)}`"
-              class="plain-name-cell"
-              muted
-            />
+            <CityTag :city="row.birthCityRef" :name="row.birthCity" :country="row.birthCountry" />
           </template>
         </el-table-column>
         <el-table-column label="代表球队" min-width="170" show-overflow-tooltip>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { toRef } from 'vue';
+import CityTag from '@/components/CityTag.vue';
 import type { BaseConfigItem } from '@/services/types/base-config';
 import IconFont from '@/components/IconFont.vue';
 import EntityLink from '@/components/EntityLink.vue';
@@ -54,7 +55,10 @@ const filters = toRef(props, 'filters');
           <template #default="{ row }">{{ row.code || '-' }}</template>
         </el-table-column>
         <el-table-column prop="name" label="名称" min-width="120">
-          <template #default="{ row }">{{ row.name || '-' }}</template>
+          <template #default="{ row }">
+            <CityTag v-if="isCity" :city="row" />
+            <span v-else>{{ row.name || '-' }}</span>
+          </template>
         </el-table-column>
         <el-table-column v-if="isCity" label="管理国家" min-width="120">
           <template #default="{ row }">

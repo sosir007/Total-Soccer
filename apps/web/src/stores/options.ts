@@ -10,7 +10,7 @@ import { fetchClubs, fetchCountries } from '@/services/modules/catalog';
 import type { ClubListItem, CountryListItem } from '@/services/types/catalog';
 import type { PaginationResult } from '@/services/types/common';
 import { formatEntityName } from '@/utils/entity-name';
-import { getPositionVariant } from '@/utils/tag-theme';
+import { getCountryVariant, getPositionVariant } from '@/utils/tag-theme';
 
 export interface SelectOption {
   id: string;
@@ -131,7 +131,11 @@ export const useOptionStore = defineStore('options', () => {
   const ethnicityOptions = computed(() =>
     ethnicities.value.map((item) => baseConfigToOption(item))
   );
-  const cityOptions = computed(() => cities.value.map((item) => cityToOption(item)));
+  const cityOptions = computed(() =>
+    cities.value.map((item) =>
+      cityToOption(item, countriesById.value.get(item.countryId ?? item.country?.id ?? ''))
+    )
+  );
 
   async function ensureCountries() {
     await ensure('countries', async () => {
@@ -404,7 +408,7 @@ function baseConfigToOption(item: BaseConfigItem, value = item.id): SelectOption
   };
 }
 
-function cityToOption(item: BaseConfigItem): SelectOption {
+function cityToOption(item: BaseConfigItem, country?: CountryListItem): SelectOption {
   const countryName = item.country ? formatEntityName(item.country) : '';
 
   return {
@@ -414,7 +418,8 @@ function cityToOption(item: BaseConfigItem): SelectOption {
     uid: item.uid,
     description: countryName,
     meta: [formatUid(item.uid), countryName].filter(Boolean) as string[],
-    chipLabel: countryName
+    chipLabel: countryName,
+    chipTheme: getCountryVariant(item.country, country?.federationRef?.name ?? country?.federation)
   };
 }
 

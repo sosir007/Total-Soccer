@@ -4,23 +4,24 @@ import PositionTags from '@/components/PositionTags.vue';
 import SemanticTag from '@/components/SemanticTag.vue';
 import type { PlayerDetail } from '@/services/types/catalog';
 import type { NamedRef } from '@/services/types/common';
-import {
-  getCareerStatusLabel,
-  getCareerStatusVariant,
-  getLifeStatusLabel,
-  getLifeStatusVariant
-} from '@/utils/tag-theme';
+import { getCareerStatusLabel, getCareerStatusVariant } from '@/utils/tag-theme';
 
 const props = defineProps<{
   player: PlayerDetail;
 }>();
 
 function formatDate(value?: string | number | null) {
-  return value ? dayjs(value).format('YYYY-MM-DD') : '-';
+  return value && dayjs(value).isValid() ? dayjs(value).format('YYYY-MM-DD') : '-';
 }
 
 function formatLifeDateRange() {
-  return `${formatDate(props.player.birthDate)} / ${formatDate(props.player.deathDate)}`;
+  const deceased = props.player.deceased || Boolean(props.player.deathDate);
+  const dates = deceased
+    ? `${formatDate(props.player.birthDate)} / ${formatDate(props.player.deathDate)}`
+    : formatDate(props.player.birthDate);
+  const age = formatAge();
+
+  return age === null ? dates : `${dates}（${deceased ? '享年' : ''}${age}岁）`;
 }
 
 function formatText(value?: string | number | null) {
@@ -28,17 +29,18 @@ function formatText(value?: string | number | null) {
 }
 
 function formatAge() {
-  if (!props.player.birthDate) {
-    return formatText(props.player.age);
-  }
+  if (!props.player.birthDate) return null;
 
   const birthDate = dayjs(props.player.birthDate);
+  const deceased = props.player.deceased || Boolean(props.player.deathDate);
+  if (deceased && !props.player.deathDate) return null;
+  const endDate = deceased ? dayjs(props.player.deathDate!) : dayjs();
 
-  if (!birthDate.isValid() || birthDate.isAfter(dayjs(), 'day')) {
-    return formatText(props.player.age);
+  if (!birthDate.isValid() || !endDate.isValid() || birthDate.isAfter(endDate, 'day')) {
+    return null;
   }
 
-  return dayjs().diff(birthDate, 'year');
+  return endDate.diff(birthDate, 'year');
 }
 
 function formatRef(ref?: NamedRef | null) {
@@ -53,21 +55,8 @@ function formatFoot() {
 <template>
   <dl class="detail-list">
     <div>
-      <dt>生日 / 过世</dt>
+      <dt>{{ player.deceased || player.deathDate ? '生日 / 过世' : '生日' }}</dt>
       <dd>{{ formatLifeDateRange() }}</dd>
-    </div>
-    <div>
-      <dt>年龄</dt>
-      <dd>
-        <SemanticTag
-          v-if="player.deceased || player.deathDate"
-          :variant="getLifeStatusVariant(true)"
-          size="small"
-        >
-          {{ getLifeStatusLabel(true) }}
-        </SemanticTag>
-        <span v-else>{{ formatAge() }}</span>
-      </dd>
     </div>
     <div>
       <dt>生涯</dt>

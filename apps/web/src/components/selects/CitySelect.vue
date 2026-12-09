@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted } from 'vue';
 import BaseOptionSelect from './BaseOptionSelect.vue';
+import CityTag from '@/components/CityTag.vue';
 import { useOptionStore } from '@/stores/options';
 
 const model = defineModel<string>({ default: '' });
@@ -34,6 +35,7 @@ const cityOptions = computed(() => {
 
 onMounted(() => {
   void optionStore.ensureCities();
+  void optionStore.ensureCountries();
 });
 </script>
 
@@ -45,5 +47,15 @@ onMounted(() => {
     :placeholder="placeholder"
     :clearable="clearable"
     :disabled="disabled"
-  />
+  >
+    <template #label="{ value, label }">
+      <CityTag :city="optionStore.cities.find((city) => city.id === value)" :name="label" />
+    </template>
+    <template #option-label="{ option }">
+      <CityTag
+        :city="optionStore.cities.find((city) => city.id === option.value)"
+        :name="option.label"
+      />
+    </template>
+  </BaseOptionSelect>
 </template>
