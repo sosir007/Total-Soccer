@@ -44,6 +44,40 @@ const BEVEREN_UID = '539089';
 const LIERSE_UID = '18008817';
 const NACIONAL_UID = '1921';
 const TENERIFE_UID = '1680';
+const MARSEILLE_UID = '866';
+
+const MARSEILLE_SEASON_LINKS = [
+  {
+    year: 1990,
+    season: '1989-90',
+    externalUrl: 'https://en.wikipedia.org/wiki/1989%E2%80%9390_Olympique_de_Marseille_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1991,
+    season: '1990-91',
+    externalUrl: 'https://en.wikipedia.org/wiki/1990%E2%80%9391_Olympique_de_Marseille_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1992,
+    season: '1991-92',
+    externalUrl: 'https://en.wikipedia.org/wiki/1991%E2%80%9392_Olympique_de_Marseille_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1993,
+    season: '1992-93',
+    externalUrl: 'https://en.wikipedia.org/wiki/1992%E2%80%9393_Olympique_de_Marseille_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1994,
+    season: '1993-94',
+    externalUrl: 'https://en.wikipedia.org/wiki/1993%E2%80%9394_French_Division_1',
+    remark: '赛事赛季页'
+  }
+] as const;
 
 const REAL_MADRID_SEASON_LINKS = [
   {
@@ -2492,6 +2526,10 @@ const CLUB_SEASON_LINK_SEEDS = [
   {
     uid: TENERIFE_UID,
     links: TENERIFE_SEASON_LINKS
+  },
+  {
+    uid: MARSEILLE_UID,
+    links: MARSEILLE_SEASON_LINKS
   }
 ] as const;
 

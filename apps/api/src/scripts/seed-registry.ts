@@ -789,6 +789,51 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     scope: 'domestic'
   },
   {
+    key: 'france-ligue-1',
+    label: '法国足球甲级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-france-ligue-1.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/france-ligue-1.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'france-ligue-2',
+    label: '法国足球乙级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-france-ligue-2.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/france-ligue-2.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'france-super-cup',
+    label: '法国超级杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-france-super-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/france-super-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'france-cup',
+    label: '法国杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-france-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/france-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'france-league-cup',
+    label: '法国联赛杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-france-league-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/france-league-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
     key: 'belgium-pro-league',
     label: '比利时足球甲级联赛',
     file: 'src/scripts/seeds/competitions/club/domestic/seed-belgium-pro-league.ts',

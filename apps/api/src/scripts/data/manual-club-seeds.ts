@@ -8,6 +8,18 @@ export type ManualClubSeed = Omit<SeedClub, 'uid'> & {
 
 export const MANUAL_CLUB_SEEDS: ManualClubSeed[] = [
   {
+    uid: '840',
+    name: '甘冈',
+    englishName: 'En Avant Guingamp',
+    shortName: '甘冈',
+    alias: 'EA Guingamp、En Avant de Guingamp、Guingamp、甘岗',
+    countryName: '法国',
+    confederationCode: 'UEFA',
+    externalUrl: 'https://en.wikipedia.org/wiki/En_Avant_Guingamp',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
     uid: '1866',
     name: '贝西克塔斯',
     englishName: 'Beşiktaş JK',
