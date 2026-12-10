@@ -18,7 +18,7 @@ function formatNumber(value?: number | null, digits = 0) {
 </script>
 
 <template>
-  <dl class="detail-list">
+  <dl class="detail-list entity-detail-fields">
     <div>
       <dt>关联球员</dt>
       <dd>{{ formatNumber(country._count?.players ?? country.playerCount) }}</dd>

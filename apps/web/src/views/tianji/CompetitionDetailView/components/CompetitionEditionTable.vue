@@ -325,7 +325,7 @@ function getPlacementStyle(placement: CompetitionStandingPlacement) {
     <NoDataView v-if="!editions.length" text="暂无年份结果" />
 
     <el-table v-else :data="editions" border :span-method="getEditionTableCellSpan">
-      <el-table-column label="序号" width="60" align="center">
+      <el-table-column label="序号" width="55" align="center">
         <template #default="{ $index }">{{ $index + 1 }}</template>
       </el-table-column>
       <el-table-column label="赛季" min-width="120">
@@ -422,7 +422,7 @@ function getPlacementStyle(placement: CompetitionStandingPlacement) {
       <NoDataView v-if="!statisticsRows.length" text="暂无荣誉统计" />
 
       <el-table v-else :data="statisticsRows" border class="edition-statistics-table">
-        <el-table-column label="序号" width="60" align="center" fixed="left">
+        <el-table-column label="序号" width="55" align="center" fixed="left">
           <template #default="{ $index }">{{ $index + 1 }}</template>
         </el-table-column>
         <el-table-column label="队伍" width="170" fixed="left">
@@ -514,7 +514,7 @@ function getPlacementStyle(placement: CompetitionStandingPlacement) {
 .edition-statistics-table {
   :deep(.edition-stat-cell) {
     color: var(--edition-placement-color, var(--text-color-regular));
-    font-size: 14px;
+    font-size: var(--list-font-size);
     font-weight: 820;
     line-height: 1.55;
   }

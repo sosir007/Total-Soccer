@@ -15,6 +15,10 @@ import {
   Prisma
 } from '@prisma/client';
 import { PrismaService } from '../database/prisma.service.js';
+import {
+  AWARD_SCORING_COMPETITION_INCLUDE,
+  resolveAwardCompetition
+} from '../awards/award-competition-history.js';
 import { parsePaSourceContext } from './pa-evaluation.js';
 import { findInitialClubCareer } from './initial-club.js';
 import { resolvePagination, toNumber } from '../common/pagination.js';
@@ -226,24 +230,12 @@ const PLAYER_AWARD_RECIPIENT_INCLUDE = {
     include: {
       competitionEdition: {
         include: {
-          competition: true
+          competition: { include: AWARD_SCORING_COMPETITION_INCLUDE }
         }
       },
       award: {
         include: {
-          competition: {
-            include: {
-              scopeConfederations: true,
-              scopeCountries: true,
-              editions: {
-                select: {
-                  year: true,
-                  quantity: true,
-                  championShare: true
-                }
-              }
-            }
-          },
+          competition: { include: AWARD_SCORING_COMPETITION_INCLUDE },
           confederation: {
             select: {
               id: true,
@@ -1199,7 +1191,10 @@ export class PlayersService {
           rank: recipient.rank
         });
         const eventCoefficient = this.resolveEventAwardCoefficient({
-          competition: recipient.edition.award.competition,
+          competition: resolveAwardCompetition(
+            recipient.edition.award,
+            recipient.edition.competitionEdition
+          ),
           competitionEdition: recipient.edition.competitionEdition,
           honorRules
         });
@@ -2659,7 +2654,10 @@ export class PlayersService {
 
     // Match the detail's scoring eligibility, before same-year award combinations and caps.
     const coefficient = this.resolveEventAwardCoefficient({
-      competition: recipient.edition.award.competition,
+      competition: resolveAwardCompetition(
+        recipient.edition.award,
+        recipient.edition.competitionEdition
+      ),
       competitionEdition: recipient.edition.competitionEdition,
       honorRules
     });
@@ -3129,8 +3127,12 @@ export class PlayersService {
         continue;
       }
 
+      const competition = resolveAwardCompetition(
+        recipient.edition.award,
+        recipient.edition.competitionEdition
+      );
       const eventCoefficient = this.resolveEventAwardCoefficient({
-        competition: recipient.edition.award.competition,
+        competition,
         competitionEdition: recipient.edition.competitionEdition,
         honorRules
       });
@@ -3152,14 +3154,14 @@ export class PlayersService {
           playerId: recipient.playerId ?? '',
           scopeType: recipient.edition.award.scopeType,
           category: rule.category,
-          competitionId: recipient.edition.award.competitionId,
+          competitionId: competition?.id ?? recipient.edition.award.competitionId,
           competitionEditionId: recipient.edition.competitionEditionId,
           period
         }),
         monthlyAwardGroupKey: buildMonthlyAwardGroupKey({
           playerId: recipient.playerId ?? '',
           category: rule.category,
-          competitionId: recipient.edition.award.competitionId,
+          competitionId: competition?.id ?? recipient.edition.award.competitionId,
           period,
           awardCode: recipient.edition.award.code
         }),
@@ -3171,7 +3173,7 @@ export class PlayersService {
           eventCoefficient.editionShareCoefficient,
         scopeType: recipient.edition.award.scopeType,
         category: rule.category,
-        competitionId: recipient.edition.award.competitionId,
+        competitionId: competition?.id ?? recipient.edition.award.competitionId,
         competitionEditionId: recipient.edition.competitionEditionId,
         period,
         awardSortOrder: recipient.edition.award.sortOrder,

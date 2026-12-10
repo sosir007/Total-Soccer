@@ -54,7 +54,7 @@ const placementStyle = computed(() => ({
 
 .honor-placement-label {
   color: var(--honor-placement-label-color);
-  font-size: 14px;
+  font-size: var(--list-font-size);
   font-weight: 800;
   line-height: 24px;
 }

@@ -245,11 +245,11 @@ function isConfederation(value?: string | null) {
 .select-option-chip {
   flex: 0 0 auto;
   max-width: 116px;
-  padding: 4px 12px;
+  padding: 4px var(--tag-padding-x);
   overflow: hidden;
   border: 1px solid;
-  border-radius: 999px;
-  font-size: 12px;
+  border-radius: var(--tag-border-radius);
+  font-size: var(--tag-font-size);
   font-weight: 760;
   line-height: 1.35;
   text-overflow: ellipsis;

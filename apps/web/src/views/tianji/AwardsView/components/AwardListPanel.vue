@@ -119,7 +119,7 @@ function formatDataUpdatedAt(value?: string | null) {
 
     <template v-else>
       <el-table v-sticky-table-header :data="awards" border>
-        <el-table-column label="序号" width="60" align="center" fixed="left">
+        <el-table-column label="序号" width="55" align="center" fixed="left">
           <template #default="{ $index }">{{ getRowSequence(page, pageSize, $index) }}</template>
         </el-table-column>
         <el-table-column label="奖项" min-width="220" fixed="left">

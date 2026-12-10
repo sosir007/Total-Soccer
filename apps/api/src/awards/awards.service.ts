@@ -15,6 +15,11 @@ import {
   EVENT_TEAM_BONUS_COMPETITION_CODES
 } from '../honor-rules/team-bonus-scoring.js';
 import { competitionScaleCoefficient } from '../honor-rules/competition-scale-coefficient.js';
+import {
+  ENGLISH_TOP_FLIGHT_AWARDS,
+  ENGLISH_TOP_FLIGHT_COMPETITION_CODES,
+  isEnglishTopFlightAward
+} from './award-competition-history.js';
 import type {
   AwardListQuery,
   AwardRecipientListQuery,
@@ -312,10 +317,18 @@ export class AwardsService {
     );
 
     return {
-      items: items.map((item) => ({
-        ...item,
-        ...this.resolveAwardListScore(item, awardRules, teamRules, honorRules, eventCompetitionMap)
-      })),
+      items: await this.attachCompetitionHistory(
+        items.map((item) => ({
+          ...item,
+          ...this.resolveAwardListScore(
+            item,
+            awardRules,
+            teamRules,
+            honorRules,
+            eventCompetitionMap
+          )
+        }))
+      ),
       page: pagination.page,
       pageSize: pagination.pageSize,
       total
@@ -537,7 +550,22 @@ export class AwardsService {
       throw new NotFoundException('奖项不存在。');
     }
 
-    return award;
+    const [result] = await this.attachCompetitionHistory([award]);
+    return result;
+  }
+
+  private async attachCompetitionHistory<T extends { code: string }>(awards: T[]) {
+    const competitions = awards.some((award) => isEnglishTopFlightAward(award.code))
+      ? await this.prisma.competition.findMany({
+          where: { code: { in: ENGLISH_TOP_FLIGHT_COMPETITION_CODES } },
+          include: { editions: { orderBy: [{ year: 'asc' }, { name: 'asc' }] } },
+          orderBy: { code: 'asc' }
+        })
+      : [];
+    return awards.map((award) => ({
+      ...award,
+      ...(isEnglishTopFlightAward(award.code) ? { relatedCompetitions: competitions } : {})
+    }));
   }
 
   async create(body: CreateAwardBody) {
@@ -951,7 +979,23 @@ export class AwardsService {
         : {}),
       ...(query.scopeType ? { scopeType: this.parseScopeType(query.scopeType) } : {}),
       ...(query.targetType ? { targetType: this.parseTargetType(query.targetType) } : {}),
-      ...(query.competitionId ? { competitionId: query.competitionId } : {}),
+      ...(query.competitionId
+        ? {
+            AND: [
+              {
+                OR: [
+                  { competitionId: query.competitionId },
+                  {
+                    code: { in: Object.keys(ENGLISH_TOP_FLIGHT_AWARDS) },
+                    editions: {
+                      some: { competitionEdition: { competitionId: query.competitionId } }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        : {}),
       ...(query.confederationId ? { confederationId: query.confederationId } : {}),
       ...(query.countryId ? { countryId: query.countryId } : {}),
       ...(query.lifecycleStatus
@@ -1166,6 +1210,7 @@ export class AwardsService {
       where: { id: awardId },
       select: {
         id: true,
+        code: true,
         competitionId: true,
         category: true
       }
@@ -1199,7 +1244,8 @@ export class AwardsService {
       where: { id: editionId },
       select: {
         id: true,
-        competitionId: true
+        competitionId: true,
+        competition: { select: { code: true } }
       }
     });
 
@@ -1207,7 +1253,10 @@ export class AwardsService {
       throw new BadRequestException('赛事届次不存在。');
     }
 
-    if (competitionEdition.competitionId !== award.competitionId) {
+    const matchesHistory =
+      isEnglishTopFlightAward(award.code) &&
+      ENGLISH_TOP_FLIGHT_COMPETITION_CODES.includes(competitionEdition.competition.code);
+    if (competitionEdition.competitionId !== award.competitionId && !matchesHistory) {
       throw new BadRequestException('奖项届次绑定的赛事届次与奖项所属赛事不一致。');
     }
   }

@@ -36,11 +36,11 @@ const emit = defineEmits<{
 
 const gridTemplateColumns = computed(
   () =>
-    `72px 120px 150px 120px 120px ${props.placementFields
+    `55px 120px 150px 120px 120px ${props.placementFields
       .map(() => '170px')
       .join(' ')} 90px 220px 150px 72px`
 );
-const gridMinWidth = computed(() => `${1184 + props.placementFields.length * 180}px`);
+const gridMinWidth = computed(() => `${1167 + props.placementFields.length * 180}px`);
 const rowGridStyle = computed(() => ({
   gridTemplateColumns: gridTemplateColumns.value,
   width: gridMinWidth.value,
@@ -182,10 +182,13 @@ function hasDoubleRunnerUpRow(row: EditionRow) {
 }
 
 .edition-editor-table {
+  --el-font-size-base: var(--list-font-size);
+
   display: grid;
   gap: 10px;
   overflow-x: auto;
   padding-bottom: 4px;
+  font-size: var(--list-font-size);
 }
 
 .edition-editor-row {

@@ -24,11 +24,11 @@
   display: inline-flex;
   align-items: center;
   height: 26px;
-  padding: 0 10px;
+  padding: 0 var(--tag-padding-x);
   border: 1px solid rgba(244, 212, 123, 0.38);
-  border-radius: 999px;
+  border-radius: var(--tag-border-radius);
   color: var(--color-accent-gold);
-  font-size: 12px;
+  font-size: var(--tag-font-size);
   font-weight: 800;
   background: rgba(255, 255, 255, 0.1);
 }
@@ -181,6 +181,7 @@
 .rank-list {
   display: grid;
   gap: 10px;
+  font-size: var(--list-font-size);
 }
 
 .rank-item {
@@ -226,7 +227,7 @@
 
 .rank-item em {
   color: var(--text-color-secondary);
-  font-size: 12px;
+  font-size: var(--list-font-size);
   font-style: normal;
 }
 

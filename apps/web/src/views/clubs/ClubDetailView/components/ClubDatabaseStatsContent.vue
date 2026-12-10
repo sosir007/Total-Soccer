@@ -20,7 +20,7 @@ function formatNumber(value?: number | null, digits = 0) {
 </script>
 
 <template>
-  <dl class="detail-list">
+  <dl class="detail-list entity-detail-fields">
     <div>
       <dt>是否存在</dt>
       <dd>

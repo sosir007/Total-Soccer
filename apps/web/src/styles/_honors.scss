@@ -95,7 +95,7 @@
   gap: 4px 6px;
   align-items: start;
   color: var(--honor-placement-color);
-  font-size: 14px;
+  font-size: var(--list-font-size);
   line-height: 24px;
 
   strong {
@@ -125,7 +125,7 @@
 
 .honor-entry-year {
   color: var(--text-color-secondary);
-  font-size: 14px;
+  font-size: var(--list-font-size);
   font-weight: 650;
   line-height: 24px;
 }

@@ -541,7 +541,7 @@ onBeforeUnmount(() => {
             border
             class="calculation-table"
           >
-            <el-table-column label="序号" width="60" fixed align="center">
+            <el-table-column label="序号" width="55" fixed align="center">
               <template #default="{ $index }">
                 {{ rowIndex($index) }}
               </template>
@@ -680,7 +680,7 @@ onBeforeUnmount(() => {
             border
             class="calculation-table adjustment-table"
           >
-            <el-table-column label="序号" width="60" fixed align="center">
+            <el-table-column label="序号" width="55" fixed align="center">
               <template #default="{ $index }">
                 {{ rowIndex($index) }}
               </template>

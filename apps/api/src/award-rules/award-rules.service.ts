@@ -8,6 +8,10 @@ import {
 } from '@prisma/client';
 import { resolvePagination } from '../common/pagination.js';
 import { PrismaService } from '../database/prisma.service.js';
+import {
+  AWARD_SCORING_COMPETITION_INCLUDE,
+  resolveAwardCompetition
+} from '../awards/award-competition-history.js';
 import { competitionScaleCoefficient } from '../honor-rules/competition-scale-coefficient.js';
 import {
   buildLeagueComprehensiveAwardGroupKey,
@@ -134,28 +138,11 @@ export class AwardRulesService {
           edition: {
             include: {
               competitionEdition: {
-                select: {
-                  id: true,
-                  year: true,
-                  quantity: true,
-                  championShare: true
-                }
+                include: { competition: { include: AWARD_SCORING_COMPETITION_INCLUDE } }
               },
               award: {
                 include: {
-                  competition: {
-                    include: {
-                      scopeConfederations: true,
-                      scopeCountries: true,
-                      editions: {
-                        select: {
-                          year: true,
-                          quantity: true,
-                          championShare: true
-                        }
-                      }
-                    }
-                  }
+                  competition: { include: AWARD_SCORING_COMPETITION_INCLUDE }
                 }
               }
             }
@@ -191,6 +178,10 @@ export class AwardRulesService {
       }
       if (rule) {
         const period = this.resolveEditionPeriod(recipient.edition);
+        const competition = resolveAwardCompetition(
+          recipient.edition.award,
+          recipient.edition.competitionEdition
+        );
         const scoredRecipient = {
           recipientId: recipient.id,
           playerId: recipient.playerId,
@@ -206,14 +197,14 @@ export class AwardRulesService {
             playerId: recipient.playerId,
             scopeType: recipient.edition.award.scopeType,
             category: rule.category,
-            competitionId: recipient.edition.award.competitionId,
+            competitionId: competition?.id ?? recipient.edition.award.competitionId,
             competitionEditionId: recipient.edition.competitionEditionId,
             period
           }),
           monthlyAwardGroupKey: buildMonthlyAwardGroupKey({
             playerId: recipient.playerId,
             category: rule.category,
-            competitionId: recipient.edition.award.competitionId,
+            competitionId: competition?.id ?? recipient.edition.award.competitionId,
             period: recipient.edition.season ?? period,
             awardCode: recipient.edition.award.code
           }),
@@ -222,13 +213,13 @@ export class AwardRulesService {
             rule.baseScore *
             rule.coefficient *
             this.resolveEventAwardCoefficient({
-              competition: recipient.edition.award.competition,
+              competition,
               competitionEdition: recipient.edition.competitionEdition,
               honorRules: competitionHonorRules
             }),
           scopeType: recipient.edition.award.scopeType,
           category: rule.category,
-          competitionId: recipient.edition.award.competitionId,
+          competitionId: competition?.id ?? recipient.edition.award.competitionId,
           competitionEditionId: recipient.edition.competitionEditionId,
           period,
           awardSortOrder: recipient.edition.award.sortOrder,

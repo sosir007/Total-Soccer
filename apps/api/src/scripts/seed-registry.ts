@@ -315,6 +315,26 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     scope: 'confederation'
   },
   {
+    key: 'afc-champions-league-elite',
+    label: '亚足联冠军精英联赛',
+    file: 'src/scripts/seeds/competitions/club/confederation/seed-afc-champions-league-elite.ts',
+    dataFiles: [
+      'src/scripts/data/competition-results/club/confederation/afc-champions-league-elite.ts'
+    ],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'confederation'
+  },
+  {
+    key: 'asian-cup-winners-cup',
+    label: '亚洲优胜者杯',
+    file: 'src/scripts/seeds/competitions/club/confederation/seed-asian-cup-winners-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/confederation/asian-cup-winners-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'confederation'
+  },
+  {
     key: 'uefa-cup-winners-cup',
     label: '欧洲优胜者杯',
     file: 'src/scripts/seeds/competitions/club/confederation/seed-uefa-cup-winners-cup.ts',
@@ -793,6 +813,51 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     label: '法国足球甲级联赛',
     file: 'src/scripts/seeds/competitions/club/domestic/seed-france-ligue-1.ts',
     dataFiles: ['src/scripts/data/competition-results/club/domestic/france-ligue-1.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'japan-j1-league',
+    label: '日本职业足球甲级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-japan-j1-league.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/japan-j1-league.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'japan-j2-league',
+    label: '日本职业足球乙级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-japan-j2-league.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/japan-j2-league.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'japan-league-cup',
+    label: '日本联赛杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-japan-league-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/japan-league-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'japan-super-cup',
+    label: '日本超级杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-japan-super-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/japan-super-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'japan-emperors-cup',
+    label: '日本天皇杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-japan-emperors-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/japan-emperors-cup.ts'],
     dataKind: 'competition-patches',
     target: 'club',
     scope: 'domestic'

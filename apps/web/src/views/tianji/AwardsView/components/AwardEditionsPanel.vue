@@ -487,7 +487,7 @@ function isImplicitFirstPlacement(placement: string) {
     <NoDataView v-if="!editions.length" text="暂无奖项年份" />
 
     <el-table v-else-if="monthlyLayout" :data="editions" border>
-      <el-table-column label="序号" width="60" align="center">
+      <el-table-column label="序号" width="55" align="center">
         <template #default="{ $index }">{{ $index + 1 }}</template>
       </el-table-column>
       <el-table-column label="赛季" min-width="120" sortable>
@@ -553,7 +553,7 @@ function isImplicitFirstPlacement(placement: string) {
     </el-table>
 
     <el-table v-else-if="lineupLayout" :data="editions" border>
-      <el-table-column label="序号" width="60" align="center">
+      <el-table-column label="序号" width="55" align="center">
         <template #default="{ $index }">{{ $index + 1 }}</template>
       </el-table-column>
       <el-table-column :label="editionColumnLabel" :min-width="editionColumnMinWidth" sortable>
@@ -616,7 +616,7 @@ function isImplicitFirstPlacement(placement: string) {
     </el-table>
 
     <el-table v-else-if="rankedLayout" :data="editions" border>
-      <el-table-column label="序号" width="60" align="center">
+      <el-table-column label="序号" width="55" align="center">
         <template #default="{ $index }">{{ $index + 1 }}</template>
       </el-table-column>
       <el-table-column :label="editionColumnLabel" :min-width="editionColumnMinWidth" sortable>
@@ -723,7 +723,7 @@ function isImplicitFirstPlacement(placement: string) {
     </el-table>
 
     <el-table v-else :data="editions" border>
-      <el-table-column label="序号" width="60" align="center">
+      <el-table-column label="序号" width="55" align="center">
         <template #default="{ $index }">{{ $index + 1 }}</template>
       </el-table-column>
       <el-table-column :label="editionColumnLabel" :min-width="editionColumnMinWidth" sortable>
@@ -800,7 +800,7 @@ function isImplicitFirstPlacement(placement: string) {
       </div>
 
       <el-table :data="monthlyStatisticsRows" border class="edition-statistics-table">
-        <el-table-column label="序号" width="60" align="center">
+        <el-table-column label="序号" width="55" align="center">
           <template #default="{ $index }">{{ $index + 1 }}</template>
         </el-table-column>
         <el-table-column label="获奖人" width="180">
@@ -846,7 +846,7 @@ function isImplicitFirstPlacement(placement: string) {
       <NoDataView v-if="!lineupStatisticsRows.length" text="暂无入选统计" />
 
       <el-table v-else :data="lineupStatisticsRows" border class="edition-statistics-table">
-        <el-table-column label="序号" width="60" align="center">
+        <el-table-column label="序号" width="55" align="center">
           <template #default="{ $index }">{{ $index + 1 }}</template>
         </el-table-column>
         <el-table-column label="入选球员" width="180">
@@ -899,7 +899,7 @@ function isImplicitFirstPlacement(placement: string) {
       <NoDataView v-if="!statisticsRows.length" text="暂无荣誉统计" />
 
       <el-table v-else :data="statisticsRows" border class="edition-statistics-table">
-        <el-table-column label="序号" width="60" align="center" fixed="left">
+        <el-table-column label="序号" width="55" align="center" fixed="left">
           <template #default="{ $index }">{{ $index + 1 }}</template>
         </el-table-column>
         <el-table-column label="获奖对象" width="180" fixed="left">
@@ -971,7 +971,7 @@ function isImplicitFirstPlacement(placement: string) {
 
   span {
     color: var(--text-color-secondary);
-    font-size: 12px;
+    font-size: var(--list-font-size);
     font-weight: 650;
     line-height: 1.35;
   }
@@ -1025,7 +1025,7 @@ function isImplicitFirstPlacement(placement: string) {
 
 .edition-statistics-table {
   :deep(.edition-stat-cell) {
-    font-size: 14px;
+    font-size: var(--list-font-size);
     font-weight: 820;
     line-height: 1.55;
   }

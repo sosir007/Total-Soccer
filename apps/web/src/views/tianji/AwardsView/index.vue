@@ -148,15 +148,20 @@ const rankedAwardLayout = computed(() =>
   )
 );
 const competitionEditionOptions = computed(() =>
-  (selectedAward.value?.competition?.editions ?? []).map((edition) => ({
-    id: edition.id,
-    value: edition.id,
-    label: edition.season || edition.name || String(edition.year ?? edition.id),
-    description: selectedAward.value?.competition?.name ?? undefined,
-    meta: [edition.season, edition.name, edition.year ? String(edition.year) : ''].filter(
-      Boolean
-    ) as string[]
-  }))
+  (
+    selectedAward.value?.relatedCompetitions ??
+    (selectedAward.value?.competition ? [selectedAward.value.competition] : [])
+  ).flatMap((competition) =>
+    (competition.editions ?? []).map((edition) => ({
+      id: edition.id,
+      value: edition.id,
+      label: edition.season || edition.name || String(edition.year ?? edition.id),
+      description: competition.name,
+      meta: [edition.season, edition.name, edition.year ? String(edition.year) : ''].filter(
+        Boolean
+      ) as string[]
+    }))
+  )
 );
 const routeAwardId = computed(() => String(route.params.id ?? ''));
 const isAwardDetailRoute = computed(() => route.name === 'tianji-award-detail-id');

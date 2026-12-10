@@ -5,6 +5,7 @@ export interface RouteTabItem {
   fullPath: string;
   title: string;
   fixed?: boolean;
+  scrollPosition?: { left: number; top: number };
 }
 
 const FIXED_TAB_PATH = '/overview/world';
@@ -41,6 +42,10 @@ export const useRouteTabsStore = defineStore('route-tabs', {
       if (tab && cleaned) {
         tab.title = cleaned;
       }
+    },
+    saveScrollPosition(fullPath: string, position: { left: number; top: number }) {
+      const tab = this.tabs.find((item) => item.fullPath === fullPath);
+      if (tab) tab.scrollPosition = { ...position };
     },
     remove(fullPath: string) {
       const tab = this.tabs.find((item) => item.fullPath === fullPath);

@@ -353,7 +353,10 @@ const standingChoiceOptions = computed<SelectOption[]>(() =>
 const eventAwardCompetitionOptions = computed<SelectOption[]>(() =>
   optionStore.competitionOptions.filter((competition) =>
     optionStore.awards.some(
-      (award) => award.targetType === 'PLAYER' && award.competitionId === competition.id
+      (award) =>
+        award.targetType === 'PLAYER' &&
+        (award.competitionId === competition.id ||
+          award.relatedCompetitions?.some((related) => related.id === competition.id))
     )
   )
 );
@@ -368,7 +371,10 @@ const filteredAwardOptions = computed<SelectOption[]>(() =>
     if (awardMode.value === 'EVENT') {
       return (
         Boolean(selectedAwardCompetitionId.value) &&
-        award.competitionId === selectedAwardCompetitionId.value
+        (award.competitionId === selectedAwardCompetitionId.value ||
+          award.relatedCompetitions?.some(
+            (competition) => competition.id === selectedAwardCompetitionId.value
+          ))
       );
     }
 
@@ -1602,7 +1608,7 @@ onMounted(() => {
         <NoDataView v-if="!careerForms.length" text="暂无结构化经历。" />
 
         <el-table v-else :data="careerForms" border>
-          <el-table-column type="index" label="序号" width="60" align="center" />
+          <el-table-column type="index" label="序号" width="55" align="center" />
           <el-table-column label="类型" width="90" align="center">
             <template #default="{ row }">
               <SemanticTag :variant="row.careerType === 'CLUB' ? 'object-club' : 'object-country'">
@@ -1688,7 +1694,7 @@ onMounted(() => {
           </el-button>
         </div>
         <el-table :data="personalHonorGroups" border>
-          <el-table-column type="index" label="序号" width="60" align="center" />
+          <el-table-column type="index" label="序号" width="55" align="center" />
           <el-table-column label="范围" width="110" align="center" header-align="center">
             <template #default="{ row }">
               <EntityLink
@@ -1759,7 +1765,7 @@ onMounted(() => {
           </el-button>
         </div>
         <el-table v-loading="teamHonorsLoading" :data="teamHonorGroups" border>
-          <el-table-column type="index" label="序号" width="60" align="center" />
+          <el-table-column type="index" label="序号" width="55" align="center" />
           <el-table-column label="对象" width="90" align="center" header-align="center">
             <template #default="{ row }">
               <SemanticTag :variant="getTeamHonorTypeVariant(row.teamType)">
@@ -1856,7 +1862,7 @@ onMounted(() => {
           </el-button>
         </div>
         <el-table v-loading="achievementsLoading" :data="achievementRows" border>
-          <el-table-column type="index" label="序号" width="60" align="center" />
+          <el-table-column type="index" label="序号" width="55" align="center" />
           <el-table-column label="成就" min-width="320" show-overflow-tooltip>
             <template #default="{ row }">
               <a

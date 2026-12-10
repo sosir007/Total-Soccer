@@ -198,7 +198,7 @@ function isGoalkeeperPosition(position?: string | null) {
 
 <template>
   <el-table :data="displayCareers" border :span-method="getCareerTableCellSpan">
-    <el-table-column type="index" label="序号" width="60" align="center" />
+    <el-table-column type="index" label="序号" width="55" align="center" />
     <el-table-column v-if="type === 'mixed'" label="类型" width="90" align="center">
       <template #default="{ row }">
         <SemanticTag :variant="row.careerType === 'CLUB' ? 'object-club' : 'object-country'">

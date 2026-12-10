@@ -36,25 +36,15 @@ const tagStyle = computed(() => getSemanticTagStyle(props.variant));
   justify-content: center;
   max-width: 100%;
   height: 24px;
-  padding: 0 10px;
+  padding: 0 var(--tag-padding-x);
   overflow: hidden;
   border: 1px solid;
-  border-radius: 7px;
-  font-size: 13px;
+  border-radius: var(--tag-border-radius);
+  font-size: var(--tag-font-size);
   font-weight: 760;
   line-height: 1;
   text-overflow: ellipsis;
   vertical-align: middle;
   white-space: nowrap;
-
-  &--small {
-    height: 24px;
-    padding: 0 8px;
-    font-size: 12px;
-  }
-
-  &.is-round {
-    border-radius: 999px;
-  }
 }
 </style>

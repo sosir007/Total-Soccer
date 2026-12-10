@@ -75,7 +75,7 @@ const clubCareerLinks = computed(() => {
 </script>
 
 <template>
-  <dl class="detail-list">
+  <dl class="detail-list entity-detail-fields">
     <div>
       <dt>代表国籍</dt>
       <dd>

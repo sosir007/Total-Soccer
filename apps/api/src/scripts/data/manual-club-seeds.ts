@@ -8,6 +8,32 @@ export type ManualClubSeed = Omit<SeedClub, 'uid'> & {
 
 export const MANUAL_CLUB_SEEDS: ManualClubSeed[] = [
   {
+    uid: '1198',
+    name: '横滨水手',
+    englishName: 'Yokohama F. Marinos',
+    shortName: '横滨水手',
+    formerName: '横滨马里诺斯（Yokohama Marinos）',
+    alias: '横滨F·水手、横滨F水手',
+    countryName: '日本',
+    confederationCode: 'AFC',
+    externalUrl: 'https://en.wikipedia.org/wiki/Yokohama_F._Marinos',
+    remark: '1999合并后沿用横滨水手自身J1历史；不自动承接横滨飞翼的独立名次。',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
+    uid: '1194',
+    name: '清水心跳',
+    englishName: 'Shimizu S-Pulse',
+    shortName: '清水心跳',
+    alias: '清水鼓动',
+    countryName: '日本',
+    confederationCode: 'AFC',
+    externalUrl: 'https://en.wikipedia.org/wiki/Shimizu_S-Pulse',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
     uid: '840',
     name: '甘冈',
     englishName: 'En Avant Guingamp',

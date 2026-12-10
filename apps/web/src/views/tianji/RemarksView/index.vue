@@ -231,7 +231,7 @@ onMounted(() => {
 
       <template v-else>
         <el-table :data="remarks" border>
-          <el-table-column label="序号" width="60" align="center" fixed>
+          <el-table-column label="序号" width="55" align="center" fixed>
             <template #default="{ $index }">{{ rowIndex($index) }}</template>
           </el-table-column>
           <el-table-column label="对象" min-width="220" fixed>

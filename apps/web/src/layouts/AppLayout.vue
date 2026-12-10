@@ -5,11 +5,13 @@ import IconFont from '@/components/IconFont.vue';
 import appLogo from '@/assets/images/app-logo.svg';
 import { useAppStore } from '@/stores/app';
 import { FIXED_TAB_PATH, useRouteTabsStore } from '@/stores/route-tabs';
+import { useRouteScroll } from '@/composables/use-route-scroll';
 
 const appStore = useAppStore();
 const route = useRoute();
 const router = useRouter();
 const routeTabsStore = useRouteTabsStore();
+useRouteScroll();
 const navRef = ref<HTMLElement | null>(null);
 const routeTabListRef = ref<HTMLElement | null>(null);
 const workspaceHeaderRef = ref<HTMLElement | null>(null);
@@ -74,10 +76,13 @@ function scrollActiveNavIntoView() {
   void nextTick(() => {
     const activeItem = navRef.value?.querySelector('.nav-item.router-link-active');
 
-    if (activeItem instanceof HTMLElement) {
-      activeItem.scrollIntoView({
-        block: 'nearest'
-      });
+    const container = navRef.value;
+    if (container && activeItem instanceof HTMLElement) {
+      const bounds = container.getBoundingClientRect();
+      const itemBounds = activeItem.getBoundingClientRect();
+      if (itemBounds.top < bounds.top) container.scrollTop += itemBounds.top - bounds.top;
+      else if (itemBounds.bottom > bounds.bottom)
+        container.scrollTop += itemBounds.bottom - bounds.bottom;
     }
   });
 }
@@ -86,11 +91,13 @@ function scrollActiveTabIntoView() {
   void nextTick(() => {
     const activeTab = routeTabListRef.value?.querySelector('.route-tab.active');
 
-    if (activeTab instanceof HTMLElement) {
-      activeTab.scrollIntoView({
-        block: 'nearest',
-        inline: 'nearest'
-      });
+    const container = routeTabListRef.value;
+    if (container && activeTab instanceof HTMLElement) {
+      const bounds = container.getBoundingClientRect();
+      const tabBounds = activeTab.getBoundingClientRect();
+      if (tabBounds.left < bounds.left) container.scrollLeft += tabBounds.left - bounds.left;
+      else if (tabBounds.right > bounds.right)
+        container.scrollLeft += tabBounds.right - bounds.right;
     }
   });
 }

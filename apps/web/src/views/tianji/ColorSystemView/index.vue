@@ -168,7 +168,7 @@ onMounted(() => {
       <NoDataView v-if="!colorRows.length" text="暂无颜色配置，当前分组没有可展示的颜色 token。" />
 
       <el-table v-else :data="colorRows" border class="color-system-table">
-        <el-table-column label="序号" width="60" align="center">
+        <el-table-column label="序号" width="55" align="center">
           <template #default="{ $index }">{{ $index + 1 }}</template>
         </el-table-column>
         <el-table-column v-if="activeGroup === 'all'" label="分组" width="100" align="center">

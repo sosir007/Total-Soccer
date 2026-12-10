@@ -900,7 +900,7 @@ onMounted(() => {
           />
 
           <el-table v-else :data="teamRuleItems" border>
-            <el-table-column type="index" label="序号" width="60" align="center" fixed="left" />
+            <el-table-column type="index" label="序号" width="55" align="center" fixed="left" />
             <el-table-column
               prop="name"
               label="规则名称"
@@ -1035,7 +1035,7 @@ onMounted(() => {
           </div>
 
           <el-table :data="group.rows" border>
-            <el-table-column type="index" label="序号" width="60" align="center" fixed="left" />
+            <el-table-column type="index" label="序号" width="55" align="center" fixed="left" />
             <el-table-column
               prop="name"
               label="规则名称"

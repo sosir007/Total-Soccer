@@ -256,7 +256,7 @@ onMounted(() => {
           :default-sort="{ prop: 'totalPa', order: 'descending' }"
           @sort-change="handleSortChange"
         >
-          <el-table-column label="序号" width="60" align="center" fixed>
+          <el-table-column label="序号" width="55" align="center" fixed>
             <template #default="{ $index }">{{ rowIndex($index) }}</template>
           </el-table-column>
           <el-table-column label="足联" width="100" fixed>
@@ -281,17 +281,17 @@ onMounted(() => {
               />
             </template>
           </el-table-column>
-          <el-table-column prop="playerCount" label="球员数" min-width="120" sortable />
-          <el-table-column prop="clubCount" label="俱乐部数" min-width="120" sortable="custom">
+          <el-table-column prop="playerCount" label="球员数" min-width="110" sortable />
+          <el-table-column prop="clubCount" label="俱乐部数" min-width="110" sortable="custom">
             <template #default="{ row }">{{ formatNumber(row._count?.clubs) }}</template>
           </el-table-column>
-          <el-table-column prop="totalPa" label="总 PA" min-width="120" sortable="custom" />
-          <el-table-column prop="averagePa" label="平均 PA" min-width="120" sortable="custom">
+          <el-table-column prop="totalPa" label="总 PA" min-width="110" sortable="custom" />
+          <el-table-column prop="averagePa" label="平均 PA" min-width="110" sortable="custom">
             <template #default="{ row }">{{ formatNumber(row.averagePa, 2) }}</template>
           </el-table-column>
-          <el-table-column prop="medalCount" label="奖牌数" min-width="120" sortable="custom" />
-          <el-table-column prop="championCount" label="冠军数" min-width="120" sortable="custom" />
-          <el-table-column prop="honorScore" label="荣誉分" min-width="120" sortable="custom">
+          <el-table-column prop="medalCount" label="奖牌数" min-width="110" sortable="custom" />
+          <el-table-column prop="championCount" label="冠军数" min-width="110" sortable="custom" />
+          <el-table-column prop="honorScore" label="荣誉分" min-width="110" sortable="custom">
             <template #default="{ row }">{{ formatNumber(row.honorScore, 2) }}</template>
           </el-table-column>
           <el-table-column label="外链" width="86" align="center" header-align="center">

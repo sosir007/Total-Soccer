@@ -39,6 +39,14 @@
   --chart-series-pink: #ea7ccc;
   --chart-series-mauve: #6e7079;
 
+  /* 列表普通文字；标签、图标与强调数字保留各自样式。 */
+  --list-font-size: 13px;
+
+  /* 全站标签尺寸：业务标签、信息徽标与选择器标签共用。 */
+  --tag-font-size: 12px;
+  --tag-padding-x: 8px;
+  --tag-border-radius: 6px;
+
   /* 业务标签：中性兜底。 */
   --tag-neutral-text: #64748b;
   --tag-neutral-border: #cbd5e1;

@@ -316,7 +316,8 @@ function resolvePersonalHonorGroup(
   player: PlayerDetail,
   honor: AwardRecipientRecord
 ) {
-  const competition = honor.edition.award.competition;
+  const competition =
+    honor.edition.competitionEdition?.competition ?? honor.edition.award.competition;
 
   if (!competition) {
     const career = findPlayerMediaAwardCareer(
@@ -369,7 +370,7 @@ function buildTeamHonorLine(honor: PlayerTeamHonor): HonorLine {
 
 function buildAwardHonorLine(honor: AwardRecipientRecord): HonorLine {
   const award = honor.edition.award;
-  const competition = award.competition;
+  const competition = honor.edition.competitionEdition?.competition ?? award.competition;
   const period = buildAwardHonorPeriod(honor);
   const placementInfo = formatAwardPlacement(honor);
   const isGuerinLeagueLineup =
@@ -1026,9 +1027,9 @@ function hasGroupMeta(group: HonorGroupBase) {
                   >
                     仅展示
                   </SemanticTag>
-                  <span v-if="lineIndex < subject.placements.length - 1" class="honor-profile-sep">
-                    ，
-                  </span>
+                  <span v-if="lineIndex < subject.placements.length - 1" class="honor-profile-sep"
+                    >，</span
+                  >
                 </span>
               </span>
             </li>
@@ -1105,9 +1106,8 @@ function hasGroupMeta(group: HonorGroupBase) {
                       <span
                         v-if="lineIndex < subject.placements.length - 1"
                         class="honor-profile-sep"
+                        >，</span
                       >
-                        ，
-                      </span>
                     </span>
                   </span>
                   <SemanticTag
@@ -1312,7 +1312,7 @@ function hasGroupMeta(group: HonorGroupBase) {
   display: block;
   padding-left: 13px;
   color: var(--text-color-regular);
-  font-size: 14px;
+  font-size: var(--list-font-size);
   font-weight: 750;
   line-height: 1.7;
 

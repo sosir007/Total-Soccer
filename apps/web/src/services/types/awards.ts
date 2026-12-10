@@ -85,6 +85,7 @@ export interface AwardListItem {
       externalUrl?: string | null;
     }>;
   } | null;
+  relatedCompetitions?: Array<NonNullable<AwardListItem['competition']>>;
   confederation?: AwardNamedRef | null;
   country?: AwardNamedRef | null;
   _count?: {

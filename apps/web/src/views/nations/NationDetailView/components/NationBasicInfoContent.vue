@@ -19,7 +19,7 @@ function formatText(value?: string | number | null) {
 </script>
 
 <template>
-  <dl class="detail-list">
+  <dl class="detail-list entity-detail-fields">
     <div>
       <dt>英文名</dt>
       <dd>{{ formatText(country.englishName) }}</dd>

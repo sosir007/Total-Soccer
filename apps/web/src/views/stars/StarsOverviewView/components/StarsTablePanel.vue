@@ -193,7 +193,7 @@ function openExternalLink(row: PlayerListItem) {
 
     <template v-else>
       <el-table v-sticky-table-header :data="players" border>
-        <el-table-column label="序号" width="60" align="center" fixed>
+        <el-table-column label="序号" width="55" align="center" fixed>
           <template #default="{ $index }">{{ rowIndex($index) }}</template>
         </el-table-column>
         <el-table-column prop="uid" label="UID" width="110" fixed />
@@ -447,7 +447,7 @@ function openExternalLink(row: PlayerListItem) {
   align-items: center;
   gap: 8px;
   min-width: 0;
-  font-size: 12px;
+  font-size: var(--list-font-size);
 }
 
 .life-date-cell__dates {

@@ -1068,7 +1068,7 @@ function openScoreDialog(row: HonorSummaryRow) {
     class="honor-summary-table"
     @sort-change="handleSortChange"
   >
-    <el-table-column label="序号" width="60" fixed align="center">
+    <el-table-column label="序号" width="55" fixed align="center">
       <template #default="{ $index }">
         {{ rowIndex($index) }}
       </template>

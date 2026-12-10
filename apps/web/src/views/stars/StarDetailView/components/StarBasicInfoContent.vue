@@ -53,7 +53,7 @@ function formatFoot() {
 </script>
 
 <template>
-  <dl class="detail-list">
+  <dl class="detail-list entity-detail-fields">
     <div>
       <dt>{{ player.deceased || player.deathDate ? '生日 / 过世' : '生日' }}</dt>
       <dd>{{ formatLifeDateRange() }}</dd>

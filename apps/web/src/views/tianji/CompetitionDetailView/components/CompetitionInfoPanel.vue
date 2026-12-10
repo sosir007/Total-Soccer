@@ -124,7 +124,7 @@ const infoFields = computed<InfoField[]>(() => [
       <h3>赛事资料</h3>
     </div>
 
-    <dl class="detail-list competition-detail-list">
+    <dl class="detail-list entity-detail-fields competition-detail-list">
       <div v-for="field in infoFields" :key="field.label" :class="{ 'form-wide': field.spanFull }">
         <dt>{{ field.label }}</dt>
         <dd>

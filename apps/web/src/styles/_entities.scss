@@ -90,7 +90,7 @@
   max-width: 100%;
   overflow: hidden;
   color: inherit;
-  font-size: 14px;
+  font-size: var(--list-font-size);
   line-height: 1.35;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -100,7 +100,7 @@
   max-width: 100%;
   overflow: hidden;
   color: var(--text-color-secondary);
-  font-size: 12px;
+  font-size: var(--list-font-size);
   line-height: 1.35;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -161,6 +161,10 @@
   color: var(--text-color-regular);
   line-height: 1.6;
   overflow-wrap: anywhere;
+}
+
+.entity-detail-fields dd {
+  font-size: var(--list-font-size);
 }
 
 .lineup-players {

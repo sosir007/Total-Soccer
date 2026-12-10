@@ -451,7 +451,7 @@ onMounted(() => {
             class="player-honor-summary-table"
             @sort-change="handleSummarySortChange"
           >
-            <el-table-column label="序号" width="60" fixed align="center">
+            <el-table-column label="序号" width="55" fixed align="center">
               <template #default="{ $index }">
                 {{ rowIndex($index) }}
               </template>
@@ -755,7 +755,7 @@ onMounted(() => {
             border
             class="player-honor-list-table"
           >
-            <el-table-column label="序号" width="60" fixed align="center">
+            <el-table-column label="序号" width="55" fixed align="center">
               <template #default="{ $index }">
                 {{ rowIndex($index) }}
               </template>

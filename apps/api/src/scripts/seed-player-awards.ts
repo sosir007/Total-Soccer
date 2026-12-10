@@ -10,6 +10,10 @@ import {
 } from '@prisma/client';
 import { AwardRulesService } from '../award-rules/award-rules.service.js';
 import { PrismaService } from '../database/prisma.service.js';
+import {
+  ENGLISH_TOP_FLIGHT_AWARDS,
+  isEnglishTopFlightAward
+} from '../awards/award-competition-history.js';
 
 const prisma = new PrismaService();
 
@@ -94,7 +98,8 @@ const LAMPARD_FWA_PFA_2005_REPORT_EXTERNAL_URL =
 const PFA_YOUNG_PLAYER_OF_THE_YEAR_AWARD_CODE = 'PFA_YOUNG_PLAYER_OF_THE_YEAR';
 const PFA_YOUNG_PLAYER_OF_THE_YEAR_EXTERNAL_URL =
   'https://en.wikipedia.org/wiki/PFA_Young_Player_of_the_Year';
-const PFA_PREMIER_LEAGUE_TEAM_OF_THE_YEAR_AWARD_CODE = 'PFA_PREMIER_LEAGUE_TEAM_OF_THE_YEAR';
+const PFA_ENGLISH_TOP_FLIGHT_TEAM_OF_THE_YEAR_AWARD_CODE =
+  'PFA_ENGLISH_TOP_FLIGHT_TEAM_OF_THE_YEAR';
 const PFA_PREMIER_LEAGUE_TEAM_OF_THE_YEAR_EXTERNAL_URL =
   'https://en.wikipedia.org/wiki/PFA_Team_of_the_Year';
 const ENGLAND_PREMIER_LEAGUE_PLAYER_OF_THE_SEASON_AWARD_CODE =
@@ -2017,7 +2022,7 @@ const SHEARER_AWARD_GROUPS: ShearerAwardGroup[] = [
     results: [{ season: '1994-95', clubName: '布莱克本流浪者', rank: 1, placement: '第一名' }]
   },
   {
-    code: PFA_PREMIER_LEAGUE_TEAM_OF_THE_YEAR_AWARD_CODE,
+    code: PFA_ENGLISH_TOP_FLIGHT_TEAM_OF_THE_YEAR_AWARD_CODE,
     competitionCode: ENGLAND_PREMIER_LEAGUE_COMPETITION_CODE,
     externalUrl: PFA_PREMIER_LEAGUE_TEAM_OF_THE_YEAR_EXTERNAL_URL,
     results: [
@@ -2030,20 +2035,20 @@ const SHEARER_AWARD_GROUPS: ShearerAwardGroup[] = [
     ]
   },
   {
-    code: 'PFA_ENGLAND_FIRST_DIVISION_TEAM_OF_THE_YEAR',
+    code: PFA_ENGLISH_TOP_FLIGHT_TEAM_OF_THE_YEAR_AWARD_CODE,
     competitionCode: ENGLAND_FIRST_DIVISION_COMPETITION_CODE,
     externalUrl: 'https://en.wikipedia.org/wiki/PFA_Team_of_the_Year_(1990s)#1991%E2%80%9392',
     definition: {
-      name: 'PFA旧英甲年度最佳阵容',
-      englishName: 'PFA Football League First Division Team of the Year',
-      shortName: 'PFA旧英甲最佳阵容',
+      name: 'PFA英格兰顶级联赛年度最佳阵容',
+      englishName: 'PFA English Top Flight Team of the Year',
+      shortName: 'PFA英格兰顶级联赛年度最佳阵容',
       scopeType: AwardScopeType.LEAGUE,
       category: '国联二级阵容奖',
       level: '二级',
       description:
-        '英超成立前的英格兰顶级联赛 PFA 年度最佳阵容；关联旧英甲，不采用现今第三级英甲口径。',
-      sortOrder: 7230,
-      lifecycleStatus: LifecycleStatus.DISCONTINUED
+        'PFA英格兰顶级联赛年度最佳阵容，统一保存旧英甲与英超时期记录，各届关联实际联赛赛季；不包含低级别联赛阵容。',
+      sortOrder: 7220,
+      lifecycleStatus: LifecycleStatus.CURRENT
     },
     results: [{ season: '1991-92', clubName: '南安普顿', placement: '入选' }]
   },
@@ -5230,10 +5235,10 @@ async function seedEnglishLeagueAwards(
       results: PFA_YOUNG_PLAYER_OF_THE_YEAR_GERRARD_RESULTS
     },
     {
-      code: PFA_PREMIER_LEAGUE_TEAM_OF_THE_YEAR_AWARD_CODE,
-      name: 'PFA英超年度最佳阵容',
-      englishName: 'PFA Premier League Team of the Year',
-      shortName: 'PFA英超最佳阵容',
+      code: PFA_ENGLISH_TOP_FLIGHT_TEAM_OF_THE_YEAR_AWARD_CODE,
+      name: 'PFA英格兰顶级联赛年度最佳阵容',
+      englishName: 'PFA English Top Flight Team of the Year',
+      shortName: 'PFA英格兰顶级联赛年度最佳阵容',
       externalUrl: PFA_PREMIER_LEAGUE_TEAM_OF_THE_YEAR_EXTERNAL_URL,
       category: '国联二级阵容奖',
       level: '二级',
@@ -5326,10 +5331,10 @@ async function seedLampardEnglishLeagueAwards(
       results: FWA_FOOTBALLER_OF_THE_YEAR_LAMPARD_RESULTS
     },
     {
-      code: PFA_PREMIER_LEAGUE_TEAM_OF_THE_YEAR_AWARD_CODE,
-      name: 'PFA英超年度最佳阵容',
-      englishName: 'PFA Premier League Team of the Year',
-      shortName: 'PFA英超最佳阵容',
+      code: PFA_ENGLISH_TOP_FLIGHT_TEAM_OF_THE_YEAR_AWARD_CODE,
+      name: 'PFA英格兰顶级联赛年度最佳阵容',
+      englishName: 'PFA English Top Flight Team of the Year',
+      shortName: 'PFA英格兰顶级联赛年度最佳阵容',
       externalUrl: PFA_PREMIER_LEAGUE_TEAM_OF_THE_YEAR_EXTERNAL_URL,
       category: '国联二级阵容奖',
       level: '二级',
@@ -5428,19 +5433,20 @@ async function seedEnglishLeagueAwardDefinitions(
   seeds: readonly EnglishLeagueAwardDefinition[]
 ) {
   for (const seed of seeds) {
+    const profile = ENGLISH_TOP_FLIGHT_AWARDS[seed.code];
     const award = await prisma.award.upsert({
       where: { code: seed.code },
       create: {
         code: seed.code,
-        name: seed.name,
-        englishName: seed.englishName,
-        shortName: seed.shortName,
+        name: profile?.name ?? seed.name,
+        englishName: profile?.englishName ?? seed.englishName,
+        shortName: profile?.shortName ?? seed.shortName,
         externalUrl: seed.externalUrl,
         targetType: AwardTargetType.PLAYER,
         scopeType: AwardScopeType.LEAGUE,
         category: seed.category,
         level: seed.level,
-        description: seed.description,
+        description: profile?.description ?? seed.description,
         competitionId,
         lifecycleStatus: LifecycleStatus.CURRENT,
         dataComplete: false,
@@ -5450,15 +5456,15 @@ async function seedEnglishLeagueAwardDefinitions(
         sortOrder: seed.sortOrder
       },
       update: {
-        name: seed.name,
-        englishName: seed.englishName,
-        shortName: seed.shortName,
+        name: profile?.name ?? seed.name,
+        englishName: profile?.englishName ?? seed.englishName,
+        shortName: profile?.shortName ?? seed.shortName,
         externalUrl: seed.externalUrl,
         targetType: AwardTargetType.PLAYER,
         scopeType: AwardScopeType.LEAGUE,
         category: seed.category,
         level: seed.level,
-        description: seed.description,
+        description: profile?.description ?? seed.description,
         competitionId,
         lifecycleStatus: LifecycleStatus.CURRENT,
         dataComplete: false,
@@ -8087,7 +8093,10 @@ async function seedShearerAwards() {
     if (!existingAward && !group.definition) {
       throw new Error(`Award definition not found: ${group.code}`);
     }
-    if (existingAward && existingAward.competitionId !== (competition?.id ?? null)) {
+    const defaultCompetition = isEnglishTopFlightAward(group.code)
+      ? competitions.find((item) => item.code === ENGLAND_PREMIER_LEAGUE_COMPETITION_CODE)
+      : competition;
+    if (existingAward && existingAward.competitionId !== (defaultCompetition?.id ?? null)) {
       throw new Error(`Award competition does not match: ${group.code}`);
     }
     if (
@@ -8123,11 +8132,11 @@ async function seedShearerAwards() {
       }
       return { result, year, name, competitionEditionId: editions?.[0]?.id ?? null };
     });
-    return { group, competition, existingAward, results };
+    return { group, competition, defaultCompetition, existingAward, results };
   });
 
   await prisma.$transaction(async (tx) => {
-    for (const { group, competition, existingAward, results } of prepared) {
+    for (const { group, competition, defaultCompetition, existingAward, results } of prepared) {
       const definition = group.definition;
       // Reuse existing definitions and names without overwriting shared award metadata.
       let award = existingAward;
@@ -8152,7 +8161,7 @@ async function seedShearerAwards() {
             ...scope,
             targetType: AwardTargetType.PLAYER,
             externalUrl: group.externalUrl,
-            competitionId: competition?.id,
+            competitionId: defaultCompetition?.id,
             lifecycleStatus: definition.lifecycleStatus ?? LifecycleStatus.CURRENT,
             enabled: true,
             dataComplete: false,

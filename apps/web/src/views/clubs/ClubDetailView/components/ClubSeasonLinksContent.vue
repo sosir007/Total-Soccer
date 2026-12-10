@@ -44,7 +44,7 @@ defineProps<{
 
 .season-link-group-title {
   color: var(--text-color-secondary);
-  font-size: 14px;
+  font-size: var(--list-font-size);
   font-weight: 800;
   line-height: 32px;
   text-align: center;
@@ -68,7 +68,7 @@ defineProps<{
   border: 1px solid var(--color-border-default);
   border-radius: 6px;
   color: var(--text-color-regular);
-  font-size: 14px;
+  font-size: var(--list-font-size);
   font-weight: 750;
   line-height: 1;
   text-decoration: none;

@@ -45,6 +45,234 @@ const LIERSE_UID = '18008817';
 const NACIONAL_UID = '1921';
 const TENERIFE_UID = '1680';
 const MARSEILLE_UID = '866';
+const EVERTON_UID = '650';
+const LEICESTER_CITY_UID = '673';
+const TOTTENHAM_HOTSPUR_UID = '728';
+const NAGOYA_GRAMPUS_UID = '1191';
+
+const EVERTON_SEASON_LINKS = [
+  {
+    year: 1986,
+    season: '1985-86',
+    externalUrl: 'https://en.wikipedia.org/wiki/1985%E2%80%9386_Everton_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2003,
+    season: '2002-03',
+    externalUrl: 'https://en.wikipedia.org/wiki/2002%E2%80%9303_Everton_F.C._season',
+    remark: '俱乐部单季页'
+  }
+] as const;
+
+const LEICESTER_CITY_SEASON_LINKS = [
+  {
+    year: 1979,
+    season: '1978-79',
+    externalUrl: 'https://en.wikipedia.org/wiki/1978%E2%80%9379_Football_League',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1980,
+    season: '1979-80',
+    externalUrl: 'https://en.wikipedia.org/wiki/1979%E2%80%9380_Football_League',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1981,
+    season: '1980-81',
+    externalUrl: 'https://en.wikipedia.org/wiki/1980%E2%80%9381_Football_League',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1982,
+    season: '1981-82',
+    externalUrl: 'https://en.wikipedia.org/wiki/1981%E2%80%9382_Football_League',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1983,
+    season: '1982-83',
+    externalUrl: 'https://en.wikipedia.org/wiki/1982%E2%80%9383_Leicester_City_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1984,
+    season: '1983-84',
+    externalUrl: 'https://en.wikipedia.org/wiki/1983%E2%80%9384_Leicester_City_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1985,
+    season: '1984-85',
+    externalUrl: 'https://en.wikipedia.org/wiki/1984%E2%80%9385_Leicester_City_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2012,
+    season: '2011-12',
+    externalUrl: 'https://en.wikipedia.org/wiki/2011%E2%80%9312_Leicester_City_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2013,
+    season: '2012-13',
+    externalUrl: 'https://en.wikipedia.org/wiki/2012%E2%80%9313_Leicester_City_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2014,
+    season: '2013-14',
+    externalUrl: 'https://en.wikipedia.org/wiki/2013%E2%80%9314_Leicester_City_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2015,
+    season: '2014-15',
+    externalUrl: 'https://en.wikipedia.org/wiki/2014%E2%80%9315_Leicester_City_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2016,
+    season: '2015-16',
+    externalUrl: 'https://en.wikipedia.org/wiki/2015%E2%80%9316_Leicester_City_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2017,
+    season: '2016-17',
+    externalUrl: 'https://en.wikipedia.org/wiki/2016%E2%80%9317_Leicester_City_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2018,
+    season: '2017-18',
+    externalUrl: 'https://en.wikipedia.org/wiki/2017%E2%80%9318_Leicester_City_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2019,
+    season: '2018-19',
+    externalUrl: 'https://en.wikipedia.org/wiki/2018%E2%80%9319_Leicester_City_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2020,
+    season: '2019-20',
+    externalUrl: 'https://en.wikipedia.org/wiki/2019%E2%80%9320_Leicester_City_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2021,
+    season: '2020-21',
+    externalUrl: 'https://en.wikipedia.org/wiki/2020%E2%80%9321_Leicester_City_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2022,
+    season: '2021-22',
+    externalUrl: 'https://en.wikipedia.org/wiki/2021%E2%80%9322_Leicester_City_F.C._season',
+    remark: '俱乐部单季页'
+  }
+] as const;
+
+const TOTTENHAM_HOTSPUR_SEASON_LINKS = [
+  {
+    year: 1986,
+    season: '1985-86',
+    externalUrl: 'https://en.wikipedia.org/wiki/1985%E2%80%9386_Football_League',
+    remark:
+      '赛事赛季页；用户提供的俱乐部单季链接带action=edit&redlink=1缺页标记，改用对应联赛赛季页；本次在线读取超时，未完成正文复核'
+  },
+  {
+    year: 1987,
+    season: '1986-87',
+    externalUrl: 'https://en.wikipedia.org/wiki/1986%E2%80%9387_Tottenham_Hotspur_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1988,
+    season: '1987-88',
+    externalUrl: 'https://en.wikipedia.org/wiki/1987%E2%80%9388_Football_League',
+    remark:
+      '赛事赛季页；用户提供的俱乐部单季链接带action=edit&redlink=1缺页标记，改用对应联赛赛季页；本次在线读取超时，未完成正文复核'
+  },
+  {
+    year: 1989,
+    season: '1988-89',
+    externalUrl: 'https://en.wikipedia.org/wiki/1988%E2%80%9389_Tottenham_Hotspur_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1990,
+    season: '1989-90',
+    externalUrl: 'https://en.wikipedia.org/wiki/1989%E2%80%9390_Tottenham_Hotspur_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1991,
+    season: '1990-91',
+    externalUrl: 'https://en.wikipedia.org/wiki/1990%E2%80%9391_Tottenham_Hotspur_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1992,
+    season: '1991-92',
+    externalUrl: 'https://en.wikipedia.org/wiki/1991%E2%80%9392_Tottenham_Hotspur_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2003,
+    season: '2002-03',
+    externalUrl: 'https://en.wikipedia.org/wiki/2002%E2%80%9303_Tottenham_Hotspur_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2004,
+    season: '2003-04',
+    externalUrl: 'https://en.wikipedia.org/wiki/2003%E2%80%9304_Tottenham_Hotspur_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2005,
+    season: '2004-05',
+    externalUrl: 'https://en.wikipedia.org/wiki/2004%E2%80%9305_Tottenham_Hotspur_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2006,
+    season: '2005-06',
+    externalUrl: 'https://en.wikipedia.org/wiki/2005%E2%80%9306_Tottenham_Hotspur_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2007,
+    season: '2006-07',
+    externalUrl: 'https://en.wikipedia.org/wiki/2006%E2%80%9307_Tottenham_Hotspur_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2008,
+    season: '2007-08',
+    externalUrl: 'https://en.wikipedia.org/wiki/2007%E2%80%9308_Tottenham_Hotspur_F.C._season',
+    remark: '俱乐部单季页'
+  }
+] as const;
+
+const NAGOYA_GRAMPUS_SEASON_LINKS = [
+  {
+    year: 1993,
+    season: '1993',
+    externalUrl: 'https://en.wikipedia.org/wiki/1993_Nagoya_Grampus_Eight_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1994,
+    season: '1994',
+    externalUrl: 'https://en.wikipedia.org/wiki/1994_Nagoya_Grampus_Eight_season',
+    remark: '俱乐部单季页'
+  }
+] as const;
 
 const MARSEILLE_SEASON_LINKS = [
   {
@@ -2530,6 +2758,22 @@ const CLUB_SEASON_LINK_SEEDS = [
   {
     uid: MARSEILLE_UID,
     links: MARSEILLE_SEASON_LINKS
+  },
+  {
+    uid: EVERTON_UID,
+    links: EVERTON_SEASON_LINKS
+  },
+  {
+    uid: LEICESTER_CITY_UID,
+    links: LEICESTER_CITY_SEASON_LINKS
+  },
+  {
+    uid: TOTTENHAM_HOTSPUR_UID,
+    links: TOTTENHAM_HOTSPUR_SEASON_LINKS
+  },
+  {
+    uid: NAGOYA_GRAMPUS_UID,
+    links: NAGOYA_GRAMPUS_SEASON_LINKS
   }
 ] as const;
 

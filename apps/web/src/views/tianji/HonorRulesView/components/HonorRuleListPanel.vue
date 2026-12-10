@@ -152,7 +152,7 @@ function getScoreStyle(
 
     <div v-else class="honor-rule-table-wrap">
       <el-table :data="items" border>
-        <el-table-column label="序号" width="60" align="center">
+        <el-table-column label="序号" width="55" align="center">
           <template #default="{ $index }">
             <span class="rule-index">{{ $index + 1 }}</span>
           </template>
