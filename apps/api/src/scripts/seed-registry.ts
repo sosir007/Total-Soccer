@@ -818,6 +818,42 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     scope: 'domestic'
   },
   {
+    key: 'scotland-premiership',
+    label: '苏格兰足球超级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-scotland-premiership.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/scotland-premiership.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'scotland-cup',
+    label: '苏格兰杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-scotland-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/scotland-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'scotland-league-cup',
+    label: '苏格兰联赛杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-scotland-league-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/scotland-league-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'scotland-challenge-cup',
+    label: '苏格兰挑战杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-scotland-challenge-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/scotland-challenge-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
     key: 'japan-j1-league',
     label: '日本职业足球甲级联赛',
     file: 'src/scripts/seeds/competitions/club/domestic/seed-japan-j1-league.ts',

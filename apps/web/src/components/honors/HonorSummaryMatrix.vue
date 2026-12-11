@@ -1111,7 +1111,7 @@ function openScoreDialog(row: HonorSummaryRow) {
       </template>
     </el-table-column>
 
-    <el-table-column v-if="entityType === 'club'" label="俱乐部" width="180" fixed>
+    <el-table-column v-if="entityType === 'club'" label="俱乐部" width="160" fixed>
       <template #default="{ row }">
         <EntityNameCell
           :id="row.id"

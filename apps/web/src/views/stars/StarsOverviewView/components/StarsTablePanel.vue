@@ -278,7 +278,7 @@ function openExternalLink(row: PlayerListItem) {
             <span v-else>-</span>
           </template>
         </el-table-column>
-        <el-table-column label="代表国籍" min-width="160">
+        <el-table-column label="代表国籍" width="160">
           <template #default="{ row }">
             <EntityNameCell
               v-if="row.country"
@@ -313,12 +313,12 @@ function openExternalLink(row: PlayerListItem) {
             <span v-else>-</span>
           </template>
         </el-table-column>
-        <el-table-column label="出生城市" min-width="220" show-overflow-tooltip>
+        <el-table-column label="出生城市" width="160" show-overflow-tooltip>
           <template #default="{ row }">
             <CityTag :city="row.birthCityRef" :name="row.birthCity" :country="row.birthCountry" />
           </template>
         </el-table-column>
-        <el-table-column label="代表球队" min-width="170" show-overflow-tooltip>
+        <el-table-column label="代表球队" width="160" show-overflow-tooltip>
           <template #default="{ row }">
             <EntityNameCell
               v-if="getRepresentativeClub(row)"
@@ -337,7 +337,7 @@ function openExternalLink(row: PlayerListItem) {
             />
           </template>
         </el-table-column>
-        <el-table-column prop="initialClub" label="初始球队" min-width="150" show-overflow-tooltip>
+        <el-table-column prop="initialClub" label="初始球队" width="160" show-overflow-tooltip>
           <template #default="{ row }">
             <EntityNameCell
               v-if="getInitialClub(row)"

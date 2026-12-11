@@ -130,6 +130,7 @@ const COUNTRY_SEEDS: Record<string, SeedCountry> = {
     confederationCode: 'UEFA'
   },
   威尔士: { uid: '801', name: '威尔士', confederationCode: 'UEFA' },
+  苏格兰: { uid: '793', name: '苏格兰', confederationCode: 'UEFA' },
   塞尔维亚: { uid: '802', name: '塞尔维亚', confederationCode: 'UEFA' },
   斯洛伐克: { uid: '803', name: '斯洛伐克', confederationCode: 'UEFA' },
   英国: {

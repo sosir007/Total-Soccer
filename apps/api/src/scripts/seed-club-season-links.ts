@@ -45,10 +45,21 @@ const LIERSE_UID = '18008817';
 const NACIONAL_UID = '1921';
 const TENERIFE_UID = '1680';
 const MARSEILLE_UID = '866';
+const DONCASTER_ROVERS_UID = '646';
 const EVERTON_UID = '650';
 const LEICESTER_CITY_UID = '673';
 const TOTTENHAM_HOTSPUR_UID = '728';
 const NAGOYA_GRAMPUS_UID = '1191';
+const COMO_UID = '1123';
+
+const COMO_SEASON_LINKS = [
+  {
+    year: 2025,
+    season: '2024-25',
+    externalUrl: 'https://en.wikipedia.org/wiki/2024%E2%80%9325_Como_1907_season',
+    remark: '俱乐部单季页'
+  }
+] as const;
 
 const EVERTON_SEASON_LINKS = [
   {
@@ -2606,6 +2617,45 @@ const TENERIFE_SEASON_LINKS = [
   }
 ] as const;
 
+const DONCASTER_ROVERS_SEASON_LINKS = [
+  {
+    year: 1953,
+    season: '1952-53',
+    externalUrl: 'https://en.wikipedia.org/wiki/1952%E2%80%9353_in_English_football',
+    remark: '英格兰足球赛季综述页'
+  },
+  {
+    year: 1954,
+    season: '1953-54',
+    externalUrl: 'https://en.wikipedia.org/wiki/1953%E2%80%9354_in_English_football',
+    remark: '英格兰足球赛季综述页'
+  },
+  {
+    year: 1955,
+    season: '1954-55',
+    externalUrl: 'https://en.wikipedia.org/wiki/1954%E2%80%9355_in_English_football',
+    remark: '英格兰足球赛季综述页'
+  },
+  {
+    year: 1956,
+    season: '1955-56',
+    externalUrl: 'https://en.wikipedia.org/wiki/1955%E2%80%9356_in_English_football',
+    remark: '英格兰足球赛季综述页'
+  },
+  {
+    year: 1957,
+    season: '1956-57',
+    externalUrl: 'https://en.wikipedia.org/wiki/1956%E2%80%9357_in_English_football',
+    remark: '英格兰足球赛季综述页'
+  },
+  {
+    year: 1958,
+    season: '1957-58',
+    externalUrl: 'https://en.wikipedia.org/wiki/1957%E2%80%9358_in_English_football',
+    remark: '英格兰足球赛季综述页'
+  }
+] as const;
+
 const CLUB_SEASON_LINK_SEEDS = [
   {
     uid: SANTOS_UID,
@@ -2756,6 +2806,10 @@ const CLUB_SEASON_LINK_SEEDS = [
     links: TENERIFE_SEASON_LINKS
   },
   {
+    uid: DONCASTER_ROVERS_UID,
+    links: DONCASTER_ROVERS_SEASON_LINKS
+  },
+  {
     uid: MARSEILLE_UID,
     links: MARSEILLE_SEASON_LINKS
   },
@@ -2774,6 +2828,10 @@ const CLUB_SEASON_LINK_SEEDS = [
   {
     uid: NAGOYA_GRAMPUS_UID,
     links: NAGOYA_GRAMPUS_SEASON_LINKS
+  },
+  {
+    uid: COMO_UID,
+    links: COMO_SEASON_LINKS
   }
 ] as const;
 

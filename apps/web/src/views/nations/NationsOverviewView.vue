@@ -270,7 +270,7 @@ onMounted(() => {
               <span v-else>-</span>
             </template>
           </el-table-column>
-          <el-table-column prop="name" label="国家" min-width="160" fixed>
+          <el-table-column prop="name" label="国家" width="160" fixed>
             <template #default="{ row }">
               <EntityNameCell
                 :id="row.id"

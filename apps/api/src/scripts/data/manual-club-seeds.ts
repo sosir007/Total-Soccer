@@ -8,6 +8,92 @@ export type ManualClubSeed = Omit<SeedClub, 'uid'> & {
 
 export const MANUAL_CLUB_SEEDS: ManualClubSeed[] = [
   {
+    uid: '1584',
+    name: '马瑟韦尔',
+    englishName: 'Motherwell',
+    shortName: '马瑟韦尔',
+    alias: 'Motherwell FC、马瑟威尔',
+    countryName: '苏格兰',
+    confederationCode: 'UEFA',
+    externalUrl: 'https://en.wikipedia.org/wiki/Motherwell_F.C.',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
+    uid: '1573',
+    name: '哈茨',
+    englishName: 'Heart of Midlothian',
+    shortName: '哈茨',
+    alias: 'Hearts、Heart of Midlothian FC、赫茨',
+    countryName: '苏格兰',
+    confederationCode: 'UEFA',
+    externalUrl: 'https://en.wikipedia.org/wiki/Heart_of_Midlothian_F.C.',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
+    uid: '1575',
+    name: '希伯尼安',
+    englishName: 'Hibernian',
+    shortName: '希伯尼安',
+    alias: 'Hibs、Hibernian FC',
+    countryName: '苏格兰',
+    confederationCode: 'UEFA',
+    externalUrl: 'https://en.wikipedia.org/wiki/Hibernian_F.C.',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
+    uid: '1580',
+    name: '基尔马诺克',
+    englishName: 'Kilmarnock',
+    shortName: '基尔马诺克',
+    alias: 'Killie、Kilmarnock FC',
+    countryName: '苏格兰',
+    confederationCode: 'UEFA',
+    externalUrl: 'https://en.wikipedia.org/wiki/Kilmarnock_F.C.',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
+    uid: '1563',
+    name: '福尔柯克',
+    englishName: 'Falkirk',
+    shortName: '福尔柯克',
+    alias: 'Falkirk FC、法尔科克',
+    countryName: '苏格兰',
+    confederationCode: 'UEFA',
+    externalUrl: 'https://en.wikipedia.org/wiki/Falkirk_F.C.',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
+    uid: '1555',
+    name: '邓迪FC',
+    englishName: 'Dundee FC',
+    shortName: '邓迪FC',
+    alias: 'Dundee、邓迪',
+    countryName: '苏格兰',
+    confederationCode: 'UEFA',
+    externalUrl: 'https://en.wikipedia.org/wiki/Dundee_F.C.',
+    remark: '与邓迪联（Dundee United，UID 1556）分别建档，不合并荣誉。',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
+    uid: '1591',
+    name: '女王公园',
+    englishName: "Queen's Park",
+    shortName: '女王公园',
+    alias: "Queen's Park FC、昆士柏",
+    countryName: '苏格兰',
+    confederationCode: 'UEFA',
+    externalUrl: 'https://en.wikipedia.org/wiki/Queen%27s_Park_F.C.',
+    remark: '苏格兰女王公园，与英格兰女王公园巡游者（Queens Park Rangers）分别建档。',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
     uid: '1198',
     name: '横滨水手',
     englishName: 'Yokohama F. Marinos',
