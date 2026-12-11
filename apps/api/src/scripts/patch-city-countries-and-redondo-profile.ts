@@ -30,7 +30,7 @@ async function main() {
       const player = players[0];
       assert.equal(player.chineseName, '费尔南多·雷东多');
       const hairColor = await tx.hairColor.findUniqueOrThrow({ where: { code: '3' } });
-      assert.equal(hairColor.name, '深棕色/咖啡色');
+      assert.ok(['深棕色/咖啡色', '咖啡色'].includes(hairColor.name));
 
       const cities = new Map<
         string,

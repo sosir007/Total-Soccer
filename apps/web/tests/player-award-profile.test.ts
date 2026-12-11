@@ -53,6 +53,10 @@ test('媒体标签只标记球员媒体附加奖，不误标常规媒体主办�
 test('只调整指定媒体阵容的详情展示范围，不修改原始计分范围', () => {
   const onze = { code: 'ONZE_TEAM_OF_THE_YEAR', scopeType: 'MEDIA' as const };
   assert.equal(getPlayerAwardProfileScope(onze), 'CONFEDERATION');
+  assert.equal(
+    getPlayerAwardProfileScope({ code: 'ESM_TEAM_OF_THE_SEASON', scopeType: 'MEDIA' }),
+    'CONFEDERATION'
+  );
   assert.equal(getPlayerAwardProfileScope(guerin), 'LEAGUE');
   assert.equal(
     getPlayerAwardProfileScope({

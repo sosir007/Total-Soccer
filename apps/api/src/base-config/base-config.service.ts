@@ -259,9 +259,16 @@ export class BaseConfigService {
             data: this.buildCommonData(body)
           });
         case 'hair-colors':
-          return await this.prisma.hairColor.update({
-            where: { id },
-            data: this.buildCommonData(body)
+          return await this.prisma.$transaction(async (tx) => {
+            const color = await tx.hairColor.update({
+              where: { id },
+              data: this.buildCommonData(body)
+            });
+            await tx.player.updateMany({
+              where: { hairColorId: id },
+              data: { hairColor: color.name }
+            });
+            return color;
           });
         case 'preferred-feet':
           return await this.prisma.preferredFoot.update({
@@ -309,7 +316,13 @@ export class BaseConfigService {
           await this.prisma.ethnicity.delete({ where: { id } });
           break;
         case 'hair-colors':
-          await this.prisma.hairColor.delete({ where: { id } });
+          await this.prisma.$transaction(async (tx) => {
+            await tx.player.updateMany({
+              where: { hairColorId: id },
+              data: { hairColor: null }
+            });
+            await tx.hairColor.delete({ where: { id } });
+          });
           break;
         case 'preferred-feet':
           await this.prisma.preferredFoot.delete({ where: { id } });

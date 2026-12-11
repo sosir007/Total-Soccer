@@ -827,6 +827,15 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     scope: 'domestic'
   },
   {
+    key: 'scotland-championship',
+    label: '苏格兰足球冠军联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-scotland-championship.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/scotland-championship.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
     key: 'scotland-cup',
     label: '苏格兰杯',
     file: 'src/scripts/seeds/competitions/club/domestic/seed-scotland-cup.ts',
@@ -858,6 +867,60 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     label: '日本职业足球甲级联赛',
     file: 'src/scripts/seeds/competitions/club/domestic/seed-japan-j1-league.ts',
     dataFiles: ['src/scripts/data/competition-results/club/domestic/japan-j1-league.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'qatar-stars-league',
+    label: '卡塔尔星级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-qatar-stars-league.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/qatar-stars-league.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'qatar-sheikh-jassim-cup',
+    label: '谢赫贾西姆杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-qatar-sheikh-jassim-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/qatar-sheikh-jassim-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'qatar-cup',
+    label: '卡塔尔杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-qatar-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/qatar-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'qatar-second-division',
+    label: '卡塔尔足球甲级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-qatar-second-division.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/qatar-second-division.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'qatar-emir-cup',
+    label: '卡塔尔埃米尔杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-qatar-emir-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/qatar-emir-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'qatar-qsl-cup',
+    label: '卡塔尔明星杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-qatar-qsl-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/qatar-qsl-cup.ts'],
     dataKind: 'competition-patches',
     target: 'club',
     scope: 'domestic'

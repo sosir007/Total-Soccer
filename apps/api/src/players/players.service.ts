@@ -117,6 +117,14 @@ const CLUB_NAME_REF_SELECT = {
 } satisfies Prisma.ClubSelect;
 
 const PLAYER_LIST_INCLUDE = {
+  hairColorRef: {
+    select: {
+      id: true,
+      code: true,
+      name: true,
+      description: true
+    }
+  },
   country: {
     select: {
       id: true,
@@ -2674,7 +2682,8 @@ export class PlayersService {
     award: PlayerAwardRecipientRecord['edition']['award']
   ): PlayerHonorListColumnKey {
     if (this.isMediaExtraAward(award)) {
-      if (award.code === 'ONZE_TEAM_OF_THE_YEAR') return 'continentalAward';
+      if (['ONZE_TEAM_OF_THE_YEAR', 'ESM_TEAM_OF_THE_SEASON'].includes(award.code))
+        return 'continentalAward';
       if (award.code === 'GUERIN_SPORTIVO_WORLD_TEAM_OF_THE_YEAR') return 'worldAward';
       if (award.code === 'GUERIN_SPORTIVO_SERIE_A_TEAM_OF_THE_YEAR') return 'domesticLeagueAward';
     }

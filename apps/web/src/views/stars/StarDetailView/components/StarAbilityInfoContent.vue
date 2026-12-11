@@ -1,15 +1,12 @@
 <script setup lang="ts">
 import PositionTags from '@/components/PositionTags.vue';
+import HairColorTag from '@/components/HairColorTag.vue';
+import EthnicityTag from '@/components/EthnicityTag.vue';
 import type { PlayerDetail } from '@/services/types/catalog';
-import type { NamedRef } from '@/services/types/common';
 
 const props = defineProps<{
   player: PlayerDetail;
 }>();
-
-function formatRef(ref?: NamedRef | null) {
-  return ref?.name ?? '-';
-}
 
 function formatText(value?: string | number | null) {
   return value === null || value === undefined || value === '' ? '-' : value;
@@ -40,11 +37,11 @@ function formatFoot() {
     </div>
     <div>
       <dt>种族</dt>
-      <dd>{{ formatRef(player.ethnicityRef) }}</dd>
+      <dd><EthnicityTag :ethnicity="player.ethnicityRef" /></dd>
     </div>
     <div>
       <dt>发色</dt>
-      <dd>{{ formatRef(player.hairColorRef) }}</dd>
+      <dd><HairColorTag :color="player.hairColorRef" /></dd>
     </div>
     <div>
       <dt>肤色</dt>

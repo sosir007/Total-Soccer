@@ -51,6 +51,90 @@ const LEICESTER_CITY_UID = '673';
 const TOTTENHAM_HOTSPUR_UID = '728';
 const NAGOYA_GRAMPUS_UID = '1191';
 const COMO_UID = '1123';
+const RANGERS_UID = '1570';
+const GALATASARAY_UID = '1871';
+const AL_RAYYAN_UID = '3400801';
+
+const RANGERS_SEASON_LINKS = [
+  {
+    year: 2004,
+    season: '2003-04',
+    externalUrl: 'https://en.wikipedia.org/wiki/2003%E2%80%9304_Rangers_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2008,
+    season: '2007-08',
+    externalUrl: 'https://en.wikipedia.org/wiki/2007%E2%80%9308_Rangers_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2009,
+    season: '2008-09',
+    externalUrl: 'https://en.wikipedia.org/wiki/2008%E2%80%9309_Rangers_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2010,
+    season: '2009-10',
+    externalUrl: 'https://en.wikipedia.org/wiki/2009%E2%80%9310_Rangers_F.C._season',
+    remark: '俱乐部单季页'
+  }
+] as const;
+
+const GALATASARAY_SEASON_LINKS = [
+  {
+    year: 1997,
+    season: '1996-97',
+    externalUrl: 'https://en.wikipedia.org/wiki/1996%E2%80%9397_Galatasaray_S.K._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1998,
+    season: '1997-98',
+    externalUrl: 'https://en.wikipedia.org/wiki/1997%E2%80%9398_Galatasaray_S.K._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1999,
+    season: '1998-99',
+    externalUrl: 'https://en.wikipedia.org/wiki/1998%E2%80%9399_Galatasaray_S.K._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2000,
+    season: '1999-00',
+    externalUrl: 'https://en.wikipedia.org/wiki/1999%E2%80%932000_Galatasaray_S.K._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2001,
+    season: '2000-01',
+    externalUrl: 'https://en.wikipedia.org/wiki/2000%E2%80%9301_Galatasaray_S.K._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2004,
+    season: '2003-04',
+    externalUrl: 'https://en.wikipedia.org/wiki/2003%E2%80%9304_Galatasaray_S.K._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2007,
+    season: '2006-07',
+    externalUrl: 'https://en.wikipedia.org/wiki/2006%E2%80%9307_S%C3%BCper_Lig',
+    remark: '赛事赛季页'
+  }
+] as const;
+
+const AL_RAYYAN_SEASON_LINKS = [
+  {
+    year: 2005,
+    season: '2004-05',
+    externalUrl: 'https://en.wikipedia.org/wiki/2004%E2%80%9305_Qatar_Stars_League',
+    remark: '赛事赛季页'
+  }
+] as const;
 
 const COMO_SEASON_LINKS = [
   {
@@ -2832,6 +2916,18 @@ const CLUB_SEASON_LINK_SEEDS = [
   {
     uid: COMO_UID,
     links: COMO_SEASON_LINKS
+  },
+  {
+    uid: RANGERS_UID,
+    links: RANGERS_SEASON_LINKS
+  },
+  {
+    uid: GALATASARAY_UID,
+    links: GALATASARAY_SEASON_LINKS
+  },
+  {
+    uid: AL_RAYYAN_UID,
+    links: AL_RAYYAN_SEASON_LINKS
   }
 ] as const;
 

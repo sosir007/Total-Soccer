@@ -125,6 +125,30 @@ const countryTagDefinitions = {
 
 export type CountryTagVariant = keyof typeof countryTagDefinitions;
 
+export type HairColorTagVariant =
+  | 'hair-unknown'
+  | 'hair-blond'
+  | 'hair-light-brown'
+  | 'hair-dark-brown'
+  | 'hair-red'
+  | 'hair-black'
+  | 'hair-grey'
+  | 'hair-bald';
+
+export type EthnicityTagVariant =
+  | 'ethnicity-unknown'
+  | 'ethnicity-northern'
+  | 'ethnicity-mediterranean'
+  | 'ethnicity-north-african'
+  | 'ethnicity-african'
+  | 'ethnicity-asian'
+  | 'ethnicity-southeast'
+  | 'ethnicity-pacific'
+  | 'ethnicity-native-american'
+  | 'ethnicity-native-australian'
+  | 'ethnicity-mixed'
+  | 'ethnicity-east-asian';
+
 export type SemanticTagVariant =
   | 'neutral'
   | 'boolean-yes'
@@ -136,6 +160,8 @@ export type SemanticTagVariant =
   | 'confed-concacaf'
   | 'confed-ofc'
   | CountryTagVariant
+  | HairColorTagVariant
+  | EthnicityTagVariant
   | 'position-forward'
   | 'position-midfield'
   | 'position-backfield'
@@ -214,6 +240,26 @@ export const semanticTagThemes: Record<SemanticTagVariant, SemanticTagTheme> = {
   neutral: tagVars('neutral'),
   'boolean-yes': tagVars('boolean-yes'),
   'boolean-no': tagVars('boolean-no'),
+  'hair-unknown': tagVars('hair-unknown'),
+  'hair-blond': tagVars('hair-blond'),
+  'hair-light-brown': tagVars('hair-light-brown'),
+  'hair-dark-brown': tagVars('hair-dark-brown'),
+  'hair-red': tagVars('hair-red'),
+  'hair-black': tagVars('hair-black'),
+  'hair-grey': tagVars('hair-grey'),
+  'hair-bald': tagVars('hair-bald'),
+  'ethnicity-unknown': tagVars('ethnicity-unknown'),
+  'ethnicity-northern': tagVars('ethnicity-northern'),
+  'ethnicity-mediterranean': tagVars('ethnicity-mediterranean'),
+  'ethnicity-north-african': tagVars('ethnicity-north-african'),
+  'ethnicity-african': tagVars('ethnicity-african'),
+  'ethnicity-asian': tagVars('ethnicity-asian'),
+  'ethnicity-southeast': tagVars('ethnicity-southeast'),
+  'ethnicity-pacific': tagVars('ethnicity-pacific'),
+  'ethnicity-native-american': tagVars('ethnicity-native-american'),
+  'ethnicity-native-australian': tagVars('ethnicity-native-australian'),
+  'ethnicity-mixed': tagVars('ethnicity-mixed'),
+  'ethnicity-east-asian': tagVars('ethnicity-east-asian'),
   'confed-afc': tagVars('confed-afc'),
   'confed-uefa': tagVars('confed-uefa'),
   'confed-conmebol': tagVars('confed-conmebol'),
@@ -344,6 +390,40 @@ export const semanticColorGroups: SemanticColorGroup[] = [
         }`
       )
     )
+  },
+  {
+    key: 'hair-color',
+    label: '发色',
+    description: '球员发色按字典编码配色，未绑定时显示短横线。',
+    colors: [
+      colorToken('hair-unknown', '未知/随机', '浅雾紫；发色编码0。'),
+      colorToken('hair-blond', '金色', '柔和麦金；发色编码1。'),
+      colorToken('hair-light-brown', '浅棕色', '奶茶棕；发色编码2。'),
+      colorToken('hair-dark-brown', '咖啡色', '咖啡棕；深棕色/咖啡色，发色编码3。'),
+      colorToken('hair-red', '红色', '鲜红；发色编码4。'),
+      colorToken('hair-black', '黑色', '石墨黑；发色编码5。'),
+      colorToken('hair-grey', '灰色', '银灰；发色编码6。'),
+      colorToken('hair-bald', '光头', '暖米肤色；发色编码7。')
+    ]
+  },
+  {
+    key: 'ethnicity',
+    label: '种族',
+    description: '球员种族按已有字典关联配色，只作分类标识。',
+    colors: [
+      colorToken('ethnicity-unknown', '未知/随机', '浅雾紫；种族编码-1。'),
+      colorToken('ethnicity-northern', '北欧', '冰蓝；种族编码0。'),
+      colorToken('ethnicity-mediterranean', '地中海/西班牙裔', '陶橙；种族编码1。'),
+      colorToken('ethnicity-north-african', '北非/中东', '沙金；种族编码2。'),
+      colorToken('ethnicity-african', '非洲/加勒比', '翠绿；种族编码3。'),
+      colorToken('ethnicity-asian', '亚洲', '青碧；种族编码4。'),
+      colorToken('ethnicity-southeast', '东南亚', '橄榄绿；种族编码5。'),
+      colorToken('ethnicity-pacific', '太平洋岛民', '湖蓝；种族编码6。'),
+      colorToken('ethnicity-native-american', '美洲原住民', '莓红；种族编码7。'),
+      colorToken('ethnicity-native-australian', '澳大利亚原住民', '岩棕；种族编码8。'),
+      colorToken('ethnicity-mixed', '白人/黑人混血', '兰花紫；种族编码9。'),
+      colorToken('ethnicity-east-asian', '东亚', '靛紫；种族编码10。')
+    ]
   },
   {
     key: 'position',
@@ -581,6 +661,57 @@ export function getBooleanVariant(value?: boolean | null): SemanticTagVariant {
   if (value === false) return 'boolean-no';
 
   return 'neutral';
+}
+
+export function getHairColorVariant(
+  code?: string | null,
+  name?: string | null
+): HairColorTagVariant | 'neutral' {
+  const variants: Record<string, HairColorTagVariant> = {
+    '0': 'hair-unknown',
+    '1': 'hair-blond',
+    '2': 'hair-light-brown',
+    '3': 'hair-dark-brown',
+    '4': 'hair-red',
+    '5': 'hair-black',
+    '6': 'hair-grey',
+    '7': 'hair-bald'
+  };
+
+  if (code !== null && code !== undefined) return variants[code] ?? 'neutral';
+
+  // 兼容尚未返回发色引用的旧列表接口；名称已按绑定同步。
+  const names: Record<string, HairColorTagVariant> = {
+    '未知/随机': 'hair-unknown',
+    金色: 'hair-blond',
+    浅棕色: 'hair-light-brown',
+    咖啡色: 'hair-dark-brown',
+    '深棕色/咖啡色': 'hair-dark-brown',
+    红色: 'hair-red',
+    黑色: 'hair-black',
+    灰色: 'hair-grey',
+    光头: 'hair-bald'
+  };
+  return names[name ?? ''] ?? 'neutral';
+}
+
+export function getEthnicityVariant(code?: string | null): EthnicityTagVariant | 'neutral' {
+  const variants: Record<string, EthnicityTagVariant> = {
+    '-1': 'ethnicity-unknown',
+    '0': 'ethnicity-northern',
+    '1': 'ethnicity-mediterranean',
+    '2': 'ethnicity-north-african',
+    '3': 'ethnicity-african',
+    '4': 'ethnicity-asian',
+    '5': 'ethnicity-southeast',
+    '6': 'ethnicity-pacific',
+    '7': 'ethnicity-native-american',
+    '8': 'ethnicity-native-australian',
+    '9': 'ethnicity-mixed',
+    '10': 'ethnicity-east-asian'
+  };
+
+  return variants[code ?? ''] ?? 'neutral';
 }
 
 export function getBooleanLabel(value?: boolean | null) {

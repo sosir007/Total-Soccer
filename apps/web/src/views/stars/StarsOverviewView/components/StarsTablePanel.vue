@@ -2,6 +2,8 @@
 import { toRef } from 'vue';
 import dayjs from 'dayjs';
 import CityTag from '@/components/CityTag.vue';
+import HairColorTag from '@/components/HairColorTag.vue';
+import EthnicityTag from '@/components/EthnicityTag.vue';
 import IconFont from '@/components/IconFont.vue';
 import AbilityBadge from '@/components/AbilityBadge.vue';
 import EntityLink from '@/components/EntityLink.vue';
@@ -142,10 +144,6 @@ function formatFoot(player: PlayerListItem) {
   return formatText(player.foot || player.preferredFootRef?.name);
 }
 
-function formatEthnicity(player: PlayerListItem) {
-  return formatText(player.ethnicityRef?.name || player.ethnicity);
-}
-
 function formatText(value?: string | number | null) {
   return value === null || value === undefined || value === '' ? '-' : value;
 }
@@ -260,9 +258,15 @@ function openExternalLink(row: PlayerListItem) {
         <el-table-column prop="weight" label="体重" width="80" align="center" sortable />
         <el-table-column prop="shirtNumber" label="球衣" width="80" align="center" />
         <el-table-column prop="skinTone" label="肤色" width="80" align="center" />
-        <el-table-column prop="hairColor" label="发色" width="80" show-overflow-tooltip />
-        <el-table-column label="种族" width="132" show-overflow-tooltip>
-          <template #default="{ row }">{{ formatEthnicity(row) }}</template>
+        <el-table-column prop="hairColor" label="发色" width="100" show-overflow-tooltip>
+          <template #default="{ row }">
+            <HairColorTag :color="row.hairColorRef" :name="row.hairColor" />
+          </template>
+        </el-table-column>
+        <el-table-column label="种族" width="160" show-overflow-tooltip>
+          <template #default="{ row }">
+            <EthnicityTag :ethnicity="row.ethnicityRef" :name="row.ethnicity" />
+          </template>
         </el-table-column>
         <el-table-column label="左右脚" width="80" align="center" show-overflow-tooltip>
           <template #default="{ row }">{{ formatFoot(row) }}</template>

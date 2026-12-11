@@ -27,8 +27,8 @@ function recipient(code: string, rank: number | null = 1) {
         code,
         name: code,
         shortName: null,
-        scopeType: cup ? 'WORLD' : 'CONFEDERATION',
-        category: esm ? null : cup ? '国家队国际二级赛事综合奖' : '洲际一级综合奖',
+        scopeType: esm ? 'MEDIA' : cup ? 'WORLD' : 'CONFEDERATION',
+        category: esm ? '附加分' : cup ? '国家队国际二级赛事综合奖' : '洲际一级综合奖',
         competitionId: cup ? 'cup' : null,
         confederationId: cup ? null : 'UEFA',
         countryId: null,
@@ -58,7 +58,7 @@ const rules = DEFAULT_AWARD_RULES.map((rule) => ({
   placement: rule.placement ?? null
 }));
 
-test('联合会杯金球3分与欧足联奖4分累加，ESM仅展示；后台重算和矩阵、清单一致', async () => {
+test('联合会杯金球3分、欧足联奖4分和ESM1分累加；清单隐藏同栏媒体奖但不影响计分', async () => {
   const recipients = [
     recipient('FIFA_CONFEDERATIONS_CUP_GOLDEN_BALL'),
     recipient('UEFA_CLUB_FOOTBALLER_OF_THE_YEAR'),
@@ -79,7 +79,7 @@ test('联合会杯金球3分与欧足联奖4分累加，ESM仅展示；后台重
     $transaction: async (values: Promise<unknown>[]) => Promise.all(values)
   } as unknown as PrismaService;
   await new AwardRulesService(prisma).recalculate();
-  assert.deepEqual(saved, { honorScore: 7, awardCount: 3, topAwardCount: 0 });
+  assert.deepEqual(saved, { honorScore: 8, awardCount: 3, topAwardCount: 0 });
   const service = new PlayersService(prisma);
   const player = {
     id: 'redondo',
@@ -90,9 +90,10 @@ test('联合会杯金球3分与欧足联奖4分累加，ESM仅展示；后台重
     awardRecipients: recipients
   };
   const matrix = service['buildPlayerHonorSummaryRow'](player as never, rules as never, []);
-  assert.equal(matrix.personalAwardScore, 7);
+  assert.equal(matrix.personalAwardScore, 8);
   assert.equal(matrix.scoreDetails.otherCountryAward[0].score, 3);
   assert.equal(matrix.scoreDetails.continentalAward[0].score, 4);
+  assert.equal(matrix.scoreDetails.mediaAward[0].score, 1);
   const list = service['buildPlayerHonorListRow'](player as never, rules as never, []);
   assert.match(list.cells.otherCountryAward.text, /FIFA_CONFEDERATIONS_CUP_GOLDEN_BALL/);
   assert.doesNotMatch(list.cells.worldAward.text, /FIFA_CONFEDERATIONS/);

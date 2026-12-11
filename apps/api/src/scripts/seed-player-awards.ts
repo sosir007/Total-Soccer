@@ -8252,9 +8252,9 @@ async function seedEsmAwards(playerUids: string[]) {
   if (prepared.length !== playerUids.length) throw new Error('Unknown ESM player UID');
 
   const metadata = {
-    dataUpdatedAt: new Date('2026-11-25T00:00:00.000Z'),
+    dataUpdatedAt: new Date('2026-12-11T00:00:00.000Z'),
     dataRemark:
-      '仅录入已确认球员的部分入选记录，未补齐历届完整阵容；各球员均为入选，不区分名次；当前不计分。'
+      '仅录入已确认球员的部分入选记录，未补齐历届完整阵容；各球员均为入选，不区分名次。2026-12-11起按媒体附加奖每次入选1分，不计顶级奖项数，不录月度阵容。'
   };
 
   await prisma.$transaction(async (tx) => {
@@ -8267,9 +8267,9 @@ async function seedEsmAwards(playerUids: string[]) {
         shortName: 'ESM年度最佳阵容',
         externalUrl: ESM_TEAM_OF_THE_SEASON_EXTERNAL_URL,
         targetType: AwardTargetType.PLAYER,
-        scopeType: AwardScopeType.CONFEDERATION,
+        scopeType: AwardScopeType.MEDIA,
         confederationId: uefa.id,
-        // Leave the scoring category unset until its scoring policy is confirmed.
+        category: '附加分',
         description: '欧洲体育媒体联盟（ESM）评选的欧洲联赛赛季最佳阵容，自 1994-95 赛季开始。',
         dataComplete: false,
         ...metadata,
@@ -8280,10 +8280,10 @@ async function seedEsmAwards(playerUids: string[]) {
     });
     if (
       award.targetType !== AwardTargetType.PLAYER ||
-      award.scopeType !== AwardScopeType.CONFEDERATION ||
+      award.scopeType !== AwardScopeType.MEDIA ||
       award.confederationId !== uefa.id ||
       award.competitionId !== null ||
-      award.category !== null
+      award.category !== '附加分'
     ) {
       throw new Error(`Award scope does not match: ${code}`);
     }
@@ -8301,7 +8301,7 @@ async function seedEsmAwards(playerUids: string[]) {
           rank: null,
           placement: '入选',
           externalUrl,
-          remark: `${player.chineseName}效力${result.clubName}期间入选 ${season} 赛季 ESM 年度最佳阵容，位置为${result.position}；不计分。`
+          remark: `${player.chineseName}效力${result.clubName}期间入选 ${season} 赛季 ESM 年度最佳阵容，位置为${result.position}；2026-12-11起按媒体附加奖每次1分，不计顶级奖项数。`
         };
         await tx.awardRecipient.upsert({
           where: {
@@ -8337,7 +8337,7 @@ async function seedEsmAwards(playerUids: string[]) {
   });
   const count = prepared.reduce((sum, { result }) => sum + result.seasons.length, 0);
   console.log(
-    `Seeded ${code}: ${count} selections for ${prepared.length} players; no scores added.`
+    `Seeded ${code}: ${count} selections for ${prepared.length} players; media award 1 point per selection.`
   );
 }
 

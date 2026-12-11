@@ -401,6 +401,7 @@ export interface PlayerListItem {
   shirtNumber?: string | null;
   skinTone?: string | null;
   hairColor?: string | null;
+  hairColorRef?: (NamedRef & { description?: string | null }) | null;
   ethnicity?: string | null;
   foot?: string | null;
   playerType?: string | null;

@@ -1,5 +1,6 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
 import type { Prisma } from '@prisma/client';
+import { syncPlayerHairColorNames } from '../common/player-hair-color.js';
 import { PrismaService } from '../database/prisma.service.js';
 import { inflateSync } from 'node:zlib';
 import * as XLSX from 'xlsx';
@@ -240,6 +241,7 @@ export class ImportPreviewService {
         preferredFootIdByCode,
         playerTypeIdByName
       );
+      await syncPlayerHairColorNames(tx);
 
       const successRows =
         imported.confederations +
@@ -750,6 +752,8 @@ export class ImportPreviewService {
       return 0;
     }
 
+    const hairColors = await tx.hairColor.findMany({ select: { id: true, name: true } });
+    const hairColorNameById = new Map(hairColors.map((color) => [color.id, color.name]));
     const headers = this.normalizeHeaders(sheet.rows[0] ?? []);
     let imported = 0;
 
@@ -784,6 +788,7 @@ export class ImportPreviewService {
       }
       const ethnicityCode = this.parseLeadingCode(this.cellByHeader(headers, row, '种族'));
       const hairColorCode = this.parseTrailingCode(this.cellByHeader(headers, row, '发色'));
+      const hairColorId = hairColorCode ? (hairColorIdByCode.get(hairColorCode) ?? null) : null;
       const preferredFootCode = this.parsePreferredFootCode(
         this.cellByHeader(headers, row, '左/右脚')
       );
@@ -822,8 +827,8 @@ export class ImportPreviewService {
         weight: this.toNullableNumber(this.cellByHeader(headers, row, '体重')),
         shirtNumber: this.toNullableString(this.cellByHeader(headers, row, '球衣')),
         skinTone: this.toNullableString(this.cellByHeader(headers, row, '肤色')),
-        hairColor: this.toNullableString(this.cellByHeader(headers, row, '发色')),
-        hairColorId: hairColorCode ? (hairColorIdByCode.get(hairColorCode) ?? null) : null,
+        hairColor: hairColorId ? (hairColorNameById.get(hairColorId) ?? null) : null,
+        hairColorId,
         ethnicity: this.toNullableString(this.cellByHeader(headers, row, '种族')),
         ethnicityId: ethnicityCode ? (ethnicityIdByCode.get(ethnicityCode) ?? null) : null,
         foot: this.toNullableString(this.cellByHeader(headers, row, '左/右脚')),

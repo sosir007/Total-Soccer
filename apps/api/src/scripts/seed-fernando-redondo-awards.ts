@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { AwardScopeType, AwardTargetType, LifecycleStatus } from '@prisma/client';
 import { DEFAULT_AWARD_RULES } from '../award-rules/default-award-rules.js';
+import { withEsmScoringNote } from '../award-rules/esm-award-policy.js';
 import { PrismaService } from '../database/prisma.service.js';
 import { PlayersService } from '../players/players.service.js';
 import { runSeed } from './helpers/competition-seed.js';
@@ -54,17 +55,18 @@ const seeds = [
   {
     code: 'ESM_TEAM_OF_THE_SEASON',
     name: 'ESM年度最佳阵容',
-    scopeType: AwardScopeType.CONFEDERATION,
-    category: null,
+    scopeType: AwardScopeType.MEDIA,
+    category: '附加分',
     editionName: '1997-98',
     season: '1997-98',
     year: 1998,
     rank: null,
     placement: '入选',
-    score: 0,
+    score: 1,
     source: 'https://en.wikipedia.org/wiki/European_Sports_Media#1990s',
-    remark:
+    remark: withEsmScoringNote(
       '皇家马德里，1997-98赛季ESM年度最佳阵容中场。2026-12-09用户确认沿用现有奖项仅展示0分，不改分类、不新增媒体附加规则；入选不设第一名。'
+    )
   }
 ];
 
@@ -290,7 +292,7 @@ async function main() {
         teamHonorScore: row.teamHonorScore,
         totalScore: row.totalScore,
         pa: saved.pa,
-        scoring: { confederationsGoldenBall: 3, uefaPlayer: 4, esm: 0 }
+        scoring: { confederationsGoldenBall: 3, uefaPlayer: 4, esm: 1 }
       },
       null,
       2

@@ -19,7 +19,8 @@ export function isPlayerMediaExtraAward(
 export function getPlayerAwardProfileScope(award: ProfileAward) {
   if (award.scopeType === 'MEDIA') {
     if (award.code === 'GUERIN_SPORTIVO_WORLD_TEAM_OF_THE_YEAR') return 'WORLD';
-    if (award.code === 'ONZE_TEAM_OF_THE_YEAR') return 'CONFEDERATION';
+    if (['ONZE_TEAM_OF_THE_YEAR', 'ESM_TEAM_OF_THE_SEASON'].includes(award.code))
+      return 'CONFEDERATION';
     if (award.code === GUERIN_SERIE_A_LINEUP_CODE) return 'LEAGUE';
   }
 

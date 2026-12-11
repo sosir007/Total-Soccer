@@ -175,7 +175,7 @@ test('荣誉清单排除仅展示奖项，同栏普通计分奖优先，其他�
   }));
   const media = recipient('p', ONZE_TEAM_OF_THE_YEAR_CODE, 1989);
   const ordinary = recipient('p', 'ONZE_DOR', 1986, 1);
-  const displayOnly = recipient('p', 'ESM_TEAM_OF_THE_SEASON', 1988);
+  const displayOnly = recipient('p', 'DISPLAY_ONLY_AWARD', 1988);
   displayOnly.edition.award.category = null as never;
   const worldMedia = recipient('p', 'GUERIN_SPORTIVO_WORLD_TEAM_OF_THE_YEAR', 1983);
   worldMedia.rank = null;
@@ -192,7 +192,7 @@ test('荣誉清单排除仅展示奖项，同栏普通计分奖优先，其他�
   };
   const list = service['buildPlayerHonorListRow'](player as never, rules as never, []);
   assert.match(list.cells.continentalAward.text, /ONZE_DOR/);
-  assert.doesNotMatch(list.cells.continentalAward.text, /ONZE_TEAM_OF_THE_YEAR|ESM/);
+  assert.doesNotMatch(list.cells.continentalAward.text, /ONZE_TEAM_OF_THE_YEAR|DISPLAY_ONLY/);
   assert.match(list.cells.worldAward.text, /GUERIN_SPORTIVO_WORLD/);
   const mediaOnly = service['buildPlayerHonorListRow'](
     { ...player, awardRecipients: [media, displayOnly] } as never,
@@ -200,7 +200,7 @@ test('荣誉清单排除仅展示奖项，同栏普通计分奖优先，其他�
     []
   );
   assert.match(mediaOnly.cells.continentalAward.text, /ONZE_TEAM_OF_THE_YEAR/);
-  assert.doesNotMatch(mediaOnly.cells.continentalAward.text, /ESM/);
+  assert.doesNotMatch(mediaOnly.cells.continentalAward.text, /DISPLAY_ONLY/);
   const noScoring = service['buildPlayerHonorListRow'](
     { ...player, awardRecipients: [displayOnly] } as never,
     rules as never,
