@@ -9,6 +9,7 @@ const EARLY_FINAL_PLACINGS_SOURCE_URL =
   'https://www.magliarossonera.it/statistiche/competitions/competitionsSerieA.php';
 const SHARED_THIRD_PLACE_SOURCE_URL =
   'https://it.wikipedia.org/wiki/Divisione_Nazionale_1927-1928#Girone_finale';
+const SHARED_THIRD_PLACE_1938_SOURCE_URL = 'https://www.rsssf.org/tablesi/ital38.html';
 
 export const ITALY_SERIE_A_PATCH_METADATA: CompetitionDataMetadata = {
   competitionCode: COMPETITION_CODE,
@@ -38,6 +39,11 @@ export const ITALY_SERIE_A_PATCH_METADATA: CompetitionDataMetadata = {
       remark: '决赛阶段亚历山德里亚与尤文图斯同积 16 分，按当届同分并列规则共同排名第三。'
     },
     {
+      label: 'Italy 1937/38 - RSSSF',
+      url: SHARED_THIRD_PLACE_1938_SOURCE_URL,
+      remark: '单季积分表将 Milan、Genova 1893 同列第三；与米兰赛季档案交叉核对。'
+    },
+    {
       label: 'Italy - Championship History 1898-1923 - RSSSF',
       url: 'https://www.rsssf.org/tablesi/italhist98-25.html',
       remark: '用于核对 1900、1901 年逐场晋级过程，不把预选出局或半决赛出局推定为全国季军。'
@@ -58,6 +64,7 @@ export const ITALY_SERIE_A_PATCH_METADATA: CompetitionDataMetadata = {
     '1903、1904 部分 AC 米兰资料列 Milan 为第三名，但 RSSSF 逐场赛程、FIGC 赛制说明和 Wikipedia 冠军表均未明确官方全国季军，项目口径留空。',
     '1900 年尤文图斯在预选阶段出局；1901 年为半决赛出局。按没有明确全国季军依据则留空的口径，两届均不录尤文图斯季军。',
     '1927-28 决赛阶段亚历山德里亚、尤文图斯同积 16 分并列第三，使用 DOUBLE_THIRD_PLACE，双方各分摊一半季军分。',
+    '2026-12-14 定向核对 1937-38：AC米兰、热那亚同积 38 分并列第三，使用 DOUBLE_THIRD_PLACE，各记一次季军、各得 1 分；中欧杯资格抽签不取消联赛并列荣誉。',
     '1979-80 因 Totonero 案，AC 米兰被官方调整为第十五名并降级；最终第三名为都灵。',
     '1929-30 之后按 RSSSF 最终名次累计表派生冠军、亚军、季军；2004-05 因 Calciopoli 冠军未授予，仅录入调整后的亚军和季军。'
   ]
@@ -340,7 +347,7 @@ const RAW_SERIE_A_TOP_THREE = `
 1934-35	Juventus Turin	Ambrosiana/Inter Mailand	AC/ACF Florenz
 1935-36	AGC/FC Bologna	AS Rom	AC/FC Turin/Torino Calcio
 1936-37	AGC/FC Bologna	Lazio Rom	AC/FC Turin/Torino Calcio
-1937-38	Ambrosiana/Inter Mailand	Juventus Turin	FC/AC Mailand
+1937-38	Ambrosiana/Inter Mailand	Juventus Turin	FC/AC Mailand|CC/C&FC/FC Genua 1893
 1938-39	AGC/FC Bologna	AC/FC Turin/Torino Calcio	Ambrosiana/Inter Mailand
 1939-40	Ambrosiana/Inter Mailand	AGC/FC Bologna	Juventus Turin
 1940-41	AGC/FC Bologna	Ambrosiana/Inter Mailand	FC/AC Mailand
@@ -537,29 +544,40 @@ const SERIE_A_TOP_THREE_PATCHES: SeedCompetitionPatch[] = RAW_SERIE_A_TOP_THREE.
   .split('\n')
   .map((line) => {
     const [season, champion, runnerUp, thirdPlace] = line.split('\t');
+    const thirdPlaceNames = thirdPlace?.split('|') ?? [];
+    const hasSharedThirdPlace = thirdPlaceNames.length === 2;
     const baseRemark = '意甲最终前三名，系统按意大利国内一级联赛计分。';
     const remark =
       season === '2004-05'
         ? '2004-05 因 Calciopoli 冠军未授予，仅录入官方调整后的亚军和季军。'
         : baseRemark;
+    const thirdPlaceRemark = hasSharedThirdPlace
+      ? `${remark}AC米兰、热那亚同积 38 分并列第三，双方各记一次季军、各分摊一半季军分（各 1 分）；中欧杯资格抽签不取消联赛并列荣誉。`
+      : remark;
 
     return {
       competitionCode: COMPETITION_CODE,
       name: season,
       year: resolveSeasonYear(season),
       season,
-      externalUrl: FINAL_PLACINGS_SOURCE_URL,
-      standingMode: CompetitionEditionStandingMode.LEAGUE_TOP_THREE,
-      remark,
+      externalUrl: hasSharedThirdPlace
+        ? SHARED_THIRD_PLACE_1938_SOURCE_URL
+        : FINAL_PLACINGS_SOURCE_URL,
+      standingMode: hasSharedThirdPlace
+        ? CompetitionEditionStandingMode.DOUBLE_THIRD_PLACE
+        : CompetitionEditionStandingMode.LEAGUE_TOP_THREE,
+      remark: thirdPlaceRemark,
       standings: [
         buildStanding(CompetitionStandingPlacement.CHAMPION, 0, champion, remark),
         buildStanding(CompetitionStandingPlacement.RUNNER_UP, 0, runnerUp, remark),
-        buildStanding(
-          CompetitionStandingPlacement.THIRD_PLACE,
-          0,
-          thirdPlace,
-          remark,
-          season === '1979-80' ? 'AC米兰' : undefined
+        ...thirdPlaceNames.map((clubName, index) =>
+          buildStanding(
+            CompetitionStandingPlacement.THIRD_PLACE,
+            hasSharedThirdPlace ? index + 1 : 0,
+            clubName,
+            thirdPlaceRemark,
+            season === '1979-80' ? 'AC米兰' : undefined
+          )
         )
       ].filter((standing): standing is SeedCompetitionPatch['standings'][number] =>
         Boolean(standing)

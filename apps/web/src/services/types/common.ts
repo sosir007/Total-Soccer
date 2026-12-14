@@ -7,6 +7,12 @@ export interface PaginationResult<T> {
 
 export type LifecycleStatus = 'CURRENT' | 'DISCONTINUED';
 
+export interface HonorScoreEntry {
+  label: string;
+  score: number | null;
+  description?: string | null;
+}
+
 export interface NamedRef {
   id: string;
   uid?: string;

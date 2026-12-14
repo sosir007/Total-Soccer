@@ -191,10 +191,7 @@ test('verified club spells exclude adjacent non-service seasons and preserve com
     const item = player('verified', [period]);
     const first = period.startYear;
     const last = period.endYear - 1;
-    assert.equal(
-      formatTimelinePeriod(item),
-      `${first}-${Math.floor(first / 100) === Math.floor(period.endYear / 100) ? String(period.endYear).slice(-2) : period.endYear}`
-    );
+    assert.equal(formatTimelinePeriod(item), `${first}-${String(period.endYear).slice(-2)}`);
     assert.equal(getSeasonPresence(item, first - 1, 'season'), 'none');
     assert.equal(getSeasonPresence(item, first, 'season'), 'confirmed');
     assert.equal(getSeasonPresence(item, last, 'season'), 'confirmed');
@@ -218,7 +215,11 @@ test('compact timeline periods preserve separate spells and cross-century years'
   );
   assert.equal(
     formatTimelinePeriod(player('century', [{ startSeason: '1999-00', endSeason: '2001-02' }])),
-    '1999-2002'
+    '1999-02'
+  );
+  assert.equal(
+    formatTimelinePeriod(player('redondo', [{ startYear: 1994, endYear: 2000 }])),
+    '1994-00'
   );
   assert.equal(formatTimelinePeriod({ ...player('unknown', [{}]), period: '1960-' }), '1960-');
 });

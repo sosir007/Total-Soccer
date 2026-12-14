@@ -2,7 +2,10 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { Prisma } from '@prisma/client';
 import { BaseConfigService } from '../src/base-config/base-config.service.js';
-import { syncPlayerHairColorNames } from '../src/common/player-hair-color.js';
+import {
+  resolveImportedHairColor,
+  syncPlayerHairColorNames
+} from '../src/common/player-hair-color.js';
 import type { PrismaService } from '../src/database/prisma.service.js';
 import { ImportPreviewService } from '../src/import-preview/import-preview.service.js';
 
@@ -90,7 +93,7 @@ test('同步只服从现有发色绑定，清空未绑定文字，重复执行�
   assert.equal(await syncPlayerHairColorNames(tx as unknown as Prisma.TransactionClient), 0);
 });
 
-test('导入按已解析的发色ID保存字典名称，不保存黑色2等原文或未绑定文字', async () => {
+test('导入发色以名称优先于冲突尾号，同时支持纯编码、纯名称和空值', async () => {
   const { colors } = fixture();
   const saved: Array<{ hairColorId: string | null; hairColor: string | null }> = [];
   const tx = {
@@ -109,25 +112,63 @@ test('导入按已解析的发色ID保存字典名称，不保存黑色2等原�
         ['UID', '姓名', '发色'],
         ['1', '旧文字', '黑色2'],
         ['2', '黑色球员', '黑色5'],
-        ['3', '无绑定', '黑色']
+        ['3', '纯名称', '黑色'],
+        ['4', '纯编码', '2'],
+        ['5', '无发色', '-']
       ]
     },
     { idByUid: new Map(), idByName: new Map() },
     { idByUid: new Map(), idByName: new Map() },
     new Map(),
     new Map(),
-    new Map(colors.map((color) => [color.code, color.id])),
     new Map(),
     new Map()
   );
   assert.deepEqual(
     saved.map(({ hairColorId, hairColor }) => ({ hairColorId, hairColor })),
     [
-      { hairColorId: 'brown', hairColor: '浅棕色' },
       { hairColorId: 'black', hairColor: '黑色' },
+      { hairColorId: 'black', hairColor: '黑色' },
+      { hairColorId: 'black', hairColor: '黑色' },
+      { hairColorId: 'brown', hairColor: '浅棕色' },
       { hairColorId: null, hairColor: null }
     ]
   );
+  await assert.rejects(
+    service['importPlayers'](
+      tx,
+      {
+        name: '球员总表',
+        rows: [
+          ['UID', '姓名', '发色'],
+          ['6', '错误颜色', '未知颜色2']
+        ]
+      },
+      { idByUid: new Map(), idByName: new Map() },
+      { idByUid: new Map(), idByName: new Map() },
+      new Map(),
+      new Map(),
+      new Map(),
+      new Map()
+    ),
+    /第2行发色.*无法匹配唯一字典项/
+  );
+  assert.equal(saved.length, 5, '未知颜色不可按数字2写成浅棕色');
+});
+
+test('咖啡色别名不受尾号影响，无法识别的名称不能凭尾号猜测', () => {
+  const colors = [
+    { code: '1', name: '金色' },
+    { code: '2', name: '浅棕色' },
+    { code: '3', name: '咖啡色' }
+  ];
+  assert.equal(resolveImportedHairColor('咖啡色1', colors)?.code, '3');
+  assert.equal(resolveImportedHairColor('深棕色/咖啡色2', colors)?.code, '3');
+  assert.equal(resolveImportedHairColor('深棕色', colors)?.code, '3');
+  assert.equal(resolveImportedHairColor('金色3', colors)?.code, '1');
+  assert.equal(resolveImportedHairColor('未知颜色2', colors), undefined);
+  assert.equal(resolveImportedHairColor('999', colors), undefined);
+  assert.equal(resolveImportedHairColor('', colors), null);
 });
 
 test('发色字典改名同步关联球员，删除后清空文字和绑定', async () => {

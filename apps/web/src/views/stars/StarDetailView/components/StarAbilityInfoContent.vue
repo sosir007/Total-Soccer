@@ -2,18 +2,15 @@
 import PositionTags from '@/components/PositionTags.vue';
 import HairColorTag from '@/components/HairColorTag.vue';
 import EthnicityTag from '@/components/EthnicityTag.vue';
+import PreferredFootTag from '@/components/PreferredFootTag.vue';
 import type { PlayerDetail } from '@/services/types/catalog';
 
-const props = defineProps<{
+defineProps<{
   player: PlayerDetail;
 }>();
 
 function formatText(value?: string | number | null) {
   return value === null || value === undefined || value === '' ? '-' : value;
-}
-
-function formatFoot() {
-  return formatText(props.player.foot || props.player.preferredFootRef?.name);
 }
 </script>
 
@@ -32,8 +29,10 @@ function formatFoot() {
       </dd>
     </div>
     <div>
-      <dt>左右脚</dt>
-      <dd>{{ formatFoot() }}</dd>
+      <dt>惯用脚</dt>
+      <dd>
+        <PreferredFootTag :foot="player.preferredFootRef" :ratings="player.foot" show-ratings />
+      </dd>
     </div>
     <div>
       <dt>种族</dt>

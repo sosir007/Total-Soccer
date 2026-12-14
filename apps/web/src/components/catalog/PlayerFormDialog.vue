@@ -436,8 +436,11 @@ async function submit() {
         <el-form-item label="惯用脚">
           <PreferredFootSelect v-model="form.preferredFootId" />
         </el-form-item>
-        <el-form-item label="左右脚">
-          <el-input v-model="form.foot" placeholder="例如 左脚 / 右脚 / 双脚" />
+        <el-form-item label="惯用脚数值">
+          <el-input
+            v-model="form.foot"
+            placeholder="左脚/右脚，如20/7；填数值自动匹配分类，可留空"
+          />
         </el-form-item>
         <el-form-item label="种族">
           <EthnicitySelect v-model="form.ethnicityId" />

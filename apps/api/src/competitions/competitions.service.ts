@@ -5,6 +5,7 @@ import {
   CompetitionStandingPlacement,
   CompetitionTargetType,
   HonorRuleConversionType,
+  HonorRulePlacementScope,
   LifecycleStatus,
   Prisma,
   type HonorRule
@@ -651,7 +652,79 @@ export class CompetitionsService {
       throw new NotFoundException('赛事不存在。');
     }
 
-    return competition;
+    const rules = await this.prisma.honorRule.findMany({
+      where: { enabled: true },
+      include: { coefficients: true },
+      orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }]
+    });
+    const rule = this.resolveScoreRule(rules, competition);
+    const scoreBreakdown: Array<{
+      label: string;
+      score: number | null;
+      description: string | null;
+    }> = [];
+
+    if (rule) {
+      const placements: Array<[string, number | null]> = [
+        ['冠军', rule.championScore ?? rule.baseScore]
+      ];
+      if (rule.placementScope !== HonorRulePlacementScope.CHAMPION_ONLY) {
+        placements.push(['亚军', rule.runnerUpScore]);
+      }
+      const thirdPlaceScopes: HonorRulePlacementScope[] = [
+        HonorRulePlacementScope.TOP_THREE,
+        HonorRulePlacementScope.TOP_FOUR,
+        HonorRulePlacementScope.LEAGUE_TOP_THREE
+      ];
+      if (thirdPlaceScopes.includes(rule.placementScope)) {
+        const latest = this.latestEdition(competition.editions);
+        const latestMode = competition.editions.find(
+          (edition) => edition.year === latest?.year
+        )?.standingMode;
+        if (
+          rule.placementScope === HonorRulePlacementScope.TOP_FOUR &&
+          latestMode === CompetitionEditionStandingMode.SEMI_FINALISTS
+        ) {
+          placements.push(['四强', rule.semiFinalistScore]);
+        } else {
+          placements.push(['季军', rule.thirdPlaceScore]);
+          if (rule.placementScope === HonorRulePlacementScope.TOP_FOUR) {
+            placements.push(['殿军', rule.fourthPlaceScore]);
+          }
+        }
+      }
+      for (const [label, baseScore] of placements) {
+        // Shared titles only reduce the champion's score, not the other placements.
+        const scoreCompetition =
+          label === '冠军'
+            ? competition
+            : {
+                ...competition,
+                editions: competition.editions.map((edition) => ({
+                  ...edition,
+                  championShare: null
+                }))
+              };
+        const result =
+          baseScore === null
+            ? null
+            : this.resolveCompetitionListScore(
+                [{ ...rule, championScore: baseScore }],
+                scoreCompetition
+              );
+        scoreBreakdown.push({
+          label,
+          score: result?.score ?? null,
+          description: result?.scoreDescription ?? null
+        });
+      }
+    }
+
+    return {
+      ...competition,
+      ...this.resolveCompetitionListScore(rules, competition),
+      scoreBreakdown
+    };
   }
 
   async create(body: CreateCompetitionBody) {

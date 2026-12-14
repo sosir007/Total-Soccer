@@ -28,7 +28,21 @@ interface ColorSystemRow {
 const activeGroup = ref<ColorGroupKey>('all');
 const resolvedColors = ref<Record<string, SemanticTagTheme>>({});
 
-const colorGroups = [...semanticColorGroups, ...numberColorGroups, ...chartColorGroups];
+const baseGroupKeys = new Set(['base', 'honor-source']);
+const baseColorGroups = [
+  ...semanticColorGroups.filter((group) => baseGroupKeys.has(group.key)),
+  ...numberColorGroups
+];
+const colorGroups = [
+  {
+    key: 'base',
+    label: '基础',
+    description: '通用中性色、布尔值、荣誉来源和数值变化配色。',
+    colors: baseColorGroups.flatMap<SemanticColorToken | TextColorToken>((group) => group.colors)
+  },
+  ...semanticColorGroups.filter((group) => !baseGroupKeys.has(group.key)),
+  ...chartColorGroups
+];
 
 const colorTabs = computed(() => [
   {

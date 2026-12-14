@@ -1,4 +1,4 @@
-import type { LifecycleStatus } from './common';
+import type { HonorScoreEntry, LifecycleStatus } from './common';
 
 export interface AwardNamedRef {
   id: string;
@@ -118,6 +118,7 @@ export interface AwardEdition {
 
 export interface AwardDetail extends AwardListItem {
   editions: AwardEdition[];
+  scoreBreakdown?: HonorScoreEntry[];
 }
 
 export interface AwardEditionRecipient {

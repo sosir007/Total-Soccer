@@ -22,11 +22,13 @@ import {
 import { parsePaSourceContext } from './pa-evaluation.js';
 import { findInitialClubCareer } from './initial-club.js';
 import { resolvePagination, toNumber } from '../common/pagination.js';
+import { resolvePreferredFootValue } from '../common/player-preferred-foot.js';
 import { competitionScaleCoefficient } from '../honor-rules/competition-scale-coefficient.js';
 import { leagueThirdPlaceShareCoefficient } from '../honor-rules/league-third-place-share.js';
 import {
   buildLeagueComprehensiveAwardGroupKey,
   buildMonthlyAwardGroupKey,
+  selectHalfScoringAnnualLineupRecipientIds,
   selectHighestLeagueComprehensiveAwardRecipientIds,
   selectNonScoringOnzeRecipientIds,
   selectScoringMonthlyAwardRecipientIds
@@ -549,6 +551,8 @@ type ScoredPlayerAward = {
   period: string;
   awardSortOrder: number;
   awardCode: string;
+  year: number | null;
+  confederationId: string | null;
   detail: PlayerHonorScoreDetail;
 };
 
@@ -3187,6 +3191,8 @@ export class PlayersService {
         period,
         awardSortOrder: recipient.edition.award.sortOrder,
         awardCode: recipient.edition.award.code,
+        year: recipient.edition.year,
+        confederationId: recipient.edition.award.confederationId,
         detail: {
           label: displayPeriod,
           competitionName: this.formatHonorListAwardTitle(recipient),
@@ -3219,6 +3225,8 @@ export class PlayersService {
       selectHighestLeagueComprehensiveAwardRecipientIds(scoredAwards);
     const scoringMonthlyAwardRecipientIds = selectScoringMonthlyAwardRecipientIds(scoredAwards);
     const nonScoringOnzeRecipientIds = selectNonScoringOnzeRecipientIds(scoredAwards);
+    const halfScoringAnnualLineupRecipientIds =
+      selectHalfScoringAnnualLineupRecipientIds(scoredAwards);
 
     for (const award of scoredAwards) {
       const isLowerScoringLeagueComprehensiveAward =
@@ -3232,7 +3240,8 @@ export class PlayersService {
         isRepeatedMonthlyAward ||
         nonScoringOnzeRecipientIds.has(award.recipientId)
           ? 0
-          : this.isPlayerAwardSpecialtyRule(award.rule) && lineupGroups.has(award.groupKey)
+          : halfScoringAnnualLineupRecipientIds.has(award.recipientId) ||
+              (this.isPlayerAwardSpecialtyRule(award.rule) && lineupGroups.has(award.groupKey))
             ? 0.5
             : 1;
       const score = award.score * combinationCoefficient;
@@ -3248,7 +3257,9 @@ export class PlayersService {
             ? `${award.detail.ruleName}（同赛季月度奖仅计一次）`
             : nonScoringOnzeRecipientIds.has(award.recipientId)
               ? `${award.detail.ruleName}（同年Onze奖项仅最高项计分）`
-              : award.detail.ruleName
+              : halfScoringAnnualLineupRecipientIds.has(award.recipientId)
+                ? `${award.detail.ruleName}（同年同范围年度阵容最高项全分，其余半分）`
+                : award.detail.ruleName
       });
       total += score;
     }
@@ -3847,7 +3858,18 @@ export class PlayersService {
     const playerType = await this.findPlayerType(body.playerTypeId);
     const ethnicity = await this.findEthnicity(body.ethnicityId);
     const hairColor = await this.findHairColor(body.hairColorId);
-    const preferredFoot = await this.findPreferredFoot(body.preferredFootId);
+    const preferredFootValue = resolvePreferredFootValue(body.foot);
+    if (preferredFootValue === undefined) {
+      throw new BadRequestException(
+        '惯用脚数值须按左脚/右脚填写，范围1–20；双脚均衡暂仅接受20/20。'
+      );
+    }
+    const preferredFoot = preferredFootValue
+      ? await this.prisma.preferredFoot.findUnique({ where: { code: preferredFootValue.code } })
+      : await this.findPreferredFoot(body.preferredFootId);
+    if (preferredFootValue && !preferredFoot) {
+      throw new BadRequestException(`缺少惯用脚字典编码${preferredFootValue.code}。`);
+    }
     const nationalityIds = await this.resolveNationalityIds(body.nationalityIds, country?.id);
     const primaryRole = this.optionalText(body.primaryRole ?? body.position);
     const positions = this.optionalText(body.positions ?? body.position ?? body.primaryRole);
@@ -3890,7 +3912,7 @@ export class PlayersService {
         hairColorId: hairColor?.id ?? null,
         hairColor: hairColor?.name ?? null,
         preferredFootId: preferredFoot?.id ?? null,
-        foot: this.optionalText(body.foot) ?? preferredFoot?.name ?? null,
+        foot: preferredFootValue?.ratings ?? null,
         ca: this.optionalInteger(body.ca, 'CA', 0, 250),
         height: this.optionalInteger(body.height, '身高', 0, 300),
         weight: this.optionalInteger(body.weight, '体重', 0, 300),

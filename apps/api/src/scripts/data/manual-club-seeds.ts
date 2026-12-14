@@ -8,6 +8,67 @@ export type ManualClubSeed = Omit<SeedClub, 'uid'> & {
 
 export const MANUAL_CLUB_SEEDS: ManualClubSeed[] = [
   {
+    uid: '1494',
+    name: '吉马良斯',
+    englishName: 'Vitória SC',
+    shortName: '吉马良斯',
+    alias: 'Vitória de Guimarães、Vitoria Guimaraes',
+    countryName: '葡萄牙',
+    confederationCode: 'UEFA',
+    externalUrl: 'https://en.wikipedia.org/wiki/Vit%C3%B3ria_S.C.',
+    remark: '与塞图巴尔（Vitória FC）分别建档。',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
+    uid: '1481',
+    name: '吉尔维森特',
+    englishName: 'Gil Vicente',
+    shortName: '吉尔维森特',
+    alias: 'Gil Vicente FC、吉维森特',
+    countryName: '葡萄牙',
+    confederationCode: 'UEFA',
+    externalUrl: 'https://en.wikipedia.org/wiki/Gil_Vicente_F.C.',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
+    uid: '2390',
+    name: '埃斯托里尔',
+    englishName: 'Estoril Praia',
+    shortName: '埃斯托里尔',
+    alias: 'GD Estoril Praia、艾斯杜里',
+    countryName: '葡萄牙',
+    confederationCode: 'UEFA',
+    externalUrl: 'https://en.wikipedia.org/wiki/G.D._Estoril_Praia',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
+    uid: '2397',
+    name: '法马利康',
+    englishName: 'Famalicão',
+    shortName: '法马利康',
+    alias: 'FC Famalicão、Famalicao',
+    countryName: '葡萄牙',
+    confederationCode: 'UEFA',
+    externalUrl: 'https://en.wikipedia.org/wiki/F.C._Famalic%C3%A3o',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
+    uid: '2383',
+    name: '里奥阿维',
+    englishName: 'Rio Ave',
+    shortName: '里奥阿维',
+    alias: '阿维河、Rio Ave FC',
+    countryName: '葡萄牙',
+    confederationCode: 'UEFA',
+    externalUrl: 'https://en.wikipedia.org/wiki/Rio_Ave_F.C.',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
     uid: '1584',
     name: '马瑟韦尔',
     englishName: 'Motherwell',

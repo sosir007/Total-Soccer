@@ -265,9 +265,7 @@ export function formatTimelinePeriod(player: CareerProfileLine) {
     const end = period.endYear ?? parseSeason(period.endSeason)?.end;
     if (!validYear(start) || !validYear(end) || end < start) return null;
     if (start === end) return String(start);
-    const endText =
-      Math.floor(start / 100) === Math.floor(end / 100) ? String(end).slice(-2) : String(end);
-    return `${start}-${endText}`;
+    return `${start}-${String(end).slice(-2)}`;
   });
   if (!periods.length || periods.some((period) => period === null)) return player.period;
   return [...new Set(periods)].join('、');

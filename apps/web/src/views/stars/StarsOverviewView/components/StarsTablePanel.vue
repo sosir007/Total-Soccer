@@ -4,6 +4,7 @@ import dayjs from 'dayjs';
 import CityTag from '@/components/CityTag.vue';
 import HairColorTag from '@/components/HairColorTag.vue';
 import EthnicityTag from '@/components/EthnicityTag.vue';
+import PreferredFootTag from '@/components/PreferredFootTag.vue';
 import IconFont from '@/components/IconFont.vue';
 import AbilityBadge from '@/components/AbilityBadge.vue';
 import EntityLink from '@/components/EntityLink.vue';
@@ -140,10 +141,6 @@ function formatProfileClubs(player: PlayerListItem) {
     : formatText(player.clubs);
 }
 
-function formatFoot(player: PlayerListItem) {
-  return formatText(player.foot || player.preferredFootRef?.name);
-}
-
 function formatText(value?: string | number | null) {
   return value === null || value === undefined || value === '' ? '-' : value;
 }
@@ -268,8 +265,10 @@ function openExternalLink(row: PlayerListItem) {
             <EthnicityTag :ethnicity="row.ethnicityRef" :name="row.ethnicity" />
           </template>
         </el-table-column>
-        <el-table-column label="左右脚" width="80" align="center" show-overflow-tooltip>
-          <template #default="{ row }">{{ formatFoot(row) }}</template>
+        <el-table-column label="惯用脚" width="100" align="center">
+          <template #default="{ row }">
+            <PreferredFootTag :foot="row.preferredFootRef" />
+          </template>
         </el-table-column>
         <el-table-column label="足联" width="100">
           <template #default="{ row }">

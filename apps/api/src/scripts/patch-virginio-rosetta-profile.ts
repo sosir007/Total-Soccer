@@ -15,7 +15,7 @@ const profileNote =
   '2026-12-10基础资料核对并经用户确认：去世日期采用1975-03-29，依据英语维基及Olympedia；意大利语维基注明地方登记亦为29日，部分资料另记31日。' +
   '出生日期保留通行的1902-02-25，意大利语维基另据地方登记记为02-24，保留异说。' +
   '身高保留172cm（意大利语维基）；英语维基及Olympedia记170cm。体重采用Olympedia的71kg，原69kg未找到核实依据。' +
-  '发色按原录入的浅棕色修正字典关联，实际发色尚未独立核实。常用脚沿用原资料“右”，关联Right preferred，不推定只能使用右脚；未独立核实。' +
+  '发色按原录入的浅棕色修正字典关联，实际发色尚未独立核实。惯用脚沿用原资料“右”，按2026-12-14用户统一口径关联Right only，不补造脚力数值；未独立核实。' +
   '原“退役巨星”按现有字典拆为球员类型“巨星”及已退役状态，不构成新的PA评定。' +
   '来源：https://en.wikipedia.org/wiki/Virginio_Rosetta ；https://it.wikipedia.org/wiki/Virginio_Rosetta ；https://www.olympedia.org/athletes/26115';
 const include = {
@@ -39,11 +39,11 @@ async function main() {
   assert.equal(before.deceased, true);
   const [hair, foot, playerType] = await Promise.all([
     prisma.hairColor.findUniqueOrThrow({ where: { code: '2' } }),
-    prisma.preferredFoot.findUniqueOrThrow({ where: { code: '2' } }),
+    prisma.preferredFoot.findUniqueOrThrow({ where: { code: '0' } }),
     prisma.playerType.findUniqueOrThrow({ where: { code: '巨星' } })
   ]);
   assert.equal(hair.name, '浅棕色');
-  assert.equal(foot.name, 'Right preferred');
+  assert.equal(foot.name, 'Right only');
   assert.equal(playerType.name, '巨星');
   const data = {
     deathDate: Date.parse('1975-03-29T00:00:00.000Z'),
@@ -110,7 +110,7 @@ async function main() {
   assert.equal(detail.weight, 71);
   assert.equal(detail.height, 172);
   assert.equal(detail.hairColorRef?.name, '浅棕色');
-  assert.equal(detail.preferredFootRef?.name, 'Right preferred');
+  assert.equal(detail.preferredFootRef?.name, 'Right only');
   assert.equal(detail.playerTypeRef?.name, '巨星');
   assert.equal(detail.retired, true);
   assert.equal(detail.externalUrl, externalUrl);

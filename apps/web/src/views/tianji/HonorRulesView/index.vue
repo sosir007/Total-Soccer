@@ -175,11 +175,11 @@ const awardRuleSummaryGroups = computed(() => [
         name: '国际年度奖',
         scopeType: 'WORLD',
         overall: { category: '国际一级综合奖', typical: '金球奖 / 世界足球先生 / The Best' },
-        lineup: { category: '国际二级阵容奖', typical: 'FIFPRO World 11 / FIFA 年度最佳阵容' },
+        lineup: { category: '国际二级阵容奖', typical: 'FIFPRO World 11 / IFFHS世界年度阵容' },
         specialty: { category: '国际二级门将专项奖', typical: '雅辛奖 / FIFA 年度最佳门将' },
         supplement: { category: '国际三级补充奖', typical: '普斯卡什奖 / 金童奖' },
         topAward: '一级综合第一名',
-        reduction: '门将专项 + 年度最佳阵容时，门将专项折半'
+        reduction: '同年同范围年度阵容最高项全分，其余半分；门将专项遇阵容仍折半'
       }),
       summaryRow({
         name: '世界杯个人奖',
@@ -238,7 +238,7 @@ const awardRuleSummaryGroups = computed(() => [
         specialty: { category: '洲际二级门将专项奖', typical: '洲际年度最佳门将' },
         supplement: { category: '洲际三级补充奖', typical: '最佳新人 / 年度最佳进球' },
         topAward: '不计入',
-        reduction: '门将专项 + 洲际最佳阵容时，门将专项折半'
+        reduction: '同年同洲足联年度阵容最高项全分，其余半分；门将专项遇阵容仍折半'
       }),
       summaryRow({
         name: '洲际年度射手奖',

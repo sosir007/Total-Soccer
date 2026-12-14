@@ -809,6 +809,78 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     scope: 'domestic'
   },
   {
+    key: 'portugal-cup',
+    label: '葡萄牙杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-portugal-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/portugal-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'portugal-league-cup',
+    label: '葡萄牙联赛杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-portugal-league-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/portugal-league-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'portugal-super-cup',
+    label: '葡萄牙超级杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-portugal-super-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/portugal-super-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'portugal-primeira-liga',
+    label: '葡萄牙足球超级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-portugal-primeira-liga.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/portugal-primeira-liga.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'portugal-liga-2',
+    label: '葡萄牙足球甲级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-portugal-liga-2.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/portugal-liga-2.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'san-marino-championship',
+    label: '圣马力诺足球锦标赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-san-marino-championship.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/san-marino-championship.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'san-marino-cup',
+    label: '圣马力诺泰坦杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-san-marino-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/san-marino-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'san-marino-super-cup',
+    label: '圣马力诺超级杯（含联邦杯）',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-san-marino-super-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/san-marino-super-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
     key: 'france-ligue-1',
     label: '法国足球甲级联赛',
     file: 'src/scripts/seeds/competitions/club/domestic/seed-france-ligue-1.ts',

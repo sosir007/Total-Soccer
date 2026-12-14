@@ -2,6 +2,7 @@
 import dayjs from 'dayjs';
 import HairColorTag from '@/components/HairColorTag.vue';
 import EthnicityTag from '@/components/EthnicityTag.vue';
+import PreferredFootTag from '@/components/PreferredFootTag.vue';
 import PositionTags from '@/components/PositionTags.vue';
 import SemanticTag from '@/components/SemanticTag.vue';
 import type { PlayerDetail } from '@/services/types/catalog';
@@ -42,10 +43,6 @@ function formatAge() {
   }
 
   return endDate.diff(birthDate, 'year');
-}
-
-function formatFoot() {
-  return formatText(props.player.foot || props.player.preferredFootRef?.name);
 }
 </script>
 
@@ -89,8 +86,10 @@ function formatFoot() {
       </dd>
     </div>
     <div>
-      <dt>左右脚</dt>
-      <dd>{{ formatFoot() }}</dd>
+      <dt>惯用脚</dt>
+      <dd>
+        <PreferredFootTag :foot="player.preferredFootRef" :ratings="player.foot" show-ratings />
+      </dd>
     </div>
     <div>
       <dt>种族</dt>

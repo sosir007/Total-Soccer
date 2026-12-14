@@ -106,6 +106,8 @@ const AWARD_DETAIL_INCLUDE = {
   ...AWARD_INCLUDE,
   competition: {
     include: {
+      scopeConfederations: { select: { confederationId: true } },
+      scopeCountries: { select: { countryId: true } },
       editions: {
         orderBy: [{ year: 'asc' }, { name: 'asc' }]
       }
@@ -340,14 +342,14 @@ export class AwardsService {
     awardRules: AwardRule[],
     teamRules: TeamHonorRule[],
     honorRules: CompetitionHonorRule[],
-    eventCompetitionMap: Map<string, EventTeamBonusCompetition>
+    eventCompetitionMap: Map<string, EventTeamBonusCompetition>,
+    recipient = { placement: '获奖', rank: 1 as number | null }
   ) {
     if (award.targetType === AwardTargetType.PLAYER) {
       const rule = this.findMatchingRule(awardRules, {
         scopeType: award.scopeType,
         category: award.category,
-        placement: '获奖',
-        rank: 1
+        ...recipient
       });
 
       if (!rule) {
@@ -381,8 +383,7 @@ export class AwardsService {
       targetType: award.targetType,
       scopeType: award.scopeType,
       category: award.category,
-      placement: '获奖',
-      rank: 1
+      ...recipient
     });
 
     if (!rule) {
@@ -550,8 +551,71 @@ export class AwardsService {
       throw new NotFoundException('奖项不存在。');
     }
 
+    const [awardRules, teamRules, honorRules, eventCompetitions] = await this.prisma.$transaction([
+      this.prisma.awardRule.findMany({
+        where: { enabled: true },
+        orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }]
+      }),
+      this.prisma.teamHonorRule.findMany({
+        where: { enabled: true },
+        orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }]
+      }),
+      this.prisma.honorRule.findMany({
+        where: { enabled: true },
+        include: { coefficients: true },
+        orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }]
+      }),
+      this.prisma.competition.findMany({
+        where: { code: { in: EVENT_TEAM_BONUS_COMPETITION_CODES } },
+        include: {
+          scopeConfederations: { select: { confederationId: true } },
+          scopeCountries: { select: { countryId: true } },
+          editions: { select: { year: true, quantity: true, championShare: true } }
+        }
+      })
+    ]);
+    const eventCompetitionMap = new Map(eventCompetitions.map((item) => [item.code, item]));
+    const matchingRules = (
+      award.targetType === AwardTargetType.PLAYER ? awardRules : teamRules
+    ).filter(
+      (rule) =>
+        (!('targetType' in rule) || rule.targetType === award.targetType) &&
+        (!rule.scopeType || rule.scopeType === award.scopeType) &&
+        (!rule.category || this.normalize(rule.category) === this.normalize(award.category))
+    );
+    const rankedRules = matchingRules.filter((rule) => rule.rank !== null);
+    const displayRules = rankedRules.length ? rankedRules : matchingRules;
+    const seen = new Set<string>();
+    const scoreBreakdown = displayRules
+      .filter((rule) => {
+        const key = rule.rank === null ? (rule.placement ?? '获奖') : String(rule.rank);
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      })
+      .sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0))
+      .map((rule) => {
+        // Use the exact rank branch instead of the generic winner rule.
+        const score = this.resolveAwardListScore(
+          award,
+          award.targetType === AwardTargetType.PLAYER ? [rule as AwardRule] : [],
+          award.targetType === AwardTargetType.PLAYER ? [] : [rule as TeamHonorRule],
+          honorRules,
+          eventCompetitionMap,
+          { placement: rule.placement ?? '获奖', rank: rule.rank }
+        );
+        return {
+          label: rule.rank === null ? (rule.placement ?? '获奖') : `第${rule.rank}名`,
+          score: score.score,
+          description: score.scoreDescription
+        };
+      });
     const [result] = await this.attachCompetitionHistory([award]);
-    return result;
+    return {
+      ...result,
+      ...this.resolveAwardListScore(award, awardRules, teamRules, honorRules, eventCompetitionMap),
+      scoreBreakdown
+    };
   }
 
   private async attachCompetitionHistory<T extends { code: string }>(awards: T[]) {

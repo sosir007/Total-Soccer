@@ -16,6 +16,7 @@ import { competitionScaleCoefficient } from '../honor-rules/competition-scale-co
 import {
   buildLeagueComprehensiveAwardGroupKey,
   buildMonthlyAwardGroupKey,
+  selectHalfScoringAnnualLineupRecipientIds,
   selectHighestLeagueComprehensiveAwardRecipientIds,
   selectNonScoringOnzeRecipientIds,
   selectScoringMonthlyAwardRecipientIds
@@ -53,6 +54,8 @@ type ScoredAwardRecipient = {
   period: string;
   awardSortOrder: number;
   awardCode: string;
+  year: number | null;
+  confederationId: string | null;
 };
 
 type CompetitionHonorRule = Prisma.HonorRuleGetPayload<{ include: { coefficients: true } }>;
@@ -223,7 +226,9 @@ export class AwardRulesService {
           competitionEditionId: recipient.edition.competitionEditionId,
           period,
           awardSortOrder: recipient.edition.award.sortOrder,
-          awardCode: recipient.edition.award.code
+          awardCode: recipient.edition.award.code,
+          year: recipient.edition.year,
+          confederationId: recipient.edition.award.confederationId
         };
 
         scoredRecipients.push(scoredRecipient);
@@ -240,6 +245,8 @@ export class AwardRulesService {
       selectHighestLeagueComprehensiveAwardRecipientIds(scoredRecipients);
     const scoringMonthlyAwardRecipientIds = selectScoringMonthlyAwardRecipientIds(scoredRecipients);
     const nonScoringOnzeRecipientIds = selectNonScoringOnzeRecipientIds(scoredRecipients);
+    const halfScoringAnnualLineupRecipientIds =
+      selectHalfScoringAnnualLineupRecipientIds(scoredRecipients);
 
     for (const recipient of scoredRecipients) {
       const stats = statsByPlayer.get(recipient.playerId) ?? this.emptyStats();
@@ -254,7 +261,8 @@ export class AwardRulesService {
         isRepeatedMonthlyAward ||
         nonScoringOnzeRecipientIds.has(recipient.recipientId)
           ? 0
-          : this.isSpecialtyRule(recipient.rule) && lineupGroups.has(recipient.groupKey)
+          : halfScoringAnnualLineupRecipientIds.has(recipient.recipientId) ||
+              (this.isSpecialtyRule(recipient.rule) && lineupGroups.has(recipient.groupKey))
             ? recipient.score * 0.5
             : recipient.score;
 

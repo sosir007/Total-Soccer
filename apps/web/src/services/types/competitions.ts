@@ -1,4 +1,4 @@
-import type { LifecycleStatus, NamedRef } from './common';
+import type { HonorScoreEntry, LifecycleStatus, NamedRef } from './common';
 
 export type CompetitionTargetType = 'COUNTRY' | 'CLUB';
 export type CompetitionScopeType = 'GLOBAL' | 'CONFEDERATION' | 'COUNTRY' | 'CUSTOM';
@@ -102,6 +102,7 @@ export interface CompetitionEdition {
 
 export interface CompetitionDetail extends CompetitionListItem {
   editions: CompetitionEdition[];
+  scoreBreakdown?: HonorScoreEntry[];
 }
 
 export interface CreateCompetitionPayload {

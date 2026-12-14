@@ -135,6 +135,13 @@ export type HairColorTagVariant =
   | 'hair-grey'
   | 'hair-bald';
 
+export type PreferredFootTagVariant =
+  | 'foot-right-only'
+  | 'foot-left-only'
+  | 'foot-right-preferred'
+  | 'foot-left-preferred'
+  | 'foot-both';
+
 export type EthnicityTagVariant =
   | 'ethnicity-unknown'
   | 'ethnicity-northern'
@@ -161,6 +168,7 @@ export type SemanticTagVariant =
   | 'confed-ofc'
   | CountryTagVariant
   | HairColorTagVariant
+  | PreferredFootTagVariant
   | EthnicityTagVariant
   | 'position-forward'
   | 'position-midfield'
@@ -248,6 +256,11 @@ export const semanticTagThemes: Record<SemanticTagVariant, SemanticTagTheme> = {
   'hair-black': tagVars('hair-black'),
   'hair-grey': tagVars('hair-grey'),
   'hair-bald': tagVars('hair-bald'),
+  'foot-right-only': tagVars('foot-right-only'),
+  'foot-left-only': tagVars('foot-left-only'),
+  'foot-right-preferred': tagVars('foot-right-preferred'),
+  'foot-left-preferred': tagVars('foot-left-preferred'),
+  'foot-both': tagVars('foot-both'),
   'ethnicity-unknown': tagVars('ethnicity-unknown'),
   'ethnicity-northern': tagVars('ethnicity-northern'),
   'ethnicity-mediterranean': tagVars('ethnicity-mediterranean'),
@@ -423,6 +436,18 @@ export const semanticColorGroups: SemanticColorGroup[] = [
       colorToken('ethnicity-native-australian', '澳大利亚原住民', '岩棕；种族编码8。'),
       colorToken('ethnicity-mixed', '白人/黑人混血', '兰花紫；种族编码9。'),
       colorToken('ethnicity-east-asian', '东亚', '靛紫；种族编码10。')
+    ]
+  },
+  {
+    key: 'preferred-foot',
+    label: '惯用脚',
+    description: '惯用脚五类配色；数值顺序为左脚/右脚，双脚均衡暂按20/20。',
+    colors: [
+      colorToken('foot-right-only', '仅右脚', '靛蓝；惯用脚编码0，弱脚1–9或明确仅右脚。'),
+      colorToken('foot-left-only', '仅左脚', '玫瑰粉；惯用脚编码1，弱脚1–9或明确仅左脚。'),
+      colorToken('foot-right-preferred', '惯用右脚', '柔蓝；惯用脚编码2，右脚较强、弱脚10–19。'),
+      colorToken('foot-left-preferred', '惯用左脚', '青绿；惯用脚编码3，左脚较强、弱脚10–19。'),
+      colorToken('foot-both', '双脚均衡', '紫罗兰；惯用脚编码4，数值暂仅20/20，或明确双脚。')
     ]
   },
   {

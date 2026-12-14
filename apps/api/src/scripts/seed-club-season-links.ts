@@ -54,6 +54,234 @@ const COMO_UID = '1123';
 const RANGERS_UID = '1570';
 const GALATASARAY_UID = '1871';
 const AL_RAYYAN_UID = '3400801';
+const LENS_UID = '871';
+const BENFICA_UID = '1487';
+const FLAMENGO_UID = '322';
+const ROMA_UID = '1100';
+const GENOA_UID = '1132';
+const MURATA_UID = '1301133';
+
+const ROMA_SEASON_LINKS = [
+  {
+    year: 1988,
+    season: '1987-88',
+    externalUrl: 'https://en.wikipedia.org/wiki/1987%E2%80%9388_Serie_A',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1989,
+    season: '1988-89',
+    externalUrl: 'https://en.wikipedia.org/wiki/1988%E2%80%9389_Serie_A',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1991,
+    season: '1990-91',
+    externalUrl: 'https://en.wikipedia.org/wiki/1990%E2%80%9391_AS_Roma_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1992,
+    season: '1991-92',
+    externalUrl: 'https://en.wikipedia.org/wiki/1991%E2%80%9392_AS_Roma_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1993,
+    season: '1992-93',
+    externalUrl: 'https://en.wikipedia.org/wiki/1992%E2%80%9393_AS_Roma_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1994,
+    season: '1993-94',
+    externalUrl: 'https://en.wikipedia.org/wiki/1993%E2%80%9394_AS_Roma_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1995,
+    season: '1994-95',
+    externalUrl: 'https://en.wikipedia.org/wiki/1994%E2%80%9395_AS_Roma_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1996,
+    season: '1995-96',
+    externalUrl: 'https://en.wikipedia.org/wiki/1995%E2%80%9396_AS_Roma_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1997,
+    season: '1996-97',
+    externalUrl: 'https://en.wikipedia.org/wiki/1996%E2%80%9397_AS_Roma_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1998,
+    season: '1997-98',
+    externalUrl: 'https://en.wikipedia.org/wiki/1997%E2%80%9398_AS_Roma_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1999,
+    season: '1998-99',
+    externalUrl: 'https://en.wikipedia.org/wiki/1998%E2%80%9399_AS_Roma_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2000,
+    season: '1999-00',
+    externalUrl: 'https://en.wikipedia.org/wiki/1999%E2%80%932000_AS_Roma_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2001,
+    season: '2000-01',
+    externalUrl: 'https://en.wikipedia.org/wiki/2000%E2%80%9301_AS_Roma_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2002,
+    season: '2001-02',
+    externalUrl: 'https://en.wikipedia.org/wiki/2001%E2%80%9302_AS_Roma_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2003,
+    season: '2002-03',
+    externalUrl: 'https://en.wikipedia.org/wiki/2002%E2%80%9303_AS_Roma_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2004,
+    season: '2003-04',
+    externalUrl: 'https://en.wikipedia.org/wiki/2003%E2%80%9304_AS_Roma_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2005,
+    season: '2004-05',
+    externalUrl: 'https://en.wikipedia.org/wiki/2004%E2%80%9305_AS_Roma_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2006,
+    season: '2005-06',
+    externalUrl: 'https://en.wikipedia.org/wiki/2005%E2%80%9306_AS_Roma_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2007,
+    season: '2006-07',
+    externalUrl: 'https://en.wikipedia.org/wiki/2006%E2%80%9307_AS_Roma_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2008,
+    season: '2007-08',
+    externalUrl: 'https://en.wikipedia.org/wiki/2007%E2%80%9308_AS_Roma_season',
+    remark: '俱乐部单季页'
+  }
+] as const;
+
+const GENOA_SEASON_LINKS = [
+  {
+    year: 2004,
+    season: '2003-04',
+    externalUrl: 'https://en.wikipedia.org/wiki/2003%E2%80%9304_Serie_B',
+    remark: '赛事赛季页'
+  }
+] as const;
+
+const MURATA_SEASON_LINKS = [
+  {
+    year: 2008,
+    season: '2007-08',
+    externalUrl: 'https://en.wikipedia.org/wiki/2007%E2%80%9308_Campionato_Sammarinese_di_Calcio',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 2009,
+    season: '2008-09',
+    externalUrl: 'https://en.wikipedia.org/wiki/2008%E2%80%9309_Campionato_Sammarinese_di_Calcio',
+    remark: '赛事赛季页'
+  }
+] as const;
+
+const BENFICA_SEASON_LINKS = [
+  {
+    year: 1990,
+    season: '1989-90',
+    externalUrl: 'https://en.wikipedia.org/wiki/1989%E2%80%9390_S.L._Benfica_season',
+    remark: '俱乐部单季页'
+  }
+] as const;
+
+const FLAMENGO_SEASON_LINKS = [
+  {
+    year: 1985,
+    season: '1985',
+    externalUrl: 'https://en.wikipedia.org/wiki/1985_Campeonato_Brasileiro_S%C3%A9rie_A',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1986,
+    season: '1986',
+    externalUrl: 'https://en.wikipedia.org/wiki/1986_Campeonato_Brasileiro_S%C3%A9rie_A',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1987,
+    season: '1987',
+    externalUrl: 'https://en.wikipedia.org/wiki/1987_Campeonato_Brasileiro_S%C3%A9rie_A',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1988,
+    season: '1988',
+    externalUrl: 'https://en.wikipedia.org/wiki/1988_Campeonato_Brasileiro_S%C3%A9rie_A',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1989,
+    season: '1989',
+    externalUrl: 'https://en.wikipedia.org/wiki/1989_Campeonato_Brasileiro_S%C3%A9rie_A',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1990,
+    season: '1990',
+    externalUrl: 'https://en.wikipedia.org/wiki/1990_Campeonato_Brasileiro_S%C3%A9rie_A',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1991,
+    season: '1991',
+    externalUrl: 'https://en.wikipedia.org/wiki/1991_Campeonato_Brasileiro_S%C3%A9rie_A',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1992,
+    season: '1992',
+    externalUrl: 'https://en.wikipedia.org/wiki/1992_Campeonato_Brasileiro_S%C3%A9rie_A',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1993,
+    season: '1993',
+    externalUrl: 'https://en.wikipedia.org/wiki/1993_Campeonato_Brasileiro_S%C3%A9rie_A',
+    remark: '赛事赛季页'
+  }
+] as const;
+
+const LENS_SEASON_LINKS = [
+  {
+    year: 2011,
+    season: '2010-11',
+    externalUrl: 'https://en.wikipedia.org/wiki/2010%E2%80%9311_Ligue_1',
+    remark: '赛事赛季页'
+  }
+] as const;
 
 const RANGERS_SEASON_LINKS = [
   {
@@ -2928,6 +3156,30 @@ const CLUB_SEASON_LINK_SEEDS = [
   {
     uid: AL_RAYYAN_UID,
     links: AL_RAYYAN_SEASON_LINKS
+  },
+  {
+    uid: LENS_UID,
+    links: LENS_SEASON_LINKS
+  },
+  {
+    uid: BENFICA_UID,
+    links: BENFICA_SEASON_LINKS
+  },
+  {
+    uid: FLAMENGO_UID,
+    links: FLAMENGO_SEASON_LINKS
+  },
+  {
+    uid: ROMA_UID,
+    links: ROMA_SEASON_LINKS
+  },
+  {
+    uid: GENOA_UID,
+    links: GENOA_SEASON_LINKS
+  },
+  {
+    uid: MURATA_UID,
+    links: MURATA_SEASON_LINKS
   }
 ] as const;
 

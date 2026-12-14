@@ -26,6 +26,48 @@ export type MonthlyAwardCandidate = {
   awardCode: string;
 };
 
+export type AnnualLineupAwardCandidate = Pick<
+  LeagueComprehensiveAwardCandidate,
+  | 'recipientId'
+  | 'playerId'
+  | 'scopeType'
+  | 'category'
+  | 'period'
+  | 'score'
+  | 'awardSortOrder'
+  | 'awardCode'
+> & {
+  year: number | null;
+  confederationId: string | null;
+};
+
+export function selectHalfScoringAnnualLineupRecipientIds<T extends AnnualLineupAwardCandidate>(
+  candidates: T[]
+) {
+  const winnerByGroup = new Map<string, T>();
+  const discounted = new Set<string>();
+  for (const candidate of candidates) {
+    const category = candidate.category?.trim();
+    const world = candidate.scopeType === AwardScopeType.WORLD && category === '国际二级阵容奖';
+    const continental =
+      candidate.scopeType === AwardScopeType.CONFEDERATION && category === '洲际二级阵容奖';
+    if ((!world && !continental) || candidate.score <= 0 || !candidate.playerId) continue;
+    if (continental && !candidate.confederationId) continue;
+    // A season alone does not establish the year of an annual selection.
+    const periodYear = /^(\d{4})年?$/.exec(candidate.period.trim());
+    const year = candidate.year ?? (periodYear ? Number(periodYear[1]) : null);
+    if (!year || !Number.isInteger(year)) continue;
+    const key = `${candidate.playerId}|${year}|${world ? 'WORLD' : candidate.confederationId}`;
+    const winner = winnerByGroup.get(key);
+    if (!winner) winnerByGroup.set(key, candidate);
+    else if (compareCandidates(candidate, winner) < 0) {
+      discounted.add(winner.recipientId);
+      winnerByGroup.set(key, candidate);
+    } else discounted.add(candidate.recipientId);
+  }
+  return discounted;
+}
+
 export function buildLeagueComprehensiveAwardGroupKey(
   candidate: Pick<
     LeagueComprehensiveAwardCandidate,

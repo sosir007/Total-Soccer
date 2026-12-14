@@ -4,6 +4,7 @@ import type { CompetitionDetail, CompetitionTargetType } from '@/services/types/
 import SemanticTag from '@/components/SemanticTag.vue';
 import EntityLink from '@/components/EntityLink.vue';
 import { formatEntityName } from '@/utils/entity-name';
+import { formatHonorScores, describeHonorScores } from '@/utils/honor-score-display';
 import {
   getCompetitionCategoryVariant,
   getCompetitionLevelVariant,
@@ -21,6 +22,7 @@ type InfoField = {
   kind?: 'text' | 'tag';
   variant?: SemanticTagVariant;
   spanFull?: boolean;
+  title?: string;
 };
 
 const props = defineProps<{
@@ -89,6 +91,11 @@ const infoFields = computed<InfoField[]>(() => [
   },
   { label: '赛制', value: props.formatCompetitionFormat(props.competition) },
   {
+    label: '分值',
+    value: formatHonorScores(props.competition.scoreBreakdown),
+    title: describeHonorScores(props.competition.scoreBreakdown)
+  },
+  {
     label: '赛事状态',
     value: getLifecycleStatusLabel(props.competition.lifecycleStatus),
     kind: 'tag',
@@ -127,7 +134,7 @@ const infoFields = computed<InfoField[]>(() => [
     <dl class="detail-list entity-detail-fields competition-detail-list">
       <div v-for="field in infoFields" :key="field.label" :class="{ 'form-wide': field.spanFull }">
         <dt>{{ field.label }}</dt>
-        <dd>
+        <dd :title="field.title">
           <div
             v-if="field.label === '适用范围' && scopeCountries.length"
             class="inline-entity-list"

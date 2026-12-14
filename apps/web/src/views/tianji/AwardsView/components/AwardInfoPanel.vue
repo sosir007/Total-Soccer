@@ -9,6 +9,7 @@ import type {
 import SemanticTag from '@/components/SemanticTag.vue';
 import EntityLink from '@/components/EntityLink.vue';
 import { formatEntityName } from '@/utils/entity-name';
+import { formatHonorScores, describeHonorScores } from '@/utils/honor-score-display';
 import {
   getCompetitionLevelVariant,
   getConfederationVariant,
@@ -24,6 +25,7 @@ type InfoField = {
   kind?: 'text' | 'tag';
   variant?: SemanticTagVariant;
   spanFull?: boolean;
+  title?: string;
 };
 
 const props = defineProps<{
@@ -100,6 +102,11 @@ const infoFields = computed<InfoField[]>(() => [
   },
   { label: '评分规则', value: formatAwardRuleName(props.award) },
   {
+    label: '分值',
+    value: formatHonorScores(props.award.scoreBreakdown),
+    title: describeHonorScores(props.award.scoreBreakdown)
+  },
+  {
     label: '范围',
     value: props.formatScope(props.award),
     kind: 'tag',
@@ -145,7 +152,7 @@ const infoFields = computed<InfoField[]>(() => [
     <dl class="detail-list entity-detail-fields award-detail-list">
       <div v-for="field in infoFields" :key="field.label" :class="{ 'form-wide': field.spanFull }">
         <dt>{{ field.label }}</dt>
-        <dd>
+        <dd :title="field.title">
           <EntityLink
             v-if="field.label === '范围' && award.scopeType === 'COUNTRY' && award.country"
             :id="award.country.id"

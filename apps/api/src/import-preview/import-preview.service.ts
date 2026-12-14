@@ -1,6 +1,14 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
 import type { Prisma } from '@prisma/client';
-import { syncPlayerHairColorNames } from '../common/player-hair-color.js';
+import {
+  PREFERRED_FOOT_DEFINITIONS,
+  resolvePreferredFootValue
+} from '../common/player-preferred-foot.js';
+import {
+  normalizeHairColorName,
+  resolveImportedHairColor,
+  syncPlayerHairColorNames
+} from '../common/player-hair-color.js';
 import { PrismaService } from '../database/prisma.service.js';
 import { inflateSync } from 'node:zlib';
 import * as XLSX from 'xlsx';
@@ -237,7 +245,6 @@ export class ImportPreviewService {
         clubRefs,
         confederationIdByName,
         ethnicityIdByCode,
-        hairColorIdByCode,
         preferredFootIdByCode,
         playerTypeIdByName
       );
@@ -487,16 +494,22 @@ export class ImportPreviewService {
       nameColumn: 9,
       codeColumn: 10,
       descriptionColumn: 11,
-      upsert: (record) =>
-        tx.hairColor.upsert({
+      upsert: (record) => {
+        const name = normalizeHairColorName(record.name);
+        const description =
+          name !== record.name
+            ? [record.name, record.description].filter(Boolean).join('；')
+            : record.description;
+        return tx.hairColor.upsert({
           where: { code: record.code },
-          create: record,
+          create: { ...record, name, description },
           update: {
-            name: record.name,
-            description: record.description,
+            name,
+            description,
             sortOrder: record.sortOrder
           }
-        })
+        });
+      }
     });
   }
 
@@ -511,10 +524,17 @@ export class ImportPreviewService {
       upsert: (record) =>
         tx.preferredFoot.upsert({
           where: { code: record.code },
-          create: record,
+          create: {
+            ...record,
+            description:
+              record.description ??
+              PREFERRED_FOOT_DEFINITIONS.find((item) => item.code === record.code)?.description
+          },
           update: {
             name: record.name,
-            description: record.description,
+            description:
+              record.description ??
+              PREFERRED_FOOT_DEFINITIONS.find((item) => item.code === record.code)?.description,
             sortOrder: record.sortOrder
           }
         })
@@ -744,7 +764,6 @@ export class ImportPreviewService {
     clubRefs: ClubRefs,
     confederationIdByName: Map<string, string>,
     ethnicityIdByCode: Map<string, string>,
-    hairColorIdByCode: Map<string, string>,
     preferredFootIdByCode: Map<string, string>,
     playerTypeIdByName: Map<string, string>
   ): Promise<number> {
@@ -752,8 +771,9 @@ export class ImportPreviewService {
       return 0;
     }
 
-    const hairColors = await tx.hairColor.findMany({ select: { id: true, name: true } });
-    const hairColorNameById = new Map(hairColors.map((color) => [color.id, color.name]));
+    const hairColors = await tx.hairColor.findMany({
+      select: { id: true, code: true, name: true }
+    });
     const headers = this.normalizeHeaders(sheet.rows[0] ?? []);
     let imported = 0;
 
@@ -787,11 +807,23 @@ export class ImportPreviewService {
         continue;
       }
       const ethnicityCode = this.parseLeadingCode(this.cellByHeader(headers, row, '种族'));
-      const hairColorCode = this.parseTrailingCode(this.cellByHeader(headers, row, '发色'));
-      const hairColorId = hairColorCode ? (hairColorIdByCode.get(hairColorCode) ?? null) : null;
-      const preferredFootCode = this.parsePreferredFootCode(
-        this.cellByHeader(headers, row, '左/右脚')
-      );
+      const hairColorValue = this.cellByHeader(headers, row, '发色');
+      const hairColor = resolveImportedHairColor(hairColorValue, hairColors);
+      if (hairColor === undefined) {
+        throw new BadRequestException(
+          `${sheet.name}第${index + 2}行发色“${hairColorValue}”无法匹配唯一字典项，请核对名称或编码。`
+        );
+      }
+      const preferredFootValue = this.toNullableString(this.cellByHeader(headers, row, '左/右脚'));
+      const preferredFoot = resolvePreferredFootValue(preferredFootValue);
+      if (preferredFoot === undefined) {
+        throw new BadRequestException(
+          `${sheet.name}第${index + 2}行惯用脚“${preferredFootValue}”无效，请按左脚/右脚的1–20数值或惯用脚名称填写。`
+        );
+      }
+      if (preferredFoot && !preferredFootIdByCode.has(preferredFoot.code)) {
+        throw new BadRequestException(`缺少惯用脚字典编码${preferredFoot.code}。`);
+      }
       const playerType = this.toNullableString(this.cellByHeader(headers, row, '类型'));
       const countryId = this.resolveCountryId(
         countryRefs,
@@ -827,14 +859,12 @@ export class ImportPreviewService {
         weight: this.toNullableNumber(this.cellByHeader(headers, row, '体重')),
         shirtNumber: this.toNullableString(this.cellByHeader(headers, row, '球衣')),
         skinTone: this.toNullableString(this.cellByHeader(headers, row, '肤色')),
-        hairColor: hairColorId ? (hairColorNameById.get(hairColorId) ?? null) : null,
-        hairColorId,
+        hairColor: hairColor?.name ?? null,
+        hairColorId: hairColor?.id ?? null,
         ethnicity: this.toNullableString(this.cellByHeader(headers, row, '种族')),
         ethnicityId: ethnicityCode ? (ethnicityIdByCode.get(ethnicityCode) ?? null) : null,
-        foot: this.toNullableString(this.cellByHeader(headers, row, '左/右脚')),
-        preferredFootId: preferredFootCode
-          ? (preferredFootIdByCode.get(preferredFootCode) ?? null)
-          : null,
+        foot: preferredFoot?.ratings ?? null,
+        preferredFootId: preferredFoot ? preferredFootIdByCode.get(preferredFoot.code)! : null,
         playerType,
         playerTypeId: playerType ? (playerTypeIdByName.get(playerType) ?? null) : null,
         confederation,
@@ -1311,19 +1341,6 @@ export class ImportPreviewService {
     const text = this.toCellString(value);
     const match = text.match(/^-?\d+/);
     return match?.[0] ?? null;
-  }
-
-  private parseTrailingCode(value: unknown): string | null {
-    const text = this.toCellString(value);
-    const match = text.match(/(-?\d+)$/);
-    return match?.[1] ?? null;
-  }
-
-  private parsePreferredFootCode(value: unknown): string | null {
-    const text = this.toCellString(value);
-    const first = text.split('/')[0]?.trim();
-
-    return first && /^-?\d+$/.test(first) ? first : null;
   }
 
   private firstListValue(value: unknown): string | null {
