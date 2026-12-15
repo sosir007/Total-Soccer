@@ -60,8 +60,14 @@ export function getTimelineBases(calendar: TimelineCalendar, year: number): Seas
 
 export function buildTimelineCalendarYears(
   players: CareerProfileLine[],
-  calendar: TimelineCalendar
+  calendar: TimelineCalendar,
+  seasonOnly = false
 ) {
+  if (seasonOnly)
+    return {
+      season: buildSeasonYears(players, 'season', true),
+      year: buildSeasonYears(players, 'year', true)
+    };
   return {
     season: buildSeasonYears(players, 'season').filter((year) =>
       getTimelineBases(calendar, year).includes('season')
@@ -90,9 +96,10 @@ function validYear(value?: number | null): value is number {
   return Number.isInteger(value) && Number(value) >= 1800 && Number(value) <= 2200;
 }
 
-function intervalOf(period: CareerPeriodRange): Interval | null {
+function intervalOf(period: CareerPeriodRange, seasonOnly = false): Interval | null {
   const first = parseSeason(period.startSeason);
   const last = parseSeason(period.endSeason);
+  if (seasonOnly && (!first || !last)) return null;
   const start = first?.start ?? period.startYear;
   const end = last ? last.end + (last.crossYear ? 0 : 1) : period.endYear;
   if (!validYear(start) || !validYear(end) || end < start) return null;
@@ -121,13 +128,16 @@ export function collectTimelinePlayers(groups: CareerTimelineGroup[]): CareerPro
   return [...players.values()];
 }
 
-export function buildServiceDecades(players: CareerProfileLine[]): CareerTimelineGroup[] {
+export function buildServiceDecades(
+  players: CareerProfileLine[],
+  seasonOnly = false
+): CareerTimelineGroup[] {
   const buckets = new Map<number, CareerProfileLine[]>();
   const unknown: CareerProfileLine[] = [];
   for (const player of players) {
     const intervals = unionIntervals(
       (player.careerPeriods ?? [])
-        .map(intervalOf)
+        .map((period) => intervalOf(period, seasonOnly))
         .filter((value): value is Interval => value !== null)
     );
     if (!intervals.length) {
@@ -157,17 +167,18 @@ export function buildServiceDecades(players: CareerProfileLine[]): CareerTimelin
     .sort(([a], [b]) => a - b)
     .map(([decade, items]) => ({
       decade: `${decade}-${decade + 9}`,
-      items: sortTimelinePlayers(items)
+      items: sortTimelinePlayers(items, seasonOnly)
     }));
-  if (unknown.length) groups.push({ decade: '效力年代待补', items: sortTimelinePlayers(unknown) });
+  if (unknown.length)
+    groups.push({ decade: '效力年代待补', items: sortTimelinePlayers(unknown, seasonOnly) });
   return groups;
 }
 
-export function sortTimelinePlayers(players: CareerProfileLine[]) {
+export function sortTimelinePlayers(players: CareerProfileLine[], seasonOnly = false) {
   const firstYear = (item: CareerProfileLine) =>
     Math.min(
       ...(item.careerPeriods ?? [])
-        .map(intervalOf)
+        .map((period) => intervalOf(period, seasonOnly))
         .filter((p): p is Interval => p !== null)
         .map((p) => p.start)
     );
@@ -185,12 +196,29 @@ export function sortTimelinePlayers(players: CareerProfileLine[]) {
 export function getSeasonPresence(
   player: CareerProfileLine,
   year: number,
-  basis: SeasonBasis
+  basis: SeasonBasis,
+  seasonOnly = false
 ): SeasonPresence {
   let boundary = false;
   for (const period of player.careerPeriods ?? []) {
     const first = parseSeason(period.startSeason);
     const last = parseSeason(period.endSeason);
+    if (seasonOnly) {
+      if (
+        !first ||
+        !last ||
+        !validYear(first.start) ||
+        !validYear(last.end) ||
+        first.start > last.start
+      )
+        continue;
+      if (
+        basis === 'season' ? !first.crossYear || !last.crossYear : first.crossYear || last.crossYear
+      )
+        continue;
+      if (year >= first.start && year <= last.start) return 'confirmed';
+      continue;
+    }
     const start = first?.start ?? period.startYear;
     const end = last?.start ?? period.endYear;
     if (!validYear(start) || !validYear(end) || end < start) continue;
@@ -211,12 +239,17 @@ export function getSeasonPresence(
   return boundary ? 'boundary' : 'none';
 }
 
-export function buildSeasonYears(players: CareerProfileLine[], basis: SeasonBasis) {
+export function buildSeasonYears(
+  players: CareerProfileLine[],
+  basis: SeasonBasis,
+  seasonOnly = false
+) {
   const ranges = players.flatMap((player) =>
     (player.careerPeriods ?? []).flatMap((period) => {
-      if (!intervalOf(period)) return [];
+      if (!intervalOf(period, seasonOnly)) return [];
       const first = parseSeason(period.startSeason);
       const last = parseSeason(period.endSeason);
+      if (seasonOnly) return first && last ? [{ start: first.start, end: last.start }] : [];
       const start = (
         basis === 'year' && first?.crossYear
           ? (period.startYear ?? first.start)
@@ -240,7 +273,9 @@ export function buildSeasonYears(players: CareerProfileLine[], basis: SeasonBasi
   const start = Math.min(...ranges.map((range) => range.start));
   const end = Math.max(...ranges.map((range) => range.end));
   return Array.from({ length: end - start + 1 }, (_, index) => start + index)
-    .filter((year) => players.some((player) => getSeasonPresence(player, year, basis) !== 'none'))
+    .filter((year) =>
+      players.some((player) => getSeasonPresence(player, year, basis, seasonOnly) !== 'none')
+    )
     .reverse();
 }
 

@@ -116,7 +116,7 @@ async function submit() {
           <el-input v-model="form.alias" placeholder="多个别名可用 / 或 ; 分隔" />
         </el-form-item>
         <el-form-item label="国家">
-          <CountrySelect v-model="form.countryId" include-hidden />
+          <CountrySelect v-model="form.countryId" include-hidden include-historical />
         </el-form-item>
         <el-form-item label="是否存在">
           <el-switch v-model="form.exists" active-text="存在" inactive-text="已不存在" />

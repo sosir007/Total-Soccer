@@ -171,7 +171,7 @@ function buildPayload(): BaseConfigPayload {
     group: isPosition.value ? form.group?.trim() : undefined,
     description: isConfederation.value ? undefined : form.description?.trim(),
     enabled: showEnabled.value ? form.enabled : undefined,
-    sortOrder: form.sortOrder ?? 0,
+    sortOrder: isCity.value ? undefined : (form.sortOrder ?? 0),
     countryId: isCity.value ? form.countryId || undefined : undefined
   };
 }

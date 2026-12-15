@@ -18,6 +18,7 @@ const calendar = computed(() => ({
     :groups="club.careerTimeline"
     :lineup-by-position="club.lineupByPosition"
     :calendar="calendar"
+    season-only
     @open-player="emit('openPlayer', $event)"
   />
 </template>

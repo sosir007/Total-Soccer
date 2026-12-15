@@ -7,6 +7,10 @@ import type {
   ClubListItem,
   ClubListParams,
   ClubPayload,
+  ClubSeasonLink,
+  ClubSeasonLinkPayload,
+  CountryHistory,
+  CountryHistoryPayload,
   CountryDetail,
   CountryHonorListParams,
   CountryHonorSummaryParams,
@@ -33,9 +37,11 @@ import type {
   PlayerListItem,
   PlayerListParams,
   PlayerPayload,
+  PlayerWorkshopPayload,
   PlayerTeamHonor,
   PlayerTeamHonorPayload,
   SavePlayerCareersPayload,
+  SavePlayerTeamHonorGroupPayload,
   TeamHonorStandingOption,
   TeamHonorStandingOptionParams
 } from '../types/catalog';
@@ -45,6 +51,30 @@ import type { PaginationResult } from '../types/common';
 const playerPrefix = ApiPrefix.PLAYERS;
 const countryPrefix = ApiPrefix.COUNTRIES;
 const clubPrefix = ApiPrefix.CLUBS;
+
+export function createClubSeasonLink(clubId: string, payload: ClubSeasonLinkPayload) {
+  return api.post<ClubSeasonLink>(`${clubPrefix}/${clubId}/season-links`, payload);
+}
+
+export function updateClubSeasonLink(
+  clubId: string,
+  linkId: string,
+  payload: ClubSeasonLinkPayload
+) {
+  return api.put<ClubSeasonLink>(`${clubPrefix}/${clubId}/season-links/${linkId}`, payload);
+}
+
+export function deleteClubSeasonLink(clubId: string, linkId: string) {
+  return api.delete(`${clubPrefix}/${clubId}/season-links/${linkId}`);
+}
+
+export function fetchCountryHistory(id: string) {
+  return api.get<CountryHistory>(`${countryPrefix}/${id}/history`);
+}
+
+export function updateCountryHistory(id: string, payload: CountryHistoryPayload) {
+  return api.put<CountryHistory>(`${countryPrefix}/${id}/history`, payload);
+}
 
 const API = {
   PLAYERS: {
@@ -150,6 +180,13 @@ export async function createPlayer(payload: PlayerPayload) {
   return response;
 }
 
+export async function createWorkshopPlayer(payload: PlayerWorkshopPayload) {
+  return api.post<{ player: PlayerDetail; alreadyCreated: boolean }>(
+    `${playerPrefix}/workshop`,
+    payload
+  );
+}
+
 export async function updatePlayer(id: string, payload: PlayerPayload) {
   const response = await api.put<PlayerDetail>(API.PLAYERS.DETAIL(id), payload);
 
@@ -212,6 +249,10 @@ export async function fetchPlayerTeamHonors(id: string) {
   const response = await api.get<PlayerTeamHonor[]>(API.PLAYERS.TEAM_HONORS(id));
 
   return response;
+}
+
+export function savePlayerTeamHonorGroup(id: string, payload: SavePlayerTeamHonorGroupPayload) {
+  return api.put<PlayerTeamHonor[]>(`${playerPrefix}/${id}/team-honor-groups`, payload);
 }
 
 export async function createPlayerTeamHonor(id: string, payload: PlayerTeamHonorPayload) {

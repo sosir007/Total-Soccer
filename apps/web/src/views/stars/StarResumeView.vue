@@ -6,18 +6,16 @@ import { useRoute, useRouter } from 'vue-router';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import {
   createPlayerHonor,
-  createPlayerTeamHonor,
   deletePlayerAwardRecipient,
   deletePlayerHonor,
-  deletePlayerTeamHonor,
   fetchPlayerDetail,
   fetchPlayerHonors,
   fetchPlayerTeamHonors,
   fetchTeamHonorStandingOptions,
   savePlayerAwardRecipientGroup,
   savePlayerCareers,
-  updatePlayerHonor,
-  updatePlayerTeamHonor
+  savePlayerTeamHonorGroup,
+  updatePlayerHonor
 } from '@/services/modules/catalog';
 import { fetchAwardDetail } from '@/services/modules/awards';
 import type {
@@ -34,7 +32,6 @@ import type {
   PlayerHonor,
   PlayerHonorPayload,
   PlayerTeamHonor,
-  PlayerTeamHonorPayload,
   PlayerTeamHonorSourceType,
   PlayerTeamHonorStatus,
   TeamHonorStandingOption
@@ -55,7 +52,7 @@ import { useRouteTabsStore } from '@/stores/route-tabs';
 import { useOptionStore } from '@/stores/options';
 import type { SelectOption } from '@/stores/options';
 import { formatEntityName } from '@/utils/entity-name';
-import { formatAwardRecipientPlacementDisplay } from '@/utils/award-display';
+import { formatAwardRecipientPlacementDisplay, isLineupAward } from '@/utils/award-display';
 import { formatHonorEditionLabel } from '@/utils/honor';
 import {
   getCompetitionCategoryVariant,
@@ -67,6 +64,8 @@ import {
 } from '@/utils/tag-theme';
 
 interface CareerForm {
+  id?: string;
+  nationalTeamLevel: 'SENIOR' | 'OLYMPIC';
   careerType: PlayerCareerType;
   clubId: string;
   countryId: string;
@@ -107,6 +106,14 @@ interface TeamHonorGroup {
   remark: string;
 }
 
+interface TeamHonorEntryForm {
+  standingId: string;
+  isScoring: boolean;
+  sourceType: PlayerTeamHonorSourceType;
+  status: PlayerTeamHonorStatus;
+  remark: string;
+}
+
 interface AwardRecipientGroup {
   id: string;
   award: AwardListItem;
@@ -118,6 +125,7 @@ interface AwardRecipientGroup {
 
 interface AchievementForm {
   title: string;
+  season: string;
   score: number;
   isScoring: boolean;
   externalUrl: string;
@@ -221,6 +229,9 @@ const selectedAwardConfederationId = ref('');
 const selectedAwardCountryId = ref('');
 const selectedAwardId = ref('');
 const awardEditions = ref<AwardDetail['editions']>([]);
+const awardEditionsLoading = ref(false);
+const awardEditionsError = ref('');
+let awardEditionRequest = 0;
 const initializingAwardForm = ref(false);
 const honorDialogVisible = ref(false);
 const editingTeamHonorGroup = ref<TeamHonorGroup | null>(null);
@@ -235,13 +246,22 @@ const awardForm = reactive({
 });
 const honorForm = reactive({
   standingIds: [] as string[],
-  careerId: '',
-  sourceType: 'MANUAL' as PlayerTeamHonorSourceType,
-  status: 'CONFIRMED' as PlayerTeamHonorStatus,
-  remark: ''
+  entries: {} as Record<string, TeamHonorEntryForm>,
+  careerId: ''
 });
+const selectedTeamHonorEntries = computed(() =>
+  honorForm.standingIds
+    .map((id) => honorForm.entries[id])
+    .filter(Boolean)
+    .sort((left, right) => {
+      const a = standingOptions.value.find((standing) => standing.id === left.standingId);
+      const b = standingOptions.value.find((standing) => standing.id === right.standingId);
+      return a && b ? compareStandings(a, b) : 0;
+    })
+);
 const achievementForm = reactive<AchievementForm>({
   title: '',
+  season: '',
   score: 1,
   isScoring: true,
   externalUrl: '',
@@ -249,6 +269,7 @@ const achievementForm = reactive<AchievementForm>({
   sortOrder: 0
 });
 const careerForm = reactive<CareerForm>({
+  nationalTeamLevel: 'SENIOR',
   careerType: 'CLUB',
   clubId: '',
   countryId: '',
@@ -271,12 +292,17 @@ const careerForm = reactive<CareerForm>({
 });
 const careerOptions = computed(() =>
   careerForms.value
-    .map((career, index) => {
-      const typeLabel = career.careerType === 'CLUB' ? '俱乐部' : '国家队';
+    .map((career) => {
+      const typeLabel =
+        career.careerType === 'CLUB'
+          ? '俱乐部'
+          : career.nationalTeamLevel === 'OLYMPIC'
+            ? '国奥队'
+            : '成年国家队';
       const teamLabel = formatCareerTeam(career);
 
       return {
-        value: player.value?.careers?.[index]?.id ?? '',
+        value: career.id ?? '',
         label: `${teamLabel} / ${formatCareerPeriod(career)} / ${typeLabel}`,
         career
       };
@@ -479,7 +505,7 @@ const teamHonorGroups = computed<TeamHonorGroup[]>(() => {
     const standing = honor.standing;
     const competition = standing.edition.competition;
     const careerId = honor.careerId ?? '';
-    const key = [careerId, competition.id].join('|');
+    const key = [careerId, competition.id, standing.club?.id ?? standing.country?.id].join('|');
     const careerLabel = honor.career ? formatPlayerCareerLabel(honor.career) : '-';
     const group =
       groups.get(key) ??
@@ -599,6 +625,8 @@ async function loadTeamHonors() {
 
 function careerToForm(career: PlayerCareer, index: number): CareerForm {
   return {
+    id: career.id,
+    nationalTeamLevel: career.nationalTeamLevel ?? 'SENIOR',
     careerType: career.careerType,
     clubId: career.club?.id ?? career.clubId ?? '',
     countryId: career.country?.id ?? career.countryId ?? '',
@@ -623,6 +651,8 @@ function careerToForm(career: PlayerCareer, index: number): CareerForm {
 
 function createCareerForm(careerType: PlayerCareerType): CareerForm {
   return {
+    id: undefined,
+    nationalTeamLevel: 'SENIOR',
     careerType,
     clubId: '',
     countryId: careerType === 'COUNTRY' ? (player.value?.country?.id ?? '') : '',
@@ -671,6 +701,7 @@ async function removeCareer(index: number) {
 }
 
 async function saveCareerDialog() {
+  if (savingCareers.value) return;
   if (careerForm.careerType === 'CLUB' && !careerForm.clubId) {
     ElMessage.warning('请选择俱乐部。');
     return;
@@ -700,6 +731,7 @@ async function saveCareerDialog() {
 }
 
 function parseYear(value: string) {
+  if (!value?.trim()) return null;
   const year = Number(value);
 
   return Number.isFinite(year) ? year : null;
@@ -712,6 +744,8 @@ function buildCareerPayload(careers = careerForms.value): PlayerCareerPayload[] 
 
     return [
       {
+        id: career.id,
+        nationalTeamLevel: career.nationalTeamLevel,
         careerType: career.careerType,
         clubId: career.careerType === 'CLUB' ? career.clubId : null,
         countryId: career.careerType === 'COUNTRY' ? career.countryId : null,
@@ -725,7 +759,7 @@ function buildCareerPayload(careers = careerForms.value): PlayerCareerPayload[] 
         cleanSheets: career.cleanSheets ?? null,
         goalsConceded: career.goalsConceded ?? null,
         position: career.position.trim() || undefined,
-        showInProfile: career.careerType === 'CLUB' ? career.showInProfile : true,
+        showInProfile: career.showInProfile,
         isLoan: career.careerType === 'CLUB' ? career.isLoan : false,
         isRepresentative: career.careerType === 'CLUB' ? career.isRepresentative : false,
         isLegend: career.careerType === 'CLUB' ? career.isLegend : false,
@@ -744,6 +778,7 @@ async function persistCareers(careers: CareerForm[], successMessage: string) {
     careerForms.value = (player.value.careers ?? []).map((career, index) =>
       careerToForm(career, index)
     );
+    await loadTeamHonors();
     ElMessage.success(successMessage);
     return true;
   } catch (error) {
@@ -789,22 +824,33 @@ function openAwardDialog(group?: AwardRecipientGroup) {
 }
 
 async function loadAwardEditions(awardId: string) {
+  const request = ++awardEditionRequest;
+  awardEditionsError.value = '';
   if (!awardId) {
     awardEditions.value = [];
     awardForm.editionIds = [];
     awardForm.recipients = {};
+    awardEditionsLoading.value = false;
     return;
   }
 
+  awardEditionsLoading.value = true;
   try {
     const detail = await fetchAwardDetail(awardId);
+    if (request !== awardEditionRequest) return;
     awardEditions.value = detail.editions ?? [];
   } catch (error) {
-    ElMessage.error(error instanceof Error ? error.message : '奖项年份加载失败。');
+    if (request === awardEditionRequest) {
+      awardEditionsError.value = error instanceof Error ? error.message : '奖项年份加载失败。';
+      ElMessage.error(awardEditionsError.value);
+    }
+  } finally {
+    if (request === awardEditionRequest) awardEditionsLoading.value = false;
   }
 }
 
 async function saveAwardRecipient() {
+  if (awardSaving.value || awardEditionsLoading.value || awardEditionsError.value) return;
   if (!selectedAwardId.value) {
     ElMessage.warning('请选择奖项。');
     return;
@@ -823,7 +869,8 @@ async function saveAwardRecipient() {
       recipients: selectedAwardRecipientForms.value.map((recipient) => ({
         editionId: recipient.editionId,
         rank: recipient.rank ?? null,
-        placement: recipient.placement.trim() || undefined,
+        placement:
+          recipient.placement.trim() || (isLineupAward(selectedAward.value) ? '入选' : undefined),
         externalUrl: recipient.externalUrl.trim() || undefined,
         remark: recipient.remark.trim() || undefined
       }))
@@ -868,7 +915,8 @@ async function confirmDeleteAwardRecipient(group: AwardRecipientGroup) {
 function openAchievementDialog(honor?: PlayerHonor) {
   editingAchievement.value = honor ?? null;
   Object.assign(achievementForm, {
-    title: formatAchievementTitle(honor),
+    title: honor?.name ?? '',
+    season: honor?.season ?? '',
     score: honor?.score ?? 1,
     isScoring: honor?.isScoring ?? true,
     externalUrl: honor?.externalUrl ?? '',
@@ -879,11 +927,9 @@ function openAchievementDialog(honor?: PlayerHonor) {
 }
 
 function buildAchievementPayload(): PlayerHonorPayload {
-  const { season, name } = parseAchievementTitle(achievementForm.title);
-
   return {
-    name: name || achievementForm.title.trim(),
-    season: season || undefined,
+    name: achievementForm.title.trim(),
+    season: achievementForm.season.trim() || undefined,
     score: 1,
     isScoring: achievementForm.isScoring,
     externalUrl: achievementForm.externalUrl.trim() || undefined,
@@ -893,6 +939,7 @@ function buildAchievementPayload(): PlayerHonorPayload {
 }
 
 async function saveAchievement() {
+  if (achievementSaving.value) return;
   if (!achievementForm.title.trim()) {
     ElMessage.warning('请填写成就名称。');
     return;
@@ -927,20 +974,6 @@ function formatAchievementTitle(honor?: PlayerHonor | null) {
   return [honor.season, honor.name].filter(Boolean).join(' ');
 }
 
-function parseAchievementTitle(value: string) {
-  const text = value.trim();
-  const match = text.match(/^(\d{4}(?:-\d{2})?)(?:\s*(.+))?$/);
-
-  if (!match) {
-    return { season: '', name: text };
-  }
-
-  return {
-    season: match[1] ?? '',
-    name: (match[2] ?? '').trim()
-  };
-}
-
 async function confirmDeleteAchievement(honor: PlayerHonor) {
   try {
     await ElMessageBox.confirm(`确定删除「${honor.name}」这条成就吗？`, '删除成就', {
@@ -965,10 +998,19 @@ async function openTeamHonorDialog(group?: TeamHonorGroup) {
   initializingHonorForm.value = true;
   editingTeamHonorGroup.value = group ?? null;
   honorForm.standingIds = [];
+  honorForm.entries = Object.fromEntries(
+    (group?.honors ?? []).map((honor) => [
+      honor.standingId,
+      {
+        standingId: honor.standingId,
+        isScoring: honor.isScoring ?? true,
+        sourceType: honor.sourceType,
+        status: honor.status,
+        remark: honor.remark ?? ''
+      }
+    ])
+  );
   honorForm.careerId = group?.careerId ?? '';
-  honorForm.sourceType = group?.sourceType ?? 'MANUAL';
-  honorForm.status = group?.status ?? 'CONFIRMED';
-  honorForm.remark = group?.remark ?? '';
   selectedCompetitionId.value = '';
   honorDialogVisible.value = true;
   standingOptions.value = [];
@@ -1061,7 +1103,8 @@ async function fetchAllStandingOptions(
 }
 
 async function saveTeamHonor() {
-  if (!honorForm.careerId) {
+  if (honorSaving.value) return;
+  if (!honorForm.careerId && !editingTeamHonorGroup.value) {
     ElMessage.warning('请选择关联经历。');
     return;
   }
@@ -1075,54 +1118,26 @@ async function saveTeamHonor() {
     ElMessage.warning('请选择赛事届次名次。');
     return;
   }
+  if (
+    !honorForm.careerId &&
+    honorForm.standingIds.some((id) => !editingTeamHonorGroup.value?.standingIds.includes(id))
+  ) {
+    ElMessage.warning('未绑定经历时仅可维护已有荣誉，请先选择经历再新增届次。');
+    return;
+  }
 
   honorSaving.value = true;
 
   try {
-    const basePayload: Omit<PlayerTeamHonorPayload, 'standingId'> = {
+    await savePlayerTeamHonorGroup(playerId.value, {
+      originalHonorIds: editingTeamHonorGroup.value?.honors.map((honor) => honor.id) ?? [],
+      competitionId: selectedCompetitionId.value,
       careerId: honorForm.careerId || null,
-      sourceType: honorForm.sourceType,
-      status: honorForm.status,
-      remark: honorForm.remark.trim() || undefined
-    };
-
-    if (editingTeamHonorGroup.value) {
-      const previousHonorByStandingId = new Map(
-        editingTeamHonorGroup.value.honors.map((honor) => [honor.standingId, honor])
-      );
-      const nextStandingIds = new Set(honorForm.standingIds);
-      const removedHonors = editingTeamHonorGroup.value.honors.filter(
-        (honor) => !nextStandingIds.has(honor.standingId)
-      );
-
-      await Promise.all([
-        ...removedHonors.map((honor) => deletePlayerTeamHonor(playerId.value, honor.id)),
-        ...honorForm.standingIds.map((standingId) => {
-          const existingHonor = previousHonorByStandingId.get(standingId);
-
-          if (existingHonor) {
-            return updatePlayerTeamHonor(playerId.value, existingHonor.id, {
-              ...basePayload,
-              standingId
-            });
-          }
-
-          return createPlayerTeamHonor(playerId.value, {
-            ...basePayload,
-            standingId
-          });
-        })
-      ]);
-    } else {
-      await Promise.all(
-        honorForm.standingIds.map((standingId) =>
-          createPlayerTeamHonor(playerId.value, {
-            ...basePayload,
-            standingId
-          })
-        )
-      );
-    }
+      honors: selectedTeamHonorEntries.value.map((entry) => ({
+        ...entry,
+        remark: entry.remark.trim()
+      }))
+    });
 
     honorDialogVisible.value = false;
     await Promise.all([loadPlayer(), loadTeamHonors()]);
@@ -1150,7 +1165,12 @@ async function confirmDeleteTeamHonor(group: TeamHonorGroup) {
   }
 
   try {
-    await Promise.all(group.honors.map((honor) => deletePlayerTeamHonor(playerId.value, honor.id)));
+    await savePlayerTeamHonorGroup(playerId.value, {
+      originalHonorIds: group.honors.map((honor) => honor.id),
+      careerId: group.careerId || null,
+      competitionId: group.competitionId,
+      honors: []
+    });
     await Promise.all([loadPlayer(), loadTeamHonors()]);
     ElMessage.success('关联荣誉已删除。');
   } catch (error) {
@@ -1257,7 +1277,8 @@ function formatCareerTeam(career: CareerForm) {
       ? optionStore.clubs.find((club) => club.id === career.clubId)
       : optionStore.countries.find((country) => country.id === career.countryId);
 
-  return source?.name ?? '-';
+  const stored = player.value?.careers?.find((row) => row.id === career.id);
+  return source?.name ?? stored?.club?.name ?? stored?.country?.name ?? '-';
 }
 
 function formatCareerTeamSubtitle(career: CareerForm) {
@@ -1374,7 +1395,12 @@ function formatPlayerCareerLabel(career: PlayerCareer) {
   const startYear = career.startYear ? String(career.startYear) : '';
   const endYear = career.endYear ? String(career.endYear) : '';
   const period = [startYear, endYear].filter(Boolean).join(' - ') || '-';
-  const type = career.careerType === 'CLUB' ? '俱乐部' : '国家队';
+  const type =
+    career.careerType === 'CLUB'
+      ? '俱乐部'
+      : career.nationalTeamLevel === 'OLYMPIC'
+        ? '国奥队'
+        : '成年国家队';
 
   return `${team} / ${period} / ${type}`;
 }
@@ -1515,9 +1541,32 @@ watch(
 );
 
 watch(
+  () => [...honorForm.standingIds],
+  (ids) => {
+    for (const standingId of ids) {
+      honorForm.entries[standingId] ??= {
+        standingId,
+        isScoring: true,
+        sourceType: 'MANUAL',
+        status: 'CONFIRMED',
+        remark: ''
+      };
+    }
+  }
+);
+
+watch(
   () => honorForm.careerId,
   () => {
     if (initializingHonorForm.value) return;
+
+    if (!honorForm.careerId && editingTeamHonorGroup.value) {
+      const group = editingTeamHonorGroup.value;
+      standingOptions.value = group.standings;
+      selectedCompetitionId.value = group.competitionId;
+      honorForm.standingIds = [...group.standingIds];
+      return;
+    }
 
     selectedCompetitionId.value = '';
     honorForm.standingIds = [];
@@ -1652,7 +1701,13 @@ onMounted(() => {
           <el-table-column label="标记" width="250" align="center">
             <template #default="{ row }">
               <div class="career-tags">
+                <SemanticTag
+                  v-if="row.careerType === 'COUNTRY' && row.nationalTeamLevel === 'OLYMPIC'"
+                  variant="object-country"
+                  >国奥</SemanticTag
+                >
                 <SemanticTag v-if="row.showInProfile" variant="status-enabled">展示</SemanticTag>
+                <SemanticTag v-else variant="status-disabled">隐藏</SemanticTag>
                 <SemanticTag v-if="row.isLoan" variant="status-loan">租借</SemanticTag>
                 <SemanticTag v-if="row.isRepresentative" variant="status-representative">
                   代表
@@ -1824,13 +1879,32 @@ onMounted(() => {
           <el-table-column prop="honorText" label="荣誉" min-width="300" show-overflow-tooltip />
           <el-table-column label="确认状态" width="100" align="center">
             <template #default="{ row }">
-              <SemanticTag :variant="statusVariant(row.status)">
+              <span
+                v-if="new Set(row.honors.map((honor: PlayerTeamHonor) => honor.status)).size > 1"
+                >多种状态</span
+              >
+              <SemanticTag v-else :variant="statusVariant(row.status)">
                 {{ formatTeamHonorStatus(row.status) }}
               </SemanticTag>
             </template>
           </el-table-column>
+          <el-table-column label="计分方式" width="120" align="center">
+            <template #default="{ row }">
+              {{
+                row.honors.every((honor: PlayerTeamHonor) => honor.isScoring)
+                  ? '计分'
+                  : row.honors.every((honor: PlayerTeamHonor) => !honor.isScoring)
+                    ? '仅展示'
+                    : '部分计分'
+              }}
+            </template>
+          </el-table-column>
           <el-table-column label="来源" width="110" align="center">
-            <template #default="{ row }">{{ formatTeamHonorSource(row.sourceType) }}</template>
+            <template #default="{ row }">{{
+              new Set(row.honors.map((honor: PlayerTeamHonor) => honor.sourceType)).size > 1
+                ? '多种来源'
+                : formatTeamHonorSource(row.sourceType)
+            }}</template>
           </el-table-column>
           <el-table-column prop="remark" label="备注" min-width="180" show-overflow-tooltip />
           <el-table-column label="操作" width="150" fixed="right">
@@ -1918,7 +1992,7 @@ onMounted(() => {
     <el-dialog
       v-model="careerDialogVisible"
       :title="editingCareerIndex === null ? '新增经历' : '编辑经历'"
-      width="680px"
+      width="min(680px, calc(100vw - 32px))"
       destroy-on-close
     >
       <el-form class="resume-form-stack" label-position="top">
@@ -1932,7 +2006,21 @@ onMounted(() => {
           <ClubSelect v-model="careerForm.clubId" placeholder="请选择俱乐部" />
         </el-form-item>
         <el-form-item v-else label="国家队">
-          <CountrySelect v-model="careerForm.countryId" placeholder="请选择国家队" />
+          <CountrySelect
+            v-model="careerForm.countryId"
+            include-hidden
+            include-historical
+            placeholder="请选择国家队"
+          />
+        </el-form-item>
+        <el-form-item v-if="careerForm.careerType === 'COUNTRY'" label="国家队层级">
+          <el-select
+            v-model="careerForm.nationalTeamLevel"
+            @change="careerForm.showInProfile = careerForm.nationalTeamLevel === 'SENIOR'"
+          >
+            <el-option label="成年国家队" value="SENIOR" />
+            <el-option label="国奥队 / U23" value="OLYMPIC" />
+          </el-select>
         </el-form-item>
         <div class="resume-form-pair">
           <el-form-item label="开始年份">
@@ -1950,6 +2038,14 @@ onMounted(() => {
               value-format="YYYY"
               placeholder="选择结束年份"
             />
+          </el-form-item>
+        </div>
+        <div class="resume-form-pair">
+          <el-form-item label="开始赛季">
+            <el-input v-model="careerForm.startSeason" placeholder="例如 1960-61 或 1985" />
+          </el-form-item>
+          <el-form-item label="结束赛季">
+            <el-input v-model="careerForm.endSeason" placeholder="例如 1977-78 或 1989" />
           </el-form-item>
         </div>
         <el-form-item label="位置">
@@ -1979,11 +2075,13 @@ onMounted(() => {
             <el-input-number v-model="careerForm.sortOrder" :controls="false" :min="0" />
           </el-form-item>
         </div>
-        <div v-if="careerForm.careerType === 'CLUB'" class="resume-switch-row">
-          <el-checkbox v-model="careerForm.showInProfile">俱乐部展示</el-checkbox>
-          <el-checkbox v-model="careerForm.isLoan">是否租借</el-checkbox>
-          <el-checkbox v-model="careerForm.isRepresentative">代表俱乐部</el-checkbox>
-          <el-checkbox v-model="careerForm.isLegend">俱乐部名宿</el-checkbox>
+        <div class="resume-switch-row">
+          <el-checkbox v-model="careerForm.showInProfile">资料展示</el-checkbox>
+          <template v-if="careerForm.careerType === 'CLUB'">
+            <el-checkbox v-model="careerForm.isLoan">是否租借</el-checkbox>
+            <el-checkbox v-model="careerForm.isRepresentative">代表俱乐部</el-checkbox>
+            <el-checkbox v-model="careerForm.isLegend">俱乐部名宿</el-checkbox>
+          </template>
         </div>
         <el-form-item label="备注">
           <el-input v-model="careerForm.remark" type="textarea" :rows="3" />
@@ -1997,8 +2095,13 @@ onMounted(() => {
       </template>
     </el-dialog>
 
-    <el-dialog v-model="awardDialogVisible" title="维护个人奖项" width="820px" destroy-on-close>
-      <el-form class="resume-form-grid" label-position="top">
+    <el-dialog
+      v-model="awardDialogVisible"
+      title="维护个人奖项"
+      width="min(1100px, calc(100vw - 32px))"
+      destroy-on-close
+    >
+      <el-form class="resume-form-grid" label-position="top" :disabled="awardSaving">
         <el-form-item label="奖项类型" class="resume-form-wide">
           <SimpleTabs
             v-model="awardMode"
@@ -2044,7 +2147,12 @@ onMounted(() => {
             />
           </el-form-item>
           <el-form-item v-if="selectedAwardScopeType === 'COUNTRY'" label="国家">
-            <CountrySelect v-model="selectedAwardCountryId" placeholder="请选择国家" />
+            <CountrySelect
+              v-model="selectedAwardCountryId"
+              include-hidden
+              include-historical
+              placeholder="请选择国家"
+            />
           </el-form-item>
           <el-form-item label="奖项" class="resume-form-wide">
             <BaseOptionSelect
@@ -2055,20 +2163,81 @@ onMounted(() => {
             />
           </el-form-item>
         </template>
+        <el-alert
+          v-if="awardEditionsError"
+          :title="awardEditionsError"
+          type="error"
+          :closable="false"
+          class="resume-form-wide"
+        >
+          <el-button link type="primary" @click="loadAwardEditions(selectedAwardId)"
+            >重试</el-button
+          >
+        </el-alert>
         <el-form-item label="奖项届次" class="resume-form-wide">
           <BaseOptionSelect
             v-model="awardForm.editionIds"
             :options="awardEditionOptions"
             multiple
             :max-collapse-tags="4"
-            :disabled="!selectedAwardId"
+            :disabled="!selectedAwardId || awardEditionsLoading || Boolean(awardEditionsError)"
+            :loading="awardEditionsLoading"
             placeholder="请选择年份或赛季，支持搜索 1973"
           />
         </el-form-item>
+        <el-table
+          v-if="selectedAwardRecipientForms.length"
+          :data="selectedAwardRecipientForms"
+          class="resume-form-wide award-recipient-editor"
+        >
+          <el-table-column label="年份 / 赛季" min-width="120">
+            <template #default="{ row }">{{
+              formatHonorEditionLabel(awardEditions.find((edition) => edition.id === row.editionId))
+            }}</template>
+          </el-table-column>
+          <el-table-column label="排名" width="105">
+            <template #default="{ row }">
+              <span v-if="isLineupAward(selectedAward)">入选</span>
+              <el-input-number
+                v-else
+                v-model="row.rank"
+                :min="1"
+                :controls="false"
+                aria-label="获奖排名"
+              />
+            </template>
+          </el-table-column>
+          <el-table-column label="名次文本" min-width="130">
+            <template #default="{ row }"
+              ><el-input
+                v-model="row.placement"
+                :placeholder="isLineupAward(selectedAward) ? '入选' : '第一名 / 金球奖'"
+                aria-label="名次文本"
+            /></template>
+          </el-table-column>
+          <el-table-column label="来源链接" min-width="180">
+            <template #default="{ row }"
+              ><el-input
+                v-model="row.externalUrl"
+                placeholder="https://..."
+                aria-label="获奖来源链接"
+            /></template>
+          </el-table-column>
+          <el-table-column label="备注" min-width="160">
+            <template #default="{ row }"
+              ><el-input v-model="row.remark" aria-label="获奖备注"
+            /></template>
+          </el-table-column>
+        </el-table>
       </el-form>
       <template #footer>
         <el-button @click="awardDialogVisible = false">取消</el-button>
-        <el-button type="primary" :loading="awardSaving" @click="saveAwardRecipient">
+        <el-button
+          type="primary"
+          :loading="awardSaving"
+          :disabled="awardEditionsLoading || Boolean(awardEditionsError)"
+          @click="saveAwardRecipient"
+        >
           保存
         </el-button>
       </template>
@@ -2077,12 +2246,18 @@ onMounted(() => {
     <el-dialog
       v-model="achievementDialogVisible"
       :title="editingAchievement ? '编辑成就' : '新增成就'"
-      width="720px"
+      width="min(720px, calc(100vw - 32px))"
       destroy-on-close
     >
       <el-form class="resume-form-grid" label-position="top">
         <el-form-item label="成就" class="resume-form-wide">
-          <el-input v-model="achievementForm.title" placeholder="例如 1999 FIFA 二十世纪最佳球员" />
+          <el-input v-model="achievementForm.title" placeholder="例如 FIFA 二十世纪最佳球员" />
+        </el-form-item>
+        <el-form-item label="年份 / 赛季 / 时期" class="resume-form-wide">
+          <el-input
+            v-model="achievementForm.season"
+            placeholder="1999 / 1985-86 / 2003-2015，可留空"
+          />
         </el-form-item>
         <div class="resume-form-pair resume-form-wide">
           <el-form-item label="分值">
@@ -2126,10 +2301,19 @@ onMounted(() => {
       </template>
     </el-dialog>
 
-    <el-dialog v-model="honorDialogVisible" title="维护关联荣誉" width="760px" destroy-on-close>
+    <el-dialog
+      v-model="honorDialogVisible"
+      title="维护关联荣誉"
+      width="min(1100px, calc(100vw - 32px))"
+      destroy-on-close
+    >
       <el-form class="resume-form-grid" label-position="top">
         <el-form-item label="关联经历" class="resume-form-wide">
-          <el-select v-model="honorForm.careerId" clearable placeholder="请选择关联经历">
+          <el-select
+            v-model="honorForm.careerId"
+            clearable
+            :placeholder="editingTeamHonorGroup ? '未绑定经历' : '请选择关联经历'"
+          >
             <el-option
               v-for="career in careerOptions"
               :key="career.value"
@@ -2158,29 +2342,58 @@ onMounted(() => {
             placeholder="选择年份或名次，支持搜索 1959"
           />
         </el-form-item>
-        <el-form-item label="来源">
-          <el-select v-model="honorForm.sourceType">
-            <el-option
-              v-for="option in sourceOptions"
-              :key="option.value"
-              :label="option.label"
-              :value="option.value"
-            />
-          </el-select>
-        </el-form-item>
-        <el-form-item label="状态">
-          <el-select v-model="honorForm.status">
-            <el-option
-              v-for="option in statusOptions"
-              :key="option.value"
-              :label="option.label"
-              :value="option.value"
-            />
-          </el-select>
-        </el-form-item>
-        <el-form-item label="备注" class="resume-form-wide">
-          <el-input v-model="honorForm.remark" />
-        </el-form-item>
+        <el-table
+          v-if="selectedTeamHonorEntries.length"
+          :data="selectedTeamHonorEntries"
+          class="resume-form-wide"
+        >
+          <el-table-column label="年份 / 名次" min-width="160">
+            <template #default="{ row }">{{
+              standingChoiceOptions.find((option) => option.value === row.standingId)?.label ??
+              row.standingId
+            }}</template>
+          </el-table-column>
+          <el-table-column label="计分方式" width="180">
+            <template #default="{ row }"
+              ><el-switch
+                v-model="row.isScoring"
+                :disabled="honorSaving"
+                active-text="计分"
+                inactive-text="仅展示"
+                aria-label="本届计分"
+            /></template>
+          </el-table-column>
+          <el-table-column label="来源" width="130">
+            <template #default="{ row }"
+              ><el-select v-model="row.sourceType" :disabled="honorSaving" aria-label="本届来源"
+                ><el-option
+                  v-for="option in sourceOptions"
+                  :key="option.value"
+                  :label="option.label"
+                  :value="option.value" /></el-select
+            ></template>
+          </el-table-column>
+          <el-table-column label="状态" width="125">
+            <template #default="{ row }"
+              ><el-select v-model="row.status" :disabled="honorSaving" aria-label="本届状态"
+                ><el-option
+                  v-for="option in statusOptions"
+                  :key="option.value"
+                  :label="option.label"
+                  :value="option.value" /></el-select
+            ></template>
+          </el-table-column>
+          <el-table-column label="备注" min-width="260">
+            <template #default="{ row }"
+              ><el-input
+                v-model="row.remark"
+                :disabled="honorSaving"
+                type="textarea"
+                :rows="2"
+                aria-label="本届备注"
+            /></template>
+          </el-table-column>
+        </el-table>
       </el-form>
       <template #footer>
         <el-button @click="honorDialogVisible = false">取消</el-button>
@@ -2195,6 +2408,26 @@ onMounted(() => {
   :deep(.el-tabs__content) {
     overflow: visible;
   }
+}
+
+.award-recipient-editor :deep(.el-input-number) {
+  width: 100%;
+}
+
+.honor-scoring-list {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+}
+.honor-scoring-row {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+}
+.honor-scoring-row span {
+  overflow-wrap: anywhere;
 }
 
 .resume-tab-header {

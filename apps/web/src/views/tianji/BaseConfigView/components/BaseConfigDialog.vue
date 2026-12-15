@@ -111,7 +111,7 @@ const form = toRef(props, 'form');
         <el-switch v-model="form.enabled" active-text="启用" inactive-text="停用" />
       </el-form-item>
 
-      <el-form-item label="排序">
+      <el-form-item v-if="!isCity" label="排序">
         <el-input-number v-model="form.sortOrder" :min="0" :max="9999" />
       </el-form-item>
     </el-form>

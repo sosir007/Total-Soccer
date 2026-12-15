@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { reactive, ref, watch } from 'vue';
+import { computed, reactive, ref, watch } from 'vue';
 import dayjs from 'dayjs';
 import { ElMessage } from 'element-plus';
 import { createPlayer, updatePlayer } from '@/services/modules/catalog';
@@ -24,6 +24,7 @@ import {
   PreferredFootSelect
 } from '@/components/selects';
 import { useOptionStore } from '@/stores/options';
+import { getFootRatingsCode } from '@/utils/preferred-foot';
 
 const visible = defineModel<boolean>({ default: false });
 const props = withDefaults(
@@ -45,7 +46,16 @@ const emit = defineEmits<{
 
 const saving = ref(false);
 const optionStore = useOptionStore();
+const footRatingsCode = computed(() => getFootRatingsCode(form.foot));
+const hasFootRatingsInput = computed(() => /[/／]/.test(form.foot));
+const footRatingsError = computed(() =>
+  hasFootRatingsInput.value && !footRatingsCode.value
+    ? '请按左脚/右脚填写0-20的整数；双脚均低于16且相等时无法判定强侧。'
+    : ''
+);
 interface CareerForm {
+  id?: string;
+  nationalTeamLevel: 'SENIOR' | 'OLYMPIC';
   careerType: PlayerCareerType;
   clubId: string;
   countryId: string;
@@ -74,6 +84,7 @@ const form = reactive({
   englishName: '',
   birthDate: '',
   deathDate: '',
+  retirementDate: '',
   countryId: '',
   nationalityIds: [] as string[],
   birthCountryId: '',
@@ -98,6 +109,7 @@ const form = reactive({
   clubs: '',
   marketValue: undefined as number | undefined,
   retired: false,
+  deceased: false,
   databaseSource: '',
   staffRoles: '',
   achievement: '',
@@ -105,6 +117,24 @@ const form = reactive({
   remark: '',
   careers: [] as CareerForm[]
 });
+const hasClubCareers = computed(() => form.careers.some((career) => career.careerType === 'CLUB'));
+const representativeClubName = computed(() => {
+  const id = form.careers.find(
+    (career) => career.careerType === 'CLUB' && career.isRepresentative
+  )?.clubId;
+  if (!id) return '-';
+  return (
+    optionStore.clubs.find((club) => club.id === id)?.name ??
+    props.player?.representativeClubCareer?.club?.name ??
+    '-'
+  );
+});
+
+function setManualPreferredFoot(id: string) {
+  if (hasFootRatingsInput.value) return;
+  form.preferredFootId = id;
+  form.foot = '';
+}
 
 watch(
   () => [visible.value, props.player, props.display] as const,
@@ -118,6 +148,8 @@ watch(
     form.englishName = props.player?.englishName ?? '';
     form.birthDate = formatFormDate(props.player?.birthDate);
     form.deathDate = formatFormDate(props.player?.deathDate);
+    form.deceased = Boolean(form.deathDate) || (props.player?.deceased ?? false);
+    form.retirementDate = formatFormDate(props.player?.retirementDate);
     form.countryId = props.player?.country?.id ?? '';
     form.nationalityIds =
       props.player?.nationalities?.map((item) => item.country.id) ??
@@ -144,7 +176,7 @@ watch(
     form.initialClub = props.player?.initialClub ?? '';
     form.clubs = props.player?.clubs ?? '';
     form.marketValue = props.player?.marketValue ?? undefined;
-    form.retired = props.player?.retired ?? false;
+    form.retired = Boolean(form.retirementDate) || (props.player?.retired ?? false);
     form.databaseSource = props.player?.databaseSource ?? '';
     form.staffRoles = props.player?.staffRoles ?? '';
     form.achievement = props.player?.achievement ?? '';
@@ -157,8 +189,35 @@ watch(
   { immediate: true }
 );
 
+watch(
+  [footRatingsCode, () => optionStore.preferredFeet],
+  ([code]) => {
+    if (!hasFootRatingsInput.value) return;
+    form.preferredFootId = code
+      ? (optionStore.preferredFeet.find((foot) => foot.code === code)?.id ?? '')
+      : '';
+  },
+  { immediate: true, flush: 'sync' }
+);
+
+watch(
+  () => form.deathDate,
+  (date) => {
+    if (date) form.deceased = true;
+  }
+);
+
+watch(
+  () => form.retirementDate,
+  (date) => {
+    if (date) form.retired = true;
+  }
+);
+
 function careerToForm(career: PlayerCareer, index: number): CareerForm {
   return {
+    id: career.id,
+    nationalTeamLevel: career.nationalTeamLevel ?? 'SENIOR',
     careerType: career.careerType,
     clubId: career.club?.id ?? career.clubId ?? '',
     countryId: career.country?.id ?? career.countryId ?? '',
@@ -184,6 +243,7 @@ function careerToForm(career: PlayerCareer, index: number): CareerForm {
 
 function createCareerForm(careerType: PlayerCareerType): CareerForm {
   return {
+    nationalTeamLevel: 'SENIOR',
     careerType,
     clubId: '',
     countryId: careerType === 'COUNTRY' ? form.countryId : '',
@@ -223,6 +283,8 @@ function buildCareers(): PlayerCareerPayload[] {
 
     return [
       {
+        id: career.id,
+        nationalTeamLevel: career.nationalTeamLevel,
         careerType: career.careerType,
         clubId: career.careerType === 'CLUB' ? career.clubId : null,
         countryId: career.careerType === 'COUNTRY' ? career.countryId : null,
@@ -237,7 +299,7 @@ function buildCareers(): PlayerCareerPayload[] {
         goalsConceded: career.goalsConceded ?? null,
         position: career.position.trim() || undefined,
         positionGroup: career.positionGroup.trim() || undefined,
-        showInProfile: career.careerType === 'CLUB' ? career.showInProfile : true,
+        showInProfile: career.showInProfile,
         isLoan: career.careerType === 'CLUB' ? career.isLoan : false,
         isRepresentative: career.careerType === 'CLUB' ? career.isRepresentative : false,
         isLegend: career.careerType === 'CLUB' ? career.isLegend : false,
@@ -249,7 +311,9 @@ function buildCareers(): PlayerCareerPayload[] {
 }
 
 function formatFormDate(value?: string | number | null) {
-  return value ? dayjs(value).format('YYYY-MM-DD') : '';
+  return value != null && value !== '' && dayjs(value).isValid()
+    ? dayjs(value).format('YYYY-MM-DD')
+    : '';
 }
 
 function resolveClubHistoryIds(value?: string | null) {
@@ -310,6 +374,12 @@ watch(
 );
 
 async function submit() {
+  if (saving.value) return;
+  if (footRatingsError.value) {
+    ElMessage.warning(footRatingsError.value);
+    return;
+  }
+  if (saving.value) return;
   if (!form.uid.trim() || !form.chineseName.trim()) {
     ElMessage.warning('请填写 UID 和球员中文名。');
     return;
@@ -323,7 +393,8 @@ async function submit() {
       chineseName: form.chineseName.trim(),
       englishName: form.englishName.trim() || undefined,
       birthDate: form.birthDate || undefined,
-      deathDate: form.deathDate || undefined,
+      deathDate: form.deathDate || null,
+      retirementDate: form.retirementDate || null,
       countryId: form.countryId || undefined,
       nationalityIds: form.nationalityIds,
       birthCountryId: form.birthCountryId || undefined,
@@ -346,8 +417,8 @@ async function submit() {
       initialClub: form.initialClub.trim() || undefined,
       clubs: form.clubs.trim() || undefined,
       marketValue: form.marketValue ?? null,
-      retired: form.retired,
-      deceased: Boolean(form.deathDate),
+      retired: Boolean(form.retirementDate) || form.retired,
+      deceased: Boolean(form.deathDate) || form.deceased,
       databaseSource: form.databaseSource.trim() || undefined,
       staffRoles: form.staffRoles.trim() || undefined,
       achievement: form.achievement.trim() || undefined,
@@ -408,18 +479,34 @@ async function submit() {
             placeholder="未去世可不填"
           />
         </el-form-item>
+        <el-form-item label="是否过世">
+          <el-switch
+            v-model="form.deceased"
+            :disabled="Boolean(form.deathDate)"
+            active-text="已过世"
+            inactive-text="健在"
+          />
+        </el-form-item>
         <el-form-item label="代表国籍">
-          <CountrySelect v-model="form.countryId" placeholder="请选择代表国籍" />
+          <CountrySelect
+            v-model="form.countryId"
+            include-hidden
+            include-historical
+            placeholder="请选择代表国籍"
+          />
         </el-form-item>
         <el-form-item label="国籍">
           <CountrySelect
             v-model="form.nationalityIds"
+            include-hidden
+            include-historical
             multiple
             placeholder="请选择一个或多个国籍"
           />
         </el-form-item>
         <el-form-item label="代表球队">
-          <ClubSelect v-model="form.clubId" />
+          <el-input v-if="hasClubCareers" :model-value="representativeClubName" readonly />
+          <ClubSelect v-else v-model="form.clubId" />
         </el-form-item>
         <el-form-item label="代表位置">
           <PositionSelect v-model="form.primaryRole" placeholder="请选择代表位置" />
@@ -434,9 +521,13 @@ async function submit() {
           <PlayerTypeSelect v-model="form.playerTypeId" />
         </el-form-item>
         <el-form-item label="惯用脚">
-          <PreferredFootSelect v-model="form.preferredFootId" />
+          <PreferredFootSelect
+            :model-value="form.preferredFootId"
+            :disabled="hasFootRatingsInput"
+            @update:model-value="setManualPreferredFoot"
+          />
         </el-form-item>
-        <el-form-item label="惯用脚数值">
+        <el-form-item label="惯用脚数值" :error="footRatingsError">
           <el-input
             v-model="form.foot"
             placeholder="左脚/右脚，如20/7；填数值自动匹配分类，可留空"
@@ -468,7 +559,12 @@ async function submit() {
           <el-input-number v-model="form.weight" :controls="false" :min="0" :max="300" />
         </el-form-item>
         <el-form-item label="出生国家">
-          <CountrySelect v-model="form.birthCountryId" placeholder="请选择出生国家" />
+          <CountrySelect
+            v-model="form.birthCountryId"
+            include-hidden
+            include-historical
+            placeholder="请选择出生国家"
+          />
         </el-form-item>
         <el-form-item label="出生城市">
           <CitySelect
@@ -478,7 +574,12 @@ async function submit() {
           />
         </el-form-item>
         <el-form-item label="初始球队">
-          <ClubSelect v-model="form.initialClubId" placeholder="请选择初始球队" />
+          <el-input
+            v-if="hasClubCareers"
+            :model-value="player?.initialClubRef?.name ?? '-'"
+            readonly
+          />
+          <ClubSelect v-else v-model="form.initialClubId" placeholder="请选择初始球队" />
         </el-form-item>
         <el-form-item label="市场价值">
           <el-input-number v-model="form.marketValue" :controls="false" :min="0" />
@@ -489,8 +590,21 @@ async function submit() {
         <el-form-item label="担任过职位">
           <el-input v-model="form.staffRoles" placeholder="如 主教练 / 总监" />
         </el-form-item>
+        <el-form-item label="退役日期">
+          <el-date-picker
+            v-model="form.retirementDate"
+            type="date"
+            value-format="YYYY-MM-DD"
+            placeholder="选择退役日期"
+          />
+        </el-form-item>
         <el-form-item label="是否退役">
-          <el-switch v-model="form.retired" active-text="是" inactive-text="否" />
+          <el-switch
+            v-model="form.retired"
+            :disabled="Boolean(form.retirementDate)"
+            active-text="是"
+            inactive-text="否"
+          />
         </el-form-item>
       </div>
       <el-form-item v-if="includeCareers" label="球队经历">
@@ -537,7 +651,21 @@ async function submit() {
               <ClubSelect v-model="career.clubId" placeholder="请选择俱乐部" />
             </el-form-item>
             <el-form-item v-else label="国家队">
-              <CountrySelect v-model="career.countryId" placeholder="请选择国家队" />
+              <CountrySelect
+                v-model="career.countryId"
+                include-hidden
+                include-historical
+                placeholder="请选择国家队"
+              />
+            </el-form-item>
+            <el-form-item v-if="career.careerType === 'COUNTRY'" label="国家队层级">
+              <el-select
+                v-model="career.nationalTeamLevel"
+                @change="career.showInProfile = career.nationalTeamLevel === 'SENIOR'"
+              >
+                <el-option label="成年国家队" value="SENIOR" />
+                <el-option label="国奥队 / U23" value="OLYMPIC" />
+              </el-select>
             </el-form-item>
             <el-form-item label="开始年份">
               <el-input-number
@@ -580,7 +708,7 @@ async function submit() {
             <el-form-item label="排序">
               <el-input-number v-model="career.sortOrder" :controls="false" :min="0" />
             </el-form-item>
-            <el-form-item v-if="career.careerType === 'CLUB'" label="俱乐部展示">
+            <el-form-item label="资料展示">
               <el-switch v-model="career.showInProfile" active-text="展示" inactive-text="隐藏" />
             </el-form-item>
             <el-form-item v-if="career.careerType === 'CLUB'" label="代表俱乐部">

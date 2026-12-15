@@ -818,7 +818,7 @@ export class ImportPreviewService {
       const preferredFoot = resolvePreferredFootValue(preferredFootValue);
       if (preferredFoot === undefined) {
         throw new BadRequestException(
-          `${sheet.name}第${index + 2}行惯用脚“${preferredFootValue}”无效，请按左脚/右脚的1–20数值或惯用脚名称填写。`
+          `${sheet.name}第${index + 2}行惯用脚“${preferredFootValue}”无效，请填写左脚/右脚的0–20整数或惯用脚名称；双脚均低于16且相等时无法判定强侧。`
         );
       }
       if (preferredFoot && !preferredFootIdByCode.has(preferredFoot.code)) {

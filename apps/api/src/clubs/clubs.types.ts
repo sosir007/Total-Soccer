@@ -40,3 +40,10 @@ export interface ClubPayload {
   externalUrl?: string;
   remark?: string;
 }
+
+export interface ClubSeasonLinkPayload {
+  season?: string;
+  externalUrl?: string | null;
+  sourceName?: string | null;
+  remark?: string | null;
+}

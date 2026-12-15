@@ -20,6 +20,7 @@ import {
   resolveAwardCompetition
 } from '../awards/award-competition-history.js';
 import { parsePaSourceContext } from './pa-evaluation.js';
+import { parseWorkshopPa } from './player-workshop.js';
 import { findInitialClubCareer } from './initial-club.js';
 import { resolvePagination, toNumber } from '../common/pagination.js';
 import { resolvePreferredFootValue } from '../common/player-preferred-foot.js';
@@ -46,9 +47,11 @@ import type {
   PlayerPaEvaluationQuery,
   PlayerPaEvaluationRow,
   PlayerPayload,
+  PlayerWorkshopPayload,
   PlayerTeamHonorPayload,
   SavePlayerAwardRecipientGroupBody,
   SavePlayerCareersBody,
+  SavePlayerTeamHonorGroupBody,
   TeamHonorStandingOptionQuery
 } from './players.types.js';
 
@@ -1249,17 +1252,119 @@ export class PlayersService {
     return this.findOne(player.id);
   }
 
+  async createFromWorkshop(body: PlayerWorkshopPayload) {
+    if (
+      !body ||
+      !/^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/i.test(
+        body.requestId ?? ''
+      )
+    ) {
+      throw new BadRequestException('草稿标识无效，请重新打开巨星工坊。');
+    }
+    const importKey = `workshop:player:${body.requestId}`;
+    const prior = await this.prisma.player.findUnique({
+      where: { importKey },
+      select: { id: true }
+    });
+    if (prior) return { player: await this.findOne(prior.id), alreadyCreated: true };
+    if (!body.player || typeof body.player !== 'object' || Array.isArray(body.player)) {
+      throw new BadRequestException('球员草稿格式无效。');
+    }
+    const references = body.references ?? {};
+    const evaluation = {
+      reincarnationPa: parseWorkshopPa(references.reincarnationPa, '转世PA'),
+      superDiamondPa: parseWorkshopPa(references.superDiamondPa, '超钻石PA'),
+      websitePa: parseWorkshopPa(references.websitePa, '网站PA')
+    };
+    const { data, nationalityIds } = await this.buildPlayerData({
+      ...body.player,
+      uid: body.player.uid?.trim() || '-',
+      ca: undefined,
+      foot: undefined
+    });
+    if (
+      data.skinTone &&
+      (!/^\d+$/.test(data.skinTone) || Number(data.skinTone) < 1 || Number(data.skinTone) > 20)
+    ) {
+      throw new BadRequestException('肤色须为1–20之间的整数。');
+    }
+    const notes: string[] = [];
+    for (const [key, label, id] of [
+      ['nation', '国籍', data.countryId],
+      ['city', '出生城市', data.birthCityId],
+      ['club', '初始俱乐部', data.initialClubId]
+    ] as const) {
+      const uid = body.sourceUids?.[key];
+      if (uid !== undefined && (typeof uid !== 'string' || uid.length > 200))
+        throw new BadRequestException('原始UID格式无效。');
+      if (uid?.trim() && !id) notes.push(`FM代码${label}UID ${uid.trim()}未找到唯一对应记录。`);
+    }
+    data.remark = [data.remark, ...notes].filter(Boolean).join('\n') || null;
+    data.databaseSource = data.databaseSource || 'FM巨星工坊';
+    let id: string;
+    try {
+      id = await this.prisma.$transaction(
+        async (tx) => {
+          if (
+            data.uid !== '-' &&
+            (await tx.player.findFirst({ where: { uid: data.uid }, select: { id: true } }))
+          ) {
+            throw new BadRequestException('球员UID已存在，请核对已有球员。');
+          }
+          const name = data.englishName;
+          if (
+            name &&
+            (await tx.player.findFirst({
+              where: {
+                englishName: { equals: name, mode: 'insensitive' },
+                birthDate: data.birthDate
+              },
+              select: { id: true }
+            }))
+          )
+            throw new BadRequestException(
+              '已有相同英文名和出生日期的球员，请先核对，避免重复入库。'
+            );
+          const created = await tx.player.create({
+            data: { ...data, importKey },
+            select: { id: true }
+          });
+          await this.replaceNationalities(tx, created.id, nationalityIds);
+          await tx.playerPaEvaluation.create({
+            data: { playerId: created.id, ...evaluation, evidenceStatus: 'UNREVIEWED' }
+          });
+          return created.id;
+        },
+        { isolationLevel: Prisma.TransactionIsolationLevel.Serializable }
+      );
+    } catch (error) {
+      const existing = await this.prisma.player.findUnique({
+        where: { importKey },
+        select: { id: true }
+      });
+      if (existing) return { player: await this.findOne(existing.id), alreadyCreated: true };
+      throw error;
+    }
+    return { player: await this.findOne(id), alreadyCreated: false };
+  }
+
   async update(id: string, body: PlayerPayload) {
     const existing = await this.prisma.player.findUnique({
       where: { id },
-      select: { id: true }
+      select: { id: true, retirementDate: true, deathDate: true, deceased: true }
     });
 
     if (!existing) {
       throw new NotFoundException('球员不存在。');
     }
 
-    const { data, nationalityIds, careers } = await this.buildPlayerData(body);
+    const { data, nationalityIds, careers } = await this.buildPlayerData({
+      ...body,
+      deathDate: body.deathDate === undefined ? existing.deathDate : body.deathDate,
+      deceased: body.deceased === undefined ? existing.deceased : body.deceased,
+      retirementDate:
+        body.retirementDate === undefined ? existing.retirementDate : body.retirementDate
+    });
     await this.assertUniqueUid(data.uid, id);
     await this.prisma.$transaction(async (tx) => {
       await tx.player.update({
@@ -1429,6 +1534,92 @@ export class PlayersService {
       },
       update: data,
       include: PLAYER_TEAM_HONOR_INCLUDE
+    });
+  }
+
+  async saveTeamHonorGroup(playerId: string, body: SavePlayerTeamHonorGroupBody) {
+    await this.assertPlayerExists(playerId);
+    const competitionId = this.requiredText(body.competitionId, '赛事');
+    const careerId = this.optionalText(body.careerId);
+    if (!Array.isArray(body.originalHonorIds) || !Array.isArray(body.honors))
+      throw new BadRequestException('荣誉清单格式不正确。');
+    const originalIds = body.originalHonorIds;
+    const rows = body.honors.map((row) => ({
+      standingId: this.requiredText(row.standingId, '赛事结果'),
+      sourceType: this.parseTeamHonorSourceType(row.sourceType),
+      status: this.parseTeamHonorStatus(row.status),
+      isScoring: this.optionalBoolean(row.isScoring) ?? true,
+      remark: this.optionalText(row.remark)
+    }));
+    if (
+      new Set(originalIds).size !== originalIds.length ||
+      new Set(rows.map((row) => row.standingId)).size !== rows.length
+    )
+      throw new BadRequestException('荣誉记录不能重复。');
+    return this.prisma.$transaction(async (tx) => {
+      const original = await tx.playerTeamHonor.findMany({
+        where: { playerId, id: { in: originalIds } },
+        include: { standing: { include: { edition: true } } }
+      });
+      if (original.length !== originalIds.length)
+        throw new BadRequestException('原荣誉不存在或不属于当前球员，请刷新后重试。');
+      const first = original[0];
+      if (
+        first &&
+        original.some(
+          (row) =>
+            row.careerId !== first.careerId ||
+            row.standing.clubId !== first.standing.clubId ||
+            row.standing.countryId !== first.standing.countryId ||
+            row.standing.edition.competitionId !== competitionId
+        )
+      )
+        throw new BadRequestException('只能一次保存同一球队、经历和赛事的荣誉。');
+      const career = careerId
+        ? await tx.playerCareer.findFirst({ where: { id: careerId, playerId } })
+        : null;
+      if (careerId && !career) throw new BadRequestException('球员经历不存在。');
+      if (!career && !first) throw new BadRequestException('新增荣誉请选择关联经历。');
+      const standings = await tx.competitionStanding.findMany({
+        where: { id: { in: rows.map((row) => row.standingId) } },
+        include: { edition: true }
+      });
+      if (standings.length !== rows.length)
+        throw new BadRequestException('赛事结果不存在，请刷新后重试。');
+      const team = career ?? first.standing;
+      if (
+        standings.some(
+          (row) =>
+            row.edition.competitionId !== competitionId ||
+            row.clubId !== team.clubId ||
+            row.countryId !== team.countryId
+        )
+      )
+        throw new BadRequestException('荣誉与所选经历的球队或赛事不一致。');
+      if (!career && rows.some((row) => !original.some((old) => old.standingId === row.standingId)))
+        throw new BadRequestException('未绑定经历时不能新增届次。');
+      const existing = await tx.playerTeamHonor.findMany({
+        where: { playerId, standingId: { in: rows.map((row) => row.standingId) } }
+      });
+      if (existing.some((row) => !originalIds.includes(row.id)))
+        throw new BadRequestException('所选荣誉已在其他分组中，请刷新后编辑原记录。');
+      const removed = original.filter(
+        (row) => !rows.some((next) => next.standingId === row.standingId)
+      );
+      if (removed.length)
+        await tx.playerTeamHonor.deleteMany({
+          where: { playerId, id: { in: removed.map((row) => row.id) } }
+        });
+      for (const row of rows) {
+        const old = original.find((honor) => honor.standingId === row.standingId);
+        if (old)
+          await tx.playerTeamHonor.update({ where: { id: old.id }, data: { ...row, careerId } });
+        else await tx.playerTeamHonor.create({ data: { ...row, careerId, playerId } });
+      }
+      return tx.playerTeamHonor.findMany({
+        where: { playerId },
+        include: PLAYER_TEAM_HONOR_INCLUDE
+      });
     });
   }
 
@@ -2905,7 +3096,10 @@ export class PlayersService {
 
   private buildPlayerHonorListCountryTeams(player: PlayerHonorSummaryPlayer) {
     const countryCareers = player.careers
-      .filter((career) => career.careerType === PlayerCareerType.COUNTRY && career.country)
+      .filter(
+        (career) =>
+          career.careerType === PlayerCareerType.COUNTRY && career.country && career.showInProfile
+      )
       .map((career) => ({
         id: career.country?.id ?? null,
         name: career.country?.name ?? null,
@@ -3804,6 +3998,7 @@ export class PlayersService {
       | 'englishName'
       | 'birthDate'
       | 'deathDate'
+      | 'retirementDate'
       | 'countryId'
       | 'countryUid'
       | 'representedCountry'
@@ -3861,7 +4056,7 @@ export class PlayersService {
     const preferredFootValue = resolvePreferredFootValue(body.foot);
     if (preferredFootValue === undefined) {
       throw new BadRequestException(
-        '惯用脚数值须按左脚/右脚填写，范围1–20；双脚均衡暂仅接受20/20。'
+        '惯用脚数值须按左脚/右脚填写，范围0–20；双脚均低于16且相等时无法判定强侧。'
       );
     }
     const preferredFoot = preferredFootValue
@@ -3877,6 +4072,15 @@ export class PlayersService {
     const nationality = await this.resolveNationalityText(nationalityIds);
     const finalBirthCountryId = birthCountry?.id ?? birthCity?.countryId ?? null;
     const deathDate = this.optionalDate(body.deathDate, '过世日期');
+    const retirementDate = this.optionalDate(body.retirementDate, '退役日期');
+    if (
+      retirementDate !== null &&
+      (!Number.isFinite(new Date(retirementDate).getTime()) ||
+        (typeof body.retirementDate === 'string' &&
+          new Date(retirementDate).toISOString().slice(0, 10) !== body.retirementDate.trim()))
+    ) {
+      throw new BadRequestException('退役日期须为有效的YYYY-MM-DD日期。');
+    }
     const federationId = country?.federationId ?? club?.federationId ?? null;
     const federationName = country?.federation ?? club?.federation ?? null;
 
@@ -3887,6 +4091,7 @@ export class PlayersService {
         englishName: this.optionalText(body.englishName),
         birthDate: this.optionalDate(body.birthDate, '生日'),
         deathDate,
+        retirementDate,
         countryId: country?.id ?? null,
         countryUid: country?.uid ?? null,
         representedCountry: country?.name ?? null,
@@ -3919,8 +4124,8 @@ export class PlayersService {
         shirtNumber: this.optionalText(body.shirtNumber),
         skinTone: this.optionalText(body.skinTone),
         marketValue: this.optionalFloat(body.marketValue, '市场价值', 0),
-        retired: this.optionalBoolean(body.retired),
-        deceased: Boolean(deathDate),
+        retired: retirementDate !== null ? true : this.optionalBoolean(body.retired),
+        deceased: Boolean(deathDate) || (this.optionalBoolean(body.deceased) ?? false),
         databaseSource: this.optionalText(body.databaseSource),
         staffRoles: this.optionalText(body.staffRoles),
         achievement: this.optionalText(body.achievement),
@@ -3940,6 +4145,10 @@ export class PlayersService {
 
     for (const [index, career] of careers.entries()) {
       const careerType = this.parseCareerType(career.careerType);
+      const nationalTeamLevel = career.nationalTeamLevel ?? 'SENIOR';
+      if (!['SENIOR', 'OLYMPIC'].includes(nationalTeamLevel)) {
+        throw new BadRequestException('国家队层级不正确。');
+      }
       const club =
         careerType === PlayerCareerType.CLUB ? await this.findClub(career.clubId ?? '') : null;
       const country =
@@ -3947,6 +4156,15 @@ export class PlayersService {
           ? await this.findCountry(career.countryId ?? '')
           : null;
       const showInProfile = this.optionalBoolean(career.showInProfile) ?? true;
+      const startSeason = this.optionalCareerSeason(career.startSeason, '开始赛季');
+      const endSeason = this.optionalCareerSeason(career.endSeason, '结束赛季');
+      if (
+        startSeason &&
+        endSeason &&
+        Number(startSeason.slice(0, 4)) > Number(endSeason.slice(0, 4))
+      ) {
+        throw new BadRequestException('结束赛季不能早于开始赛季。');
+      }
       const isRepresentative =
         careerType === PlayerCareerType.CLUB
           ? (this.optionalBoolean(career.isRepresentative) ?? false)
@@ -3961,20 +4179,24 @@ export class PlayersService {
       }
 
       rows.push({
+        id: this.optionalText(career.id) ?? undefined,
         careerType,
+        nationalTeamLevel: careerType === PlayerCareerType.COUNTRY ? nationalTeamLevel : 'SENIOR',
         clubId: club?.id ?? null,
         countryId: country?.id ?? null,
         startYear: this.optionalInteger(career.startYear, '开始年份', 1800, 2200),
         endYear: this.optionalInteger(career.endYear, '结束年份', 1800, 2200),
-        startSeason: this.optionalText(career.startSeason),
-        endSeason: this.optionalText(career.endSeason),
+        startSeason,
+        endSeason,
         appearances: this.optionalInteger(career.appearances, '场次', 0, 10000),
         goals: this.optionalInteger(career.goals, '进球', 0, 10000),
         assists: this.optionalInteger(career.assists, '助攻', 0, 10000),
         cleanSheets: this.optionalInteger(career.cleanSheets, '零封', 0, 10000),
         goalsConceded: this.optionalInteger(career.goalsConceded, '失球', 0, 10000),
         position: this.optionalText(career.position),
-        positionGroup: this.optionalText(career.positionGroup),
+        ...(career.positionGroup === undefined
+          ? {}
+          : { positionGroup: this.optionalText(career.positionGroup) }),
         showInProfile,
         isLoan:
           careerType === PlayerCareerType.CLUB
@@ -4190,22 +4412,71 @@ export class PlayersService {
     playerId: string,
     careers: Prisma.PlayerCareerUncheckedCreateWithoutPlayerInput[]
   ) {
-    await tx.playerCareer.deleteMany({
-      where: {
-        playerId
+    const existing = await tx.playerCareer.findMany({
+      where: { playerId },
+      include: { _count: { select: { teamHonors: true } } }
+    });
+    const retained = new Set<string>();
+    const explicitIds = new Set(careers.map((career) => career.id).filter(Boolean));
+    const resolved = careers.map((career) => {
+      const sameTeam = (row: (typeof existing)[number]) =>
+        row.careerType === career.careerType &&
+        row.clubId === (career.clubId ?? null) &&
+        row.countryId === (career.countryId ?? null) &&
+        row.nationalTeamLevel === (career.nationalTeamLevel ?? 'SENIOR');
+      let previous = career.id ? existing.find((row) => row.id === career.id) : undefined;
+      if (career.id && (!previous || retained.has(career.id))) {
+        throw new BadRequestException('经历编号不存在、重复或不属于当前球员，请刷新后重试。');
       }
+      // Older clients omit IDs. Match only an unambiguous spell, never recreate it blindly.
+      if (!career.id) {
+        const candidates = existing.filter(
+          (row) => !retained.has(row.id) && !explicitIds.has(row.id) && sameTeam(row)
+        );
+        const exact = candidates.filter(
+          (row) =>
+            row.startYear === (career.startYear ?? null) &&
+            row.endYear === (career.endYear ?? null) &&
+            row.startSeason === (career.startSeason ?? null) &&
+            row.endSeason === (career.endSeason ?? null)
+        );
+        if (exact.length > 1 || (exact.length === 0 && candidates.length > 1)) {
+          throw new BadRequestException('同队存在多段经历，无法确定关联，请刷新后重试。');
+        }
+        previous = exact[0] ?? candidates[0];
+      }
+      if (previous) {
+        if (previous._count.teamHonors && !sameTeam(previous)) {
+          throw new BadRequestException(
+            '这段经历已关联荣誉，请先移除荣誉关联再更换球队或国家队层级。'
+          );
+        }
+        retained.add(previous.id);
+      }
+      return { career, previous };
     });
-
-    if (careers.length === 0) {
-      return;
+    const removed = existing.filter((row) => !retained.has(row.id));
+    if (removed.some((row) => row._count.teamHonors > 0)) {
+      throw new BadRequestException('待删除的经历已关联荣誉，请先移除对应荣誉再删除经历。');
     }
-
-    await tx.playerCareer.createMany({
-      data: careers.map((career) => ({
-        ...career,
-        playerId
-      }))
-    });
+    if (removed.length) {
+      await tx.playerCareer.deleteMany({
+        where: { playerId, id: { in: removed.map((row) => row.id) } }
+      });
+    }
+    for (const { career, previous } of resolved) {
+      if (previous) {
+        const data = { ...career };
+        delete data.id;
+        await tx.playerCareer.update({ where: { id: previous.id }, data });
+      }
+    }
+    const added = resolved.filter((row) => !row.previous);
+    if (added.length) {
+      await tx.playerCareer.createMany({
+        data: added.map(({ career }) => ({ ...career, playerId }))
+      });
+    }
 
     await this.syncInitialClub(tx, playerId);
   }
@@ -4213,14 +4484,20 @@ export class PlayersService {
   private async syncInitialClub(tx: Prisma.TransactionClient, playerId: string) {
     const careers = await tx.playerCareer.findMany({
       where: { playerId, careerType: PlayerCareerType.CLUB },
-      include: { club: { select: { id: true, name: true } } }
+      include: { club: { select: { id: true, uid: true, name: true } } }
     });
     const initialCareer = findInitialClubCareer(careers);
-
-    if (initialCareer?.club) {
+    const representative = careers.find((career) => career.isRepresentative)?.club;
+    if (careers.length) {
       await tx.player.update({
         where: { id: playerId },
-        data: { initialClubId: initialCareer.club.id, initialClub: initialCareer.club.name }
+        data: {
+          initialClubId: initialCareer?.club?.id ?? null,
+          initialClub: initialCareer?.club?.name ?? null,
+          clubId: representative?.id ?? null,
+          clubUid: representative?.uid ?? null,
+          primaryClub: representative?.name ?? null
+        }
       });
     }
   }
@@ -4234,6 +4511,7 @@ export class PlayersService {
   >(player: T) {
     const careers = player.careers ?? [];
     const initialClub = findInitialClubCareer(careers)?.club;
+    const hasClubCareers = careers.some((career) => career.careerType === PlayerCareerType.CLUB);
     const representativeClubCareer =
       careers.find(
         (career) => career.careerType === PlayerCareerType.CLUB && career.isRepresentative
@@ -4242,7 +4520,7 @@ export class PlayersService {
       (career) => career.careerType === PlayerCareerType.CLUB && career.showInProfile
     );
     const countryCareers = careers.filter(
-      (career) => career.careerType === PlayerCareerType.COUNTRY
+      (career) => career.careerType === PlayerCareerType.COUNTRY && career.showInProfile
     );
     const profileClubNames = [] as string[];
     const seenClubNames = new Set<string>();
@@ -4266,17 +4544,27 @@ export class PlayersService {
 
     return {
       ...player,
-      ...(initialClub
+      ...(hasClubCareers
         ? {
-            initialClubId: initialClub.id,
-            initialClub: initialClub.name,
-            initialClubRef: initialClub
+            initialClubId: initialClub?.id ?? null,
+            initialClub: initialClub?.name ?? null,
+            initialClubRef: initialClub ?? null
           }
         : {}),
       representativeClubCareer,
       profileClubCareers,
       countryCareers,
-      representativeClubName: representativeClubCareer?.club?.name ?? player.primaryClub ?? null,
+      ...(hasClubCareers
+        ? {
+            club: representativeClubCareer?.club ?? null,
+            clubId: representativeClubCareer?.club?.id ?? null,
+            clubUid: representativeClubCareer?.club?.uid ?? null,
+            primaryClub: representativeClubCareer?.club?.name ?? null
+          }
+        : {}),
+      representativeClubName:
+        representativeClubCareer?.club?.name ??
+        (hasClubCareers ? null : (player.primaryClub ?? null)),
       profileClubNames: profileClubNames.length
         ? profileClubNames
         : player.clubs
@@ -4535,6 +4823,25 @@ export class PlayersService {
     }
 
     throw new BadRequestException('布尔字段格式不正确。');
+  }
+
+  private optionalCareerSeason(value: unknown, label: string) {
+    const text = this.optionalText(value);
+    if (!text) return null;
+    const match = /^(\d{4})(?:[-\u2013/](\d{2}|\d{4}))?$/.exec(text);
+    if (match) {
+      const start = Number(match[1]);
+      let end = match[2]
+        ? match[2].length === 2
+          ? Math.floor(start / 100) * 100 + Number(match[2])
+          : Number(match[2])
+        : start;
+      if (match[2]?.length === 2 && end < start) end += 100;
+      if (start >= 1800 && end <= 2200 && (!match[2] || end === start + 1)) {
+        return match[2] ? `${match[1]}-${String(end).slice(-2)}` : match[1];
+      }
+    }
+    throw new BadRequestException(`${label}须填写自然年或连续跨年赛季，例如1994或1994-95。`);
   }
 
   private optionalDate(value: unknown, label: string) {

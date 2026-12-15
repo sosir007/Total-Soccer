@@ -10,9 +10,11 @@ import type {
   PlayerPaEvaluationPayload,
   PlayerPaEvaluationQuery,
   PlayerPayload,
+  PlayerWorkshopPayload,
   PlayerTeamHonorPayload,
   SavePlayerAwardRecipientGroupBody,
   SavePlayerCareersBody,
+  SavePlayerTeamHonorGroupBody,
   TeamHonorStandingOptionQuery
 } from './players.types.js';
 
@@ -31,6 +33,12 @@ export class PlayersController {
   @ApiOperation({ summary: '新增球员' })
   create(@Body() body: PlayerPayload) {
     return this.playersService.create(body);
+  }
+
+  @Post('workshop')
+  @ApiOperation({ summary: '巨星工坊创建球员并保存PA参考值' })
+  createFromWorkshop(@Body() body: PlayerWorkshopPayload) {
+    return this.playersService.createFromWorkshop(body);
   }
 
   @Get('team-honor-standings')
@@ -134,6 +142,12 @@ export class PlayersController {
   @ApiOperation({ summary: '新增或更新球员关联团队荣誉' })
   createTeamHonor(@Param('id') id: string, @Body() body: PlayerTeamHonorPayload) {
     return this.playersService.createTeamHonor(id, body);
+  }
+
+  @Put(':id/team-honor-groups')
+  @ApiOperation({ summary: '事务保存逐届团队荣誉' })
+  saveTeamHonorGroup(@Param('id') id: string, @Body() body: SavePlayerTeamHonorGroupBody) {
+    return this.playersService.saveTeamHonorGroup(id, body);
   }
 
   @Put(':id/team-honors/:honorId')

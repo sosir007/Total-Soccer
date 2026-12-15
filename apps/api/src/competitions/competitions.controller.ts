@@ -6,6 +6,7 @@ import type {
   CreateCompetitionBody,
   CreateCompetitionEditionBody,
   SaveCompetitionStandingsBody,
+  SaveCompetitionResultsBody,
   UpdateCompetitionBody,
   UpdateCompetitionEditionBody
 } from './competitions.types.js';
@@ -49,6 +50,12 @@ export class CompetitionsController {
   @ApiOperation({ summary: '新增赛事届次或赛季' })
   createEdition(@Param('id') id: string, @Body() body: CreateCompetitionEditionBody) {
     return this.competitionsService.createEdition(id, body);
+  }
+
+  @Put(':id/results')
+  @ApiOperation({ summary: '事务保存赛事届次与名次，保留球员荣誉关联' })
+  saveResults(@Param('id') id: string, @Body() body: SaveCompetitionResultsBody) {
+    return this.competitionsService.saveResults(id, body);
   }
 }
 

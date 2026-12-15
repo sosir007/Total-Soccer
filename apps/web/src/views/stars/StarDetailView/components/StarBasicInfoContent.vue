@@ -13,7 +13,9 @@ const props = defineProps<{
 }>();
 
 function formatDate(value?: string | number | null) {
-  return value && dayjs(value).isValid() ? dayjs(value).format('YYYY-MM-DD') : '-';
+  return value != null && value !== '' && dayjs(value).isValid()
+    ? dayjs(value).format('YYYY-MM-DD')
+    : '-';
 }
 
 function formatLifeDateRange() {
@@ -54,13 +56,16 @@ function formatAge() {
     </div>
     <div>
       <dt>生涯</dt>
-      <dd>
+      <dd class="career-status">
+        <span v-if="player.retirementDate !== null && player.retirementDate !== undefined">
+          {{ formatDate(player.retirementDate) }}
+        </span>
         <SemanticTag
-          v-if="player.retired !== null && player.retired !== undefined"
-          :variant="getCareerStatusVariant(player.retired)"
+          v-if="player.retirementDate != null || player.retired != null"
+          :variant="getCareerStatusVariant(player.retirementDate != null || player.retired)"
           size="small"
         >
-          {{ getCareerStatusLabel(player.retired) }}
+          {{ getCareerStatusLabel(player.retirementDate != null || player.retired) }}
         </SemanticTag>
         <span v-else>-</span>
       </dd>
@@ -105,3 +110,12 @@ function formatAge() {
     </div>
   </dl>
 </template>
+
+<style scoped>
+.career-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+</style>

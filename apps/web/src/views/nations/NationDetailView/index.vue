@@ -7,6 +7,7 @@ import type { CountryDetail } from '@/services/types/catalog';
 import IconFont from '@/components/IconFont.vue';
 import PageStatePanel from '@/components/PageStatePanel.vue';
 import CountryFormDialog from '@/components/catalog/CountryFormDialog.vue';
+import CountryHistoryDialog from '@/components/catalog/CountryHistoryDialog.vue';
 import { useRouteTabsStore } from '@/stores/route-tabs';
 import NationDetailContent from './components/NationDetailContent.vue';
 
@@ -21,6 +22,7 @@ const loading = ref(false);
 const errorMessage = ref('');
 const country = ref<CountryDetail | null>(null);
 const countryDialogVisible = ref(false);
+const historyDialogVisible = ref(false);
 const countryId = computed(() => String(route.params.id ?? ''));
 
 async function loadCountry() {
@@ -114,6 +116,7 @@ onMounted(() => {
       <NationDetailContent
         :country="country"
         @edit="openEditDialog"
+        @edit-history="historyDialogVisible = true"
         @back="backToList"
         @open-player="openPlayerDetail"
       />
@@ -122,6 +125,11 @@ onMounted(() => {
         v-model="countryDialogVisible"
         :country="country"
         @saved="handleCountrySaved"
+      />
+      <CountryHistoryDialog
+        v-model="historyDialogVisible"
+        :country-id="country.id"
+        @saved="loadCountry"
       />
     </template>
   </section>

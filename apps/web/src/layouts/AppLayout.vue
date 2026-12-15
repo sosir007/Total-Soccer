@@ -49,7 +49,8 @@ const navItems = [
     children: [
       { path: '/stars/overview', label: '巨星概览' },
       { path: '/stars/honors', label: '巨星荣誉' },
-      { path: '/stars/calculation', label: '巨星演算' }
+      { path: '/stars/calculation', label: '巨星演算' },
+      { path: '/stars/workshop', label: '巨星工坊' }
     ]
   },
   {

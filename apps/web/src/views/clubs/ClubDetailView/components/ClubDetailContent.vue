@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import DetailHero from '@/components/DetailHero.vue';
 import TeamBonusHonorList from '@/components/honors/TeamBonusHonorList.vue';
 import IconFont from '@/components/IconFont.vue';
@@ -15,6 +15,7 @@ import ClubDatabaseStatsContent from './ClubDatabaseStatsContent.vue';
 import ClubHonorDetailsContent from './ClubHonorDetailsContent.vue';
 import ClubSeasonLinksContent from './ClubSeasonLinksContent.vue';
 import ClubCareerTimeline from './ClubCareerTimeline.vue';
+import ClubSeasonLinksDialog from './ClubSeasonLinksDialog.vue';
 import {
   mergeDutchTopFlightGroups,
   mergeEnglishSecondTierGroups,
@@ -30,7 +31,9 @@ const emit = defineEmits<{
   edit: [];
   back: [];
   openPlayer: [id?: string | null];
+  seasonLinksSaved: [];
 }>();
+const seasonDialogVisible = ref(false);
 
 function formatNumber(value?: number | null, digits = 0) {
   if (value === null || value === undefined) {
@@ -99,6 +102,10 @@ const displayHonorGroups = computed(() =>
         <IconFont name="edit" />
         编辑
       </el-button>
+      <el-button @click="seasonDialogVisible = true">
+        <IconFont name="edit" />
+        维护资料
+      </el-button>
       <el-button @click="emit('back')">
         <IconFont name="back" />
         返回列表
@@ -159,6 +166,11 @@ const displayHonorGroups = computed(() =>
   >
     <ClubSeasonLinksContent :groups="club.seasonLinks" />
   </SectionCard>
+  <ClubSeasonLinksDialog
+    v-model="seasonDialogVisible"
+    :club="club"
+    @saved="emit('seasonLinksSaved')"
+  />
 
   <SectionCard title="时间线">
     <ClubCareerTimeline :key="club.id" :club="club" @open-player="emit('openPlayer', $event)" />

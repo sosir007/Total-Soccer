@@ -7,6 +7,7 @@ import type { CountryDetail, CountryListItem } from '@/services/types/catalog';
 import type { NamedRef } from '@/services/types/common';
 import IconFont from '@/components/IconFont.vue';
 import CountryFormDialog from '@/components/catalog/CountryFormDialog.vue';
+import CountryHistoryDialog from '@/components/catalog/CountryHistoryDialog.vue';
 import EntityNameCell from '@/components/EntityNameCell.vue';
 import NoDataView from '@/components/NoDataView.vue';
 import SemanticTag from '@/components/SemanticTag.vue';
@@ -22,6 +23,7 @@ const errorMessage = ref('');
 const countries = ref<CountryListItem[]>([]);
 const total = ref(0);
 const countryDialogVisible = ref(false);
+const historyDialogVisible = ref(false);
 const editingCountry = ref<CountryDetail | null>(null);
 const filters = reactive({
   page: 1,
@@ -178,6 +180,7 @@ onMounted(() => {
 
 <template>
   <section class="page-stack">
+    <CountryHistoryDialog v-model="historyDialogVisible" @saved="loadCountries" />
     <div class="panel">
       <div class="panel-header">
         <div>
@@ -185,6 +188,9 @@ onMounted(() => {
           <p>浏览国家队基础统计、PA 汇总和荣誉分表现。</p>
         </div>
         <div class="panel-actions">
+          <el-button @click="historyDialogVisible = true"
+            ><IconFont name="edit" />历史关系</el-button
+          >
           <el-button type="primary" @click="openCreateDialog">
             <IconFont name="add" />
             新增国家

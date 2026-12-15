@@ -7,7 +7,7 @@ import type {
 } from '@/services/types/competitions';
 import type { LifecycleStatus } from '@/services/types/common';
 
-export type StandingSlot = { countryId: string; clubId: string };
+export type StandingSlot = { id?: string; countryId: string; clubId: string; remark: string };
 export type StandingForm = Record<string, StandingSlot>;
 
 export interface PlacementField {
@@ -23,6 +23,8 @@ export interface EditionRow {
   year: string;
   season: string;
   quantity: number | undefined;
+  championShare: number;
+  championGroupKey: string;
   standingMode: CompetitionEditionStandingMode;
   host: string;
   externalUrl: string;

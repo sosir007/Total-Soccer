@@ -49,7 +49,12 @@ const filters = toRef(props, 'filters');
 
     <template v-else>
       <el-table class="base-config-table" :data="items" border>
-        <el-table-column prop="sortOrder" label="排序" width="60" align="center" />
+        <el-table-column v-if="isCity" label="序号" width="55" align="center">
+          <template #default="{ $index }">
+            {{ (filters.page - 1) * filters.pageSize + $index + 1 }}
+          </template>
+        </el-table-column>
+        <el-table-column v-else prop="sortOrder" label="排序" width="60" align="center" />
         <el-table-column v-if="isConfederation || isCity" prop="uid" label="UID" width="96" />
         <el-table-column v-if="!isCity" prop="code" label="编码" min-width="96">
           <template #default="{ row }">{{ row.code || '-' }}</template>

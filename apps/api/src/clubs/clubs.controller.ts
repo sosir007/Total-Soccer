@@ -5,7 +5,8 @@ import type {
   ClubHonorListQuery,
   ClubHonorSummaryQuery,
   ClubListQuery,
-  ClubPayload
+  ClubPayload,
+  ClubSeasonLinkPayload
 } from './clubs.types.js';
 
 @ApiTags('clubs')
@@ -41,6 +42,25 @@ export class ClubsController {
   @ApiOperation({ summary: '获取俱乐部详情' })
   findOne(@Param('id') id: string) {
     return this.clubsService.findOne(id);
+  }
+
+  @Post(':id/season-links')
+  createSeasonLink(@Param('id') id: string, @Body() body: ClubSeasonLinkPayload) {
+    return this.clubsService.saveSeasonLink(id, body);
+  }
+
+  @Put(':id/season-links/:linkId')
+  updateSeasonLink(
+    @Param('id') id: string,
+    @Param('linkId') linkId: string,
+    @Body() body: ClubSeasonLinkPayload
+  ) {
+    return this.clubsService.saveSeasonLink(id, body, linkId);
+  }
+
+  @Delete(':id/season-links/:linkId')
+  removeSeasonLink(@Param('id') id: string, @Param('linkId') linkId: string) {
+    return this.clubsService.removeSeasonLink(id, linkId);
   }
 
   @Put(':id')

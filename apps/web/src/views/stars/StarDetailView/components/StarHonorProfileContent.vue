@@ -198,6 +198,13 @@ function sortedCareers(player: PlayerDetail) {
         return left.careerType === 'CLUB' ? -1 : 1;
       }
 
+      if (left.careerType === 'COUNTRY') {
+        const levelOrder =
+          Number(left.nationalTeamLevel === 'OLYMPIC') -
+          Number(right.nationalTeamLevel === 'OLYMPIC');
+        if (levelOrder) return levelOrder;
+      }
+
       if (left.sortOrder !== right.sortOrder) return left.sortOrder - right.sortOrder;
 
       return (left.startYear ?? 0) - (right.startYear ?? 0);
@@ -237,7 +244,10 @@ function ensureCareerGroup(groupMap: Map<string, HonorGroup>, career: PlayerCare
     countryName: teamType === 'club' ? formatOptionalEntityName(countryRef) : null,
     federationName: federationRef?.name ?? federationRef?.code ?? null
   };
-  const key = career.id || `${teamType}-${team?.id ?? team?.name ?? 'unknown'}`;
+  const key =
+    teamType === 'country'
+      ? `${teamType}-${team?.id ?? career.countryId ?? team?.name ?? 'unknown'}`
+      : career.id || `${teamType}-${team?.id ?? team?.name ?? 'unknown'}`;
   const existing = groupMap.get(key);
 
   if (existing) {
@@ -245,6 +255,7 @@ function ensureCareerGroup(groupMap: Map<string, HonorGroup>, career: PlayerCare
     return existing;
   }
 
+  const showCareerMeta = teamType === 'club' || career.showInProfile;
   const group: HonorGroup = {
     key,
     type: teamType,
@@ -253,10 +264,10 @@ function ensureCareerGroup(groupMap: Map<string, HonorGroup>, career: PlayerCare
     countryId: meta.countryId,
     countryName: meta.countryName,
     federationName: meta.federationName,
-    period: formatPlayerCareerPeriod(career),
-    appearances: career.appearances,
-    goals: career.goals,
-    assists: career.assists,
+    period: showCareerMeta ? formatPlayerCareerPeriod(career) : undefined,
+    appearances: showCareerMeta ? career.appearances : undefined,
+    goals: showCareerMeta ? career.goals : undefined,
+    assists: showCareerMeta ? career.assists : undefined,
     trophies: [],
     awards: [],
     achievements: [],

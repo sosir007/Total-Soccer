@@ -135,6 +135,7 @@ export type PlayerCareerTeamRef = NamedRef & {
 
 export interface PlayerCareer {
   id: string;
+  nationalTeamLevel?: 'SENIOR' | 'OLYMPIC';
   careerType: PlayerCareerType;
   clubId?: string | null;
   countryId?: string | null;
@@ -381,6 +382,7 @@ export interface PlayerListItem {
   englishName?: string | null;
   birthDate?: number | string | null;
   deathDate?: number | string | null;
+  retirementDate?: number | string | null;
   externalUrl?: string | null;
   primaryRole?: string | null;
   positions?: string | null;
@@ -744,6 +746,29 @@ export interface ClubSeasonLink {
   sortOrder?: number | null;
 }
 
+export interface ClubSeasonLinkPayload {
+  season: string;
+  externalUrl?: string | null;
+  sourceName?: string | null;
+  remark?: string | null;
+}
+
+export interface CountryHistory {
+  id: string;
+  uid: string;
+  name: string;
+  isHistorical: boolean;
+  detailRedirectCountryId: string | null;
+  successorCountries: NamedRef[];
+  inheritedFromCountries: NamedRef[];
+}
+
+export interface CountryHistoryPayload {
+  isHistorical: boolean;
+  successorCountryIds: string[];
+  detailRedirectCountryId: string | null;
+}
+
 export interface PlayerListParams {
   page?: number;
   pageSize?: number;
@@ -868,12 +893,20 @@ export interface ClubPayload {
   remark?: string;
 }
 
+export interface PlayerWorkshopPayload {
+  requestId: string;
+  player: PlayerPayload;
+  references: { reincarnationPa: string; superDiamondPa: string; websitePa: string };
+  sourceUids: { nation: string; city: string; club: string };
+}
+
 export interface PlayerPayload {
   uid: string;
   chineseName: string;
   englishName?: string;
   birthDate?: string | number;
-  deathDate?: string | number;
+  deathDate?: string | number | null;
+  retirementDate?: string | number | null;
   countryId?: string;
   nationalityIds?: string[];
   birthCountryId?: string;
@@ -912,6 +945,8 @@ export interface PlayerPayload {
 }
 
 export interface PlayerCareerPayload {
+  id?: string;
+  nationalTeamLevel?: 'SENIOR' | 'OLYMPIC';
   careerType: PlayerCareerType;
   clubId?: string | null;
   countryId?: string | null;
@@ -947,9 +982,17 @@ export interface PlayerAwardRecipientPayload {
 }
 
 export interface PlayerTeamHonorPayload {
+  isScoring?: boolean;
   standingId?: string;
   careerId?: string | null;
   sourceType?: PlayerTeamHonorSourceType;
   status?: PlayerTeamHonorStatus;
   remark?: string;
+}
+
+export interface SavePlayerTeamHonorGroupPayload {
+  originalHonorIds: string[];
+  careerId: string | null;
+  competitionId: string;
+  honors: Array<PlayerTeamHonorPayload & { standingId: string }>;
 }

@@ -26,12 +26,14 @@ const props = withDefaults(
     lineupByPosition?: LineupPositionGroup[];
     calendar?: TimelineCalendar;
     decadesOnly?: boolean;
+    seasonOnly?: boolean;
   }>(),
   {
     groups: () => [],
     lineupByPosition: () => [],
     calendar: () => ({ links: [], leagues: [] }),
-    decadesOnly: false
+    decadesOnly: false,
+    seasonOnly: false
   }
 );
 const emit = defineEmits<{ openPlayer: [id: string] }>();
@@ -41,7 +43,7 @@ const basis = ref<SeasonBasis>('season');
 const selectedYear = ref<number>();
 const selectedDecade = ref<number>();
 const players = computed(() => collectTimelinePlayers(props.groups));
-const serviceGroups = computed(() => buildServiceDecades(players.value));
+const serviceGroups = computed(() => buildServiceDecades(players.value, props.seasonOnly));
 const groups = computed(() =>
   (mode.value === 'birth' ? props.groups : serviceGroups.value).map((group) => ({
     ...group,
@@ -49,7 +51,9 @@ const groups = computed(() =>
   }))
 );
 const calendar = computed(() => props.calendar);
-const calendarYears = computed(() => buildTimelineCalendarYears(players.value, calendar.value));
+const calendarYears = computed(() =>
+  buildTimelineCalendarYears(players.value, calendar.value, props.seasonOnly)
+);
 const seasonGroups = computed(() =>
   groupTimelineSeasons([...calendarYears.value.season, ...calendarYears.value.year])
 );
@@ -70,8 +74,11 @@ const confirmed = computed(() =>
     ? []
     : sortTimelinePlayers(
         players.value.filter(
-          (player) => getSeasonPresence(player, selectedYear.value!, basis.value) === 'confirmed'
-        )
+          (player) =>
+            getSeasonPresence(player, selectedYear.value!, basis.value, props.seasonOnly) ===
+            'confirmed'
+        ),
+        props.seasonOnly
       )
 );
 const boundary = computed(() =>
@@ -79,8 +86,11 @@ const boundary = computed(() =>
     ? []
     : sortTimelinePlayers(
         players.value.filter(
-          (player) => getSeasonPresence(player, selectedYear.value!, basis.value) === 'boundary'
-        )
+          (player) =>
+            getSeasonPresence(player, selectedYear.value!, basis.value, props.seasonOnly) ===
+            'boundary'
+        ),
+        props.seasonOnly
       )
 );
 const positionOrder = computed(() => props.lineupByPosition.map((group) => group.position));
@@ -124,7 +134,8 @@ watch(
       selectedYear.value =
         values.find((year) =>
           players.value.some(
-            (player) => getSeasonPresence(player, year, basis.value) === 'confirmed'
+            (player) =>
+              getSeasonPresence(player, year, basis.value, props.seasonOnly) === 'confirmed'
           )
         ) ?? values[0];
   },

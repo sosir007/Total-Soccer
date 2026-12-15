@@ -134,8 +134,10 @@ export interface CreateCompetitionPayload {
 export interface CreateCompetitionEditionPayload {
   name: string;
   season?: string;
-  year?: number;
-  quantity?: number;
+  year?: number | null;
+  quantity?: number | null;
+  championShare?: number | null;
+  championGroupKey?: string | null;
   standingMode?: CompetitionEditionStandingMode;
   host?: string;
   externalUrl?: string;
@@ -145,10 +147,18 @@ export interface CreateCompetitionEditionPayload {
 export interface SaveCompetitionStandingsPayload {
   standingMode?: CompetitionEditionStandingMode;
   standings: Array<{
+    id?: string;
     placement: CompetitionStandingPlacement;
     standingOrder?: number | null;
     countryId?: string | null;
     clubId?: string | null;
     remark?: string | null;
   }>;
+}
+
+export interface SaveCompetitionResultsPayload {
+  editions: Array<
+    CreateCompetitionEditionPayload & SaveCompetitionStandingsPayload & { id?: string }
+  >;
+  deletedEditionIds?: string[];
 }

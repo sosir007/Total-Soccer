@@ -449,6 +449,13 @@ watch(
   }
 );
 
+watch(
+  () => appStore.playerListRefreshKey,
+  () => {
+    void loadCalculation();
+  }
+);
+
 onMounted(() => {
   void loadCalculation();
 });

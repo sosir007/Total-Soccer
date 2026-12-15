@@ -20,7 +20,8 @@ import type {
   ClubHonorListQuery,
   ClubHonorSummaryQuery,
   ClubListQuery,
-  ClubPayload
+  ClubPayload,
+  ClubSeasonLinkPayload
 } from './clubs.types.js';
 import {
   EVENT_TEAM_BONUS_COMPETITION_CODES,
@@ -300,6 +301,61 @@ export class ClubsService {
       seasonCalendar: await this.getClubSeasonCalendar(club.id, club.countryId),
       ...(await this.getClubCareerProfile(club.id))
     };
+  }
+
+  async saveSeasonLink(clubId: string, body: ClubSeasonLinkPayload, linkId?: string) {
+    const season = this.requiredText(body.season, '赛季');
+    const match = /^(\d{4})(?:-(\d{2}|\d{4}))?$/.exec(season);
+    if (!match) throw new BadRequestException('赛季须为自然年或跨年赛季，例如1993或1993-94。');
+    const start = Number(match[1]);
+    let end = match[2]
+      ? match[2].length === 2
+        ? Math.floor(start / 100) * 100 + Number(match[2])
+        : Number(match[2])
+      : start;
+    if (match[2]?.length === 2 && end < start) end += 100;
+    if (start < 1800 || end > 2200 || (match[2] && end !== start + 1))
+      throw new BadRequestException('赛季须为1800—2200范围内的自然年或连续跨年赛季。');
+    const externalUrl = this.optionalText(body.externalUrl);
+    if (externalUrl) {
+      try {
+        const url = new URL(externalUrl);
+        if (!['http:', 'https:'].includes(url.protocol)) throw new Error();
+      } catch {
+        throw new BadRequestException('资料链接须为有效的HTTP或HTTPS地址。');
+      }
+    }
+    const data = {
+      season: match[2] ? `${start}-${String(end).slice(-2)}` : String(start),
+      year: end,
+      externalUrl,
+      sourceName: this.optionalText(body.sourceName),
+      remark: this.optionalText(body.remark),
+      sortOrder: 0
+    };
+    try {
+      return await this.prisma.$transaction(async (tx) => {
+        if (!(await tx.club.findUnique({ where: { id: clubId }, select: { id: true } })))
+          throw new NotFoundException('俱乐部不存在。');
+        if (linkId) {
+          const existing = await tx.clubSeasonLink.findUnique({ where: { id: linkId } });
+          if (!existing || existing.clubId !== clubId)
+            throw new NotFoundException('赛季资料不存在。');
+          return tx.clubSeasonLink.update({ where: { id: linkId }, data });
+        }
+        return tx.clubSeasonLink.create({ data: { clubId, ...data } });
+      });
+    } catch (error) {
+      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002')
+        throw new BadRequestException('该俱乐部已存在这个赛季的资料，请编辑已有记录。');
+      throw error;
+    }
+  }
+
+  async removeSeasonLink(clubId: string, linkId: string) {
+    const result = await this.prisma.clubSeasonLink.deleteMany({ where: { id: linkId, clubId } });
+    if (!result.count) throw new NotFoundException('赛季资料不存在。');
+    return { id: linkId };
   }
 
   async create(body: ClubPayload) {
@@ -1664,11 +1720,17 @@ export class ClubsService {
   private async getClubSeasonLinkGroups(clubId: string) {
     const links = await this.prisma.clubSeasonLink.findMany({
       where: { clubId },
-      orderBy: [{ year: 'asc' }, { sortOrder: 'asc' }, { season: 'asc' }]
+      orderBy: { season: 'asc' }
     });
+    const sortedLinks = links
+      .map((link) => ({
+        ...link,
+        year: Number(link.season.slice(0, 4)) + (link.season.includes('-') ? 1 : 0)
+      }))
+      .sort((a, b) => a.year - b.year || a.season.localeCompare(b.season));
     const map = new Map<string, typeof links>();
 
-    for (const link of links) {
+    for (const link of sortedLinks) {
       const decade = this.getSeasonLinkDecade(link.year);
       const rows = map.get(decade) ?? [];
       rows.push(link);

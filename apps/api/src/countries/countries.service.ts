@@ -18,7 +18,8 @@ import type {
   CountryHonorListQuery,
   CountryHonorSummaryQuery,
   CountryListQuery,
-  CountryPayload
+  CountryPayload,
+  CountryHistoryPayload
 } from './countries.types.js';
 import {
   EVENT_TEAM_BONUS_COMPETITION_CODES,
@@ -274,6 +275,108 @@ export class CountriesService {
         ) ?? [],
       ...(await this.getCountryCareerProfile(canonicalCountry.id))
     };
+  }
+
+  async findHistory(id: string) {
+    const country = await this.prisma.country.findUnique({
+      where: { id },
+      select: {
+        id: true,
+        uid: true,
+        name: true,
+        isHistorical: true,
+        detailRedirectCountryId: true,
+        historicalSuccessors: {
+          select: { successorCountry: { select: { id: true, name: true, uid: true } } }
+        },
+        inheritedFromCountries: {
+          select: { historicalCountry: { select: { id: true, name: true, uid: true } } }
+        }
+      }
+    });
+    if (!country) throw new NotFoundException('国家不存在。');
+    return {
+      id: country.id,
+      uid: country.uid,
+      name: country.name,
+      isHistorical: country.isHistorical,
+      detailRedirectCountryId: country.detailRedirectCountryId,
+      successorCountries: country.historicalSuccessors.map((row) => row.successorCountry),
+      inheritedFromCountries: country.inheritedFromCountries.map((row) => row.historicalCountry)
+    };
+  }
+
+  async saveHistory(id: string, body: CountryHistoryPayload) {
+    if (
+      typeof body.isHistorical !== 'boolean' ||
+      !Array.isArray(body.successorCountryIds) ||
+      body.successorCountryIds.some((value) => typeof value !== 'string' || !value.trim())
+    )
+      throw new BadRequestException('历史国家标记或继承国家格式无效。');
+    const successorIds = [...new Set(body.successorCountryIds.map((value) => value.trim()))];
+    const redirectId = this.optionalText(body.detailRedirectCountryId);
+    if (successorIds.includes(id) || redirectId === id)
+      throw new BadRequestException('国家不能继承自身或跳转自身。');
+    if (!body.isHistorical && (successorIds.length || redirectId))
+      throw new BadRequestException('请先清空继承国家和详情跳转，再取消历史国家标记。');
+    await this.prisma.$transaction(
+      async (tx) => {
+        const countries = await tx.country.findMany({
+          select: { id: true, detailRedirectCountryId: true }
+        });
+        const ids = new Set(countries.map((row) => row.id));
+        if (!ids.has(id)) throw new NotFoundException('国家不存在。');
+        if ([...successorIds, ...(redirectId ? [redirectId] : [])].some((value) => !ids.has(value)))
+          throw new BadRequestException('所选国家不存在，请重新选择。');
+        const links = await tx.countrySuccessor.findMany();
+        const edges = links
+          .filter((link) => link.historicalCountryId !== id)
+          .map((link) => [link.historicalCountryId, link.successorCountryId] as const);
+        edges.push(...successorIds.map((target) => [id, target] as const));
+        const assertAcyclic = (pairs: ReadonlyArray<readonly [string, string]>, label: string) => {
+          const graph = new Map<string, string[]>();
+          for (const [source, target] of pairs)
+            graph.set(source, [...(graph.get(source) ?? []), target]);
+          const visiting = new Set<string>();
+          const visited = new Set<string>();
+          const visit = (node: string) => {
+            if (visiting.has(node)) throw new BadRequestException(`${label}不能形成循环。`);
+            if (visited.has(node)) return;
+            visiting.add(node);
+            for (const target of graph.get(node) ?? []) visit(target);
+            visiting.delete(node);
+            visited.add(node);
+          };
+          for (const node of graph.keys()) visit(node);
+        };
+        assertAcyclic(edges, '荣誉继承关系');
+        const redirects = countries
+          .filter((row) => row.id !== id && row.detailRedirectCountryId)
+          .map((row) => [row.id, row.detailRedirectCountryId!] as const);
+        if (redirectId) redirects.push([id, redirectId]);
+        assertAcyclic(redirects, '详情跳转');
+        await tx.country.update({
+          where: { id },
+          data: { isHistorical: body.isHistorical, detailRedirectCountryId: redirectId }
+        });
+        await tx.countrySuccessor.deleteMany({
+          where: { historicalCountryId: id, successorCountryId: { notIn: successorIds } }
+        });
+        for (const target of successorIds)
+          await tx.countrySuccessor.upsert({
+            where: {
+              historicalCountryId_successorCountryId: {
+                historicalCountryId: id,
+                successorCountryId: target
+              }
+            },
+            create: { historicalCountryId: id, successorCountryId: target },
+            update: {}
+          });
+      },
+      { isolationLevel: Prisma.TransactionIsolationLevel.Serializable }
+    );
+    return this.findHistory(id);
   }
 
   async create(body: CountryPayload) {
@@ -1670,7 +1773,9 @@ export class CountriesService {
       this.prisma.playerCareer.findMany({
         where: {
           countryId,
-          careerType: PlayerCareerType.COUNTRY
+          careerType: PlayerCareerType.COUNTRY,
+          showInProfile: true,
+          nationalTeamLevel: 'SENIOR'
         },
         include: {
           player: {

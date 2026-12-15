@@ -3,12 +3,10 @@ import { computed, onMounted, reactive, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import {
-  createCompetitionEdition,
   deleteCompetitionEdition,
   fetchCompetitionDetail,
-  saveCompetitionStandings,
-  updateCompetition,
-  updateCompetitionEdition
+  saveCompetitionResults,
+  updateCompetition
 } from '@/services/modules/competitions';
 import type {
   CompetitionCategory,
@@ -286,6 +284,7 @@ async function confirmDeleteEdition(edition: CompetitionEdition) {
 }
 
 async function saveResultRows() {
+  if (resultSaving.value) return;
   if (!competition.value) {
     ElMessage.warning('请先选择赛事。');
     return;
@@ -300,30 +299,23 @@ async function saveResultRows() {
   try {
     const useDoubleRunnerUp = hasDoubleRunnerUpRows(editionRows.value);
 
-    if (resultDialogMode.value === 'batch') {
-      for (const id of deletedEditionIds.value) {
-        await deleteCompetitionEdition(id);
-      }
-    }
-
-    for (const row of sortRows(editionRows.value)) {
-      const payload = {
+    await saveCompetitionResults(competition.value.id, {
+      deletedEditionIds: resultDialogMode.value === 'batch' ? deletedEditionIds.value : [],
+      editions: sortRows(editionRows.value).map((row) => ({
+        id: row.id,
         name: buildEditionName(row),
-        season: row.season.trim() || undefined,
-        year: row.year ? Number(row.year) : undefined,
-        quantity: row.quantity,
+        season: row.season.trim(),
+        year: row.year ? Number(row.year) : null,
+        quantity: row.quantity ?? null,
+        championShare: row.championShare,
+        championGroupKey: row.championGroupKey.trim() || null,
         standingMode: row.standingMode,
-        host: row.host.trim() || undefined,
-        externalUrl: row.externalUrl.trim() || undefined,
-        remark: row.remark.trim() || undefined
-      };
-      const edition = row.id
-        ? await updateCompetitionEdition(row.id, payload)
-        : await createCompetitionEdition(competition.value.id, payload);
-
-      await saveCompetitionStandings(edition.id, {
-        standingMode: row.standingMode,
+        host: row.host.trim(),
+        externalUrl: row.externalUrl.trim(),
+        remark: row.remark.trim(),
         standings: getPlacementFieldsByMode(row.standingMode, useDoubleRunnerUp).map((field) => ({
+          id: row.standings[field.key]?.id,
+          remark: row.standings[field.key]?.remark.trim() || null,
           placement: field.placement,
           standingOrder: field.standingOrder,
           countryId:
@@ -335,8 +327,8 @@ async function saveResultRows() {
               ? row.standings[field.key]?.clubId || null
               : null
         }))
-      });
-    }
+      }))
+    });
 
     ElMessage.success('年份结果已保存。');
     resultDialogVisible.value = false;
@@ -446,7 +438,7 @@ function shouldUseCompetitionFormat(form: {
 
 function createEmptyStandingForm(): StandingForm {
   return Object.fromEntries(
-    allPlacementFields.map((field) => [field.key, { countryId: '', clubId: '' }])
+    allPlacementFields.map((field) => [field.key, { countryId: '', clubId: '', remark: '' }])
   );
 }
 
@@ -456,6 +448,8 @@ function createBlankEditionRow(standingMode?: CompetitionEditionStandingMode): E
     year: '',
     season: '',
     quantity: undefined,
+    championShare: 1,
+    championGroupKey: '',
     standingMode: standingMode ?? getDefaultStandingMode(),
     host: '',
     externalUrl: '',
@@ -477,8 +471,12 @@ function mapEditionToRow(edition: CompetitionEdition): EditionRow {
 
     standings[fieldKey].countryId = standing.countryId ?? '';
     standings[fieldKey].clubId = standing.clubId ?? '';
+    standings[fieldKey].id = standing.id;
+    standings[fieldKey].remark = standing.remark ?? '';
 
     if (standing.placement === 'RUNNER_UP' && !standing.standingOrder) {
+      standings.RUNNER_UP_1.id = standing.id;
+      standings.RUNNER_UP_1.remark = standing.remark ?? '';
       standings.RUNNER_UP_1.countryId = standing.countryId ?? '';
       standings.RUNNER_UP_1.clubId = standing.clubId ?? '';
     }
@@ -490,6 +488,8 @@ function mapEditionToRow(edition: CompetitionEdition): EditionRow {
     year: edition.year ? String(edition.year) : '',
     season: edition.season ?? '',
     quantity: edition.quantity ?? undefined,
+    championShare: edition.championShare ?? 1,
+    championGroupKey: edition.championGroupKey ?? '',
     standingMode: edition.standingMode ?? 'THIRD_PLACE_MATCH',
     host: edition.host ?? '',
     externalUrl: edition.externalUrl ?? '',

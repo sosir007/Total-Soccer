@@ -71,6 +71,14 @@ function handleClubSaved(savedClub: ClubDetail) {
   void loadClub();
 }
 
+async function refreshSeasonLinks() {
+  try {
+    club.value = await fetchClubDetail(clubId.value);
+  } catch (error) {
+    ElMessage.error(error instanceof Error ? error.message : '详情刷新失败，请重新加载。');
+  }
+}
+
 watch(clubId, () => {
   void loadClub();
 });
@@ -116,6 +124,7 @@ onMounted(() => {
         @edit="openEditDialog"
         @back="backToList"
         @open-player="openPlayerDetail"
+        @season-links-saved="refreshSeasonLinks"
       />
 
       <ClubFormDialog v-model="clubDialogVisible" :club="club" @saved="handleClubSaved" />

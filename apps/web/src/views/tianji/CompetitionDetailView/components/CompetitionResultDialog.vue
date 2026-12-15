@@ -38,14 +38,19 @@ const gridTemplateColumns = computed(
   () =>
     `55px 120px 150px 120px 120px ${props.placementFields
       .map(() => '170px')
-      .join(' ')} 90px 220px 150px 72px`
+      .join(' ')} 90px 160px 200px 220px 150px 72px`
 );
-const gridMinWidth = computed(() => `${1167 + props.placementFields.length * 180}px`);
+const gridMinWidth = computed(() => `${1527 + props.placementFields.length * 180}px`);
 const rowGridStyle = computed(() => ({
   gridTemplateColumns: gridTemplateColumns.value,
   width: gridMinWidth.value,
   minWidth: gridMinWidth.value
 }));
+
+const shareMode = (row: EditionRow) => (row.championShare <= 3 ? row.championShare : 'custom');
+function setShare(row: EditionRow, value: string | number) {
+  row.championShare = value === 'custom' ? 4 : Number(value);
+}
 
 function hasPlacementField(row: EditionRow, field: PlacementField) {
   if (
@@ -68,9 +73,9 @@ function hasDoubleRunnerUpRow(row: EditionRow) {
 
 <template>
   <el-dialog v-model="visible" :title="title" width="1180px" class="edition-result-dialog">
-    <div class="edition-result-dialog__content">
+    <div v-loading="saving" class="edition-result-dialog__content">
       <div class="edition-editor-toolbar">
-        <el-button v-if="mode === 'batch'" type="primary" @click="emit('add')">
+        <el-button v-if="mode === 'batch'" type="primary" :disabled="saving" @click="emit('add')">
           <IconFont name="add" />
           新增一行
         </el-button>
@@ -97,6 +102,8 @@ function hasDoubleRunnerUpRow(row: EditionRow) {
             </span>
           </span>
           <span>数量</span>
+          <span>冠军折算</span>
+          <span>冠军分组标识</span>
           <span>届次外链</span>
           <span>备注</span>
           <span>操作</span>
@@ -127,7 +134,7 @@ function hasDoubleRunnerUpRow(row: EditionRow) {
               :value="option.value"
             />
           </el-select>
-          <template v-for="field in placementFields" :key="field.key">
+          <div v-for="field in placementFields" :key="field.key" class="standing-cell">
             <CountrySelect
               v-if="competition?.targetType === 'COUNTRY' && hasPlacementField(row, field)"
               v-model="row.standings[field.key].countryId"
@@ -141,7 +148,30 @@ function hasDoubleRunnerUpRow(row: EditionRow) {
               :placeholder="field.label"
             />
             <span v-else class="edition-editor-disabled">-</span>
-          </template>
+            <el-popover
+              v-if="hasPlacementField(row, field)"
+              trigger="click"
+              width="280"
+              :title="`${field.label}备注`"
+            >
+              <el-input
+                v-model="row.standings[field.key].remark"
+                type="textarea"
+                :rows="3"
+                :aria-label="`${field.label}备注`"
+              />
+              <template #reference>
+                <el-button
+                  :type="row.standings[field.key].remark ? 'primary' : 'default'"
+                  text
+                  circle
+                  :title="`${field.label}备注`"
+                  :aria-label="`${field.label}备注`"
+                  ><IconFont name="edit"
+                /></el-button>
+              </template>
+            </el-popover>
+          </div>
           <el-input-number
             v-model="row.quantity"
             :min="0"
@@ -149,6 +179,28 @@ function hasDoubleRunnerUpRow(row: EditionRow) {
             placeholder="可空"
             style="width: 100%"
           />
+          <div class="champion-share-cell">
+            <el-select
+              :model-value="shareMode(row)"
+              aria-label="冠军折算"
+              @update:model-value="setShare(row, $event)"
+            >
+              <el-option label="正常 · 1" :value="1" />
+              <el-option label="二分之一 · 0.5" :value="2" />
+              <el-option label="三分之一 · 0.333" :value="3" />
+              <el-option label="自定义" value="custom" />
+            </el-select>
+            <el-input-number
+              v-if="row.championShare > 3"
+              v-model="row.championShare"
+              :min="4"
+              :max="100"
+              :precision="0"
+              :controls="false"
+              aria-label="冠军折算分母"
+            />
+          </div>
+          <el-input v-model="row.championGroupKey" placeholder="可留空" aria-label="冠军分组标识" />
           <el-input v-model="row.externalUrl" placeholder="https://..." />
           <el-input v-model="row.remark" placeholder="备注" />
           <el-button link type="danger" :disabled="allRowsCount <= 1" @click="emit('remove', row)">
@@ -172,6 +224,26 @@ function hasDoubleRunnerUpRow(row: EditionRow) {
 <style scoped lang="scss">
 .edition-result-dialog__content {
   padding-right: 4px;
+}
+
+.standing-cell {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+
+  :deep(.el-select) {
+    min-width: 0;
+    flex: 1;
+  }
+}
+
+.champion-share-cell {
+  display: grid;
+  gap: 6px;
+
+  :deep(.el-input-number) {
+    width: 100%;
+  }
 }
 
 .edition-editor-toolbar {

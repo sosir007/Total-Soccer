@@ -17,5 +17,15 @@ export function formatFootRatings(value?: string | null): string | null {
   if (!pair) return null;
   const left = Number(pair[1]);
   const right = Number(pair[2]);
-  return left >= 1 && left <= 20 && right >= 1 && right <= 20 ? `${left}/${right}` : null;
+  return left >= 0 && left <= 20 && right >= 0 && right <= 20 ? `${left}/${right}` : null;
+}
+
+export function getFootRatingsCode(value?: string | null): string | null {
+  const ratings = formatFootRatings(value);
+  if (!ratings) return null;
+  const [left, right] = ratings.split('/').map(Number);
+  if (Math.min(left, right) >= 16) return '4';
+  if (left === right) return null;
+  const only = Math.min(left, right) < 10;
+  return left > right ? (only ? '1' : '3') : only ? '0' : '2';
 }

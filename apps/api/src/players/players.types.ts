@@ -60,7 +60,8 @@ export interface PlayerPayload {
   chineseName?: string;
   englishName?: string;
   birthDate?: string;
-  deathDate?: string;
+  deathDate?: string | number | null;
+  retirementDate?: string | number | null;
   countryId?: string;
   nationalityIds?: string[];
   birthCountryId?: string;
@@ -98,6 +99,13 @@ export interface PlayerPayload {
   careers?: PlayerCareerPayload[];
 }
 
+export interface PlayerWorkshopPayload {
+  requestId: string;
+  player: PlayerPayload;
+  references?: { reincarnationPa?: string; superDiamondPa?: string; websitePa?: string };
+  sourceUids?: { nation?: string; city?: string; club?: string };
+}
+
 export interface PlayerPaEvaluationPayload {
   applySuggestedPa?: boolean;
   suggestedPa?: number | string | null;
@@ -124,6 +132,8 @@ export interface PlayerPaEvaluationPayload {
 }
 
 export interface PlayerCareerPayload {
+  id?: string;
+  nationalTeamLevel?: 'SENIOR' | 'OLYMPIC';
   careerType?: 'CLUB' | 'COUNTRY';
   clubId?: string | null;
   countryId?: string | null;
@@ -170,6 +180,13 @@ export interface PlayerTeamHonorPayload {
   status?: 'CONFIRMED' | 'PENDING' | 'EXCLUDED';
   isScoring?: boolean | string | null;
   remark?: string;
+}
+
+export interface SavePlayerTeamHonorGroupBody {
+  originalHonorIds: string[];
+  careerId?: string | null;
+  competitionId: string;
+  honors: Array<PlayerTeamHonorPayload & { standingId: string }>;
 }
 
 export interface PlayerHonorPayload {

@@ -7,7 +7,8 @@ import type {
   CompetitionListParams,
   CreateCompetitionEditionPayload,
   CreateCompetitionPayload,
-  SaveCompetitionStandingsPayload
+  SaveCompetitionStandingsPayload,
+  SaveCompetitionResultsPayload
 } from '../types/competitions';
 import type { PaginationResult } from '../types/common';
 
@@ -85,4 +86,11 @@ export async function saveCompetitionStandings(
   const response = await api.put<CompetitionEdition>(API.EDITION_STANDINGS(editionId), payload);
 
   return response;
+}
+
+export function saveCompetitionResults(
+  competitionId: string,
+  payload: SaveCompetitionResultsPayload
+) {
+  return api.put<CompetitionDetail>(`${prefix}/${competitionId}/results`, payload);
 }

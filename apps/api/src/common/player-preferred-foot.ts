@@ -17,7 +17,7 @@ export interface PreferredFootValue {
   ratings: string | null;
 }
 
-// 项目暂定口径（2026-12-14用户确认）：顺序为左/右；仅20/20为双脚均衡。
+// 左/右各0-20；按弱脚分档：0-9仅用，10-15惯用，16-20双脚均衡。
 // 缺失返回null，非法或尚无分类规则的数值返回undefined；不虚构脚力数值。
 export function resolvePreferredFootValue(
   value?: string | number | null
@@ -28,9 +28,9 @@ export function resolvePreferredFootValue(
   if (pair) {
     const left = Number(pair[1]);
     const right = Number(pair[2]);
-    if (left < 1 || left > 20 || right < 1 || right > 20) return undefined;
+    if (left < 0 || left > 20 || right < 0 || right > 20) return undefined;
     const ratings = `${left}/${right}`;
-    if (left === 20 && right === 20) return { code: '4', ratings };
+    if (Math.min(left, right) >= 16) return { code: '4', ratings };
     if (left === right) return undefined;
     const only = Math.min(left, right) < 10;
     return { code: left > right ? (only ? '1' : '3') : only ? '0' : '2', ratings };

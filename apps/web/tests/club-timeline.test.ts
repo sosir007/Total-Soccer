@@ -22,6 +22,55 @@ function decades(periods: CareerPeriodRange[]) {
   return buildServiceDecades([player('test', periods)]).map((group) => group.decade);
 }
 
+test('俱乐部仅按明确赛季生成名单，不回退年份或推测边界', () => {
+  const item = player('strict', [
+    { startYear: 1900, endYear: 2100, startSeason: '1999-00', endSeason: '2001-02' }
+  ]);
+  assert.equal(getSeasonPresence(item, 1998, 'season', true), 'none');
+  assert.equal(getSeasonPresence(item, 1999, 'season', true), 'confirmed');
+  assert.equal(getSeasonPresence(item, 2001, 'season', true), 'confirmed');
+  assert.equal(getSeasonPresence(item, 2002, 'season', true), 'none');
+  assert.equal(getSeasonPresence(item, 1999, 'year', true), 'none');
+  assert.deepEqual(buildSeasonYears([item], 'season', true), [2001, 2000, 1999]);
+  assert.deepEqual(
+    buildServiceDecades([item], true).map((g) => g.decade),
+    ['2000-2009']
+  );
+  const missing = player('missing', [{ startYear: 1960, endYear: 1978 }]);
+  assert.equal(getSeasonPresence(missing, 1960, 'season', true), 'none');
+  assert.deepEqual(buildSeasonYears([missing], 'season', true), []);
+  assert.equal(buildServiceDecades([missing], true)[0].decade, '效力年代待补');
+});
+
+test('自然年起止均包含，俱乐部赛季不受无关赛季资料过滤', () => {
+  const natural = player('natural', [
+    { startYear: 1950, endYear: 1980, startSeason: '1956', endSeason: '1974' }
+  ]);
+  assert.equal(getSeasonPresence(natural, 1955, 'year', true), 'none');
+  assert.equal(getSeasonPresence(natural, 1956, 'year', true), 'confirmed');
+  assert.equal(getSeasonPresence(natural, 1974, 'year', true), 'confirmed');
+  assert.equal(getSeasonPresence(natural, 1975, 'year', true), 'none');
+  assert.equal(getSeasonPresence(natural, 1956, 'season', true), 'none');
+  const years = buildTimelineCalendarYears(
+    [natural],
+    { links: [{ season: '1974-75' }], leagues: [] },
+    true
+  );
+  assert.deepEqual(years.season, []);
+  assert.equal(years.year.length, 19);
+});
+
+test('同队多段经历各按自身赛季口径，不填平离队间隔', () => {
+  const item = player('spells', [
+    { startSeason: '1981', endSeason: '1981' },
+    { startSeason: '1995-96', endSeason: '1997-98' }
+  ]);
+  const years = buildTimelineCalendarYears([item], { links: [], leagues: [] }, true);
+  assert.deepEqual(years, { year: [1981], season: [1997, 1996, 1995] });
+  assert.equal(getSeasonPresence(item, 1990, 'season', true), 'none');
+  assert.equal(getSeasonPresence(item, 1981, 'season', true), 'none');
+});
+
 test('calendar bases use actual seasons before national defaults and ignore career ranges', () => {
   assert.deepEqual(
     getTimelineBases({ links: [{ season: '1974' }], leagues: [], country: '巴西' }, 1974),

@@ -21,6 +21,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   edit: [];
+  editHistory: [];
   back: [];
   openPlayer: [id?: string | null];
 }>();
@@ -84,6 +85,7 @@ function countLineupItems(groups?: LineupPositionGroup[]) {
     </template>
 
     <template #actions>
+      <el-button @click="emit('editHistory')"><IconFont name="edit" />历史关系</el-button>
       <el-button type="primary" @click="emit('edit')">
         <IconFont name="edit" />
         编辑

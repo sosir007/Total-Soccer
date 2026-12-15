@@ -7,7 +7,7 @@ import { PlayersService } from '../src/players/players.service.js';
 import { PREFERRED_FOOT_DEFINITIONS } from '../src/common/player-preferred-foot.js';
 import { resolvePreferredFootValue } from '../src/common/player-preferred-foot.js';
 
-test('数值顺序是左/右；9、10、19、20边界按用户当前规则分类', () => {
+test('数值顺序是左/右；0、9、10、15、16、20边界按弱脚新规则分类', () => {
   for (const [value, code] of [
     ['20/7', '1'],
     ['7/20', '0'],
@@ -15,11 +15,16 @@ test('数值顺序是左/右；9、10、19、20边界按用户当前规则分类
     ['20/9', '1'],
     ['10/20', '2'],
     ['20/10', '3'],
-    ['19/20', '2'],
-    ['20/19', '3'],
-    ['20/18', '3'],
-    ['16/20', '2'],
-    ['17/20', '2'],
+    ['0/20', '0'],
+    ['20/0', '1'],
+    ['15/20', '2'],
+    ['20/15', '3'],
+    ['19/20', '4'],
+    ['20/19', '4'],
+    ['20/18', '4'],
+    ['16/20', '4'],
+    ['17/20', '4'],
+    ['16/16', '4'],
     ['20/20', '4']
   ]) {
     assert.deepEqual(resolvePreferredFootValue(value), { code, ratings: value });
@@ -40,7 +45,7 @@ test('中文左右脚按仅用处理，英文偏好类保留含义，不生成�
 test('空值和异常数值不推断为某种脚型，不把日期数字或斜杠前的数值当编码', () => {
   assert.equal(resolvePreferredFootValue(null), null);
   assert.equal(resolvePreferredFootValue('-'), null);
-  for (const value of ['4001616000', '21/20', '0/20', '18/18', '20/', 'abc']) {
+  for (const value of ['4001616000', '21/20', '-1/20', '0/0', '15/15', '20/', 'abc']) {
     assert.equal(resolvePreferredFootValue(value), undefined);
   }
   assert.deepEqual(resolvePreferredFootValue('2/20'), { code: '0', ratings: '2/20' });
@@ -75,17 +80,19 @@ test('表格导入保存真实数值和正确关联，文字脚型只保存关�
       codes,
       new Map()
     );
-  await run(['2/20', '20/7', '20/18', '20/20', '右脚', '左', '-']);
+  await run(['2/20', '20/7', '20/18', '20/20', '右脚', '左', '-', '0/20', '16/16']);
   assert.deepEqual(
     saved.map(({ foot, preferredFootId }) => [foot, preferredFootId]),
     [
       ['2/20', 'foot-0'],
       ['20/7', 'foot-1'],
-      ['20/18', 'foot-3'],
+      ['20/18', 'foot-4'],
       ['20/20', 'foot-4'],
       [null, 'foot-0'],
       [null, 'foot-1'],
-      [null, null]
+      [null, null],
+      ['0/20', 'foot-0'],
+      ['16/16', 'foot-4']
     ]
   );
   await assert.rejects(run(['4001616000']), /第2行惯用脚.*无效/);
@@ -108,6 +115,13 @@ test('手工保存以数值匹配分类，纯标签不造数值，非法数值�
   });
   assert.equal(numeric.data.foot, '8/20');
   assert.equal(numeric.data.preferredFootId, 'foot-0');
+  for (const value of ['16/20', '20/18', '16/16']) {
+    const result = await service['buildPlayerData']({ uid: '1', chineseName: '球员', foot: value });
+    assert.equal(result.data.preferredFootId, 'foot-4');
+    assert.equal(result.data.foot, value);
+  }
+  const zero = await service['buildPlayerData']({ uid: '1', chineseName: '球员', foot: '20/0' });
+  assert.equal(zero.data.preferredFootId, 'foot-1');
   const labelOnly = await service['buildPlayerData']({
     uid: '1',
     chineseName: '球员',

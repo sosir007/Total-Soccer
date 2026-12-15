@@ -14,6 +14,7 @@ import StarHonorsView from '@/views/stars/StarHonorsView.vue';
 import StarCalculationView from '@/views/stars/StarCalculationView/index.vue';
 import StarDetailView from '@/views/stars/StarDetailView/index.vue';
 import StarFormView from '@/views/stars/StarFormView.vue';
+import StarWorkshopView from '@/views/stars/StarWorkshopView/index.vue';
 import StarResumeView from '@/views/stars/StarResumeView.vue';
 import HonorRulesView from '@/views/tianji/HonorRulesView/index.vue';
 import CompetitionsView from '@/views/tianji/CompetitionsView/index.vue';
@@ -115,6 +116,12 @@ export const routes: RouteRecordRaw[] = [
         name: 'stars-calculation',
         component: StarCalculationView,
         meta: { title: '巨星演算' }
+      },
+      {
+        path: 'stars/workshop',
+        name: 'stars-workshop',
+        component: StarWorkshopView,
+        meta: { title: '巨星工坊' }
       },
       {
         path: 'stars/detail',

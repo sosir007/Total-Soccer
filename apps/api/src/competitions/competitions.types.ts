@@ -53,8 +53,10 @@ export type UpdateCompetitionBody = CreateCompetitionBody;
 export interface CreateCompetitionEditionBody {
   name?: string;
   season?: string;
-  year?: number;
-  quantity?: number;
+  year?: number | null;
+  quantity?: number | null;
+  championShare?: number | null;
+  championGroupKey?: string | null;
   standingMode?: CompetitionEditionStandingMode;
   host?: string;
   externalUrl?: string;
@@ -66,10 +68,16 @@ export type UpdateCompetitionEditionBody = CreateCompetitionEditionBody;
 export interface SaveCompetitionStandingsBody {
   standingMode?: CompetitionEditionStandingMode;
   standings?: Array<{
+    id?: string;
     placement?: CompetitionStandingPlacement;
     standingOrder?: number | null;
     countryId?: string | null;
     clubId?: string | null;
     remark?: string | null;
   }>;
+}
+
+export interface SaveCompetitionResultsBody {
+  editions: Array<CreateCompetitionEditionBody & SaveCompetitionStandingsBody & { id?: string }>;
+  deletedEditionIds?: string[];
 }

@@ -152,26 +152,36 @@ export class BaseConfigService {
               ]
             }
           : {};
-        const [items, total] = await this.prisma.$transaction([
-          this.prisma.city.findMany({
-            where,
-            include: {
-              country: {
-                select: {
-                  id: true,
-                  uid: true,
-                  name: true
-                }
+        const items = await this.prisma.city.findMany({
+          where,
+          include: {
+            country: {
+              select: {
+                id: true,
+                uid: true,
+                name: true
               }
-            },
-            orderBy: [{ sortOrder: 'asc' }, { uid: 'asc' }, { name: 'asc' }],
-            skip: pagination.skip,
-            take: pagination.take
-          }),
-          this.prisma.city.count({ where })
-        ]);
+            }
+          }
+        });
+        // UID存为文本，按数值排序后再分页，避免不同页之间顺序错乱。
+        items.sort((a, b) => {
+          const aNumeric = /^\d+$/.test(a.uid);
+          const bNumeric = /^\d+$/.test(b.uid);
+          if (aNumeric !== bNumeric) return aNumeric ? -1 : 1;
+          return (
+            a.uid.localeCompare(b.uid, 'en', { numeric: true }) ||
+            a.name.localeCompare(b.name, 'zh-Hans-CN') ||
+            a.id.localeCompare(b.id)
+          );
+        });
 
-        return { items, page: pagination.page, pageSize: pagination.pageSize, total };
+        return {
+          items: items.slice(pagination.skip, pagination.skip + pagination.take),
+          page: pagination.page,
+          pageSize: pagination.pageSize,
+          total: items.length
+        };
       }
     }
   }
@@ -415,8 +425,7 @@ export class BaseConfigService {
       uid,
       name,
       countryId: this.cleanOptionalString(body.countryId),
-      description: this.cleanOptionalString(body.description),
-      sortOrder: this.toSortOrder(body.sortOrder)
+      description: this.cleanOptionalString(body.description)
     };
   }
 
@@ -431,8 +440,7 @@ export class BaseConfigService {
       uid,
       name,
       countryId: this.cleanOptionalString(body.countryId),
-      description: this.cleanOptionalString(body.description),
-      sortOrder: this.toSortOrder(body.sortOrder)
+      description: this.cleanOptionalString(body.description)
     };
   }
 

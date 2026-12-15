@@ -35,3 +35,9 @@ export interface CountryPayload {
   remark?: string;
   visibleInCatalog?: boolean;
 }
+
+export interface CountryHistoryPayload {
+  isHistorical: boolean;
+  successorCountryIds: string[];
+  detailRedirectCountryId?: string | null;
+}

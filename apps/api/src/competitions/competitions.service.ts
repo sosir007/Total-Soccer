@@ -18,6 +18,7 @@ import type {
   CreateCompetitionBody,
   CreateCompetitionEditionBody,
   SaveCompetitionStandingsBody,
+  SaveCompetitionResultsBody,
   UpdateCompetitionBody,
   UpdateCompetitionEditionBody
 } from './competitions.types.js';
@@ -822,22 +823,16 @@ export class CompetitionsService {
   }
 
   async removeEdition(id: string) {
-    const edition = await this.prisma.competitionEdition.findUnique({
-      where: { id },
-      select: {
-        id: true
-      }
-    });
-
-    if (!edition) {
-      throw new NotFoundException('赛事届次不存在。');
-    }
-
     try {
-      await this.prisma.competitionEdition.delete({
-        where: { id }
+      await this.prisma.$transaction(async (tx) => {
+        const edition = await tx.competitionEdition.findUnique({
+          where: { id },
+          select: { id: true }
+        });
+        if (!edition) throw new NotFoundException('赛事届次不存在。');
+        await this.assertEditionRemovable(tx, id);
+        await tx.competitionEdition.delete({ where: { id } });
       });
-
       return { id };
     } catch (error) {
       this.handleEditionDeleteError(error);
@@ -845,44 +840,139 @@ export class CompetitionsService {
   }
 
   async saveStandings(id: string, body: SaveCompetitionStandingsBody) {
-    const edition = await this.prisma.competitionEdition.findUnique({
-      where: { id },
-      include: {
-        competition: true
-      }
-    });
-
-    if (!edition) {
-      throw new NotFoundException('赛事届次不存在。');
-    }
-
-    const standingMode = this.parseStandingMode(body.standingMode ?? edition.standingMode);
-    const standings = this.buildStandingData(edition.competition.targetType, standingMode, body);
-
-    await this.prisma.$transaction([
-      this.prisma.competitionEdition.update({
+    return this.prisma.$transaction(async (tx) => {
+      const edition = await tx.competitionEdition.findUnique({
         where: { id },
-        data: { standingMode }
-      }),
-      this.prisma.competitionStanding.deleteMany({
-        where: { editionId: id }
-      }),
-      ...(standings.length
-        ? [
-            this.prisma.competitionStanding.createMany({
-              data: standings.map((standing) => ({
-                editionId: id,
-                ...standing
-              }))
-            })
-          ]
-        : [])
-    ]);
-
-    return this.prisma.competitionEdition.findUnique({
-      where: { id },
-      include: COMPETITION_DETAIL_INCLUDE.editions.include
+        include: { competition: true }
+      });
+      if (!edition) throw new NotFoundException('赛事届次不存在。');
+      const standingMode = this.parseStandingMode(body.standingMode ?? edition.standingMode);
+      await this.reconcileStandings(tx, id, edition.competition.targetType, standingMode, body);
+      await tx.competitionEdition.update({ where: { id }, data: { standingMode } });
+      return tx.competitionEdition.findUnique({
+        where: { id },
+        include: COMPETITION_DETAIL_INCLUDE.editions.include
+      });
     });
+  }
+
+  async saveResults(competitionId: string, body: SaveCompetitionResultsBody) {
+    if (!Array.isArray(body.editions) || !body.editions.length)
+      throw new BadRequestException('请至少填写一条赛事结果。');
+    const deleted = body.deletedEditionIds ?? [];
+    const ids = body.editions.flatMap((row) => (row.id ? [row.id] : []));
+    if (
+      new Set(ids).size !== ids.length ||
+      new Set(deleted).size !== deleted.length ||
+      deleted.some((id) => ids.includes(id))
+    ) {
+      throw new BadRequestException('届次编号重复或同时被保存和删除。');
+    }
+    return this.prisma.$transaction(
+      async (tx) => {
+        const competition = await tx.competition.findUnique({ where: { id: competitionId } });
+        if (!competition) throw new NotFoundException('赛事不存在。');
+        const existing = await tx.competitionEdition.findMany({
+          where: { competitionId },
+          select: { id: true }
+        });
+        if ([...ids, ...deleted].some((id) => !existing.some((row) => row.id === id)))
+          throw new BadRequestException('届次不存在或不属于当前赛事，请刷新后重试。');
+        for (const id of deleted) {
+          await this.assertEditionRemovable(tx, id);
+          await tx.competitionEdition.delete({ where: { id } });
+        }
+        for (const row of body.editions) {
+          const mode = this.parseStandingMode(row.standingMode);
+          const edition = row.id
+            ? await tx.competitionEdition.update({
+                where: { id: row.id },
+                data: this.buildEditionUpdateData(row)
+              })
+            : await tx.competitionEdition.create({
+                data: this.buildEditionData(competitionId, row)
+              });
+          await this.reconcileStandings(tx, edition.id, competition.targetType, mode, row);
+        }
+        return tx.competition.findUniqueOrThrow({
+          where: { id: competitionId },
+          include: COMPETITION_DETAIL_INCLUDE
+        });
+      },
+      { timeout: 30000 }
+    );
+  }
+
+  private async assertEditionRemovable(tx: Prisma.TransactionClient, editionId: string) {
+    const honors = await tx.playerTeamHonor.findMany({
+      where: { standing: { editionId } },
+      select: { player: { select: { chineseName: true } } }
+    });
+    this.assertNoBoundHonors(honors);
+    if (await tx.awardEdition.count({ where: { competitionEditionId: editionId } })) {
+      throw new BadRequestException('该届次已关联个人或团队奖项，请先处理奖项关联再删除。');
+    }
+  }
+
+  private assertNoBoundHonors(honors: Array<{ player: { chineseName: string } }>) {
+    if (honors.length) {
+      const names = [...new Set(honors.map((honor) => honor.player.chineseName))];
+      throw new BadRequestException(
+        `该结果已关联${names.length}名球员的荣誉（${names.slice(0, 8).join('、')}${names.length > 8 ? '等' : ''}），请先在球员履历管理处理关联，不能直接删除或替换球队。`
+      );
+    }
+  }
+
+  private async reconcileStandings(
+    tx: Prisma.TransactionClient,
+    editionId: string,
+    targetType: CompetitionTargetType,
+    mode: CompetitionEditionStandingMode,
+    body: SaveCompetitionStandingsBody
+  ) {
+    const rows = this.buildStandingData(targetType, mode, body);
+    const existing = await tx.competitionStanding.findMany({
+      where: { editionId },
+      include: { playerTeamHonors: { select: { player: { select: { chineseName: true } } } } }
+    });
+    const retained = new Set<string>();
+    const explicit = new Set(rows.flatMap((row) => (row.id ? [row.id] : [])));
+    const resolved = rows.map((row) => {
+      const sameTeam = (old: (typeof existing)[number]) =>
+        (old.countryId ?? null) === (row.countryId ?? null) &&
+        (old.clubId ?? null) === (row.clubId ?? null);
+      let previous = row.id ? existing.find((old) => old.id === row.id) : undefined;
+      if (row.id && (!previous || retained.has(row.id)))
+        throw new BadRequestException('名次记录编号无效、重复或不属于当前届次。');
+      if (!row.id) {
+        const candidates = existing.filter(
+          (old) => !retained.has(old.id) && !explicit.has(old.id) && sameTeam(old)
+        );
+        previous = candidates.find(
+          (old) => old.placement === row.placement && old.standingOrder === row.standingOrder
+        );
+        if (!previous && candidates.length === 1) previous = candidates[0];
+        if (!previous && candidates.length > 1)
+          throw new BadRequestException('同队存在多条结果，请刷新后指定原记录。');
+      }
+      if (previous) {
+        if (!sameTeam(previous)) this.assertNoBoundHonors(previous.playerTeamHonors);
+        retained.add(previous.id);
+      }
+      return { row, previous };
+    });
+    const removed = existing.filter((old) => !retained.has(old.id));
+    this.assertNoBoundHonors(removed.flatMap((row) => row.playerTeamHonors));
+    if (removed.length)
+      await tx.competitionStanding.deleteMany({
+        where: { editionId, id: { in: removed.map((row) => row.id) } }
+      });
+    for (const { row, previous } of resolved) {
+      const data = { ...row, countryId: row.countryId ?? null, clubId: row.clubId ?? null };
+      delete data.id;
+      if (previous) await tx.competitionStanding.update({ where: { id: previous.id }, data });
+      else await tx.competitionStanding.create({ data: { ...data, editionId } });
+    }
   }
 
   private async buildCompetitionData(body: CreateCompetitionBody): Promise<{
@@ -954,6 +1044,8 @@ export class CompetitionsService {
       season: this.toNullableString(body.season),
       year: this.toNullableNumber(body.year),
       quantity: this.toNullableNumber(body.quantity),
+      championShare: this.parseChampionShare(body.championShare),
+      championGroupKey: this.toNullableString(body.championGroupKey),
       standingMode: this.parseStandingMode(
         body.standingMode ?? CompetitionEditionStandingMode.THIRD_PLACE_MATCH
       ),
@@ -969,6 +1061,12 @@ export class CompetitionsService {
       ...(body.season !== undefined ? { season: this.toNullableString(body.season) } : {}),
       ...(body.year !== undefined ? { year: this.toNullableNumber(body.year) } : {}),
       ...(body.quantity !== undefined ? { quantity: this.toNullableNumber(body.quantity) } : {}),
+      ...(body.championShare !== undefined
+        ? { championShare: this.parseChampionShare(body.championShare) }
+        : {}),
+      ...(body.championGroupKey !== undefined
+        ? { championGroupKey: this.toNullableString(body.championGroupKey) }
+        : {}),
       ...(body.standingMode !== undefined
         ? { standingMode: this.parseStandingMode(body.standingMode) }
         : {}),
@@ -985,6 +1083,7 @@ export class CompetitionsService {
     standingMode: CompetitionEditionStandingMode,
     body: SaveCompetitionStandingsBody
   ): Array<{
+    id?: string;
     placement: CompetitionStandingPlacement;
     standingOrder: number;
     countryId?: string;
@@ -999,6 +1098,7 @@ export class CompetitionsService {
     const allowedPlacements = this.allowedPlacementsByMode(standingMode);
 
     const rows: Array<{
+      id?: string;
       placement: CompetitionStandingPlacement;
       standingOrder: number;
       countryId?: string;
@@ -1075,10 +1175,11 @@ export class CompetitionsService {
         }
 
         rows.push({
+          id: standing.id,
           placement,
           standingOrder,
           countryId: standing.countryId,
-          remark: standing.remark ?? null
+          remark: standing.remark
         });
         continue;
       }
@@ -1092,14 +1193,22 @@ export class CompetitionsService {
       }
 
       rows.push({
+        id: standing.id,
         placement,
         standingOrder,
         clubId: standing.clubId,
-        remark: standing.remark ?? null
+        remark: standing.remark
       });
     }
 
     return rows;
+  }
+
+  private parseChampionShare(value: number | null | undefined) {
+    if (value == null) return null;
+    if (!Number.isInteger(value) || value < 1 || value > 100)
+      throw new BadRequestException('冠军折算分母须为1至100的整数。');
+    return value === 1 ? null : value;
   }
 
   private async replaceCompetitionScopes(
@@ -1332,7 +1441,7 @@ export class CompetitionsService {
     return date;
   }
 
-  private toNullableNumber(value: number | undefined) {
+  private toNullableNumber(value: number | null | undefined) {
     return Number.isFinite(value) ? value : null;
   }
 

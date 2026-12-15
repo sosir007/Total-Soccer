@@ -5,7 +5,8 @@ import type {
   CountryHonorListQuery,
   CountryHonorSummaryQuery,
   CountryListQuery,
-  CountryPayload
+  CountryPayload,
+  CountryHistoryPayload
 } from './countries.types.js';
 
 @ApiTags('countries')
@@ -41,6 +42,16 @@ export class CountriesController {
   @ApiOperation({ summary: '获取国家详情' })
   findOne(@Param('id') id: string) {
     return this.countriesService.findOne(id);
+  }
+
+  @Get(':id/history')
+  findHistory(@Param('id') id: string) {
+    return this.countriesService.findHistory(id);
+  }
+
+  @Put(':id/history')
+  saveHistory(@Param('id') id: string, @Body() body: CountryHistoryPayload) {
+    return this.countriesService.saveHistory(id, body);
   }
 
   @Put(':id')
