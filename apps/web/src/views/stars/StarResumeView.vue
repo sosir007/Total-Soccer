@@ -80,6 +80,7 @@ interface CareerForm {
   goalsConceded?: number;
   position: string;
   showInProfile: boolean;
+  showInClubProfile: boolean;
   isLoan: boolean;
   isRepresentative: boolean;
   isLegend: boolean;
@@ -284,6 +285,7 @@ const careerForm = reactive<CareerForm>({
   goalsConceded: undefined,
   position: '',
   showInProfile: true,
+  showInClubProfile: true,
   isLoan: false,
   isRepresentative: false,
   isLegend: false,
@@ -641,6 +643,7 @@ function careerToForm(career: PlayerCareer, index: number): CareerForm {
     goalsConceded: career.goalsConceded ?? undefined,
     position: career.position ?? '',
     showInProfile: career.showInProfile,
+    showInClubProfile: career.showInClubProfile ?? career.showInProfile,
     isLoan: career.isLoan ?? false,
     isRepresentative: career.isRepresentative,
     isLegend: career.isLegend,
@@ -667,6 +670,7 @@ function createCareerForm(careerType: PlayerCareerType): CareerForm {
     goalsConceded: undefined,
     position: player.value?.primaryRole ?? '',
     showInProfile: true,
+    showInClubProfile: true,
     isLoan: false,
     isRepresentative: false,
     isLegend: false,
@@ -760,6 +764,7 @@ function buildCareerPayload(careers = careerForms.value): PlayerCareerPayload[] 
         goalsConceded: career.goalsConceded ?? null,
         position: career.position.trim() || undefined,
         showInProfile: career.showInProfile,
+        showInClubProfile: career.showInClubProfile,
         isLoan: career.careerType === 'CLUB' ? career.isLoan : false,
         isRepresentative: career.careerType === 'CLUB' ? career.isRepresentative : false,
         isLegend: career.careerType === 'CLUB' ? career.isLegend : false,
@@ -1708,6 +1713,11 @@ onMounted(() => {
                 >
                 <SemanticTag v-if="row.showInProfile" variant="status-enabled">展示</SemanticTag>
                 <SemanticTag v-else variant="status-disabled">隐藏</SemanticTag>
+                <SemanticTag
+                  v-if="row.careerType === 'CLUB' && !row.showInClubProfile"
+                  variant="status-disabled"
+                  >俱乐部隐藏</SemanticTag
+                >
                 <SemanticTag v-if="row.isLoan" variant="status-loan">租借</SemanticTag>
                 <SemanticTag v-if="row.isRepresentative" variant="status-representative">
                   代表
@@ -2076,13 +2086,17 @@ onMounted(() => {
           </el-form-item>
         </div>
         <div class="resume-switch-row">
-          <el-checkbox v-model="careerForm.showInProfile">资料展示</el-checkbox>
+          <el-checkbox v-model="careerForm.showInProfile">球员资料展示</el-checkbox>
           <template v-if="careerForm.careerType === 'CLUB'">
+            <el-checkbox v-model="careerForm.showInClubProfile">俱乐部展示</el-checkbox>
             <el-checkbox v-model="careerForm.isLoan">是否租借</el-checkbox>
             <el-checkbox v-model="careerForm.isRepresentative">代表俱乐部</el-checkbox>
             <el-checkbox v-model="careerForm.isLegend">俱乐部名宿</el-checkbox>
           </template>
         </div>
+        <p v-if="careerForm.careerType === 'CLUB'" class="subtle-text">
+          关闭俱乐部展示后，这段经历不进入俱乐部阵容、时间线及人数和PA统计；球员资料展示独立控制。
+        </p>
         <el-form-item label="备注">
           <el-input v-model="careerForm.remark" type="textarea" :rows="3" />
         </el-form-item>

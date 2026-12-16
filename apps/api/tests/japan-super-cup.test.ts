@@ -8,16 +8,16 @@ import {
 
 const season = (year: number) => editions.find((row) => row.year === year)!;
 
-test('日本超级杯32届，15队32冠29亚，无季殿军或冠军分摊', () => {
+test('日本超级杯32届，18队32冠32亚，无季殿军或冠军分摊', () => {
   assert.deepEqual(
     editions.map((e) => e.year),
     Array.from({ length: 32 }, (_, i) => 1994 + i)
   );
   const rows = editions.flatMap((e) => e.standings);
-  assert.equal(rows.length, 61);
-  assert.equal(new Set(rows.map((r) => r.clubName)).size, 15);
+  assert.equal(rows.length, 64);
+  assert.equal(new Set(rows.map((r) => r.clubName)).size, 18);
   assert.equal(rows.filter((r) => r.placement === 'CHAMPION').length, 32);
-  assert.equal(rows.filter((r) => r.placement === 'RUNNER_UP').length, 29);
+  assert.equal(rows.filter((r) => r.placement === 'RUNNER_UP').length, 32);
   for (const club of clubs)
     assert.deepEqual(
       ['CHAMPION', 'RUNNER_UP'].map(
@@ -37,13 +37,16 @@ test('日本超级杯32届，15队32冠29亚，无季殿军或冠军分摊', () 
   }
 });
 
-test('三条库外亚军留空，历史球队不误并入', () => {
+test('三条新增亚军正确关联，历史球队不误并入', () => {
   for (const year of [1994, 2003, 2023]) {
-    assert.equal(season(year).standings.length, 1);
+    assert.equal(season(year).standings.length, 2);
     assert.equal(season(year).standings[0].placement, 'CHAMPION');
-    assert.ok(season(year).remark?.includes('库外名次留空'));
+    assert.equal(season(year).remark?.includes('库外名次留空'), false);
   }
   assert.ok(season(1994).remark?.includes('亚军不归横滨水手'));
+  assert.equal(season(1994).standings[1].clubName, '横滨飞翼');
+  assert.equal(season(2003).standings[1].clubName, '京都不死鸟');
+  assert.equal(season(2023).standings[1].clubName, '甲府风林');
   assert.deepEqual(
     season(1995).standings.map((r) => r.clubName),
     ['东京绿茵', '湘南比马']

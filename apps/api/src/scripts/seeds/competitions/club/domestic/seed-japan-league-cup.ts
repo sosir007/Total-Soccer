@@ -21,7 +21,7 @@ import {
 } from '../../../../data/competition-results/club/domestic/japan-league-cup.js';
 
 const prisma = new PrismaClient();
-const expected = { editions: 33, standings: 61 };
+const expected = { editions: 33, standings: 66 };
 const placements = ['CHAMPION', 'RUNNER_UP'];
 
 function validateRows(rows: Array<{ placement: string; clubName?: string }>) {
@@ -33,7 +33,7 @@ function validateRows(rows: Array<{ placement: string; clubName?: string }>) {
   assert.equal(new Set(patches.map((row) => row.name)).size, 33);
   assert.deepEqual(
     placements.map((v) => rows.filter((r) => r.placement === v).length),
-    [30, 31]
+    [33, 33]
   );
   assert.deepEqual(
     Object.fromEntries(
@@ -136,7 +136,7 @@ async function verify() {
   assert.equal(competition.editions.length, expected.editions);
   const rows = competition.editions.flatMap((e) => e.standings);
   assert.equal(rows.length, expected.standings);
-  assert.equal(new Set(rows.map((r) => r.clubId)).size, 16);
+  assert.equal(new Set(rows.map((r) => r.clubId)).size, 19);
   validateRows(rows.map((r) => ({ placement: r.placement, clubName: r.club?.name })));
   for (const source of patches) {
     const edition = competition.editions.find((r) => r.name === source.name);
@@ -165,7 +165,7 @@ async function verify() {
   }
   await verifyRule();
   console.log(
-    '回读通过：日本联赛杯33届，16队30冠31亚61条，逐届外链及延期年份一致，冠亚军1/0.5分。'
+    '回读通过：日本联赛杯33届，19队33冠33亚66条，逐届外链及延期年份一致，冠亚军1/0.5分。'
   );
 }
 
@@ -174,7 +174,7 @@ async function main() {
   if (process.argv.includes('--verify-only')) return verify();
   await preflight();
   if (process.argv.includes('--validate-only')) {
-    console.log('只读预检通过：日本联赛杯33届61条，16队实体及国内二级杯赛规则一致。');
+    console.log('只读预检通过：日本联赛杯33届66条，19队实体及国内二级杯赛规则一致。');
     return;
   }
   const before = {
@@ -232,7 +232,7 @@ async function main() {
     prisma,
     patches,
     expected,
-    completedMessage: '日本联赛杯33届61条库内荣誉录入完成。'
+    completedMessage: '日本联赛杯33届66条库内荣誉录入完成。'
   });
   await verify();
   assert.equal(await prisma.club.count(), before.clubs, '不得新增俱乐部');

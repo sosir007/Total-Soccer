@@ -42,6 +42,24 @@ export function mergeDutchTopFlightGroups(groups: HonorGroupedRecord[]) {
   });
 }
 
+export function mergeJapaneseHonorGroups(groups: HonorGroupedRecord[]) {
+  const topFlight = mergeTopFlightGroups(groups, {
+    codes: ['JAPAN_J1_LEAGUE', 'JAPAN_JSL_DIVISION_1'],
+    code: 'JAPAN_TOP_FLIGHT',
+    shortName: '日本顶级联赛'
+  });
+  const secondTier = mergeTopFlightGroups(topFlight, {
+    codes: ['JAPAN_J2_LEAGUE', 'JAPAN_OLD_JFL', 'JAPAN_JSL_DIVISION_2'],
+    code: 'JAPAN_SECOND_TIER',
+    shortName: '日本第二级联赛'
+  });
+  return mergeTopFlightGroups(secondTier, {
+    codes: ['JAPAN_LEAGUE_CUP', 'JAPAN_JSL_CUP'],
+    code: 'JAPAN_COMBINED_LEAGUE_CUP',
+    shortName: '日本联赛杯'
+  });
+}
+
 function mergeTopFlightGroups(
   groups: HonorGroupedRecord[],
   config: {
@@ -53,7 +71,7 @@ function mergeTopFlightGroups(
   const codeSet = new Set(config.codes);
   const topFlightGroups = groups.filter((group) => codeSet.has(group.competition.code));
 
-  if (topFlightGroups.length < config.codes.length) {
+  if (topFlightGroups.length < 2) {
     return groups;
   }
 
@@ -65,7 +83,11 @@ function mergeTopFlightGroups(
       code: config.code,
       name: topFlightGroups.map((group) => group.competition.name).join(' / '),
       shortName: config.shortName,
-      lifecycleStatus: 'CURRENT'
+      lifecycleStatus: topFlightGroups.some(
+        (group) => (group.competition.lifecycleStatus ?? 'CURRENT') === 'CURRENT'
+      )
+        ? 'CURRENT'
+        : 'DISCONTINUED'
     },
     titleLinks: config.codes.flatMap((code) => {
       const group = topFlightGroups.find((item) => item.competition.code === code);

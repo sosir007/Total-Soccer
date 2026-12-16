@@ -105,6 +105,7 @@ model Player {
   birthDate          Float?
   deathDate          Float?
   retirementDate     Float?
+  retirementYear     Int?
   age                Int?
   primaryRole        String?
   positions          String?
@@ -456,6 +457,7 @@ model PlayerCareer {
   position         String?
   positionGroup    String?
   showInProfile    Boolean           @default(true)
+  showInClubProfile Boolean          @default(true)
   isLoan           Boolean           @default(false)
   isRepresentative Boolean           @default(false)
   isLegend         Boolean           @default(false)
@@ -473,6 +475,7 @@ model PlayerCareer {
   @@index([clubId])
   @@index([countryId])
   @@index([showInProfile])
+  @@index([showInClubProfile])
   @@index([isRepresentative])
   @@index([isLegend])
 }

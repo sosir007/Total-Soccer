@@ -10,7 +10,7 @@ export const JAPAN_J1_LEAGUE_METADATA: CompetitionDataMetadata = {
   dataKind: 'competition-patches',
   target: 'club',
   scope: 'domestic',
-  lastVerifiedAt: '2026-12-10',
+  lastVerifiedAt: '2026-12-16',
   sources: [
     { label: 'J1联赛资料入口；本次访问超时，逐季核对采用以下来源', url: JAPAN_J1_LEAGUE_URL },
     { label: 'RSSSF职业时代历届冠军', url: 'https://www.rsssf.org/tablesj/japchamp.html' },
@@ -22,7 +22,7 @@ export const JAPAN_J1_LEAGUE_METADATA: CompetitionDataMetadata = {
     { label: 'RSSSF2025最终榜', url: 'https://www.rsssf.org/tablesj/jpn2025.html' }
   ],
   notes: [
-    '本批1993-2025共33届，仅关联库内14队33冠32亚28季共93条；缺失横滨飞翼、千叶市原、仙台七夕、町田泽维亚、京都不死鸟六个名次留空并备注，不新增这些球队。',
+    '1993-2025共33届，关联库内19队33冠33亚33季共99条；本次补齐横滨飞翼、千叶市原、仙台七夕、町田泽维亚、京都不死鸟的六个年度名次，不自动关联球员奖杯。',
     '1993-1998顶级J联赛与1999起J1连续建档，1965-1991/92旧JSL不混入。2026百年构想过渡赛事不直接计为普通J1冠军；2026-27未完赛不预录。',
     '两阶段时期只录年度最终前三，冠军和亚军按总决赛结果；1999、2000及2015、2016等不机械采用全年积分排序。2002磐田、2003横滨包揽两阶段仍每年仅计一次冠军，不折半。',
     '川崎绿茵、Verdy Kawasaki及Tokyo Verdy 1969映射现有东京绿茵1196，不是川崎前锋；Nagoya Grampus Eight映射名古屋鲸鱼1191；横滨Marinos与F. Marinos统一到1198，但不继承横滨飞翼名次。',
@@ -44,7 +44,12 @@ export const JAPAN_J1_LEAGUE_CLUBS: SeedClub[] = [
   { uid: '1190', name: '柏太阳神' },
   { uid: '1194', name: '清水心跳' },
   { uid: '1185', name: '大阪樱花' },
-  { uid: '107313', name: 'FC东京' }
+  { uid: '107313', name: 'FC东京' },
+  { uid: '1192', name: '京都不死鸟' },
+  { uid: '1197', name: '横滨飞翼' },
+  { uid: '788837', name: '町田泽维亚' },
+  { uid: '107283', name: '仙台七夕' },
+  { uid: '1187', name: '千叶市原' }
 ];
 
 // 年度总冠/总亚/总季，阶段冠军不另录；库外名次保留在原始表和届次备注中。

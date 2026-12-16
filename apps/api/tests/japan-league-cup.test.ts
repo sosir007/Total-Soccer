@@ -8,14 +8,14 @@ import {
 
 const season = (year: number) => editions.find((row) => row.year === year)!;
 
-test('现代日本联赛杯33届16队61条，只有冠亚军', () => {
+test('现代日本联赛杯33届19队66条，只有冠亚军', () => {
   assert.equal(editions.length, 33);
   assert.equal(new Set(editions.map((row) => row.year)).size, 33);
   const rows = editions.flatMap((row) => row.standings);
-  assert.equal(rows.length, 61);
-  assert.equal(rows.filter((row) => row.placement === 'CHAMPION').length, 30);
-  assert.equal(rows.filter((row) => row.placement === 'RUNNER_UP').length, 31);
-  assert.equal(new Set(rows.map((row) => row.clubName)).size, 16);
+  assert.equal(rows.length, 66);
+  assert.equal(rows.filter((row) => row.placement === 'CHAMPION').length, 33);
+  assert.equal(rows.filter((row) => row.placement === 'RUNNER_UP').length, 33);
+  assert.equal(new Set(rows.map((row) => row.clubName)).size, 19);
   for (const club of clubs)
     assert.deepEqual(
       ['CHAMPION', 'RUNNER_UP'].map(
@@ -56,14 +56,31 @@ test('两回合只记一冠，延期仍归2020，2025最新完赛届次正确', 
   );
 });
 
-test('三家库外球队五个名次留空且保留来源名称', () => {
+test('三家新入库球队的五个名次补齐，市原与千叶沿革一致', () => {
   for (const year of [1998, 2005, 2006, 2023, 2024]) {
-    assert.equal(season(year).standings.length, 1);
-    assert.ok(season(year).remark?.includes('库外名次留空'));
+    assert.equal(season(year).standings.length, 2);
+    assert.equal(season(year).remark?.includes('库外名次留空'), false);
   }
-  assert.ok(season(1998).remark?.includes('JEF United Ichihara Chiba'));
-  assert.ok(season(2023).remark?.includes('Avispa Fukuoka'));
-  assert.ok(season(2024).remark?.includes('Albirex Niigata'));
+  assert.equal(
+    season(1998).standings.find((r) => r.placement === 'RUNNER_UP')?.clubName,
+    '千叶市原'
+  );
+  assert.equal(
+    season(2005).standings.find((r) => r.placement === 'CHAMPION')?.clubName,
+    '千叶市原'
+  );
+  assert.equal(
+    season(2006).standings.find((r) => r.placement === 'CHAMPION')?.clubName,
+    '千叶市原'
+  );
+  assert.equal(
+    season(2023).standings.find((r) => r.placement === 'CHAMPION')?.clubName,
+    '福冈黄蜂'
+  );
+  assert.equal(
+    season(2024).standings.find((r) => r.placement === 'RUNNER_UP')?.clubName,
+    '新泻天鹅'
+  );
   assert.deepEqual(
     season(2019).standings.map((row) => row.clubName),
     ['川崎前锋', '北海道札幌冈萨多']

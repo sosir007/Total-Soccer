@@ -12,7 +12,7 @@ export const AFC_CHAMPIONS_LEAGUE_ELITE_METADATA: CompetitionDataMetadata = {
   dataKind: 'competition-patches',
   target: 'club',
   scope: 'confederation',
-  lastVerifiedAt: '2026-12-10',
+  lastVerifiedAt: '2026-12-16',
   sources: [
     { label: '赛事历史沿革、通行赛季名称及球队冠亚军纪录', url: AFC_CHAMPIONS_LEAGUE_ELITE_URL },
     {
@@ -35,7 +35,7 @@ export const AFC_CHAMPIONS_LEAGUE_ELITE_METADATA: CompetitionDataMetadata = {
   ],
   notes: [
     '统一保存1967起亚洲冠军俱乐部赛事、1985-86起亚俱杯、2002-03起亚冠及2024-25起亚冠精英联赛的最高级别赛事纪录；截至2025-26共44届已授冠。1972取消及其他未举办年份不建荣誉，2026-27未完赛不预录。',
-    '仅关联当前库内18队24冠20亚5季2殿共51条。库外名次在届次备注保留，dataComplete=false；不新增球队、不自动关联球员。2024-25及2025-26冠军吉达国民、2025-26亚军町田泽维亚未入库。',
+    '关联当前库内20队25冠21亚5季2殿共53条；本次补入古河电工（千叶市原）1986冠军及町田泽维亚2025-26亚军。库外名次在届次备注保留，dataComplete=false；不自动关联球员，吉达国民尚未入库。',
     '俱乐部洲际一级杯赛CLUB_CONTINENTAL_LEVEL_1_CUP，亚足联系数0.6后冠军9.6分、亚军4.8分；5条季军和2条殿军仅展示。不作频率、规模或冠军分摊，与亚洲优胜者杯、亚洲超级杯、亚足联杯及亚冠二级联赛分开。',
     '读卖Yomiuri及川崎绿茵Verdy Kawasaki归东京绿茵，不归川崎前锋；日产Nissan归横滨水手；一和天马归城南FC；安养LG归首尔FC；东洋工业归广岛三箭；广州恒大归广州队。吉达国民与迪拜国民、吉达联合与叙利亚伊蒂哈德分别识别。',
     '保留1986、1987、1991、1995等通行赛季名；year单独表示实际结束年份。1987届读卖因新月退出获授冠军，1988年结束；1990-91与1991、1994-95与1995虽在同一自然年结束，仍各为独立届次，不合并或折半。2022亚冠决赛延期至2023年5月，仍归2022届。',
@@ -61,7 +61,9 @@ export const AFC_CHAMPIONS_LEAGUE_ELITE_CLUBS: SeedClub[] = [
   { uid: '117296', name: '川崎前锋', countryName: '日本' },
   { uid: '102862', name: '利雅得胜利', countryName: '沙特阿拉伯' },
   { uid: '1193', name: '广岛三箭', countryName: '日本' },
-  { uid: '3400801', name: '赖扬', countryName: '卡塔尔' }
+  { uid: '3400801', name: '赖扬', countryName: '卡塔尔' },
+  { uid: '1187', name: '千叶市原', countryName: '日本' },
+  { uid: '788837', name: '町田泽维亚', countryName: '日本' }
 ];
 
 // 冠、亚、季、殿，独立于下面逐届数据核对每队的录入数量。
@@ -86,7 +88,9 @@ export const AFC_CHAMPIONS_LEAGUE_ELITE_EXPECTED_COUNTS: Record<
   川崎前锋: [0, 1, 0, 0],
   利雅得胜利: [0, 1, 0, 0],
   广岛三箭: [0, 0, 1, 0],
-  赖扬: [0, 0, 1, 0]
+  赖扬: [0, 0, 1, 0],
+  千叶市原: [1, 0, 0, 0],
+  町田泽维亚: [0, 1, 0, 0]
 };
 
 type FinalRow = {
@@ -295,7 +299,7 @@ const FINAL_ROWS: FinalRow[] = [
     year: 2026,
     champion: 'Al-Ahli (Jeddah)',
     runnerUp: 'Machida Zelvia',
-    note: '2026年4月25日决赛，吉达国民加时1-0町田泽维亚，两队目前均未入库。'
+    note: '2026年4月25日决赛，吉达国民加时1-0町田泽维亚，亚军町田泽维亚现已关联，冠军吉达国民仍在库外。'
   }
 ];
 
@@ -321,7 +325,9 @@ const existingAliases: Record<string, string> = {
   'Kawasaki Frontale': '川崎前锋',
   'Al-Nassr': '利雅得胜利',
   'Toyo Kogyo': '广岛三箭',
-  'Al-Rayyan': '赖扬'
+  'Al-Rayyan': '赖扬',
+  'Furukawa Electric': '千叶市原',
+  'Machida Zelvia': '町田泽维亚'
 };
 
 export const AFC_CHAMPIONS_LEAGUE_ELITE_PATCHES: SeedCompetitionPatch[] = FINAL_ROWS.map((row) => {

@@ -21,13 +21,13 @@ import {
 } from '../../../../data/competition-results/club/domestic/japan-emperors-cup.js';
 
 const prisma = new PrismaClient();
-const expected = { editions: 96, standings: 107 };
+const expected = { editions: 96, standings: 121 };
 const placements = ['CHAMPION', 'RUNNER_UP'];
 
 function validateCounts(rows: Array<{ placement: string; clubName?: string }>) {
   assert.deepEqual(
     placements.map((placement) => rows.filter((row) => row.placement === placement).length),
-    [53, 54]
+    [62, 59]
   );
   assert.deepEqual(
     Object.fromEntries(
@@ -57,7 +57,11 @@ function validateData() {
   const shared = patches.find((row) => row.year === 1964)!;
   assert.equal(shared.championShare, 2);
   assert.equal(shared.championGroupKey, `${code}:1964`);
-  assert.equal(shared.standings.length, 0, '两名共享冠军均为库外球队，不得补出亚军');
+  assert.deepEqual(
+    shared.standings.map((row) => [row.clubName, row.placement, row.standingOrder]),
+    [['千叶市原', 'CHAMPION', 2]],
+    '仅关联古河电工的并列冠军，不补出亚军'
+  );
   for (const patch of patches) {
     assert.equal(patch.name, String(patch.year));
     assert.equal(patch.season, String(patch.year));
@@ -76,8 +80,8 @@ function validateData() {
     patches.find((row) => row.year === 1996)!.standings.map((row) => row.clubName),
     ['东京绿茵', '广岛三箭']
   );
-  assert.equal(patches.find((row) => row.year === 1993)!.standings.length, 1);
-  assert.equal(patches.find((row) => row.year === 1998)!.standings.length, 1);
+  assert.equal(patches.find((row) => row.year === 1993)!.standings.length, 2);
+  assert.equal(patches.find((row) => row.year === 1998)!.standings.length, 2);
 }
 
 async function verifyRule() {
@@ -149,7 +153,7 @@ async function preflight() {
     });
   }
   await verifyRule();
-  console.log('预检通过：16队UID/名称/国家一致，沿用国内一级杯赛及日本0.5系数。');
+  console.log('预检通过：22队UID/名称/国家一致，沿用国内一级杯赛及日本0.5系数。');
 }
 
 async function verify() {
@@ -182,7 +186,7 @@ async function verify() {
   assert.equal(competition.editions.length, expected.editions);
   const rows = competition.editions.flatMap((edition) => edition.standings);
   assert.equal(rows.length, expected.standings);
-  assert.equal(new Set(rows.map((row) => row.clubId)).size, 16);
+  assert.equal(new Set(rows.map((row) => row.clubId)).size, 22);
   validateCounts(rows.map((row) => ({ placement: row.placement, clubName: row.club?.name })));
   for (const source of patches) {
     const edition = competition.editions.find((row) => row.name === source.name);
@@ -207,11 +211,11 @@ async function verify() {
     for (const row of edition.standings) {
       assert.equal(row.club?.uid, clubs.find((club) => club.name === row.club?.name)?.uid);
       assert.equal(row.countryId, null);
-      assert.equal(row.standingOrder, 0);
+      assert.equal(row.standingOrder, source.year === 1964 ? 2 : 0);
     }
   }
   await verifyRule();
-  console.log('回读通过：天皇杯96届、16队53冠54亚共107条；年份、前身、并列冠军及分值一致。');
+  console.log('回读通过：天皇杯96届、22队62冠59亚共121条；年份、前身、并列冠军及分值一致。');
 }
 
 async function main() {
@@ -272,7 +276,7 @@ async function main() {
     prisma,
     patches,
     expected,
-    completedMessage: '日本天皇杯96届、107条库内球队荣誉录入完成。'
+    completedMessage: '日本天皇杯96届、121条库内球队荣誉录入完成。'
   });
   await verify();
   assert.equal(await prisma.club.count(), before.clubs, '不得额外新增球队');

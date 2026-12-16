@@ -441,7 +441,7 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
   },
   {
     key: 'copa-conmebol',
-    label: '南美足联杯',
+    label: '南美足联杯（旧）',
     file: 'src/scripts/seeds/competitions/club/confederation/seed-copa-conmebol.ts',
     dataFiles: ['src/scripts/data/competition-results/club/confederation/copa-conmebol.ts'],
     dataKind: 'competition-results',
@@ -489,6 +489,17 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     label: '南美金杯赛',
     file: 'src/scripts/seeds/competitions/club/confederation/seed-copa-de-oro.ts',
     dataFiles: ['src/scripts/data/competition-results/club/confederation/copa-de-oro.ts'],
+    dataKind: 'competition-results',
+    target: 'club',
+    scope: 'confederation'
+  },
+  {
+    key: 'copa-master-de-conmebol',
+    label: '南美足联大师杯',
+    file: 'src/scripts/seeds/competitions/club/confederation/seed-copa-master-de-conmebol.ts',
+    dataFiles: [
+      'src/scripts/data/competition-results/club/confederation/copa-master-de-conmebol.ts'
+    ],
     dataKind: 'competition-results',
     target: 'club',
     scope: 'confederation'
@@ -930,6 +941,42 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     label: '苏格兰挑战杯',
     file: 'src/scripts/seeds/competitions/club/domestic/seed-scotland-challenge-cup.ts',
     dataFiles: ['src/scripts/data/competition-results/club/domestic/scotland-challenge-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'japan-jsl-division-1',
+    label: '日本足球甲级联赛（JSL）',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-japan-jsl-division-1.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/japan-jsl-division-1.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'japan-jsl-division-2',
+    label: '日本足球乙级联赛（JSL）',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-japan-jsl-division-2.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/japan-jsl-division-2.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'japan-old-jfl',
+    label: '日本足球联赛（旧JFL）',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-japan-old-jfl.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/japan-old-jfl.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'japan-jsl-cup',
+    label: 'JSL联赛杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-japan-jsl-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/japan-jsl-cup.ts'],
     dataKind: 'competition-patches',
     target: 'club',
     scope: 'domestic'

@@ -10,7 +10,7 @@ export const JAPAN_LEAGUE_CUP_METADATA: CompetitionDataMetadata = {
   dataKind: 'competition-patches',
   target: 'club',
   scope: 'domestic',
-  lastVerifiedAt: '2026-12-10',
+  lastVerifiedAt: '2026-12-16',
   sources: [
     {
       label: 'RSSSF历届联赛杯决赛；现代赛事自1992起，旧JSL杯不混入',
@@ -24,8 +24,8 @@ export const JAPAN_LEAGUE_CUP_METADATA: CompetitionDataMetadata = {
   ],
   notes: [
     '1992-2025现代J联赛杯共33届，1995未举办，不建届次；旧JSL杯及1973特别杯独立，不与天皇杯、超级杯、骏河银行杯混合。2026-27未完赛不预录。',
-    '仅关联库内16队30冠31亚共61条；千叶市原1998亚军、2005/2006冠军，福冈黄蜂2023冠军、新潟天鹅2024亚军共五个库外名次留空，备注保留原结果，不新增俱乐部。',
-    '川崎绿茵映射东京绿茵1196，不是川崎前锋；名古屋Grampus Eight映射名古屋鲸鱼1191，札幌Consadole映射北海道札幌冈萨多107285；千叶和市原沿革保留为同一个缺失实体。',
+    '关联库内19队33冠33亚共66条；本次补齐千叶市原1998亚军、2005及2006冠军，福冈黄蜂2023冠军、新泻天鹅2024亚军。',
+    '川崎绿茵映射东京绿茵1196，不是川崎前锋；名古屋Grampus Eight映射名古屋鲸鱼1191，札幌Consadole映射北海道札幌冈萨多107285；千叶与市原沿革关联同一实体1187。',
     '项目分类为国内二级杯赛，CLUB_DOMESTIC_LEVEL_2_CUP、FINAL_ONLY，仅冠亚军。基础2/1乘日本默认国家系数0.5后为1/0.5分，无频率、规模或冠军分摊，不推定季殿军。',
     '1997两回合决赛只算一届；2020决赛实际于2021-01-04举行，仍归2020。各届总参赛队数未逐年核全，暂留空；每届附RSSSF赛季详情链接。',
     '1992-2016前期纳比斯克冠名与2016起Levain冠名沿用同一赛事；不将Levain Cup误作骏河银行杯，也不使用骏河屋杯作为其别名。不自动关联球员奖杯。'
@@ -48,7 +48,10 @@ export const JAPAN_LEAGUE_CUP_CLUBS: SeedClub[] = [
   { uid: '1198', name: '横滨水手' },
   { uid: '107303', name: '大分三神' },
   { uid: '1184', name: '湘南比马' },
-  { uid: '107285', name: '北海道札幌冈萨多' }
+  { uid: '107285', name: '北海道札幌冈萨多' },
+  { uid: '1187', name: '千叶市原' },
+  { uid: '1183', name: '福冈黄蜂' },
+  { uid: '107280', name: '新泻天鹅' }
 ];
 
 export const JAPAN_LEAGUE_CUP_EXPECTED_COUNTS: Record<string, [number, number]> = {
@@ -67,7 +70,10 @@ export const JAPAN_LEAGUE_CUP_EXPECTED_COUNTS: Record<string, [number, number]> 
   横滨水手: [1, 1],
   大分三神: [1, 0],
   湘南比马: [1, 0],
-  北海道札幌冈萨多: [0, 1]
+  北海道札幌冈萨多: [0, 1],
+  千叶市原: [2, 1],
+  福冈黄蜂: [1, 0],
+  新泻天鹅: [0, 1]
 };
 
 export const JAPAN_LEAGUE_CUP_ROWS: Array<[number, string, string]> = [
@@ -102,7 +108,7 @@ export const JAPAN_LEAGUE_CUP_ROWS: Array<[number, string, string]> = [
   [2021, '名古屋鲸鱼', '大阪樱花'],
   [2022, '广岛三箭', '大阪樱花'],
   [2023, '福冈黄蜂', '浦和红钻'],
-  [2024, '名古屋鲸鱼', '新潟天鹅'],
+  [2024, '名古屋鲸鱼', '新泻天鹅'],
   [2025, '广岛三箭', '柏太阳神']
 ];
 
@@ -110,7 +116,7 @@ const existingNames = new Set(JAPAN_LEAGUE_CUP_CLUBS.map((club) => club.name));
 const missingEnglish: Record<string, string> = {
   千叶市原: 'JEF United Ichihara Chiba',
   福冈黄蜂: 'Avispa Fukuoka',
-  新潟天鹅: 'Albirex Niigata'
+  新泻天鹅: 'Albirex Niigata'
 };
 
 function sourceFor(year: number) {

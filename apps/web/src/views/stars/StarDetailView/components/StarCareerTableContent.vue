@@ -63,6 +63,14 @@ function formatCareerStat(value?: number | null) {
   return value === null || value === undefined ? '-' : value;
 }
 
+function showClubDisplayTag(career: CareerRow) {
+  return (
+    career.careerType === 'CLUB' &&
+    !career.isClubSummary &&
+    (career.showInClubProfile ?? career.showInProfile)
+  );
+}
+
 function buildClubSummaryCareer(clubCareers: CareerRow[]): CareerRow {
   const [firstCareer] = clubCareers;
   const positions = clubCareers.map((career) => (career.position ?? '').trim());
@@ -271,13 +279,15 @@ function isGoalkeeperPosition(position?: string | null) {
     <el-table-column label="标记" width="250">
       <template #default="{ row }">
         <div class="career-tags">
-          <SemanticTag v-if="row.showInProfile" variant="status-enabled">展示</SemanticTag>
+          <SemanticTag v-if="showClubDisplayTag(row)" variant="status-enabled">展示</SemanticTag>
           <SemanticTag v-if="row.isLoan" variant="status-loan">租借</SemanticTag>
           <SemanticTag v-if="row.isRepresentative" variant="status-representative">
             代表
           </SemanticTag>
           <SemanticTag v-if="row.isLegend" variant="status-legend">传奇</SemanticTag>
-          <span v-if="!row.showInProfile && !row.isLoan && !row.isRepresentative && !row.isLegend">
+          <span
+            v-if="!showClubDisplayTag(row) && !row.isLoan && !row.isRepresentative && !row.isLegend"
+          >
             -
           </span>
         </div>

@@ -11,7 +11,7 @@ export const ASIAN_CUP_WINNERS_CUP_METADATA: CompetitionDataMetadata = {
   dataKind: 'competition-patches',
   target: 'club',
   scope: 'confederation',
-  lastVerifiedAt: '2026-12-10',
+  lastVerifiedAt: '2026-12-16',
   sources: [
     { label: '赛事沿革、参赛资格及历届冠军', url: ASIAN_CUP_WINNERS_CUP_URL },
     { label: 'RSSSF历届决赛与各届比赛档案入口', url: 'https://www.rsssf.org/tablesa/as2.html' },
@@ -33,7 +33,7 @@ export const ASIAN_CUP_WINNERS_CUP_METADATA: CompetitionDataMetadata = {
     }
   ],
   notes: [
-    '1990-91至2001-02共12届，关联当前库内九队8冠2亚4季共14条；冠亚军计分、四条明确季军仅展示。库外名次在届次备注保留，不新建球队、不自动关联球员奖杯。',
+    '1990-91至2001-02共12届，关联当前库内10队9冠2亚4季共15条；补入横滨飞翼1994-95冠军。冠亚军计分、四条明确季军仅展示；库外名次在届次备注保留，不自动关联球员奖杯。',
     '亚足联主办、以各会员协会国内杯赛冠军为主要参赛对象的洲际赛事；2002年后并入亚洲冠军联赛，历史荣誉独立保存。与亚洲俱乐部锦标赛、亚洲超级杯及亚足联杯分开。',
     '采用项目俱乐部洲际二级杯赛CLUB_CONTINENTAL_LEVEL_2_CUP，与欧洲优胜者杯同档，但使用亚足联系数0.6。基础冠亚军8/4，实际4.8/2.4分；不作频率、规模或冠军分摊，季殿军不计分。二级为项目权重，并非赛事官方等级。',
     '日产Nissan与Yokohama Marinos两冠归横滨水手；1994-95横滨飞翼冠军属于独立历史球队，不并入水手。Bellmare Hiratsuka归湘南比马，Nagoya Grampus Eight归名古屋鲸鱼。',
@@ -52,7 +52,8 @@ export const ASIAN_CUP_WINNERS_CUP_CLUBS: SeedClub[] = [
   { uid: '1194', name: '清水心跳', countryName: '日本' },
   { uid: '1191', name: '名古屋鲸鱼', countryName: '日本' },
   { uid: '1189', name: '鹿岛鹿角', countryName: '日本' },
-  { uid: '102853', name: '萨德', countryName: '卡塔尔' }
+  { uid: '102853', name: '萨德', countryName: '卡塔尔' },
+  { uid: '1197', name: '横滨飞翼', countryName: '日本' }
 ];
 
 export const ASIAN_CUP_WINNERS_CUP_EXPECTED_COUNTS: Record<string, [number, number, number]> = {
@@ -64,7 +65,8 @@ export const ASIAN_CUP_WINNERS_CUP_EXPECTED_COUNTS: Record<string, [number, numb
   清水心跳: [1, 0, 1],
   名古屋鲸鱼: [0, 1, 0],
   鹿岛鹿角: [0, 0, 1],
-  萨德: [0, 0, 1]
+  萨德: [0, 0, 1],
+  横滨飞翼: [1, 0, 0]
 };
 
 type FinalRow = {
@@ -215,7 +217,8 @@ const existingAliases: Record<string, string> = {
   'Shimizu S-Pulse': '清水心跳',
   'Nagoya Grampus Eight': '名古屋鲸鱼',
   'Kashima Antlers': '鹿岛鹿角',
-  'Al-Sadd': '萨德'
+  'Al-Sadd': '萨德',
+  'Yokohama Flügels': '横滨飞翼'
 };
 
 export const ASIAN_CUP_WINNERS_CUP_PATCHES: SeedCompetitionPatch[] = FINAL_ROWS.map((row) => {

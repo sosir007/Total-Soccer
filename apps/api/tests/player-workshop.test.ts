@@ -133,6 +133,19 @@ test('工坊入库沿用退役日期联动：有日期强制退役，空日期�
   assert.equal(state.evaluations.length, 0);
 });
 
+test('工坊支持仅录入退役年份，不保存虚构日期或退役备注', async () => {
+  const { service, state, payload } = fixture();
+  await service.createFromWorkshop({
+    ...payload,
+    sourceUids: {},
+    player: { ...payload.player, retirementYear: 1977, retired: false, remark: '原有备注' }
+  });
+  assert.equal(state.players[0].retirementYear, 1977);
+  assert.equal(state.players[0].retirementDate, null);
+  assert.equal(state.players[0].retired, true);
+  assert.equal(state.players[0].remark, '原有备注');
+});
+
 test('不同草稿不能重复创建相同英文名生日；非法数据在写入前拒绝', async () => {
   const { service, state, payload } = fixture();
   await service.createFromWorkshop(payload);

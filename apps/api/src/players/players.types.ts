@@ -62,6 +62,7 @@ export interface PlayerPayload {
   birthDate?: string;
   deathDate?: string | number | null;
   retirementDate?: string | number | null;
+  retirementYear?: string | number | null;
   countryId?: string;
   nationalityIds?: string[];
   birthCountryId?: string;
@@ -149,6 +150,7 @@ export interface PlayerCareerPayload {
   position?: string;
   positionGroup?: string;
   showInProfile?: boolean | string | null;
+  showInClubProfile?: boolean | string | null;
   isLoan?: boolean | string | null;
   isRepresentative?: boolean | string | null;
   isLegend?: boolean | string | null;

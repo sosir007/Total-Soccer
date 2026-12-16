@@ -12,7 +12,7 @@ export const JAPAN_J2_LEAGUE_METADATA: CompetitionDataMetadata = {
   dataKind: 'competition-patches',
   target: 'club',
   scope: 'domestic',
-  lastVerifiedAt: '2026-12-10',
+  lastVerifiedAt: '2026-12-16',
   sources: [
     { label: 'J2沿革、逐年冠军、亚军、季军及升级附加赛结果', url: HISTORY_URL },
     {
@@ -21,7 +21,7 @@ export const JAPAN_J2_LEAGUE_METADATA: CompetitionDataMetadata = {
     }
   ],
   notes: [
-    '1999-2025共27届，关联当前库内15队15冠13亚8季共36条；其余45个库外名次留空并在届次备注保留，不新增俱乐部、不自动关联球员奖杯。',
+    '1999-2025共27届，关联当前库内22队22冠18亚20季共60条；其余21个库外名次留空并在届次备注保留，不自动关联球员奖杯。',
     '1999年创办，J.League Division 2、J2 League及明治安田商业冠名统一建档；此前JSL第二级及1992-1998旧JFL为独立赛事，不并入。',
     '只按常规联赛最终积分榜前三录入。2012大分三神第六、2016大阪樱花第四虽通过附加赛升级，均不得记季军；2023东京绿茵联赛第三正常记季军。2018磐田、2019湘南、2022京都以J1身份赢得保级附加赛，不录当年J2名次。',
     '2015及2023磐田喜悦均为亚军，不采用维基俱乐部汇总表中与逐年表矛盾的次数；以逐年名次为准。札幌冈萨多历次名称对应北海道札幌冈萨多，Tokyo Verdy 1969对应东京绿茵，不归川崎前锋。',
@@ -45,7 +45,14 @@ export const JAPAN_J2_LEAGUE_CLUBS: SeedClub[] = [
   { uid: '106844', name: '神户胜利船' },
   { uid: '1195', name: '浦和红钻' },
   { uid: '1196', name: '东京绿茵' },
-  { uid: '1191', name: '名古屋鲸鱼' }
+  { uid: '1191', name: '名古屋鲸鱼' },
+  { uid: '1192', name: '京都不死鸟' },
+  { uid: '788837', name: '町田泽维亚' },
+  { uid: '107283', name: '仙台七夕' },
+  { uid: '1187', name: '千叶市原' },
+  { uid: '1183', name: '福冈黄蜂' },
+  { uid: '107280', name: '新泻天鹅' },
+  { uid: '107314', name: '甲府风林' }
 ];
 
 export const JAPAN_J2_LEAGUE_EXPECTED_COUNTS: Record<string, [number, number, number]> = {
@@ -63,7 +70,14 @@ export const JAPAN_J2_LEAGUE_EXPECTED_COUNTS: Record<string, [number, number, nu
   神户胜利船: [0, 1, 1],
   浦和红钻: [0, 1, 0],
   东京绿茵: [0, 1, 1],
-  名古屋鲸鱼: [0, 0, 1]
+  名古屋鲸鱼: [0, 0, 1],
+  京都不死鸟: [2, 1, 3],
+  町田泽维亚: [1, 0, 0],
+  仙台七夕: [1, 1, 1],
+  千叶市原: [0, 0, 2],
+  福冈黄蜂: [0, 2, 3],
+  新泻天鹅: [2, 0, 1],
+  甲府风林: [1, 1, 2]
 };
 
 // 保留来源表的历史名称。附加赛胜者另列说明，绝不替代第三列的联赛季军。
@@ -113,7 +127,15 @@ const existingAliases: Record<string, string> = {
   'Urawa Red Diamonds': '浦和红钻',
   'Tokyo Verdy 1969': '东京绿茵',
   'Tokyo Verdy': '东京绿茵',
-  'Nagoya Grampus': '名古屋鲸鱼'
+  'Nagoya Grampus': '名古屋鲸鱼',
+  'Kyoto Purple Sanga': '京都不死鸟',
+  'Kyoto Sanga': '京都不死鸟',
+  'Machida Zelvia': '町田泽维亚',
+  'Vegalta Sendai': '仙台七夕',
+  'JEF United Chiba': '千叶市原',
+  'Avispa Fukuoka': '福冈黄蜂',
+  'Albirex Niigata': '新泻天鹅',
+  'Ventforet Kofu': '甲府风林'
 };
 
 const playoffNotes: Record<number, string> = {

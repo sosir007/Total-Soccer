@@ -20,7 +20,8 @@ import {
   mergeDutchTopFlightGroups,
   mergeEnglishSecondTierGroups,
   mergeEnglishTopFlightGroups,
-  mergeGermanTopFlightGroups
+  mergeGermanTopFlightGroups,
+  mergeJapaneseHonorGroups
 } from '../utils/honor-groups';
 
 const props = defineProps<{
@@ -71,9 +72,11 @@ function countLineupItems(groups?: LineupPositionGroup[]) {
 }
 
 const displayHonorGroups = computed(() =>
-  mergeDutchTopFlightGroups(
-    mergeGermanTopFlightGroups(
-      mergeEnglishSecondTierGroups(mergeEnglishTopFlightGroups(props.club.honorGroups ?? []))
+  mergeJapaneseHonorGroups(
+    mergeDutchTopFlightGroups(
+      mergeGermanTopFlightGroups(
+        mergeEnglishSecondTierGroups(mergeEnglishTopFlightGroups(props.club.honorGroups ?? []))
+      )
     )
   )
 );

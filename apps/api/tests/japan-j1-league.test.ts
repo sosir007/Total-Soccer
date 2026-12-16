@@ -8,17 +8,17 @@ import {
 const season = (year: number) => editions.find((row) => row.year === year)!;
 const podium = (year: number) => season(year).standings.map((r) => r.clubName);
 
-test('J1职业时代33届，14家库内球队93条年度最终冠亚季军', () => {
+test('J1职业时代33届，19家库内球队99条年度最终冠亚季军', () => {
   assert.equal(editions.length, 33);
   assert.equal(new Set(editions.map((r) => r.year)).size, 33);
   const rows = editions.flatMap((r) => r.standings);
-  assert.equal(rows.length, 93);
-  assert.equal(new Set(rows.map((r) => r.clubName)).size, 14);
+  assert.equal(rows.length, 99);
+  assert.equal(new Set(rows.map((r) => r.clubName)).size, 19);
   assert.deepEqual(
     ['CHAMPION', 'RUNNER_UP', 'THIRD_PLACE'].map(
       (v) => rows.filter((r) => r.placement === v).length
     ),
-    [33, 32, 28]
+    [33, 33, 33]
   );
   for (const edition of editions) {
     assert.equal(edition.name, String(edition.year));
@@ -45,18 +45,18 @@ test('阶段冠军和全年积分第一不替代年度总冠军，不折半', ()
   }
 });
 
-test('历史名称映射现有实体，横滨飞翼等六个库外名次留空', () => {
+test('新增五队补齐六个名次，横滨飞翼与横滨水手独立', () => {
   assert.deepEqual(podium(1993), ['东京绿茵', '鹿岛鹿角', '清水心跳']);
   assert.equal(clubs.find((c) => c.name === '东京绿茵')?.uid, '1196');
-  assert.deepEqual(podium(1996), ['鹿岛鹿角', '名古屋鲸鱼']);
+  assert.deepEqual(podium(1996), ['鹿岛鹿角', '名古屋鲸鱼', '横滨飞翼']);
   assert.ok(season(1996).remark?.includes('季军不归横滨水手'));
   assert.equal(
-    season(2012).standings.some((r) => r.placement === 'RUNNER_UP'),
-    false
+    season(2012).standings.find((r) => r.placement === 'RUNNER_UP')?.clubName,
+    '仙台七夕'
   );
   for (const year of [1996, 2001, 2003, 2012, 2024, 2025])
-    assert.ok(season(year).remark?.includes('库外名次留空'));
-  assert.deepEqual(podium(2025), ['鹿岛鹿角', '柏太阳神']);
+    assert.equal(season(year).remark?.includes('库外名次留空'), false);
+  assert.deepEqual(podium(2025), ['鹿岛鹿角', '柏太阳神', '京都不死鸟']);
 });
 
 test('全部冠军33次且横滨水手5冠5亚1季、清水1亚2季', () => {

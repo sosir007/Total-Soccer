@@ -181,6 +181,114 @@ export const MANUAL_CLUB_SEEDS: ManualClubSeed[] = [
     visibleInCatalog: false
   },
   {
+    uid: '1192',
+    name: '京都不死鸟',
+    englishName: 'Kyoto Sanga FC',
+    shortName: '京都不死鸟',
+    formerName: 'Kyoto Purple Sanga',
+    alias: '京都桑加、京都紫桑加、京都サンガF.C.',
+    countryName: '日本',
+    confederationCode: 'AFC',
+    externalUrl: 'https://en.wikipedia.org/wiki/Kyoto_Sanga_FC',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
+    uid: '1197',
+    name: '横滨飞翼',
+    englishName: 'Yokohama Flügels',
+    shortName: '横滨飞翼',
+    formerName: '全日空足球俱乐部（All Nippon Airways SC）',
+    alias: 'Yokohama Flugels、横浜フリューゲルス',
+    countryName: '日本',
+    confederationCode: 'AFC',
+    externalUrl: 'https://en.wikipedia.org/wiki/Yokohama_Fl%C3%BCgels',
+    remark:
+      '历史俱乐部，1999年并入横滨水手后解散；独立保存飞翼及其前身荣誉，不将其名次合并到横滨水手。',
+    exists: false,
+    visibleInCatalog: false
+  },
+  {
+    uid: '788837',
+    name: '町田泽维亚',
+    englishName: 'FC Machida Zelvia',
+    shortName: '町田泽维亚',
+    alias: 'Machida Zelvia、町田泽维雅、FC町田ゼルビア',
+    countryName: '日本',
+    confederationCode: 'AFC',
+    externalUrl: 'https://en.wikipedia.org/wiki/FC_Machida_Zelvia',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
+    uid: '107283',
+    name: '仙台七夕',
+    englishName: 'Vegalta Sendai',
+    shortName: '仙台七夕',
+    formerName: '东北电力（Tohoku Electric Power SC）',
+    alias: '仙台维加泰、ベガルタ仙台',
+    countryName: '日本',
+    confederationCode: 'AFC',
+    externalUrl: 'https://en.wikipedia.org/wiki/Vegalta_Sendai',
+    remark: '不承接1933年天皇杯亚军仙台足球俱乐部（仙台サッカークラブ）的荣誉。',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
+    uid: '1187',
+    name: '千叶市原',
+    englishName: 'JEF United Ichihara Chiba',
+    shortName: '千叶市原',
+    formerName: '古河电工（Furukawa Electric SC）、JEF United Ichihara',
+    alias: 'JEF United Chiba、市原联、千叶联、ジェフユナイテッド市原・千葉',
+    countryName: '日本',
+    confederationCode: 'AFC',
+    externalUrl: 'https://en.wikipedia.org/wiki/JEF_United_Chiba',
+    remark:
+      '古河电工、市原联及千叶市原沿用同一队史；1964天皇杯为并列冠军，次数记一次，按两队分摊计分。',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
+    uid: '1183',
+    name: '福冈黄蜂',
+    englishName: 'Avispa Fukuoka',
+    shortName: '福冈黄蜂',
+    formerName: 'Fukuoka Blux',
+    alias: '福冈布鲁克斯、アビスパ福岡',
+    countryName: '日本',
+    confederationCode: 'AFC',
+    externalUrl: 'https://en.wikipedia.org/wiki/Avispa_Fukuoka',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
+    uid: '107280',
+    name: '新泻天鹅',
+    englishName: 'Albirex Niigata',
+    shortName: '新泻天鹅',
+    alias: '新潟天鹅、新潟天鵝、アルビレックス新潟',
+    countryName: '日本',
+    confederationCode: 'AFC',
+    externalUrl: 'https://en.wikipedia.org/wiki/Albirex_Niigata',
+    remark: '日本新潟俱乐部，与新加坡新潟天鹅（Albirex Niigata Singapore）分别建档。',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
+    uid: '107314',
+    name: '甲府风林',
+    englishName: 'Ventforet Kofu',
+    shortName: '甲府风林',
+    formerName: '甲府俱乐部（Kofu Club）',
+    alias: 'ヴァンフォーレ甲府',
+    countryName: '日本',
+    confederationCode: 'AFC',
+    externalUrl: 'https://en.wikipedia.org/wiki/Ventforet_Kofu',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
     uid: '840',
     name: '甘冈',
     englishName: 'En Avant Guingamp',
@@ -203,7 +311,7 @@ export const MANUAL_CLUB_SEEDS: ManualClubSeed[] = [
     visibleInCatalog: false
   },
   {
-    uid: '-',
+    uid: '9000000002',
     name: '圣迭戈袜队',
     englishName: 'San Diego Sockers',
     alias: '圣地亚哥袜队、San Diego Sockers (1978-1996)',
@@ -213,7 +321,7 @@ export const MANUAL_CLUB_SEEDS: ManualClubSeed[] = [
     exists: false,
     visibleInCatalog: false,
     remark:
-      '历史俱乐部，圣迭戈袜队时期为1978-1996年，1996年解散；特许经营前身可追溯至1974年巴尔的摩彗星。与2001-2004、2009年起同名球队及现代San Diego FC分别建档，不自动继承其成绩。乌戈·桑切斯1979、1980年夏季由墨西哥美洲狮租借参加室外NASL。无已知FM UID，以-占位；室内足球荣誉不混入十一人制荣誉计分，本次仅录球队与租借经历，不录荣誉。'
+      '历史俱乐部，圣迭戈袜队时期为1978-1996年，1996年解散；特许经营前身可追溯至1974年巴尔的摩彗星。与2001-2004、2009年起同名球队及现代San Diego FC分别建档，不自动继承其成绩。乌戈·桑切斯1979、1980年夏季由墨西哥美洲狮租借参加室外NASL。2026-12-16用户指定站内UID 9000000002，非已核实的FM官方UID；室内足球荣誉不混入十一人制荣誉计分，本次仅录球队与租借经历，不录荣誉。'
   },
   {
     uid: '88',
@@ -1411,7 +1519,7 @@ export const MANUAL_CLUB_SEEDS: ManualClubSeed[] = [
     visibleInCatalog: false
   },
   {
-    uid: '-',
+    uid: '9000000001',
     name: '圣地亚哥FC',
     englishName: 'San Diego FC',
     shortName: '圣地亚哥',
@@ -1419,5 +1527,27 @@ export const MANUAL_CLUB_SEEDS: ManualClubSeed[] = [
     countryName: '美国',
     confederationCode: 'CONCACAF',
     visibleInCatalog: false
+  },
+  {
+    uid: '9000000003',
+    name: '广东队',
+    englishName: 'Guangdong',
+    countryName: '中国',
+    confederationCode: 'AFC',
+    exists: false,
+    visibleInCatalog: false
+  },
+  {
+    uid: '9000000004',
+    name: '里奥布兰科',
+    englishName: 'Rio Branco Atlético Clube',
+    alias: 'Rio Branco-ES、里奥布兰科竞技',
+    countryName: '巴西',
+    confederationCode: 'CONMEBOL',
+    externalUrl: 'https://en.wikipedia.org/wiki/Rio_Branco_Atl%C3%A9tico_Clube',
+    exists: true,
+    visibleInCatalog: false,
+    remark:
+      '巴西圣埃斯皮里图州维多利亚都会区的Rio Branco Atlético Clube（Rio Branco-ES），1913年成立，主场位于卡里亚西卡；与阿克里州、圣保罗州等同名俱乐部分别建档。2026-12-16用户指定站内UID 9000000004，非已核实的FM官方UID。阿尔代尔2005年短期效力记录待用户确认后补录，本次仅创建俱乐部。来源：https://en.wikipedia.org/wiki/Rio_Branco_Atl%C3%A9tico_Clube；https://ge.globo.com/es/futebol/times/rio-branco-es/noticia/ha-13-anos-rio-branco-es-quebrava-jejum-e-conquistava-a-serie-b-capixaba.ghtml'
   }
 ];

@@ -11,7 +11,7 @@ type RawCopaConmebolResult = Pick<CopaConmebolResult, 'year' | 'champion' | 'run
 
 export const COPA_CONMEBOL_METADATA: CompetitionDataMetadata = {
   competitionCode: 'COPA_CONMEBOL',
-  name: '南美足联杯',
+  name: '南美足联杯（旧）',
   dataKind: 'competition-results',
   target: 'club',
   scope: 'confederation',
@@ -29,7 +29,7 @@ export const COPA_CONMEBOL_METADATA: CompetitionDataMetadata = {
   ],
   lastVerifiedAt: '2026-07-17',
   notes: [
-    '本文件录入 1992 至 1999 南美足联杯历届冠军和亚军。',
+    '本文件录入 1992 至 1999 南美足联杯（旧）历届冠军和亚军，与现行南美足联杯独立统计。',
     '赛事口径按南美足联历史二级俱乐部杯赛处理，命中 CLUB_CONTINENTAL_LEVEL_2_CUP。',
     '只录最终冠军和亚军，不录四强、季军、殿军。'
   ]

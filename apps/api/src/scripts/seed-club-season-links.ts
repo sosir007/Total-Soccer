@@ -60,6 +60,12 @@ const FLAMENGO_UID = '322';
 const ROMA_UID = '1100';
 const GENOA_UID = '1132';
 const MURATA_UID = '1301133';
+const GUARANI_UID = '325';
+const NEWELLS_OLD_BOYS_UID = '91';
+const STOKE_CITY_UID = '721';
+const RIO_BRANCO_ES_UID = '9000000004';
+const SAO_PAULO_UID = '337';
+const KASHIWA_REYSOL_UID = '1190';
 
 const ROMA_SEASON_LINKS = [
   {
@@ -2968,6 +2974,182 @@ const DONCASTER_ROVERS_SEASON_LINKS = [
   }
 ] as const;
 
+const GUARANI_SEASON_LINKS = [
+  {
+    year: 1978,
+    season: '1978',
+    externalUrl: 'https://en.wikipedia.org/wiki/1978_Campeonato_Brasileiro_S%C3%A9rie_A',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1979,
+    season: '1979',
+    externalUrl: 'https://en.wikipedia.org/wiki/1979_Campeonato_Brasileiro_S%C3%A9rie_A',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1980,
+    season: '1980',
+    externalUrl: 'https://en.wikipedia.org/wiki/1980_Campeonato_Brasileiro_S%C3%A9rie_A',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1981,
+    season: '1981',
+    externalUrl: 'https://en.wikipedia.org/wiki/1981_Campeonato_Brasileiro_S%C3%A9rie_B',
+    remark: '赛事赛季页：1981年巴乙（瓜拉尼当届冠军）'
+  },
+  {
+    year: 1982,
+    season: '1982',
+    externalUrl: 'https://en.wikipedia.org/wiki/1982_Campeonato_Brasileiro_S%C3%A9rie_A',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1993,
+    season: '1993',
+    externalUrl: 'https://en.wikipedia.org/wiki/1993_Campeonato_Brasileiro_S%C3%A9rie_A',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1994,
+    season: '1994',
+    externalUrl: 'https://en.wikipedia.org/wiki/1994_Campeonato_Brasileiro_S%C3%A9rie_A',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1995,
+    season: '1995',
+    externalUrl: 'https://en.wikipedia.org/wiki/1995_Campeonato_Brasileiro_S%C3%A9rie_A',
+    remark: '赛事赛季页'
+  }
+] as const;
+
+const NEWELLS_OLD_BOYS_SEASON_LINKS = [
+  {
+    year: 1994,
+    season: '1993-94',
+    externalUrl: 'https://en.wikipedia.org/wiki/1993%E2%80%9394_Argentine_Primera_Divisi%C3%B3n',
+    remark: '赛事赛季页'
+  }
+] as const;
+
+const STOKE_CITY_SEASON_LINKS = [
+  {
+    year: 1967,
+    season: '1966-67',
+    externalUrl: 'https://en.wikipedia.org/wiki/1966%E2%80%9367_Stoke_City_F.C._season',
+    remark: '俱乐部单季页'
+  }
+] as const;
+
+const RIO_BRANCO_ES_SEASON_LINKS = [
+  {
+    year: 2005,
+    season: '2005',
+    externalUrl:
+      'https://ge.globo.com/es/futebol/times/rio-branco-es/noticia/ha-13-anos-rio-branco-es-quebrava-jejum-e-conquistava-a-serie-b-capixaba.ghtml',
+    sourceName: 'ge / GloboEsporte',
+    remark: '圣埃斯皮里图州乙级联赛赛季回顾；2005年巴丙页面的Rio Branco-SP为另一支同名球队'
+  }
+] as const;
+
+const SAO_PAULO_SEASON_LINKS = [
+  {
+    year: 1983,
+    season: '1983',
+    externalUrl: 'https://en.wikipedia.org/wiki/1983_Campeonato_Brasileiro_S%C3%A9rie_A',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1984,
+    season: '1984',
+    externalUrl: 'https://en.wikipedia.org/wiki/1984_Campeonato_Brasileiro_S%C3%A9rie_A',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1985,
+    season: '1985',
+    externalUrl: 'https://en.wikipedia.org/wiki/1985_Campeonato_Brasileiro_S%C3%A9rie_A',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1986,
+    season: '1986',
+    externalUrl: 'https://en.wikipedia.org/wiki/1986_Campeonato_Brasileiro_S%C3%A9rie_A',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1987,
+    season: '1987',
+    externalUrl: 'https://en.wikipedia.org/wiki/1987_Campeonato_Brasileiro_S%C3%A9rie_A',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 2003,
+    season: '2003',
+    externalUrl: 'https://en.wikipedia.org/wiki/2003_S%C3%A3o_Paulo_FC_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2004,
+    season: '2004',
+    externalUrl: 'https://en.wikipedia.org/wiki/2004_S%C3%A3o_Paulo_FC_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2005,
+    season: '2005',
+    externalUrl: 'https://en.wikipedia.org/wiki/2005_S%C3%A3o_Paulo_FC_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2006,
+    season: '2006',
+    externalUrl: 'https://en.wikipedia.org/wiki/2006_S%C3%A3o_Paulo_FC_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2016,
+    season: '2016',
+    externalUrl: 'https://en.wikipedia.org/wiki/2016_S%C3%A3o_Paulo_FC_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2017,
+    season: '2017',
+    externalUrl: 'https://en.wikipedia.org/wiki/2017_S%C3%A3o_Paulo_FC_season',
+    remark: '俱乐部单季页'
+  }
+] as const;
+
+const KASHIWA_REYSOL_SEASON_LINKS = [
+  {
+    year: 1993,
+    season: '1993',
+    externalUrl: 'https://en.wikipedia.org/wiki/1993_Japan_Football_League',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1994,
+    season: '1994',
+    externalUrl: 'https://en.wikipedia.org/wiki/1994_Japan_Football_League',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1995,
+    season: '1995',
+    externalUrl: 'https://en.wikipedia.org/wiki/1995_J.League',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1996,
+    season: '1996',
+    externalUrl: 'https://en.wikipedia.org/wiki/1996_J.League',
+    remark: '赛事赛季页'
+  }
+] as const;
+
 const CLUB_SEASON_LINK_SEEDS = [
   {
     uid: SANTOS_UID,
@@ -3180,6 +3362,30 @@ const CLUB_SEASON_LINK_SEEDS = [
   {
     uid: MURATA_UID,
     links: MURATA_SEASON_LINKS
+  },
+  {
+    uid: GUARANI_UID,
+    links: GUARANI_SEASON_LINKS
+  },
+  {
+    uid: NEWELLS_OLD_BOYS_UID,
+    links: NEWELLS_OLD_BOYS_SEASON_LINKS
+  },
+  {
+    uid: STOKE_CITY_UID,
+    links: STOKE_CITY_SEASON_LINKS
+  },
+  {
+    uid: RIO_BRANCO_ES_UID,
+    links: RIO_BRANCO_ES_SEASON_LINKS
+  },
+  {
+    uid: SAO_PAULO_UID,
+    links: SAO_PAULO_SEASON_LINKS
+  },
+  {
+    uid: KASHIWA_REYSOL_UID,
+    links: KASHIWA_REYSOL_SEASON_LINKS
   }
 ] as const;
 
@@ -3220,6 +3426,7 @@ async function main() {
     const club = clubByUid.get(seed.uid)!;
 
     for (const [index, link] of seed.links.entries()) {
+      const sourceName = 'sourceName' in link ? link.sourceName : 'Wikipedia';
       await prisma.clubSeasonLink.upsert({
         where: {
           clubId_season: {
@@ -3232,14 +3439,14 @@ async function main() {
           year: link.year,
           season: link.season,
           externalUrl: link.externalUrl,
-          sourceName: 'Wikipedia',
+          sourceName,
           remark: link.remark,
           sortOrder: index + 1
         },
         update: {
           year: link.year,
           externalUrl: link.externalUrl,
-          sourceName: 'Wikipedia',
+          sourceName,
           remark: link.remark,
           sortOrder: index + 1
         }

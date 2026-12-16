@@ -38,7 +38,7 @@ async function main() {
       primaryConfederationCode: 'CONMEBOL',
       create: {
         code: 'COPA_CONMEBOL',
-        name: '南美足联杯',
+        name: '南美足联杯（旧）',
         alias: 'Copa CONMEBOL',
         externalUrl: 'https://en.wikipedia.org/wiki/Copa_CONMEBOL',
         targetType: CompetitionTargetType.CLUB,
@@ -53,7 +53,7 @@ async function main() {
         sortOrder: 61
       },
       update: {
-        name: '南美足联杯',
+        name: '南美足联杯（旧）',
         alias: 'Copa CONMEBOL',
         externalUrl: 'https://en.wikipedia.org/wiki/Copa_CONMEBOL',
         targetType: CompetitionTargetType.CLUB,

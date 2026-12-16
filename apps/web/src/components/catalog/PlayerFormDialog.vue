@@ -13,6 +13,7 @@ import type {
 import IconFont from '@/components/IconFont.vue';
 import NoDataView from '@/components/NoDataView.vue';
 import SemanticTag from '@/components/SemanticTag.vue';
+import RetirementTimeInput from '@/components/RetirementTimeInput.vue';
 import {
   CitySelect,
   ClubSelect,
@@ -25,6 +26,7 @@ import {
 } from '@/components/selects';
 import { useOptionStore } from '@/stores/options';
 import { getFootRatingsCode } from '@/utils/preferred-foot';
+import { hasPlayerRetirementTime } from '@/utils/player-retirement';
 
 const visible = defineModel<boolean>({ default: false });
 const props = withDefaults(
@@ -71,6 +73,7 @@ interface CareerForm {
   position: string;
   positionGroup: string;
   showInProfile: boolean;
+  showInClubProfile: boolean;
   isLoan: boolean;
   isRepresentative: boolean;
   isLegend: boolean;
@@ -85,6 +88,7 @@ const form = reactive({
   birthDate: '',
   deathDate: '',
   retirementDate: '',
+  retirementYear: null as number | null,
   countryId: '',
   nationalityIds: [] as string[],
   birthCountryId: '',
@@ -150,6 +154,7 @@ watch(
     form.deathDate = formatFormDate(props.player?.deathDate);
     form.deceased = Boolean(form.deathDate) || (props.player?.deceased ?? false);
     form.retirementDate = formatFormDate(props.player?.retirementDate);
+    form.retirementYear = props.player?.retirementYear ?? null;
     form.countryId = props.player?.country?.id ?? '';
     form.nationalityIds =
       props.player?.nationalities?.map((item) => item.country.id) ??
@@ -176,7 +181,7 @@ watch(
     form.initialClub = props.player?.initialClub ?? '';
     form.clubs = props.player?.clubs ?? '';
     form.marketValue = props.player?.marketValue ?? undefined;
-    form.retired = Boolean(form.retirementDate) || (props.player?.retired ?? false);
+    form.retired = hasPlayerRetirementTime(form) || (props.player?.retired ?? false);
     form.databaseSource = props.player?.databaseSource ?? '';
     form.staffRoles = props.player?.staffRoles ?? '';
     form.achievement = props.player?.achievement ?? '';
@@ -208,9 +213,9 @@ watch(
 );
 
 watch(
-  () => form.retirementDate,
-  (date) => {
-    if (date) form.retired = true;
+  () => hasPlayerRetirementTime(form),
+  (hasTime) => {
+    if (hasTime) form.retired = true;
   }
 );
 
@@ -233,6 +238,7 @@ function careerToForm(career: PlayerCareer, index: number): CareerForm {
     position: career.position ?? '',
     positionGroup: career.positionGroup ?? '',
     showInProfile: career.showInProfile,
+    showInClubProfile: career.showInClubProfile ?? career.showInProfile,
     isLoan: career.isLoan ?? false,
     isRepresentative: career.isRepresentative,
     isLegend: career.isLegend,
@@ -259,6 +265,7 @@ function createCareerForm(careerType: PlayerCareerType): CareerForm {
     position: form.primaryRole,
     positionGroup: '',
     showInProfile: true,
+    showInClubProfile: true,
     isLoan: false,
     isRepresentative: false,
     isLegend: false,
@@ -300,6 +307,7 @@ function buildCareers(): PlayerCareerPayload[] {
         position: career.position.trim() || undefined,
         positionGroup: career.positionGroup.trim() || undefined,
         showInProfile: career.showInProfile,
+        showInClubProfile: career.showInClubProfile,
         isLoan: career.careerType === 'CLUB' ? career.isLoan : false,
         isRepresentative: career.careerType === 'CLUB' ? career.isRepresentative : false,
         isLegend: career.careerType === 'CLUB' ? career.isLegend : false,
@@ -395,6 +403,7 @@ async function submit() {
       birthDate: form.birthDate || undefined,
       deathDate: form.deathDate || null,
       retirementDate: form.retirementDate || null,
+      retirementYear: form.retirementYear,
       countryId: form.countryId || undefined,
       nationalityIds: form.nationalityIds,
       birthCountryId: form.birthCountryId || undefined,
@@ -417,7 +426,7 @@ async function submit() {
       initialClub: form.initialClub.trim() || undefined,
       clubs: form.clubs.trim() || undefined,
       marketValue: form.marketValue ?? null,
-      retired: Boolean(form.retirementDate) || form.retired,
+      retired: hasPlayerRetirementTime(form) || form.retired,
       deceased: Boolean(form.deathDate) || form.deceased,
       databaseSource: form.databaseSource.trim() || undefined,
       staffRoles: form.staffRoles.trim() || undefined,
@@ -590,18 +599,16 @@ async function submit() {
         <el-form-item label="担任过职位">
           <el-input v-model="form.staffRoles" placeholder="如 主教练 / 总监" />
         </el-form-item>
-        <el-form-item label="退役日期">
-          <el-date-picker
-            v-model="form.retirementDate"
-            type="date"
-            value-format="YYYY-MM-DD"
-            placeholder="选择退役日期"
+        <el-form-item label="退役时间">
+          <RetirementTimeInput
+            v-model:date="form.retirementDate"
+            v-model:year="form.retirementYear"
           />
         </el-form-item>
         <el-form-item label="是否退役">
           <el-switch
             v-model="form.retired"
-            :disabled="Boolean(form.retirementDate)"
+            :disabled="hasPlayerRetirementTime(form)"
             active-text="是"
             inactive-text="否"
           />
@@ -708,8 +715,15 @@ async function submit() {
             <el-form-item label="排序">
               <el-input-number v-model="career.sortOrder" :controls="false" :min="0" />
             </el-form-item>
-            <el-form-item label="资料展示">
+            <el-form-item label="球员资料展示">
               <el-switch v-model="career.showInProfile" active-text="展示" inactive-text="隐藏" />
+            </el-form-item>
+            <el-form-item v-if="career.careerType === 'CLUB'" label="俱乐部展示">
+              <el-switch
+                v-model="career.showInClubProfile"
+                active-text="展示"
+                inactive-text="隐藏"
+              />
             </el-form-item>
             <el-form-item v-if="career.careerType === 'CLUB'" label="代表俱乐部">
               <el-switch v-model="career.isRepresentative" active-text="是" inactive-text="否" />

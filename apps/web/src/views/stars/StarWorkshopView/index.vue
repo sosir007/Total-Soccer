@@ -13,6 +13,8 @@ import {
   PreferredFootSelect
 } from '@/components/selects';
 import NoDataView from '@/components/NoDataView.vue';
+import RetirementTimeInput from '@/components/RetirementTimeInput.vue';
+import { hasPlayerRetirementTime } from '@/utils/player-retirement';
 import { createWorkshopPlayer } from '@/services/modules/catalog';
 import type { PlayerDetail, PlayerPayload } from '@/services/types/catalog';
 import { useOptionStore } from '@/stores/options';
@@ -54,6 +56,7 @@ function emptyDraft() {
     birthDate: '',
     deathDate: '',
     retirementDate: '',
+    retirementYear: null as number | null,
     nationUid: '',
     countryId: '',
     nationalityIds: [] as string[],
@@ -99,9 +102,9 @@ function fillBirthCountry() {
 }
 watch(city, fillBirthCountry);
 watch(
-  () => draft.retirementDate,
-  (date) => {
-    if (date) draft.retired = true;
+  () => hasPlayerRetirementTime(draft),
+  (hasTime) => {
+    if (hasTime) draft.retired = true;
   }
 );
 const initialClub = computed(() => options.clubs.find((row) => row.id === draft.initialClubId));
@@ -284,6 +287,7 @@ async function saveDraft() {
       birthDate: draft.birthDate || undefined,
       deathDate: draft.deathDate || undefined,
       retirementDate: draft.retirementDate || null,
+      retirementYear: draft.retirementYear,
       countryId: draft.countryId || undefined,
       nationalityIds: [
         ...new Set([...draft.nationalityIds, ...(draft.countryId ? [draft.countryId] : [])])
@@ -302,7 +306,7 @@ async function saveDraft() {
       height: draft.height ?? null,
       weight: draft.weight ?? null,
       shirtNumber: draft.shirtNumber.trim() || undefined,
-      retired: Boolean(draft.retirementDate) || draft.retired,
+      retired: hasPlayerRetirementTime(draft) || draft.retired,
       externalUrl: draft.externalUrl.trim() || undefined,
       staffRoles: draft.staffRoles.trim() || undefined,
       remark: draft.remark.trim() || undefined
@@ -479,18 +483,15 @@ onMounted(() => {
             <el-form-item label="球员类型"
               ><PlayerTypeSelect v-model="draft.playerTypeId" placeholder="请选择球员类型"
             /></el-form-item>
-            <el-form-item label="退役日期"
-              ><el-date-picker
-                v-model="draft.retirementDate"
-                type="date"
-                value-format="YYYY-MM-DD"
-                clearable
-                placeholder="选择退役日期"
+            <el-form-item label="退役时间"
+              ><RetirementTimeInput
+                v-model:date="draft.retirementDate"
+                v-model:year="draft.retirementYear"
             /></el-form-item>
             <el-form-item label="生涯"
               ><el-switch
                 v-model="draft.retired"
-                :disabled="Boolean(draft.retirementDate)"
+                :disabled="hasPlayerRetirementTime(draft)"
                 active-text="已退役"
                 inactive-text="现役"
             /></el-form-item>

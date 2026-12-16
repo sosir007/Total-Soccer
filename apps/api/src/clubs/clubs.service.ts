@@ -467,7 +467,7 @@ export class ClubsService {
         ? {}
         : {
             playerCareers: {
-              some: { careerType: PlayerCareerType.CLUB, showInProfile: true }
+              some: { careerType: PlayerCareerType.CLUB, showInClubProfile: true }
             }
           }),
       ...(keyword
@@ -1698,7 +1698,7 @@ export class ClubsService {
       where: {
         clubId,
         careerType: PlayerCareerType.CLUB,
-        showInProfile: true
+        showInClubProfile: true
       },
       include: {
         player: {

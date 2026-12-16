@@ -187,7 +187,7 @@ async function main() {
     ];
     for (const clubId of affectedClubIds) {
       const detail = await clubs.findOne(clubId);
-      const expected = clubCareers.filter((row) => row.clubId === clubId && row.showInProfile);
+      const expected = clubCareers.filter((row) => row.clubId === clubId && row.showInClubProfile);
       const lines = detail.careerTimeline.flatMap((group) => group.items);
       for (const row of expected) {
         const line = lines.find((line) => line.player.id === row.playerId);

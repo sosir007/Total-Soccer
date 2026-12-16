@@ -21,7 +21,7 @@ import {
 } from '../../../../data/competition-results/club/confederation/asian-cup-winners-cup.js';
 
 const prisma = new PrismaClient();
-const expected = { editions: 12, standings: 14 };
+const expected = { editions: 12, standings: 15 };
 const placements = ['CHAMPION', 'RUNNER_UP', 'THIRD_PLACE'];
 const profile = {
   name: metadata.name,
@@ -47,10 +47,10 @@ const profile = {
 
 function validateCounts(rows: Array<{ placement: string; clubName?: string }>) {
   assert.equal(rows.length, expected.standings);
-  assert.equal(new Set(rows.map((row) => row.clubName)).size, 9);
+  assert.equal(new Set(rows.map((row) => row.clubName)).size, 10);
   assert.deepEqual(
     placements.map((placement) => rows.filter((row) => row.placement === placement).length),
-    [8, 2, 4]
+    [9, 2, 4]
   );
   assert.deepEqual(
     Object.fromEntries(
@@ -84,7 +84,10 @@ function validateData() {
   assert.equal(edition('1996-97').year, 1996);
   assert.deepEqual(
     edition('1994-95').standings.map((row) => [row.clubName, row.placement]),
-    [['吉达联合', 'THIRD_PLACE']]
+    [
+      ['横滨飞翼', 'CHAMPION'],
+      ['吉达联合', 'THIRD_PLACE']
+    ]
   );
   assert.equal(edition('1993-94').standings.length, 0, '不得推定退出半决赛的横滨水手为季军');
   assert.deepEqual(
@@ -178,7 +181,7 @@ async function preflight() {
     });
   }
   await verifyRule();
-  console.log('预检通过：九队UID/国家/足联一致，12届14条，沿用洲际二级与亚足联0.6系数。');
+  console.log('预检通过：10队UID/国家/足联一致，12届15条，沿用洲际二级与亚足联0.6系数。');
 }
 
 async function verify() {
@@ -251,7 +254,7 @@ async function verify() {
     }
   }
   await verifyRule();
-  console.log('回读通过：亚洲优胜者杯12届，九队8冠2亚4季共14条，冠亚军4.8/2.4分，季军仅展示。');
+  console.log('回读通过：亚洲优胜者杯12届，10队9冠2亚4季共15条，冠亚军4.8/2.4分，季军仅展示。');
 }
 
 async function main() {
@@ -288,7 +291,7 @@ async function main() {
     prisma,
     patches,
     expected,
-    completedMessage: '亚洲优胜者杯12届、14条库内球队荣誉录入完成。'
+    completedMessage: '亚洲优胜者杯12届、15条库内球队荣誉录入完成。'
   });
   await verify();
   assert.equal(await prisma.club.count(), before.clubs, '不得额外新增球队');

@@ -7,6 +7,7 @@ import PositionTags from '@/components/PositionTags.vue';
 import SemanticTag from '@/components/SemanticTag.vue';
 import type { PlayerDetail } from '@/services/types/catalog';
 import { getCareerStatusLabel, getCareerStatusVariant } from '@/utils/tag-theme';
+import { formatPlayerRetirementTime, hasPlayerRetirementTime } from '@/utils/player-retirement';
 
 const props = defineProps<{
   player: PlayerDetail;
@@ -57,15 +58,15 @@ function formatAge() {
     <div>
       <dt>生涯</dt>
       <dd class="career-status">
-        <span v-if="player.retirementDate !== null && player.retirementDate !== undefined">
-          {{ formatDate(player.retirementDate) }}
+        <span v-if="hasPlayerRetirementTime(player)">
+          {{ formatPlayerRetirementTime(player) }}
         </span>
         <SemanticTag
-          v-if="player.retirementDate != null || player.retired != null"
-          :variant="getCareerStatusVariant(player.retirementDate != null || player.retired)"
+          v-if="hasPlayerRetirementTime(player) || player.retired != null"
+          :variant="getCareerStatusVariant(hasPlayerRetirementTime(player) || player.retired)"
           size="small"
         >
-          {{ getCareerStatusLabel(player.retirementDate != null || player.retired) }}
+          {{ getCareerStatusLabel(hasPlayerRetirementTime(player) || player.retired) }}
         </SemanticTag>
         <span v-else>-</span>
       </dd>

@@ -1351,19 +1351,29 @@ export class PlayersService {
   async update(id: string, body: PlayerPayload) {
     const existing = await this.prisma.player.findUnique({
       where: { id },
-      select: { id: true, retirementDate: true, deathDate: true, deceased: true }
+      select: {
+        id: true,
+        retirementDate: true,
+        retirementYear: true,
+        retired: true,
+        deathDate: true,
+        deceased: true
+      }
     });
 
     if (!existing) {
       throw new NotFoundException('球员不存在。');
     }
 
+    const retirementTimeOmitted =
+      body.retirementDate === undefined && body.retirementYear === undefined;
     const { data, nationalityIds, careers } = await this.buildPlayerData({
       ...body,
       deathDate: body.deathDate === undefined ? existing.deathDate : body.deathDate,
       deceased: body.deceased === undefined ? existing.deceased : body.deceased,
-      retirementDate:
-        body.retirementDate === undefined ? existing.retirementDate : body.retirementDate
+      retirementDate: retirementTimeOmitted ? existing.retirementDate : body.retirementDate,
+      retirementYear: retirementTimeOmitted ? existing.retirementYear : body.retirementYear,
+      retired: body.retired === undefined ? existing.retired : body.retired
     });
     await this.assertUniqueUid(data.uid, id);
     await this.prisma.$transaction(async (tx) => {
@@ -2928,6 +2938,21 @@ export class PlayersService {
   }
 
   private formatAwardRecipientPlacement(recipient: PlayerAwardRecipientRecord) {
+    const award = recipient.edition.award;
+    if (
+      award.category?.includes('阵容奖') ||
+      [
+        'ESM_TEAM_OF_THE_SEASON',
+        'WORLD_SOCCER_WORLD_XI',
+        'ONZE_TEAM_OF_THE_YEAR',
+        'GUERIN_SPORTIVO_SERIE_A_TEAM_OF_THE_YEAR',
+        'GUERIN_SPORTIVO_WORLD_TEAM_OF_THE_YEAR',
+        'SPAIN_MUNDO_DEPORTIVO_LA_LIGA_TEAM_OF_THE_YEAR'
+      ].includes(award.code)
+    ) {
+      return '入选';
+    }
+
     if (recipient.edition.award.code === FIFA_WORLD_CUP_GOLDEN_BALL_CODE) {
       return null;
     }
@@ -3999,6 +4024,7 @@ export class PlayersService {
       | 'birthDate'
       | 'deathDate'
       | 'retirementDate'
+      | 'retirementYear'
       | 'countryId'
       | 'countryUid'
       | 'representedCountry'
@@ -4073,6 +4099,10 @@ export class PlayersService {
     const finalBirthCountryId = birthCountry?.id ?? birthCity?.countryId ?? null;
     const deathDate = this.optionalDate(body.deathDate, '过世日期');
     const retirementDate = this.optionalDate(body.retirementDate, '退役日期');
+    const retirementYear = this.optionalInteger(body.retirementYear, '退役年份', 1800, 2200);
+    if (retirementDate !== null && retirementYear !== null) {
+      throw new BadRequestException('退役时间只能填写年份或完整日期中的一种。');
+    }
     if (
       retirementDate !== null &&
       (!Number.isFinite(new Date(retirementDate).getTime()) ||
@@ -4092,6 +4122,7 @@ export class PlayersService {
         birthDate: this.optionalDate(body.birthDate, '生日'),
         deathDate,
         retirementDate,
+        retirementYear,
         countryId: country?.id ?? null,
         countryUid: country?.uid ?? null,
         representedCountry: country?.name ?? null,
@@ -4124,7 +4155,10 @@ export class PlayersService {
         shirtNumber: this.optionalText(body.shirtNumber),
         skinTone: this.optionalText(body.skinTone),
         marketValue: this.optionalFloat(body.marketValue, '市场价值', 0),
-        retired: retirementDate !== null ? true : this.optionalBoolean(body.retired),
+        retired:
+          retirementDate !== null || retirementYear !== null
+            ? true
+            : this.optionalBoolean(body.retired),
         deceased: Boolean(deathDate) || (this.optionalBoolean(body.deceased) ?? false),
         databaseSource: this.optionalText(body.databaseSource),
         staffRoles: this.optionalText(body.staffRoles),
@@ -4198,6 +4232,10 @@ export class PlayersService {
           ? {}
           : { positionGroup: this.optionalText(career.positionGroup) }),
         showInProfile,
+        showInClubProfile:
+          career.showInClubProfile === undefined
+            ? undefined
+            : (this.optionalBoolean(career.showInClubProfile) ?? true),
         isLoan:
           careerType === PlayerCareerType.CLUB
             ? (this.optionalBoolean(career.isLoan) ?? false)
@@ -4474,7 +4512,11 @@ export class PlayersService {
     const added = resolved.filter((row) => !row.previous);
     if (added.length) {
       await tx.playerCareer.createMany({
-        data: added.map(({ career }) => ({ ...career, playerId }))
+        data: added.map(({ career }) => ({
+          ...career,
+          playerId,
+          showInClubProfile: career.showInClubProfile ?? career.showInProfile ?? true
+        }))
       });
     }
 
@@ -4522,10 +4564,25 @@ export class PlayersService {
     const countryCareers = careers.filter(
       (career) => career.careerType === PlayerCareerType.COUNTRY && career.showInProfile
     );
+    const clubHistoryCareers = careers
+      .filter(
+        (career) =>
+          career.careerType === PlayerCareerType.CLUB &&
+          (career.showInClubProfile ?? career.showInProfile)
+      )
+      .sort((left, right) => {
+        const startYear = (career: (typeof careers)[number]) => {
+          const year = career.startYear ?? Number(career.startSeason?.match(/^\s*(\d{4})/)?.[1]);
+          return Number.isFinite(year) ? year : Number.POSITIVE_INFINITY;
+        };
+        const leftYear = startYear(left);
+        const rightYear = startYear(right);
+        return leftYear === rightYear ? left.sortOrder - right.sortOrder : leftYear - rightYear;
+      });
     const profileClubNames = [] as string[];
     const seenClubNames = new Set<string>();
 
-    for (const career of profileClubCareers) {
+    for (const career of clubHistoryCareers) {
       const clubName = career.club?.name;
 
       if (!clubName) {
@@ -4565,11 +4622,7 @@ export class PlayersService {
       representativeClubName:
         representativeClubCareer?.club?.name ??
         (hasClubCareers ? null : (player.primaryClub ?? null)),
-      profileClubNames: profileClubNames.length
-        ? profileClubNames
-        : player.clubs
-          ? [player.clubs]
-          : []
+      profileClubNames: careers.length ? profileClubNames : player.clubs ? [player.clubs] : []
     };
   }
 

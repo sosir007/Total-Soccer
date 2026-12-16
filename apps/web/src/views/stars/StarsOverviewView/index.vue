@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, reactive, ref, watch } from 'vue';
+import { onActivated, onBeforeUnmount, onDeactivated, onMounted, reactive, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import { deletePlayer, fetchPlayers } from '@/services/modules/catalog';
@@ -14,6 +14,8 @@ const loading = ref(false);
 const errorMessage = ref('');
 const players = ref<PlayerListItem[]>([]);
 const total = ref(0);
+let active = false;
+let requestSeq = 0;
 const filters = reactive({
   page: 1,
   pageSize: 100,
@@ -27,6 +29,7 @@ const filters = reactive({
 });
 
 async function loadPlayers() {
+  const requestId = ++requestSeq;
   loading.value = true;
   errorMessage.value = '';
 
@@ -44,13 +47,15 @@ async function loadPlayers() {
       sortBy: 'pa',
       sortOrder: 'desc'
     });
+    if (requestId !== requestSeq) return;
     players.value = result.items;
     total.value = result.total;
   } catch (error) {
+    if (requestId !== requestSeq) return;
     errorMessage.value = error instanceof Error ? error.message : '巨星数据加载失败。';
     ElMessage.error(errorMessage.value);
   } finally {
-    loading.value = false;
+    if (requestId === requestSeq) loading.value = false;
   }
 }
 
@@ -115,12 +120,29 @@ watch(
 watch(
   () => appStore.playerListRefreshKey,
   () => {
-    void loadPlayers();
+    if (active) void loadPlayers();
   }
 );
 
 onMounted(() => {
+  active = true;
   void loadPlayers();
+});
+
+onActivated(() => {
+  if (active) return;
+  active = true;
+  void loadPlayers();
+});
+
+onDeactivated(() => {
+  active = false;
+  requestSeq += 1;
+});
+
+onBeforeUnmount(() => {
+  active = false;
+  requestSeq += 1;
 });
 </script>
 

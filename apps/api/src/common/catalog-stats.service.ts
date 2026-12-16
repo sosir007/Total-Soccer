@@ -90,7 +90,7 @@ export class CatalogStatsService {
       where: {
         clubId: clubIds ? { in: clubIds } : { not: null },
         careerType: PlayerCareerType.CLUB,
-        showInProfile: true,
+        showInClubProfile: true,
         ...(legendsOnly ? { isLegend: true } : {})
       },
       select: {

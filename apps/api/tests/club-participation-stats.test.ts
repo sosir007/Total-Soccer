@@ -9,6 +9,7 @@ type Career = {
   playerId: string;
   careerType: PlayerCareerType;
   showInProfile: boolean;
+  showInClubProfile: boolean;
   isLegend: boolean;
   isRepresentative: boolean;
   player: { pa: number | null };
@@ -25,6 +26,7 @@ function career(
     playerId,
     careerType: PlayerCareerType.CLUB,
     showInProfile: true,
+    showInClubProfile: true,
     isLegend: true,
     isRepresentative: false,
     player: { pa },
@@ -50,7 +52,7 @@ function fixture(careers: Career[]) {
           (row) =>
             (clubFilter.in ? clubFilter.in.includes(row.clubId ?? '') : row.clubId !== null) &&
             row.careerType === where?.careerType &&
-            row.showInProfile === where?.showInProfile &&
+            row.showInClubProfile === where?.showInClubProfile &&
             (where?.isLegend === undefined || row.isLegend === where.isLegend)
         );
       }
@@ -64,7 +66,7 @@ test('俱乐部代表按传奇经历去重，国际米兰两名传奇的代表�
     career('inter', 'facchetti', 184, { isRepresentative: true }),
     career('inter', 'brehme', 182),
     career('inter', 'brehme', 182),
-    career('inter', 'hidden', 199, { showInProfile: false }),
+    career('inter', 'hidden', 199, { showInClubProfile: false }),
     career('inter', 'national', 190, { careerType: PlayerCareerType.COUNTRY }),
     career('juventus', 'cabrini', 178),
     career('juventus', 'van-der-sar', 181, { isLegend: false })
@@ -122,4 +124,20 @@ test('空俱乐部范围不查询全部球队', async () => {
   assert.equal((await service.getClubParticipationStats([])).size, 0);
   assert.equal((await service.getClubLineupParticipationStats([])).size, 0);
   assert.equal(queryCount(), 0);
+});
+
+test('球员详情展示和俱乐部展示独立控制，隐藏俱乐部经历不参与阵容与传奇统计', async () => {
+  const { service } = fixture([
+    career('club', 'player-only', 190, { showInProfile: true, showInClubProfile: false }),
+    career('club', 'club-only', 180, { showInProfile: false, showInClubProfile: true }),
+    career('club', 'both', 170),
+    career('hidden-club', 'neither', 200, { showInProfile: false, showInClubProfile: false })
+  ]);
+  for (const stats of [
+    await service.getClubParticipationStats(['club', 'hidden-club']),
+    await service.getClubLineupParticipationStats(['club', 'hidden-club'])
+  ]) {
+    assert.deepEqual(stats.get('club'), { playerCount: 2, totalPa: 350, averagePa: 175 });
+    assert.equal(stats.has('hidden-club'), false);
+  }
 });

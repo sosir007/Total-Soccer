@@ -151,6 +151,7 @@ export interface PlayerCareer {
   position?: string | null;
   positionGroup?: string | null;
   showInProfile: boolean;
+  showInClubProfile?: boolean;
   isLoan: boolean;
   isRepresentative: boolean;
   isLegend: boolean;
@@ -383,6 +384,7 @@ export interface PlayerListItem {
   birthDate?: number | string | null;
   deathDate?: number | string | null;
   retirementDate?: number | string | null;
+  retirementYear?: number | null;
   externalUrl?: string | null;
   primaryRole?: string | null;
   positions?: string | null;
@@ -907,6 +909,7 @@ export interface PlayerPayload {
   birthDate?: string | number;
   deathDate?: string | number | null;
   retirementDate?: string | number | null;
+  retirementYear?: number | null;
   countryId?: string;
   nationalityIds?: string[];
   birthCountryId?: string;
@@ -962,6 +965,7 @@ export interface PlayerCareerPayload {
   position?: string;
   positionGroup?: string;
   showInProfile?: boolean;
+  showInClubProfile?: boolean;
   isLoan?: boolean;
   isRepresentative?: boolean;
   isLegend?: boolean;

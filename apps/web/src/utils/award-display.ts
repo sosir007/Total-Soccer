@@ -29,6 +29,7 @@ export function isLineupAward(award?: AwardDisplayRef | null) {
       award.code === 'ONZE_TEAM_OF_THE_YEAR' ||
       award.code === 'GUERIN_SPORTIVO_SERIE_A_TEAM_OF_THE_YEAR' ||
       award.code === 'GUERIN_SPORTIVO_WORLD_TEAM_OF_THE_YEAR' ||
+      award.code === 'SPAIN_MUNDO_DEPORTIVO_LA_LIGA_TEAM_OF_THE_YEAR' ||
       Boolean(award.category?.includes('阵容奖')))
   );
 }
@@ -50,6 +51,10 @@ export function formatAwardRecipientPlacementDisplay(
   recipient: AwardRecipientDisplayRef,
   fallback = '-'
 ) {
+  if (isLineupAward(award)) {
+    return '入选';
+  }
+
   if (isWorldCupGoldenBallAward(award)) {
     const specialLabel = resolveWorldCupGoldenBallLabel(recipient);
 

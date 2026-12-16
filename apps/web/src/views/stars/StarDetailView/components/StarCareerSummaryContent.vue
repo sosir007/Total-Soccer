@@ -4,6 +4,7 @@ import EntityLink from '@/components/EntityLink.vue';
 import SemanticTag from '@/components/SemanticTag.vue';
 import type { PlayerDetail } from '@/services/types/catalog';
 import { formatEntityName } from '@/utils/entity-name';
+import { getPlayerClubHistoryClubs } from '@/utils/player-club-history';
 import {
   getCareerStatusLabel,
   getCareerStatusVariant,
@@ -15,19 +16,7 @@ const props = defineProps<{
   player: PlayerDetail;
 }>();
 
-const clubCareerLinks = computed(() => {
-  const clubById = new Map<string, NonNullable<PlayerDetail['careers']>[number]['club']>();
-
-  (props.player.careers ?? []).forEach((career) => {
-    if (career.careerType !== 'CLUB') return;
-
-    if (career.club?.id && !clubById.has(career.club.id)) {
-      clubById.set(career.club.id, career.club);
-    }
-  });
-
-  return [...clubById.values()].filter(Boolean);
-});
+const clubCareerLinks = computed(() => getPlayerClubHistoryClubs(props.player.careers));
 
 function formatText(value?: string | number | null) {
   return value === null || value === undefined || value === '' ? '-' : value;
@@ -57,7 +46,7 @@ function formatText(value?: string | number | null) {
             <EntityLink :id="club?.id" type="club" :name="formatEntityName(club)" />
           </template>
         </span>
-        <span v-else>{{ formatText(player.clubs) }}</span>
+        <span v-else>{{ player.careers?.length ? '-' : formatText(player.clubs) }}</span>
       </dd>
     </div>
     <div>

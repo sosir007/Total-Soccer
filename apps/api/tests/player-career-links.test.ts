@@ -101,6 +101,29 @@ test('旧客户端无编号可按同队不同年份精确匹配；模糊匹配�
   assert.deepEqual(writes, []);
 });
 
+test('切换俱乐部展示保留经历编号及已关联荣誉，旧请求未提供时不覆盖开关', async () => {
+  const { rows, writes, service } = fixture();
+  await service.saveCareers('player', {
+    careers: rows.map((row, index) => ({
+      ...row,
+      careerType: 'CLUB',
+      nationalTeamLevel: 'SENIOR',
+      showInProfile: true,
+      ...(index === 0 ? { showInClubProfile: false } : {})
+    }))
+  });
+  const updates = writes as Array<{
+    where: { id: string };
+    data: { showInProfile: boolean; showInClubProfile?: boolean };
+  }>;
+  assert.equal(updates.length, 2);
+  assert.equal(updates[0].where.id, 'first');
+  assert.equal(updates[0].data.showInProfile, true);
+  assert.equal(updates[0].data.showInClubProfile, false);
+  assert.equal(updates[1].where.id, 'second');
+  assert.equal(updates[1].data.showInClubProfile, undefined);
+});
+
 test('拒绝外来编号、重复编号、删除已关联经历和更换其球队', async () => {
   const { rows, writes, service } = fixture();
   const first = { ...rows[0], careerType: 'CLUB', nationalTeamLevel: 'SENIOR' } as const;

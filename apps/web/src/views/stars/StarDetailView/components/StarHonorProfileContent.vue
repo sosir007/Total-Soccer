@@ -9,7 +9,7 @@ import type {
   PlayerTeamHonor
 } from '@/services/types/catalog';
 import type { AwardRecipientRecord, AwardScopeType } from '@/services/types/awards';
-import { formatAwardRecipientPlacementDisplay } from '@/utils/award-display';
+import { formatAwardRecipientPlacementDisplay, isLineupAward } from '@/utils/award-display';
 import { formatEntityName } from '@/utils/entity-name';
 import { formatHonorEditionLabel } from '@/utils/honor';
 import { placementLabels } from '@/utils/honor';
@@ -685,6 +685,10 @@ function resolveSortYear(value?: string | null) {
 }
 
 function formatAwardPlacement(honor: AwardRecipientRecord) {
+  if (isLineupAward(honor.edition.award)) {
+    return { text: '入选', tone: resolveAwardPlacementTone('入选') };
+  }
+
   const placement = formatAwardRecipientPlacementDisplay(honor.edition.award, honor, '');
   const normalizedPlacement = normalizePlacementKey(placement);
   const normalizedSubject = normalizePlacementKey(formatEntityName(honor.edition.award));

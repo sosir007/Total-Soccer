@@ -21,7 +21,7 @@ import {
 } from '../../../../data/competition-results/club/domestic/japan-j2-league.js';
 
 const prisma = new PrismaClient();
-const expected = { editions: 27, standings: 36 };
+const expected = { editions: 27, standings: 60 };
 const placements = ['CHAMPION', 'RUNNER_UP', 'THIRD_PLACE'];
 const profile = {
   name: metadata.name,
@@ -48,10 +48,10 @@ const profile = {
 
 function validateCounts(rows: Array<{ placement: string; clubName?: string }>) {
   assert.equal(rows.length, expected.standings);
-  assert.equal(new Set(rows.map((row) => row.clubName)).size, 15);
+  assert.equal(new Set(rows.map((row) => row.clubName)).size, 22);
   assert.deepEqual(
     placements.map((placement) => rows.filter((row) => row.placement === placement).length),
-    [15, 13, 8]
+    [22, 18, 20]
   );
   assert.deepEqual(
     Object.fromEntries(
@@ -92,7 +92,7 @@ function validateData() {
   assert.deepEqual(yearsFor('东京绿茵', 'THIRD_PLACE'), [2023]);
   assert.deepEqual(
     patches.find((row) => row.year === 2003)!.standings.map((row) => row.clubName),
-    ['广岛三箭', '川崎前锋']
+    ['新泻天鹅', '广岛三箭', '川崎前锋']
   );
 }
 
@@ -167,7 +167,7 @@ async function preflight() {
     });
   }
   await verifyRule();
-  console.log('预检通过：15队UID/名称/国家一致，27届36条，沿用国内二级联赛及日本0.5系数。');
+  console.log('预检通过：22队UID/名称/国家一致，27届60条，沿用国内二级联赛及日本0.5系数。');
 }
 
 async function verify() {
@@ -237,7 +237,7 @@ async function verify() {
     }
   }
   await verifyRule();
-  console.log('回读通过：日乙27届、15队15冠13亚8季共36条，逐年名次、来源及1/0.4/0.25分一致。');
+  console.log('回读通过：日乙27届、22队22冠18亚20季共60条，逐年名次、来源及1/0.4/0.25分一致。');
 }
 
 async function main() {
@@ -275,7 +275,7 @@ async function main() {
     prisma,
     patches,
     expected,
-    completedMessage: '日本职业足球乙级联赛27届、36条库内球队荣誉录入完成。'
+    completedMessage: '日本职业足球乙级联赛27届、60条库内球队荣誉录入完成。'
   });
   await verify();
   assert.equal(await prisma.club.count(), before.clubs, '不得额外新增球队');

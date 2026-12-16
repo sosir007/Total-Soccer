@@ -12,7 +12,7 @@ export const JAPAN_SUPER_CUP_METADATA: CompetitionDataMetadata = {
   dataKind: 'competition-patches',
   target: 'club',
   scope: 'domestic',
-  lastVerifiedAt: '2026-12-10',
+  lastVerifiedAt: '2026-12-16',
   sources: [
     { label: 'J联赛官方历届超级杯，1994首届及2022冠名变更', url: HISTORY_URL },
     {
@@ -23,7 +23,7 @@ export const JAPAN_SUPER_CUP_METADATA: CompetitionDataMetadata = {
     { label: '赛事百科入口，本次访问超时，不作为逐届赛果核验依据', url: JAPAN_SUPER_CUP_URL }
   ],
   notes: [
-    '本批1994-2025共32届，库内15队32冠29亚61条；横滨飞翼1994、京都不死鸟2003、甲府风林2023三条亚军留空，备注保留原结果与英文名，不新增球队。',
+    '1994-2025共32届，关联库内18队32冠32亚共64条；本次补齐横滨飞翼1994、京都不死鸟2003、甲府风林2023三条亚军。',
     '国内三级杯赛CLUB_DOMESTIC_LEVEL_3_CUP、FINAL_ONLY，仅冠亚军；基础1/0.5乘日本默认国家系数0.5后为0.5/0.25分，无频率、规模或冠军分摊，不推定季殿军。',
     '按超级杯自身比赛年份归档，不按前一年参赛资格来源年份归档。联赛/天皇杯双冠时替补规则按当届核实，不从参赛资格反推其他奖杯；2025神户双冠，联赛亚军广岛参赛并夺杯。',
     '川崎绿茵及Tokyo Verdy 1969映射东京绿茵1196；平塚比马映射湘南比马1184；名古屋Grampus Eight映射名古屋鲸鱼1191；横滨飞翼不并入横滨水手。',
@@ -47,7 +47,10 @@ export const JAPAN_SUPER_CUP_CLUBS: SeedClub[] = [
   { uid: '1190', name: '柏太阳神' },
   { uid: '1185', name: '大阪樱花' },
   { uid: '1184', name: '湘南比马' },
-  { uid: '107313', name: 'FC东京' }
+  { uid: '107313', name: 'FC东京' },
+  { uid: '1197', name: '横滨飞翼' },
+  { uid: '1192', name: '京都不死鸟' },
+  { uid: '107314', name: '甲府风林' }
 ];
 
 export const JAPAN_SUPER_CUP_EXPECTED_COUNTS: Record<string, [number, number]> = {
@@ -65,7 +68,10 @@ export const JAPAN_SUPER_CUP_EXPECTED_COUNTS: Record<string, [number, number]> =
   柏太阳神: [1, 1],
   大阪樱花: [1, 0],
   湘南比马: [0, 1],
-  FC东京: [0, 1]
+  FC东京: [0, 1],
+  横滨飞翼: [0, 1],
+  京都不死鸟: [0, 1],
+  甲府风林: [0, 1]
 };
 
 export const JAPAN_SUPER_CUP_ROWS: Array<[number, string, string]> = [

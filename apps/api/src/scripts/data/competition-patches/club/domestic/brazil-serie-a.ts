@@ -30,8 +30,9 @@ export const BRAZIL_SERIE_A_PATCH_METADATA: CompetitionDataMetadata = {
       remark: '用于核对葡萄牙人 1996 年亚军：决赛总比分 2–2，格雷米奥凭第一阶段成绩优势夺冠。'
     }
   ],
-  lastVerifiedAt: '2026-12-02',
+  lastVerifiedAt: '2026-12-16',
   notes: [
+    '2026-12-16补瓜拉尼1978冠军、1986及1987亚军、1982及1994季军；1987采用全国最终排名，不另记黄色模块荣誉。',
     '2026-12-02补福塔莱萨1960及1968 Taça Brasil亚军，布拉甘蒂诺红牛（当时称布拉甘蒂诺）1991亚军；不混入同年另一全国赛。',
     '本补录只写入当前仓库里已被其他 seed/patch 明确引用过的巴西俱乐部 standings。',
     '缺失俱乐部对应名次先留空，不自动创建新俱乐部，方便后续按 UID 再补库。',
@@ -479,6 +480,10 @@ const RAW_BRAZIL_SERIE_A_PATCHES: SeedCompetitionPatch[] = [
     standingMode: CompetitionEditionStandingMode.LEAGUE_TOP_THREE,
     standings: [
       {
+        placement: CompetitionStandingPlacement.CHAMPION,
+        clubName: '瓜拉尼'
+      },
+      {
         placement: CompetitionStandingPlacement.RUNNER_UP,
         clubName: '帕尔梅拉斯'
       },
@@ -557,6 +562,10 @@ const RAW_BRAZIL_SERIE_A_PATCHES: SeedCompetitionPatch[] = [
       {
         placement: CompetitionStandingPlacement.RUNNER_UP,
         clubName: '格雷米奥'
+      },
+      {
+        placement: CompetitionStandingPlacement.THIRD_PLACE,
+        clubName: '瓜拉尼'
       }
     ]
   },
@@ -612,6 +621,10 @@ const RAW_BRAZIL_SERIE_A_PATCHES: SeedCompetitionPatch[] = [
       {
         placement: CompetitionStandingPlacement.CHAMPION,
         clubName: '圣保罗'
+      },
+      {
+        placement: CompetitionStandingPlacement.RUNNER_UP,
+        clubName: '瓜拉尼'
       }
     ]
   },
@@ -627,6 +640,10 @@ const RAW_BRAZIL_SERIE_A_PATCHES: SeedCompetitionPatch[] = [
         placement: CompetitionStandingPlacement.CHAMPION,
         clubName: '累西腓体育',
         remark: 'CBF 官方承认的 1987 年巴甲冠军；不与弗拉门戈的绿色模块冠军混同。'
+      },
+      {
+        placement: CompetitionStandingPlacement.RUNNER_UP,
+        clubName: '瓜拉尼'
       },
       {
         placement: CompetitionStandingPlacement.THIRD_PLACE,
@@ -763,6 +780,10 @@ const RAW_BRAZIL_SERIE_A_PATCHES: SeedCompetitionPatch[] = [
       {
         placement: CompetitionStandingPlacement.RUNNER_UP,
         clubName: '科林蒂安'
+      },
+      {
+        placement: CompetitionStandingPlacement.THIRD_PLACE,
+        clubName: '瓜拉尼'
       }
     ]
   },

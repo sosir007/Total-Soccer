@@ -10,6 +10,11 @@ export const BRAZIL_SERIE_B_PATCH_METADATA: CompetitionDataMetadata = {
   scope: 'domestic',
   sources: [
     {
+      label: 'Bola na Area - Serie B 1990',
+      url: 'https://www.bolanaarea.com/serie_b_1990.htm',
+      remark: '最终排名（COLOCAÇÃO FINAL）列瓜拉尼第三，不以小组名次作为全国季军依据。'
+    },
+    {
       label: 'Paysandu Sport Club - Wikipedia',
       url: 'https://en.wikipedia.org/wiki/Paysandu_Sport_Club',
       remark: '交叉核对派桑杜 1991、2001 年巴乙冠军。'
@@ -25,8 +30,9 @@ export const BRAZIL_SERIE_B_PATCH_METADATA: CompetitionDataMetadata = {
       remark: '用于补充核对近年积分榜前三。'
     }
   ],
-  lastVerifiedAt: '2026-12-02',
+  lastVerifiedAt: '2026-12-16',
   notes: [
+    '2026-12-16 补瓜拉尼 1990 年巴乙季军，按赛事最终排名核实。',
     '2026-12-02补布拉甘蒂诺红牛（旧名布拉甘蒂诺）1989、2019冠军，福塔莱萨2018冠军及2002、2004亚军。',
     '2026-12-02 补派桑杜 1991、2001 冠军；1987 白色组成绩不作为全国巴乙亚军录入。',
     '2026-11-30 补累西腓体育：1990 冠军，2006、2019 亚军，2013、2024 季军；以赛事历届排名核对，不将第四名升级席位作为季军。',
@@ -101,6 +107,11 @@ const RAW_BRAZIL_SERIE_B_PATCHES: SeedCompetitionPatch[] = [
       {
         placement: CompetitionStandingPlacement.RUNNER_UP,
         clubName: '巴拉纳竞技'
+      },
+      {
+        placement: CompetitionStandingPlacement.THIRD_PLACE,
+        clubName: '瓜拉尼',
+        remark: '全国最终排名第三；来源：https://www.bolanaarea.com/serie_b_1990.htm'
       }
     ]
   },

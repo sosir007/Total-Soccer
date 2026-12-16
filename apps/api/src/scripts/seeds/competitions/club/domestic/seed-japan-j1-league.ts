@@ -20,7 +20,7 @@ import {
 } from '../../../../data/competition-results/club/domestic/japan-j1-league.js';
 
 const prisma = new PrismaClient();
-const expected = { editions: 33, standings: 93 };
+const expected = { editions: 33, standings: 99 };
 const placements = ['CHAMPION', 'RUNNER_UP', 'THIRD_PLACE'];
 
 async function verifyRule() {
@@ -117,10 +117,10 @@ async function verify() {
   assert.equal(competition.editions.length, expected.editions);
   const rows = competition.editions.flatMap((edition) => edition.standings);
   assert.equal(rows.length, expected.standings);
-  assert.equal(new Set(rows.map((row) => row.clubId)).size, 14);
+  assert.equal(new Set(rows.map((row) => row.clubId)).size, 19);
   assert.deepEqual(
     placements.map((v) => rows.filter((r) => r.placement === v).length),
-    [33, 32, 28]
+    [33, 33, 33]
   );
   for (const source of patches) {
     const edition = competition.editions.find((row) => row.name === source.name);
@@ -149,7 +149,7 @@ async function verify() {
   }
   await verifyRule();
   console.log(
-    '回读通过：J1共33届、14队93条（33冠32亚28季），赛季外链及特殊年度名次一致，实际分值4/1.6/1。'
+    '回读通过：J1共33届、19队99条（33冠33亚33季），赛季外链及特殊年度名次一致，实际分值4/1.6/1。'
   );
 }
 
@@ -159,7 +159,7 @@ async function main() {
   if (process.argv.includes('--validate-only')) {
     assert.equal(patches.length, expected.editions);
     assert.equal(patches.flatMap((row) => row.standings).length, expected.standings);
-    console.log('只读预检通过：J1本体、33届93条、14队UID/名称/国家及计分规则一致。');
+    console.log('只读预检通过：J1本体、33届99条、19队UID/名称/国家及计分规则一致。');
     return;
   }
   const before = {
@@ -213,7 +213,7 @@ async function main() {
     prisma,
     patches,
     expected,
-    completedMessage: 'J1联赛33届93条库内俱乐部荣誉录入完成。'
+    completedMessage: 'J1联赛33届99条库内俱乐部荣誉录入完成。'
   });
   await verify();
   assert.equal(await prisma.club.count(), before.clubs, '赛事脚本不得额外建队');

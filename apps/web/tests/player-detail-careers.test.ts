@@ -96,6 +96,24 @@ test('连续效力的首末赛季是一段，旧数据缺省非租借且位置�
   assert.equal(rows[0].position, 'AMC');
 });
 
+test('关闭俱乐部展示的短期经历仍保留在球员详情', () => {
+  const shortSpell = career('short-spell', {
+    appearances: 3,
+    startYear: 1932,
+    endYear: 1933,
+    showInProfile: true,
+    showInClubProfile: false
+  });
+  const rows = buildPlayerDetailCareers({
+    careers: [shortSpell],
+    profileClubCareers: [shortSpell]
+  });
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].id, 'short-spell');
+  assert.equal(rows[0].appearances, 3);
+  assert.equal(rows[0].showInClubProfile, false);
+});
+
 test('详情优先显示实际起止年份，赛季回退和国家队均使用半角连字符', () => {
   assert.equal(
     formatPlayerCareerPeriod({

@@ -16,6 +16,7 @@ import type { PlayerListItem } from '@/services/types/catalog';
 import type { NamedRef } from '@/services/types/common';
 import { vStickyTableHeader } from '@/directives/sticky-table-header';
 import { formatEntityName } from '@/utils/entity-name';
+import { getPlayerClubHistoryNames } from '@/utils/player-club-history';
 import {
   getCareerStatusLabel,
   getCareerStatusVariant,
@@ -136,9 +137,7 @@ function formatInitialClubUid(player: PlayerListItem) {
 }
 
 function formatProfileClubs(player: PlayerListItem) {
-  return player.profileClubNames?.length
-    ? player.profileClubNames.join('、')
-    : formatText(player.clubs);
+  return formatText(getPlayerClubHistoryNames(player).join('、'));
 }
 
 function formatText(value?: string | number | null) {

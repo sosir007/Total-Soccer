@@ -7,6 +7,7 @@ import SemanticTag from '@/components/SemanticTag.vue';
 import type { PlayerDetail } from '@/services/types/catalog';
 import type { NamedRef } from '@/services/types/common';
 import { formatEntityName } from '@/utils/entity-name';
+import { getPlayerClubHistoryClubs } from '@/utils/player-club-history';
 import { getConfederationVariant } from '@/utils/tag-theme';
 
 const props = defineProps<{
@@ -50,28 +51,7 @@ const sameClub = computed(() => {
   );
 });
 
-const clubCareerLinks = computed(() => {
-  const clubById = new Map<string, NonNullable<PlayerDetail['careers']>[number]['club']>();
-  const getStartYear = (career: NonNullable<PlayerDetail['careers']>[number]) => {
-    const year = career.startYear ?? Number(career.startSeason?.match(/^\s*(\d{4})/)?.[1]);
-    return Number.isFinite(year) ? year : Number.POSITIVE_INFINITY;
-  };
-  const clubCareers = (props.player.careers ?? [])
-    .filter((career) => career.careerType === 'CLUB')
-    .sort((left, right) => {
-      const leftYear = getStartYear(left);
-      const rightYear = getStartYear(right);
-      return leftYear === rightYear ? left.sortOrder - right.sortOrder : leftYear - rightYear;
-    });
-
-  clubCareers.forEach((career) => {
-    if (career.club?.id && !clubById.has(career.club.id)) {
-      clubById.set(career.club.id, career.club);
-    }
-  });
-
-  return [...clubById.values()].filter(Boolean);
-});
+const clubCareerLinks = computed(() => getPlayerClubHistoryClubs(props.player.careers));
 </script>
 
 <template>
@@ -141,7 +121,7 @@ const clubCareerLinks = computed(() => {
             <EntityLink :id="club?.id" type="club" :entity="club" :name="formatEntityName(club)" />
           </template>
         </span>
-        <span v-else>{{ formatText(player.clubs) }}</span>
+        <span v-else>{{ player.careers?.length ? '-' : formatText(player.clubs) }}</span>
       </dd>
     </div>
     <div>

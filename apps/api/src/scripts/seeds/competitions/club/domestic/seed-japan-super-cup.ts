@@ -21,7 +21,7 @@ import {
 } from '../../../../data/competition-results/club/domestic/japan-super-cup.js';
 
 const prisma = new PrismaClient();
-const expected = { editions: 32, standings: 61 };
+const expected = { editions: 32, standings: 64 };
 const placements = ['CHAMPION', 'RUNNER_UP'];
 
 function validateRows(rows: Array<{ placement: string; clubName?: string }>) {
@@ -32,7 +32,7 @@ function validateRows(rows: Array<{ placement: string; clubName?: string }>) {
   assert.equal(new Set(patches.map((r) => r.name)).size, 32);
   assert.deepEqual(
     placements.map((v) => rows.filter((r) => r.placement === v).length),
-    [32, 29]
+    [32, 32]
   );
   assert.deepEqual(
     Object.fromEntries(
@@ -144,7 +144,7 @@ async function verify() {
   assert.equal(competition.editions.length, expected.editions);
   const rows = competition.editions.flatMap((e) => e.standings);
   assert.equal(rows.length, expected.standings);
-  assert.equal(new Set(rows.map((r) => r.clubId)).size, 15);
+  assert.equal(new Set(rows.map((r) => r.clubId)).size, 18);
   validateRows(rows.map((r) => ({ placement: r.placement, clubName: r.club?.name })));
   for (const source of patches) {
     const edition = competition.editions.find((r) => r.name === source.name);
@@ -172,7 +172,7 @@ async function verify() {
     }
   }
   await verifyRule();
-  console.log('回读通过：日本超级杯32届，15队32冠29亚61条，逐届年份及外链一致，冠亚军0.5/0.25分。');
+  console.log('回读通过：日本超级杯32届，18队32冠32亚64条，逐届年份及外链一致，冠亚军0.5/0.25分。');
 }
 
 async function main() {
@@ -180,7 +180,7 @@ async function main() {
   if (process.argv.includes('--verify-only')) return verify();
   await preflight();
   if (process.argv.includes('--validate-only')) {
-    console.log('只读预检通过：日本超级杯32届61条、15队实体及国内三级杯赛规则一致。');
+    console.log('只读预检通过：日本超级杯32届64条、18队实体及国内三级杯赛规则一致。');
     return;
   }
   const before = {
@@ -239,7 +239,7 @@ async function main() {
     prisma,
     patches,
     expected,
-    completedMessage: '日本超级杯32届61条库内荣誉录入完成。'
+    completedMessage: '日本超级杯32届64条库内荣誉录入完成。'
   });
   await verify();
   assert.equal(await prisma.club.count(), before.clubs, '不得额外新增球队');
