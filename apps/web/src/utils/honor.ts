@@ -84,14 +84,14 @@ export function getCountryEntityLinkId(ref?: NamedRef | null) {
   }
 
   if (ref.isHistorical) {
-    return ref.detailRedirectCountryId ?? null;
+    return ref.detailRedirectCountryId ?? ref.id;
   }
 
   return ref.id;
 }
 
 export function shouldHideCountryLink(ref?: NamedRef | null) {
-  return Boolean(ref?.isHistorical && !ref?.detailRedirectCountryId);
+  return !getCountryEntityLinkId(ref);
 }
 
 export function normalizeHonorEditionLabel(value: string) {

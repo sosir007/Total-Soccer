@@ -167,6 +167,7 @@ test('隐藏国家队经历保留维护原始记录，不进入详情国家队�
   let where: unknown;
   const countries = new CountriesService(
     {
+      countrySuccessor: { findMany: async () => [] },
       playerCareer: {
         findMany: async (args: { where: unknown }) => {
           where = args.where;
@@ -179,7 +180,7 @@ test('隐藏国家队经历保留维护原始记录，不进入详情国家队�
   );
   await countries['getCountryCareerProfile']('country');
   assert.deepEqual(where, {
-    countryId: 'country',
+    OR: [{ countryId: 'country' }],
     careerType: 'COUNTRY',
     showInProfile: true,
     nationalTeamLevel: 'SENIOR'

@@ -8,7 +8,8 @@ import {
   mergeEnglishSecondTierGroups,
   mergeEnglishTopFlightGroups,
   mergeGermanTopFlightGroups,
-  mergeJapaneseHonorGroups
+  mergeJapaneseHonorGroups,
+  mergeSwedishTopFlightGroups
 } from '../utils/honor-groups';
 
 const props = defineProps<{
@@ -16,10 +17,12 @@ const props = defineProps<{
 }>();
 
 const mergedHonorGroups = computed(() =>
-  mergeJapaneseHonorGroups(
-    mergeDutchTopFlightGroups(
-      mergeGermanTopFlightGroups(
-        mergeEnglishSecondTierGroups(mergeEnglishTopFlightGroups(props.groups ?? []))
+  mergeSwedishTopFlightGroups(
+    mergeJapaneseHonorGroups(
+      mergeDutchTopFlightGroups(
+        mergeGermanTopFlightGroups(
+          mergeEnglishSecondTierGroups(mergeEnglishTopFlightGroups(props.groups ?? []))
+        )
       )
     )
   )

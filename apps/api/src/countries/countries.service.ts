@@ -199,6 +199,14 @@ const PROFILE_PLAYER_SELECT = {
   externalUrl: true
 } satisfies Prisma.PlayerSelect;
 
+const PROFILE_CAREER_INCLUDE = {
+  player: { select: PROFILE_PLAYER_SELECT },
+  country: { select: { id: true, name: true, uid: true } }
+} satisfies Prisma.PlayerCareerInclude;
+type CountryProfileCareer = Prisma.PlayerCareerGetPayload<{
+  include: typeof PROFILE_CAREER_INCLUDE;
+}>;
+
 type CountryCareerTimelineLine = {
   id: string;
   player: Prisma.PlayerGetPayload<{ select: typeof PROFILE_PLAYER_SELECT }>;
@@ -217,6 +225,7 @@ type CountryCareerTimelineLine = {
   cleanSheets?: number | null;
   goalsConceded?: number | null;
   remark?: string | null;
+  sourceCountries: Array<{ id: string; name: string; uid: string }>;
 };
 
 @Injectable()
@@ -264,15 +273,26 @@ export class CountriesService {
 
     const canonicalCountry = await this.resolveCanonicalCountry(country);
     const [computedCountry] = await this.attachComputedStats([canonicalCountry]);
+    const bonusDetails =
+      (await this.getCountryBonusHonorDetailMap([canonicalCountry.id])).get(canonicalCountry.id) ??
+      [];
+    const bonusHonorDetails = canonicalCountry.isHistorical
+      ? bonusDetails.filter((detail) => !detail.sourceName)
+      : bonusDetails;
+    const historicalHonorScores = canonicalCountry.isHistorical
+      ? await this.getHistoricalCountryHonorScores(
+          canonicalCountry.id,
+          computedCountry.playerCount ?? 0,
+          bonusHonorDetails
+        )
+      : {};
 
     return {
       ...computedCountry,
+      ...historicalHonorScores,
       honorRecords: await this.getCountryHonorRecords(canonicalCountry.id, 10),
       honorGroups: await this.getCountryHonorGroups(canonicalCountry.id),
-      bonusHonorDetails:
-        (await this.getCountryBonusHonorDetailMap([canonicalCountry.id])).get(
-          canonicalCountry.id
-        ) ?? [],
+      bonusHonorDetails,
       ...(await this.getCountryCareerProfile(canonicalCountry.id))
     };
   }
@@ -991,6 +1011,52 @@ export class CountriesService {
         { placement: 'asc' }
       ]
     });
+  }
+
+  private async getHistoricalCountryHonorScores(
+    countryId: string,
+    playerCount: number,
+    bonusHonorDetails: TeamBonusHonorDetail[]
+  ) {
+    // 历史国家详情独立计算自身荣誉，不改写继承国的持久化分数或全局汇总口径。
+    const [records, rules] = await Promise.all([
+      this.prisma.competitionStanding.findMany({
+        where: {
+          countryId,
+          edition: {
+            competition: { targetType: CompetitionTargetType.COUNTRY, includeInStats: true }
+          }
+        },
+        include: COUNTRY_HONOR_INCLUDE
+      }),
+      this.getHonorSummaryRules(CompetitionTargetType.COUNTRY)
+    ]);
+    const baseHonorScore = this.round(
+      records.reduce(
+        (total, record) =>
+          total +
+          (this.resolveHonorSummaryScore(
+            rules,
+            record.edition.competition,
+            record.placement,
+            record.edition.year,
+            record.edition.quantity,
+            record.edition.championShare
+          )?.score ?? 0),
+        0
+      )
+    );
+    const bonusHonorScore = this.round(
+      bonusHonorDetails.reduce((total, detail) => total + detail.score, 0)
+    );
+    const honorScore = this.round(baseHonorScore + bonusHonorScore);
+
+    return {
+      baseHonorScore,
+      bonusHonorScore,
+      honorScore,
+      averageHonorScore: playerCount > 0 ? this.round(honorScore / playerCount) : null
+    };
   }
 
   private async buildCountryHonorSummaryRows(
@@ -1769,19 +1835,23 @@ export class CountriesService {
   }
 
   private async getCountryCareerProfile(countryId: string) {
+    const inheritedIds = (await this.getCountryIdsWithInheritedSources(countryId)).filter(
+      (id) => id !== countryId
+    );
     const [careers, players] = await Promise.all([
       this.prisma.playerCareer.findMany({
         where: {
-          countryId,
+          OR: [
+            { countryId },
+            ...(inheritedIds.length
+              ? [{ countryId: { in: inheritedIds }, player: { countryId } }]
+              : [])
+          ],
           careerType: PlayerCareerType.COUNTRY,
           showInProfile: true,
           nationalTeamLevel: 'SENIOR'
         },
-        include: {
-          player: {
-            select: PROFILE_PLAYER_SELECT
-          }
-        },
+        include: PROFILE_CAREER_INCLUDE,
         orderBy: [{ sortOrder: 'asc' }, { startYear: 'asc' }]
       }),
       this.prisma.player.findMany({
@@ -1793,19 +1863,18 @@ export class CountriesService {
       })
     ]);
 
-    return {
-      careerTimeline: this.buildCareerTimeline(careers),
-      lineupByPosition: this.buildPlayerLineup(players, careers)
-    };
+    const careerTimeline = this.buildCareerTimeline(careers);
+    const lineupByPosition = this.buildPlayerLineup(players, careers);
+    for (const line of [
+      ...careerTimeline.flatMap((group) => group.items),
+      ...lineupByPosition.flatMap((group) => group.items)
+    ]) {
+      line.sourceCountries = line.sourceCountries.filter((country) => country.id !== countryId);
+    }
+    return { careerTimeline, lineupByPosition };
   }
 
-  private buildCareerTimeline(
-    careers: Array<
-      Prisma.PlayerCareerGetPayload<{
-        include: { player: { select: typeof PROFILE_PLAYER_SELECT } };
-      }>
-    >
-  ) {
+  private buildCareerTimeline(careers: CountryProfileCareer[]) {
     const map = new Map<
       string,
       {
@@ -1841,21 +1910,15 @@ export class CountriesService {
 
   private buildPlayerLineup(
     players: Array<Prisma.PlayerGetPayload<{ select: typeof PROFILE_PLAYER_SELECT }>>,
-    careers: Array<
-      Prisma.PlayerCareerGetPayload<{
-        include: { player: { select: typeof PROFILE_PLAYER_SELECT } };
-      }>
-    >
+    careers: CountryProfileCareer[]
   ) {
     const positionOrder = ['ST', 'AML', 'AMC', 'AMR', 'MC', 'DMC', 'DL', 'DC', 'DR', 'GK'];
     const map = new Map<string, ReturnType<typeof this.mapPlayerLine>[]>();
-    const careerByPlayerId = new Map<string, (typeof careers)[number]>();
-
-    for (const career of careers) {
-      if (!careerByPlayerId.has(career.playerId)) {
-        careerByPlayerId.set(career.playerId, career);
-      }
-    }
+    const careerByPlayerId = new Map(
+      this.buildCareerTimeline(careers)
+        .flatMap((group) => group.items)
+        .map((line) => [line.player.id, line])
+    );
 
     for (const player of players) {
       const career = careerByPlayerId.get(player.id);
@@ -1871,11 +1934,7 @@ export class CountriesService {
     }));
   }
 
-  private mapCareerLine(
-    career: Prisma.PlayerCareerGetPayload<{
-      include: { player: { select: typeof PROFILE_PLAYER_SELECT } };
-    }>
-  ): CountryCareerTimelineLine {
+  private mapCareerLine(career: CountryProfileCareer): CountryCareerTimelineLine {
     return {
       id: career.id,
       player: career.player,
@@ -1895,7 +1954,8 @@ export class CountriesService {
       assists: career.assists,
       cleanSheets: career.cleanSheets,
       goalsConceded: career.goalsConceded,
-      remark: career.remark
+      remark: career.remark,
+      sourceCountries: career.country ? [career.country] : []
     };
   }
 
@@ -1912,27 +1972,34 @@ export class CountriesService {
       assists: this.sumNullable(left.assists, right.assists),
       cleanSheets: this.sumNullable(left.cleanSheets, right.cleanSheets),
       goalsConceded: this.sumNullable(left.goalsConceded, right.goalsConceded),
-      remark: left.remark ?? right.remark ?? null
+      remark: left.remark ?? right.remark ?? null,
+      sourceCountries: [
+        ...new Map(
+          [...left.sourceCountries, ...right.sourceCountries].map((country) => [
+            country.id,
+            country
+          ])
+        ).values()
+      ]
     };
   }
 
   private mapPlayerLine(
     player: Prisma.PlayerGetPayload<{ select: typeof PROFILE_PLAYER_SELECT }>,
-    career?: Prisma.PlayerCareerGetPayload<{
-      include: { player: { select: typeof PROFILE_PLAYER_SELECT } };
-    }>
+    career?: CountryCareerTimelineLine
   ) {
     return {
       id: player.id,
       player,
       position: this.resolvePlayerPosition(player),
       pa: player.pa,
-      period: career ? this.formatCareerPeriod(career) : null,
+      period: career?.period ?? null,
       appearances: career?.appearances ?? null,
       goals: career?.goals ?? null,
       assists: career?.assists ?? null,
       cleanSheets: career?.cleanSheets ?? null,
-      goalsConceded: career?.goalsConceded ?? null
+      goalsConceded: career?.goalsConceded ?? null,
+      sourceCountries: career?.sourceCountries ?? []
     };
   }
 
@@ -1969,8 +2036,7 @@ export class CountriesService {
       include: { player: { select: typeof PROFILE_PLAYER_SELECT } };
     }>
   ) {
-    const teamId = career.countryId ?? career.id;
-    return `${career.playerId}::${teamId}`;
+    return career.playerId;
   }
 
   private sumNullable(left?: number | null, right?: number | null) {

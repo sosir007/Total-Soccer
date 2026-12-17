@@ -66,6 +66,56 @@ const STOKE_CITY_UID = '721';
 const RIO_BRANCO_ES_UID = '9000000004';
 const SAO_PAULO_UID = '337';
 const KASHIWA_REYSOL_UID = '1190';
+const GREMIO_UID = '324';
+const BAYER_LEVERKUSEN_UID = '901';
+
+const GREMIO_SEASON_LINKS = [
+  {
+    year: 1994,
+    season: '1994',
+    externalUrl: 'https://en.wikipedia.org/wiki/1994_Campeonato_Brasileiro_S%C3%A9rie_A',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1995,
+    season: '1995',
+    externalUrl: 'https://en.wikipedia.org/wiki/1995_Campeonato_Brasileiro_S%C3%A9rie_A',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1996,
+    season: '1996',
+    externalUrl: 'https://en.wikipedia.org/wiki/1996_Campeonato_Brasileiro_S%C3%A9rie_A',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1997,
+    season: '1997',
+    externalUrl: 'https://en.wikipedia.org/wiki/1997_Campeonato_Brasileiro_S%C3%A9rie_A',
+    remark: '赛事赛季页'
+  }
+] as const;
+
+const BAYER_LEVERKUSEN_SEASON_LINKS = [
+  {
+    year: 1998,
+    season: '1997-98',
+    externalUrl: 'https://en.wikipedia.org/wiki/1997%E2%80%9398_Bundesliga',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1999,
+    season: '1998-99',
+    externalUrl: 'https://en.wikipedia.org/wiki/1998%E2%80%9399_Bundesliga',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 2000,
+    season: '1999-00',
+    externalUrl: 'https://en.wikipedia.org/wiki/1999%E2%80%932000_Bundesliga',
+    remark: '赛事赛季页'
+  }
+] as const;
 
 const ROMA_SEASON_LINKS = [
   {
@@ -3386,6 +3436,14 @@ const CLUB_SEASON_LINK_SEEDS = [
   {
     uid: KASHIWA_REYSOL_UID,
     links: KASHIWA_REYSOL_SEASON_LINKS
+  },
+  {
+    uid: GREMIO_UID,
+    links: GREMIO_SEASON_LINKS
+  },
+  {
+    uid: BAYER_LEVERKUSEN_UID,
+    links: BAYER_LEVERKUSEN_SEASON_LINKS
   }
 ] as const;
 

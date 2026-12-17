@@ -2,7 +2,10 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { CompetitionEdition, CompetitionStanding } from '../src/services/types/competitions';
 import type { PlacementField } from '../src/views/tianji/CompetitionDetailView/components/types';
-import { getEditionStanding } from '../src/views/tianji/CompetitionDetailView/components/edition-standings';
+import {
+  getEditionStanding,
+  getEditionTableStanding
+} from '../src/views/tianji/CompetitionDetailView/components/edition-standings';
 
 const third: PlacementField = {
   key: 'THIRD_PLACE',
@@ -83,4 +86,51 @@ test('仅冠亚军或四强模式不显示普通或并列季军，冠军和亚�
     };
     assert.equal(getEditionStanding(row, champion)?.country?.name, '冠军');
   }
+});
+
+test('三组冠军按序借用冠亚季栏位，仅影响表格，不改原始名次和顺序', () => {
+  const champion: PlacementField = {
+    key: 'CHAMPION',
+    label: '冠军',
+    placement: 'CHAMPION',
+    standingOrder: 0
+  };
+  const runner: PlacementField = {
+    key: 'RUNNER_UP',
+    label: '亚军',
+    placement: 'RUNNER_UP',
+    standingOrder: 0
+  };
+  const row: CompetitionEdition = {
+    id: '1947-48',
+    name: '1947-48',
+    standingMode: 'LEAGUE_TOP_THREE',
+    championShare: 3,
+    standings: [
+      standing('巴勒莫', 'CHAMPION', 3),
+      standing('诺瓦拉', 'CHAMPION', 1),
+      standing('帕多瓦', 'CHAMPION', 2)
+    ]
+  };
+  const before = structuredClone(row);
+  assert.deepEqual(
+    [champion, runner, third].map((field) => getEditionTableStanding(row, field)?.country?.name),
+    ['诺瓦拉', '帕多瓦', '巴勒莫']
+  );
+  assert.equal(getEditionTableStanding(row, third1), undefined);
+  assert.equal(getEditionTableStanding(row, fourth), undefined);
+  assert.equal(getEditionStanding(row, runner), undefined);
+  assert.equal(getEditionStanding(row, third), undefined);
+  assert.deepEqual(row, before);
+  const normal = {
+    ...row,
+    championShare: null,
+    standings: [
+      standing('冠军', 'CHAMPION'),
+      standing('亚军', 'RUNNER_UP'),
+      standing('季军', 'THIRD_PLACE')
+    ]
+  };
+  assert.equal(getEditionTableStanding(normal, runner)?.country?.name, '亚军');
+  assert.equal(getEditionTableStanding(normal, third)?.country?.name, '季军');
 });

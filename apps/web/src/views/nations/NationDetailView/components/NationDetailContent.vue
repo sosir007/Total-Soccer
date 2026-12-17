@@ -8,7 +8,11 @@ import IconFont from '@/components/IconFont.vue';
 import LineupBoardContent from '@/components/LineupBoardContent.vue';
 import SectionCard from '@/components/SectionCard.vue';
 import SemanticTag from '@/components/SemanticTag.vue';
-import type { CountryDetail, LineupPositionGroup } from '@/services/types/catalog';
+import type {
+  CareerProfileLine,
+  CountryDetail,
+  LineupPositionGroup
+} from '@/services/types/catalog';
 import type { NamedRef } from '@/services/types/common';
 import { buildExternalUrl } from '@/utils/external-link';
 import { formatEntityName } from '@/utils/entity-name';
@@ -32,6 +36,23 @@ const internationalHonorGroups = computed(() =>
 const hasInternationalHonorGroups = computed(() => internationalHonorGroups.value.length > 0);
 const otherHonorGroups = computed(() =>
   (props.country.honorGroups ?? []).filter((group) => group.competition.category !== '国际')
+);
+
+function displayCareerLine(item: CareerProfileLine): CareerProfileLine {
+  return ['763', '794'].includes(props.country.uid) ? { ...item, sourceCountries: [] } : item;
+}
+
+const careerTimeline = computed(() =>
+  (props.country.careerTimeline ?? []).map((group) => ({
+    ...group,
+    items: group.items.map(displayCareerLine)
+  }))
+);
+const lineupByPosition = computed(() =>
+  (props.country.lineupByPosition ?? []).map((group) => ({
+    ...group,
+    items: group.items.map(displayCareerLine)
+  }))
 );
 
 function formatNumber(value?: number | null, digits = 0) {
@@ -161,8 +182,8 @@ function countLineupItems(groups?: LineupPositionGroup[]) {
     <CareerTimelineContent
       :key="country.id"
       :entity-id="country.id"
-      :groups="country.careerTimeline"
-      :lineup-by-position="country.lineupByPosition"
+      :groups="careerTimeline"
+      :lineup-by-position="lineupByPosition"
       decades-only
       @open-player="emit('openPlayer', $event)"
     />
@@ -175,7 +196,7 @@ function countLineupItems(groups?: LineupPositionGroup[]) {
     empty-text="暂无代表国家球员"
   >
     <LineupBoardContent
-      :groups="country.lineupByPosition"
+      :groups="lineupByPosition"
       position-display="tags"
       @open-player="emit('openPlayer', $event)"
     />

@@ -14,6 +14,7 @@ import IconFont from '@/components/IconFont.vue';
 import NoDataView from '@/components/NoDataView.vue';
 import SemanticTag from '@/components/SemanticTag.vue';
 import RetirementTimeInput from '@/components/RetirementTimeInput.vue';
+import PositionTags from '@/components/PositionTags.vue';
 import {
   CitySelect,
   ClubSelect,
@@ -27,6 +28,7 @@ import {
 import { useOptionStore } from '@/stores/options';
 import { getFootRatingsCode } from '@/utils/preferred-foot';
 import { hasPlayerRetirementTime } from '@/utils/player-retirement';
+import { preparePlayerPositions } from '@/utils/player-positions';
 
 const visible = defineModel<boolean>({ default: false });
 const props = withDefaults(
@@ -122,6 +124,12 @@ const form = reactive({
   careers: [] as CareerForm[]
 });
 const hasClubCareers = computed(() => form.careers.some((career) => career.careerType === 'CLUB'));
+const preparedPositions = computed(() =>
+  preparePlayerPositions(
+    form.positions,
+    props.player ? (props.player.positions ?? props.player.primaryRole ?? '') : undefined
+  )
+);
 const representativeClubName = computed(() => {
   const id = form.careers.find(
     (career) => career.careerType === 'CLUB' && career.isRepresentative
@@ -138,6 +146,13 @@ function setManualPreferredFoot(id: string) {
   if (hasFootRatingsInput.value) return;
   form.preferredFootId = id;
   form.foot = '';
+}
+
+function setBirthCity(id: string) {
+  form.birthCityId = id;
+  const city = optionStore.cities.find((item) => item.id === id);
+  const countryId = city?.countryId ?? city?.country?.id;
+  if (countryId) form.birthCountryId = countryId;
 }
 
 watch(
@@ -190,6 +205,14 @@ watch(
     form.careers = (props.player?.careers ?? []).map((career, index) =>
       careerToForm(career, index)
     );
+  },
+  { immediate: true }
+);
+
+watch(
+  [() => form.birthCityId, () => optionStore.cities, () => form.birthCountryId],
+  () => {
+    if (form.birthCityId && !form.birthCountryId) setBirthCity(form.birthCityId);
   },
   { immediate: true }
 );
@@ -383,6 +406,10 @@ watch(
 
 async function submit() {
   if (saving.value) return;
+  if (preparedPositions.value.error) {
+    ElMessage.warning(preparedPositions.value.error);
+    return;
+  }
   if (footRatingsError.value) {
     ElMessage.warning(footRatingsError.value);
     return;
@@ -411,7 +438,7 @@ async function submit() {
       clubId: form.clubId || undefined,
       initialClubId: form.initialClubId || undefined,
       primaryRole: form.primaryRole || undefined,
-      positions: form.positions.trim() || undefined,
+      positions: preparedPositions.value.value || undefined,
       clubHistoryIds: form.clubHistoryIds,
       playerTypeId: form.playerTypeId || undefined,
       ethnicityId: form.ethnicityId || undefined,
@@ -520,8 +547,11 @@ async function submit() {
         <el-form-item label="代表位置">
           <PositionSelect v-model="form.primaryRole" placeholder="请选择代表位置" />
         </el-form-item>
-        <el-form-item label="位置">
-          <el-input v-model="form.positions" placeholder="例如 ST、AMC、DC，多个可用顿号分隔" />
+        <el-form-item label="位置" :error="preparedPositions.error">
+          <div class="player-position-input">
+            <el-input v-model="form.positions" placeholder="例如 AMC 20、AMR 20、ST 15、AML" />
+            <PositionTags v-if="form.positions.trim()" :value="form.positions" />
+          </div>
         </el-form-item>
         <el-form-item label="球衣">
           <el-input v-model="form.shirtNumber" placeholder="如 10" />
@@ -577,9 +607,10 @@ async function submit() {
         </el-form-item>
         <el-form-item label="出生城市">
           <CitySelect
-            v-model="form.birthCityId"
+            :model-value="form.birthCityId"
             :country-id="form.birthCountryId"
             placeholder="请选择出生城市"
+            @update:model-value="setBirthCity"
           />
         </el-form-item>
         <el-form-item label="初始球队">
@@ -808,6 +839,13 @@ async function submit() {
   :deep(.el-input-number) {
     width: 100%;
   }
+}
+
+.player-position-input {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
 }
 
 .career-editor {

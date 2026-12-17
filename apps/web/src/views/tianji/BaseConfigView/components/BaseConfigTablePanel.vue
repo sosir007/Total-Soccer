@@ -55,7 +55,13 @@ const filters = toRef(props, 'filters');
           </template>
         </el-table-column>
         <el-table-column v-else prop="sortOrder" label="排序" width="60" align="center" />
-        <el-table-column v-if="isConfederation || isCity" prop="uid" label="UID" width="96" />
+        <el-table-column
+          v-if="isConfederation || isCity"
+          prop="uid"
+          label="UID"
+          :width="isCity ? undefined : 96"
+          :min-width="isCity ? 100 : undefined"
+        />
         <el-table-column v-if="!isCity" prop="code" label="编码" min-width="96">
           <template #default="{ row }">{{ row.code || '-' }}</template>
         </el-table-column>

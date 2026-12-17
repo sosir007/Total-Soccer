@@ -24,13 +24,14 @@ import IconFont from '@/components/IconFont.vue';
 import { useOptionStore } from '@/stores/options';
 import { useRouteTabsStore } from '@/stores/route-tabs';
 import { formatEntityName } from '@/utils/entity-name';
+import { getCountryEntityLinkId } from '@/utils/honor';
 import CompetitionDetailDialog from './components/CompetitionDetailDialog.vue';
 import CompetitionEditionTable from './components/CompetitionEditionTable.vue';
 import CompetitionHeroPanel from './components/CompetitionHeroPanel.vue';
 import CompetitionInfoPanel from './components/CompetitionInfoPanel.vue';
 import CompetitionResultDialog from './components/CompetitionResultDialog.vue';
 import type { EditionRow, PlacementField, StandingForm } from './components/types';
-import { getEditionStanding } from './components/edition-standings';
+import { getEditionTableStanding } from './components/edition-standings';
 
 defineOptions({
   name: 'CompetitionDetailView'
@@ -630,7 +631,7 @@ function getStandingFieldKey(
 }
 
 function getStandingEntityType(edition: CompetitionEdition, field: PlacementField) {
-  const standing = getEditionStanding(edition, field);
+  const standing = getEditionTableStanding(edition, field);
 
   if (standing?.country) {
     return 'country';
@@ -640,25 +641,23 @@ function getStandingEntityType(edition: CompetitionEdition, field: PlacementFiel
 }
 
 function getStandingEntityId(edition: CompetitionEdition, field: PlacementField) {
-  const standing = getEditionStanding(edition, field);
+  const standing = getEditionTableStanding(edition, field);
 
   if (standing?.country) {
-    return standing.country.isHistorical
-      ? (standing.country.detailRedirectCountryId ?? null)
-      : standing.country.id;
+    return getCountryEntityLinkId(standing.country);
   }
 
   return standing?.club?.id ?? null;
 }
 
 function getStandingEntityName(edition: CompetitionEdition, field: PlacementField) {
-  const standing = getEditionStanding(edition, field);
+  const standing = getEditionTableStanding(edition, field);
 
   return standing?.country?.name ?? standing?.club?.name ?? '-';
 }
 
 function hasEditionStanding(edition: CompetitionEdition, field: PlacementField) {
-  const standing = getEditionStanding(edition, field);
+  const standing = getEditionTableStanding(edition, field);
 
   return Boolean(standing?.country || standing?.club);
 }

@@ -28,10 +28,21 @@ export const BRAZIL_SERIE_A_PATCH_METADATA: CompetitionDataMetadata = {
       label: '1996 Campeonato Brasileiro Série A - Wikipedia',
       url: 'https://en.wikipedia.org/wiki/1996_Campeonato_Brasileiro_S%C3%A9rie_A',
       remark: '用于核对葡萄牙人 1996 年亚军：决赛总比分 2–2，格雷米奥凭第一阶段成绩优势夺冠。'
+    },
+    {
+      label: '1984 Campeonato Brasileiro Serie A - Wikipedia',
+      url: 'https://en.wikipedia.org/wiki/1984_Campeonato_Brasileiro_S%C3%A9rie_A#Final_standings',
+      remark: '最终排名格雷米奥第三、科林蒂安第四。'
+    },
+    {
+      label: '1990 Campeonato Brasileiro Serie A - Wikipedia',
+      url: 'https://en.wikipedia.org/wiki/1990_Campeonato_Brasileiro_S%C3%A9rie_A#Final_standings',
+      remark: '最终排名格雷米奥第三、巴伊亚第四。'
     }
   ],
-  lastVerifiedAt: '2026-12-16',
+  lastVerifiedAt: '2026-12-17',
   notes: [
+    '2026-12-17更正1984季军归属为格雷米奥（原误录科林蒂安），补1990格雷米奥季军。',
     '2026-12-16补瓜拉尼1978冠军、1986及1987亚军、1982及1994季军；1987采用全国最终排名，不另记黄色模块荣誉。',
     '2026-12-02补福塔莱萨1960及1968 Taça Brasil亚军，布拉甘蒂诺红牛（当时称布拉甘蒂诺）1991亚军；不混入同年另一全国赛。',
     '本补录只写入当前仓库里已被其他 seed/patch 明确引用过的巴西俱乐部 standings。',
@@ -607,7 +618,8 @@ const RAW_BRAZIL_SERIE_A_PATCHES: SeedCompetitionPatch[] = [
       },
       {
         placement: CompetitionStandingPlacement.THIRD_PLACE,
-        clubName: '科林蒂安'
+        clubName: '格雷米奥',
+        replacesClubName: '科林蒂安'
       }
     ]
   },
@@ -703,6 +715,10 @@ const RAW_BRAZIL_SERIE_A_PATCHES: SeedCompetitionPatch[] = [
       {
         placement: CompetitionStandingPlacement.RUNNER_UP,
         clubName: '圣保罗'
+      },
+      {
+        placement: CompetitionStandingPlacement.THIRD_PLACE,
+        clubName: '格雷米奥'
       }
     ]
   },

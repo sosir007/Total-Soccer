@@ -11,7 +11,7 @@ import IconFont from '@/components/IconFont.vue';
 import HonorPlacementLabel from '@/components/honors/HonorPlacementLabel.vue';
 import NoDataView from '@/components/NoDataView.vue';
 import { formatEntityName } from '@/utils/entity-name';
-import { getBrazilTournamentName } from '@/utils/honor';
+import { getBrazilTournamentName, getCountryEntityLinkId } from '@/utils/honor';
 import { getPlacementTextColor } from '@/utils/tag-theme';
 import type { PlacementField } from './types';
 
@@ -186,9 +186,7 @@ function buildStatisticsRows(editions: CompetitionEdition[]) {
 
 function getStandingStatEntity(standing: CompetitionStanding) {
   if (standing.country) {
-    const id = standing.country.isHistorical
-      ? (standing.country.detailRedirectCountryId ?? standing.country.id)
-      : standing.country.id;
+    const id = getCountryEntityLinkId(standing.country);
     const name = standing.country.isHistorical
       ? formatEntityName(standing.country.detailRedirectCountry ?? standing.country)
       : formatEntityName(standing.country);

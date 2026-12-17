@@ -242,12 +242,12 @@ function openExternalLink(row: PlayerListItem) {
         </el-table-column>
         <el-table-column prop="primaryRole" label="代表位置" width="90" align="center">
           <template #default="{ row }">
-            <PositionTags :value="row.primaryRole" />
+            <PositionTags :value="row.primaryRole" :show-ratings="false" />
           </template>
         </el-table-column>
         <el-table-column prop="positions" label="位置" min-width="270">
           <template #default="{ row }">
-            <PositionTags :value="row.positions" />
+            <PositionTags :value="row.positions" :show-ratings="false" />
           </template>
         </el-table-column>
         <el-table-column prop="height" label="身高" width="80" align="center" sortable />

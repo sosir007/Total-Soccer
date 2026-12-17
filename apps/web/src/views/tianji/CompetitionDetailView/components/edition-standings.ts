@@ -1,6 +1,22 @@
 import type { CompetitionEdition } from '../../../../services/types/competitions';
 import type { PlacementField } from './types';
 
+export function getEditionTableStanding(edition: CompetitionEdition, field: PlacementField) {
+  const columns = ['CHAMPION', 'RUNNER_UP', 'THIRD_PLACE'];
+  // 三组冠军仅在结果表中借用前三栏，原始名次仍供编辑、统计和计分使用。
+  if (
+    edition.standingMode === 'LEAGUE_TOP_THREE' &&
+    edition.championShare === 3 &&
+    edition.standings.length === 3 &&
+    edition.standings.every((standing) => standing.placement === 'CHAMPION')
+  ) {
+    const index = columns.indexOf(field.placement);
+    if (field.standingOrder || index < 0) return undefined;
+    return [...edition.standings].sort((a, b) => a.standingOrder - b.standingOrder)[index];
+  }
+  return getEditionStanding(edition, field);
+}
+
 export function getEditionStanding(
   edition: Pick<CompetitionEdition, 'standingMode' | 'standings'>,
   field: PlacementField

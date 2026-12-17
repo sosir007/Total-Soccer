@@ -40,6 +40,7 @@ function fixture() {
   });
   const careers = [spell('first', 1981, 1982), spell('second', 1995, 1997)];
   const prisma = {
+    countrySuccessor: { findMany: async () => [] },
     playerCareer: { findMany: async () => careers },
     player: { findMany: async () => [] }
   } as unknown as PrismaService;

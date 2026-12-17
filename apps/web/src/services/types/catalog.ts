@@ -342,6 +342,7 @@ export interface CareerPeriodRange {
 
 export interface CareerProfileLine {
   id: string;
+  sourceCountries?: Array<{ id: string; name: string; uid: string }>;
   player: {
     id: string;
     uid: string;

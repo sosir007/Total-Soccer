@@ -2,6 +2,7 @@
 import AbilityBadge from '@/components/AbilityBadge.vue';
 import OverflowTooltip from '@/components/OverflowTooltip.vue';
 import PositionTags from '@/components/PositionTags.vue';
+import SemanticTag from '@/components/SemanticTag.vue';
 import type { CareerProfileLine, LineupPositionGroup } from '@/services/types/catalog';
 
 withDefaults(
@@ -64,6 +65,11 @@ function isGoalkeeperPosition(position?: string | null) {
           <strong>
             <OverflowTooltip :content="item.player.chineseName" />
           </strong>
+          <div v-if="item.sourceCountries?.length" class="lineup-source-countries">
+            <SemanticTag v-for="country in item.sourceCountries" :key="country.id" size="small">
+              {{ country.name }}
+            </SemanticTag>
+          </div>
           <div class="lineup-player-meta">
             <AbilityBadge type="PA" :value="item.player.pa" size="small" />
             <em>
@@ -76,3 +82,12 @@ function isGoalkeeperPosition(position?: string | null) {
     </div>
   </div>
 </template>
+
+<style scoped>
+.lineup-source-countries {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-block: 4px;
+}
+</style>

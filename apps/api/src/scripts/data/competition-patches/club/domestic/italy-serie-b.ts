@@ -50,6 +50,11 @@ export const ITALY_SERIE_B_PATCH_METADATA: CompetitionDataMetadata = {
       remark: '用于交叉核对 Serie B 基础资料、当前状态和 2025-26 最新届次。'
     },
     {
+      label: '1947–48 Serie B - Wikipedia',
+      url: 'https://en.wikipedia.org/wiki/1947%E2%80%9348_Serie_B',
+      remark: '三组分别由诺瓦拉、帕多瓦、巴勒莫夺冠，不是全国冠亚季军。'
+    },
+    {
       label: '1976–77 Serie B - Wikipedia',
       url: 'https://en.wikipedia.org/wiki/1976%E2%80%9377_Serie_B#Final_classification',
       remark: '1976-77 联赛积分榜列佩斯卡拉第二、亚特兰大第三；本届采用这一名次口径。'
@@ -65,6 +70,7 @@ export const ITALY_SERIE_B_PATCH_METADATA: CompetitionDataMetadata = {
     '本补录只写入当前数据库已存在的意大利俱乐部 standings，库外球队对应名次直接过滤，不创建新俱乐部。',
     '1922-1928 前身赛事纳入同一赛事口径；只录入明确的冠军、亚军、季军，其他升级球队不计入 standings。',
     '1937-38 Modena 与 Novara 均获冠军，按 championShare=2 分摊冠军分。',
+    '1947-48 为三个分组冠军，诺瓦拉、帕多瓦、巴勒莫各记一次冠军，championShare=3，各取 1/3 冠军分。',
     '意乙命中 CLUB_DOMESTIC_LEVEL_2_LEAGUE，结合意大利 1.0 系数后实际为冠军 2、亚军 0.8、季军 0.5。'
   ]
 };
@@ -194,7 +200,12 @@ const RAW_SERIE_B_ROWS: RawStandingRow[] = [
     champions: ['Pro Patria', 'Lucchese', 'Salernitana'],
     remark: '三组赛制，按北部/中部/南部冠军记录。'
   },
-  { season: '1947-48', champions: ['Novara'], runnerUp: 'Padova', thirdPlace: 'Palermo' },
+  {
+    season: '1947-48',
+    champions: ['Novara', 'Padova', 'Palermo'],
+    remark:
+      '三组赛制：诺瓦拉为A组冠军、帕多瓦为B组冠军、巴勒莫为C组冠军，无全国总决赛；各记一次冠军，冠军分按1/3分摊。'
+  },
   { season: '1948-49', champions: ['Como'], runnerUp: 'Venezia', thirdPlace: 'Vicenza' },
   { season: '1949-50', champions: ['Napoli'], runnerUp: 'Udinese', thirdPlace: 'Legnano' },
   { season: '1950-51', champions: ['SPAL'], runnerUp: 'Legnano', thirdPlace: 'Modena' },

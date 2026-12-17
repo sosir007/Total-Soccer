@@ -8,6 +8,7 @@ import { runCompetitionSeed, runSeed } from '../../../../helpers/competition-see
 import { CONFEDERATION_SEEDS, pickSeedCountries } from '../../../../helpers/seed-data.js';
 import {
   buildMitropaCupStandings,
+  MITROPA_CUP_METADATA,
   MITROPA_CUP_REQUIRED_CLUBS,
   MITROPA_CUP_RESULTS
 } from '../../../../data/competition-results/club/confederation/mitropa-cup.js';
@@ -47,8 +48,8 @@ async function main() {
         confederationId: null,
         lifecycleStatus: LifecycleStatus.DISCONTINUED,
         dataComplete: false,
-        dataUpdatedAt: new Date('2026-08-27T00:00:00.000Z'),
-        dataRemark: '当前只录入数据库已有俱乐部的冠亚军；库外俱乐部名次留空，后续补 UID 后再补。',
+        dataUpdatedAt: new Date(`${MITROPA_CUP_METADATA.lastVerifiedAt}T00:00:00.000Z`),
+        dataRemark: MITROPA_CUP_METADATA.notes!.join(' '),
         enabled: true,
         includeInStats: true,
         sortOrder: 20003
@@ -70,8 +71,8 @@ async function main() {
         confederationId: null,
         lifecycleStatus: LifecycleStatus.DISCONTINUED,
         dataComplete: false,
-        dataUpdatedAt: new Date('2026-08-27T00:00:00.000Z'),
-        dataRemark: '当前只录入数据库已有俱乐部的冠亚军；库外俱乐部名次留空，后续补 UID 后再补。',
+        dataUpdatedAt: new Date(`${MITROPA_CUP_METADATA.lastVerifiedAt}T00:00:00.000Z`),
+        dataRemark: MITROPA_CUP_METADATA.notes!.join(' '),
         enabled: true,
         includeInStats: true,
         sortOrder: 20003
@@ -81,7 +82,7 @@ async function main() {
     buildStandings: buildMitropaCupStandings,
     expected: {
       editions: 50,
-      standings: 48
+      standings: 51
     },
     allowPartialStandings: true,
     completedMessage: 'Mitropa Cup seed completed.'

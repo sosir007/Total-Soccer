@@ -3,7 +3,8 @@ import test from 'node:test';
 import type { HonorGroupedRecord } from '../src/services/types/catalog';
 import {
   mergeEnglishTopFlightGroups,
-  mergeJapaneseHonorGroups
+  mergeJapaneseHonorGroups,
+  mergeSwedishTopFlightGroups
 } from '../src/views/clubs/ClubDetailView/utils/honor-groups';
 
 function group(
@@ -161,5 +162,124 @@ test('现有英格兰新旧联赛合并及赛事入口不变', () => {
   assert.deepEqual(
     merged.titleLinks?.map((row) => row.id),
     ['ENGLAND_PREMIER_LEAGUE-id', 'ENGLAND_FIRST_DIVISION-id']
+  );
+});
+
+test('AIK历史锦标赛与瑞超合并为12冠17亚12季，保留原始年份、来源及两个赛事入口', () => {
+  const league = group('SWEDEN_ALLSVENSKAN', {
+    CHAMPION: ['1931-32', '1936-37', '1992', '1998', '2009', '2018'],
+    RUNNER_UP: [
+      '1930-31',
+      '1934-35',
+      '1935-36',
+      '1938-39',
+      '1946-47',
+      '1972',
+      '1974',
+      '1986',
+      '1999',
+      '2006',
+      '2011',
+      '2013',
+      '2016',
+      '2017',
+      '2021'
+    ],
+    THIRD_PLACE: [
+      '1940-41',
+      '1943-44',
+      '1947-48',
+      '1954-55',
+      '1963',
+      '1965',
+      '1993',
+      '2000',
+      '2001',
+      '2014',
+      '2015',
+      '2024'
+    ]
+  });
+  const history = group(
+    'SWEDEN_FOOTBALL_CHAMPIONSHIP',
+    {
+      CHAMPION: ['1900', '1901', '1911', '1914', '1916', '1923'],
+      RUNNER_UP: ['1898', '1917']
+    },
+    'DISCONTINUED'
+  );
+  const cup = group('SWEDEN_CUP', { CHAMPION: ['2009'] });
+  const second = group('SWEDEN_SUPERETTAN', { CHAMPION: ['2005'] });
+  const superCup = group('SWEDEN_SUPER_CUP', { CHAMPION: ['2010'] }, 'DISCONTINUED');
+  const input = [league, history, cup, second, superCup];
+  const snapshot = structuredClone(input);
+  const merged = mergeSwedishTopFlightGroups(input);
+  assert.deepEqual(
+    merged.map((g) => g.competition.code),
+    ['SWEDEN_TOP_FLIGHT', 'SWEDEN_CUP', 'SWEDEN_SUPERETTAN', 'SWEDEN_SUPER_CUP']
+  );
+  assert.equal(merged[0].competition.lifecycleStatus, 'CURRENT');
+  assert.equal(merged[0].competition.shortName, '瑞典顶级联赛');
+  assert.deepEqual(
+    (['CHAMPION', 'RUNNER_UP', 'THIRD_PLACE'] as const).map((p) => merged[0].placements[p]?.length),
+    [12, 17, 12]
+  );
+  assert.deepEqual(
+    merged[0].placements.CHAMPION?.map((e) => e.season),
+    [
+      '1900',
+      '1901',
+      '1911',
+      '1914',
+      '1916',
+      '1923',
+      '1931-32',
+      '1936-37',
+      '1992',
+      '1998',
+      '2009',
+      '2018'
+    ]
+  );
+  assert.deepEqual(
+    merged[0].placements.RUNNER_UP?.slice(0, 2).map((e) => e.season),
+    ['1898', '1917']
+  );
+  assert.deepEqual(
+    merged[0].titleLinks?.map((link) => link.id),
+    ['SWEDEN_ALLSVENSKAN-id', 'SWEDEN_FOOTBALL_CHAMPIONSHIP-id']
+  );
+  const entries = (rows: HonorGroupedRecord[]) =>
+    rows
+      .flatMap((g) => Object.values(g.placements).flat())
+      .sort((a, b) => a!.id.localeCompare(b!.id));
+  assert.deepEqual(entries(merged), entries(input));
+  assert.deepEqual(input, snapshot);
+  assert.deepEqual(mergeSwedishTopFlightGroups(merged), merged);
+});
+
+test('瑞典空数据和单阶段维持原样，输入顺序相反时仍保留现行状态及固定赛事入口顺序', () => {
+  assert.deepEqual(mergeSwedishTopFlightGroups([]), []);
+  for (const code of [
+    'SWEDEN_ALLSVENSKAN',
+    'SWEDEN_FOOTBALL_CHAMPIONSHIP',
+    'SWEDEN_SUPERETTAN',
+    'SWEDEN_CUP'
+  ]) {
+    const input = [group(code, { CHAMPION: ['1900'] }, 'DISCONTINUED')];
+    assert.deepEqual(mergeSwedishTopFlightGroups(input), input);
+  }
+  const [merged] = mergeSwedishTopFlightGroups([
+    group('SWEDEN_FOOTBALL_CHAMPIONSHIP', { CHAMPION: ['1900'] }, 'DISCONTINUED'),
+    group('SWEDEN_ALLSVENSKAN', { CHAMPION: ['2018'] })
+  ]);
+  assert.equal(merged.competition.lifecycleStatus, 'CURRENT');
+  assert.deepEqual(
+    merged.titleLinks?.map((link) => link.id),
+    ['SWEDEN_ALLSVENSKAN-id', 'SWEDEN_FOOTBALL_CHAMPIONSHIP-id']
+  );
+  assert.deepEqual(
+    merged.placements.CHAMPION?.map((e) => e.season),
+    ['1900', '2018']
   );
 });

@@ -4,6 +4,7 @@ import type { CompetitionStandingPlacement } from '@/services/types/competitions
 const ENGLISH_TOP_FLIGHT_CODES = ['ENGLAND_PREMIER_LEAGUE', 'ENGLAND_FIRST_DIVISION'] as const;
 const ENGLISH_SECOND_TIER_CODES = ['ENGLAND_CHAMPIONSHIP', 'ENGLAND_SECOND_DIVISION'] as const;
 const GERMAN_TOP_FLIGHT_CODES = ['GERMANY_BUNDESLIGA', 'GERMAN_FOOTBALL_CHAMPIONSHIP'] as const;
+const SWEDISH_TOP_FLIGHT_CODES = ['SWEDEN_ALLSVENSKAN', 'SWEDEN_FOOTBALL_CHAMPIONSHIP'] as const;
 const DUTCH_TOP_FLIGHT_CODES = [
   'NETHERLANDS_EREDIVISIE',
   'NETHERLANDS_FOOTBALL_CHAMPIONSHIP'
@@ -39,6 +40,14 @@ export function mergeDutchTopFlightGroups(groups: HonorGroupedRecord[]) {
     codes: DUTCH_TOP_FLIGHT_CODES,
     code: 'NETHERLANDS_TOP_FLIGHT',
     shortName: '荷兰顶级联赛'
+  });
+}
+
+export function mergeSwedishTopFlightGroups(groups: HonorGroupedRecord[]) {
+  return mergeTopFlightGroups(groups, {
+    codes: SWEDISH_TOP_FLIGHT_CODES,
+    code: 'SWEDEN_TOP_FLIGHT',
+    shortName: '瑞典顶级联赛'
   });
 }
 

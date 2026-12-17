@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import SemanticTag from '@/components/SemanticTag.vue';
 import { getPositionVariant } from '@/utils/tag-theme';
 import type { SemanticTagVariant } from '@/utils/tag-theme';
+import { parsePlayerPositions } from '@/utils/player-positions';
 
 interface PositionSegment {
   label: string;
@@ -10,96 +11,29 @@ interface PositionSegment {
   muted?: boolean;
 }
 
-const positionCodes = [
-  'WBR',
-  'WBL',
-  'DMC',
-  'AMC',
-  'AMR',
-  'AML',
-  'ST',
-  'MC',
-  'ML',
-  'MR',
-  'DL',
-  'DC',
-  'DR',
-  'GK'
-];
-
 const props = withDefaults(
   defineProps<{
     value?: string | number | null;
     size?: 'small' | 'default';
+    showRatings?: boolean;
   }>(),
   {
     value: '',
-    size: 'small'
+    size: 'small',
+    showRatings: true
   }
 );
 
-const segments = computed(() => parsePositionSegments(props.value));
-
-function parsePositionSegments(value?: string | number | null): PositionSegment[] {
-  const rawValue = String(value ?? '').trim();
-
-  if (!rawValue || rawValue === '-') {
-    return [];
-  }
-
-  return rawValue
-    .split(/[、,，/／|｜;；\s]+/)
-    .map((item) => item.trim())
-    .filter(Boolean)
-    .flatMap((item) => parsePositionSegment(item));
-}
-
-function parsePositionSegment(item: string): PositionSegment[] {
-  const label = /^[a-z]+$/i.test(item) ? item.toUpperCase() : item;
-  const variant = getPositionVariant(label);
-
-  if (variant !== 'neutral') {
-    return [
-      {
-        label,
-        variant
-      }
-    ];
-  }
-
-  const normalizedItem = item.toUpperCase();
-  const positionCode = positionCodes.find(
-    (code) => normalizedItem.startsWith(code) && normalizedItem.length > code.length
-  );
-
-  if (!positionCode) {
-    return [
-      {
-        label: item,
-        muted: true
-      }
-    ];
-  }
-
-  const suffix = item.slice(positionCode.length).trim();
-  const codeVariant = getPositionVariant(positionCode);
-
+const segments = computed<PositionSegment[]>(() => {
+  const parsed = parsePlayerPositions(props.value);
   return [
-    {
-      label: positionCode,
-      variant: codeVariant === 'neutral' ? undefined : codeVariant,
-      muted: codeVariant === 'neutral'
-    },
-    ...(suffix
-      ? [
-          {
-            label: suffix,
-            muted: true
-          }
-        ]
-      : [])
+    ...parsed.positions.map(({ code, rating }) => ({
+      label: !props.showRatings || rating === undefined ? code : `${code} ${rating}`,
+      variant: getPositionVariant(code)
+    })),
+    ...parsed.unknown.map((label) => ({ label, muted: true }))
   ];
-}
+});
 </script>
 
 <template>

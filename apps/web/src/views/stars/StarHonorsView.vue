@@ -796,7 +796,7 @@ onMounted(() => {
               </template>
             </el-table-column>
 
-            <el-table-column label="国籍" width="180" show-overflow-tooltip>
+            <el-table-column label="国籍" width="190" show-overflow-tooltip>
               <template #default="{ row }">
                 <div v-if="row.countryTeams.length" class="honor-team-list">
                   <template v-for="(team, index) in row.countryTeams" :key="`${team.id}-${index}`">

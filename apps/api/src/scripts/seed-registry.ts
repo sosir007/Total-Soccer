@@ -856,6 +856,107 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     scope: 'domestic'
   },
   {
+    key: 'czechoslovak-cup',
+    label: '捷克斯洛伐克杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-czechoslovak-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/czechoslovak-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'sweden-allsvenskan',
+    label: '瑞典足球超级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-sweden-allsvenskan.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/sweden-allsvenskan.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'sweden-superettan',
+    label: '瑞典足球超甲级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-sweden-superettan.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/sweden-superettan.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'sweden-football-championship',
+    label: '瑞典足球锦标赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-sweden-football-championship.ts',
+    dataFiles: [
+      'src/scripts/data/competition-results/club/domestic/sweden-football-championship.ts'
+    ],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'sweden-cup',
+    label: '瑞典杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-sweden-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/sweden-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'sweden-super-cup',
+    label: '瑞典超级杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-sweden-super-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/sweden-super-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'czechoslovak-first-league',
+    label: '捷克斯洛伐克甲级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-czechoslovak-first-league.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/czechoslovak-first-league.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'czech-first-league',
+    label: '捷克足球甲级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-czech-first-league.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/czech-first-league.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'czech-second-league',
+    label: '捷克足球乙级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-czech-second-league.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/czech-second-league.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'czech-cup',
+    label: '捷克杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-czech-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/czech-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'czech-super-cup',
+    label: '捷克超级杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-czech-super-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/czech-super-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
     key: 'portugal-liga-2',
     label: '葡萄牙足球甲级联赛',
     file: 'src/scripts/seeds/competitions/club/domestic/seed-portugal-liga-2.ts',

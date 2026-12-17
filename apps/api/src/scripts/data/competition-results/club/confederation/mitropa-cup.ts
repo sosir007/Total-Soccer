@@ -34,18 +34,23 @@ export const MITROPA_CUP_METADATA: CompetitionDataMetadata = {
       remark: '用于交叉核对 1970s-1990s 后期届次冠亚军。'
     }
   ],
-  lastVerifiedAt: '2026-08-27',
+  lastVerifiedAt: '2026-12-17',
   notes: [
     '米特罗帕杯创办于 1927 年，是中欧俱乐部跨国杯赛；战前地位较高，战后尤其 1980 年代含金量下降。',
     '项目统一按俱乐部其他二级杯赛处理，只记录最终冠军和亚军，不按欧足联洲际赛事计分。',
     '1940 年赛事未完成、1960 年为国家汇总排名、1979 年未举办，均不创建俱乐部届次。',
     '1932 年 Bologna by default，RSSSF 未列亚军，本系统只记录博洛尼亚冠军。',
-    '本文件只录入当前数据库已有俱乐部的 standings；库外冠军或亚军对应位置留空，后续用户补 UID 后再补。'
+    '本文件只录入当前数据库已有俱乐部的 standings；库外冠军或亚军对应位置留空，后续用户补 UID 后再补。',
+    '1955亚军来源为老布拉格杜克拉（当时名ÚDA Praha）；按用户确认的继承口径归普日布拉姆131288，不归现布拉格杜克拉5640780。',
+    '已补特普利采1969亚军、俄斯特拉发矿工1988-89冠军；后者来源原名俄斯特拉发巴尼克。1958亚军Rudá Hvězda Brno为1962年合并前的独立球队，暂不自动转归布尔诺；1989米特罗帕超级杯独立，不并入本赛事。'
   ]
 };
 
 export const MITROPA_CUP_REQUIRED_CLUBS: SeedClub[] = [
+  { uid: '1300301', name: '俄斯特拉发矿工', englishName: 'Baník Ostrava', countryName: '捷克' },
+  { uid: '1300309', name: '特普利采', englishName: 'Teplice', countryName: '捷克' },
   { uid: '476', name: '布拉格斯巴达', englishName: 'Sparta Prague', countryName: '捷克' },
+  { uid: '131288', name: '普日布拉姆', englishName: 'FK Příbram', countryName: '捷克' },
   { uid: '155', name: '维也纳快速', englishName: 'Rapid Vienna', countryName: '奥地利' },
   { uid: '1055', name: '费伦茨瓦罗斯', englishName: 'Ferencváros', countryName: '匈牙利' },
   { uid: '1064', name: '新佩斯', englishName: 'Újpest', countryName: '匈牙利' },
@@ -301,14 +306,27 @@ const RAW_MITROPA_CUP_RESULTS: MitropaCupResult[] = [
 function buildStanding(
   placement: CompetitionStandingPlacement,
   standingOrder: number,
+  year: number,
   clubName?: string
 ): SeedStanding | null {
-  if (!clubName || !SEEDED_CLUB_NAMES.has(clubName)) return null;
+  const isHistoricalDukla = year < 1996 && clubName === '布拉格杜克拉';
+  const resolvedClubName = isHistoricalDukla
+    ? '普日布拉姆'
+    : clubName === '俄斯特拉发巴尼克'
+      ? '俄斯特拉发矿工'
+      : clubName;
+  if (!resolvedClubName || !SEEDED_CLUB_NAMES.has(resolvedClubName)) return null;
 
   return {
     placement,
     standingOrder,
-    clubName
+    clubName: resolvedClubName,
+    ...(isHistoricalDukla
+      ? {
+          remark:
+            '来源球队老布拉格杜克拉（当时名ÚDA Praha）；按用户确认的继承口径归普日布拉姆，不重复计入现布拉格杜克拉。'
+        }
+      : {})
   };
 }
 
@@ -330,7 +348,7 @@ export const MITROPA_CUP_RESULTS = RAW_MITROPA_CUP_RESULTS.map((result) => ({
 
 export function buildMitropaCupStandings(result: (typeof MITROPA_CUP_RESULTS)[number]) {
   return [
-    buildStanding(CompetitionStandingPlacement.CHAMPION, 1, result.champion),
-    buildStanding(CompetitionStandingPlacement.RUNNER_UP, 2, result.runnerUp)
+    buildStanding(CompetitionStandingPlacement.CHAMPION, 1, result.year, result.champion),
+    buildStanding(CompetitionStandingPlacement.RUNNER_UP, 2, result.year, result.runnerUp)
   ].filter((standing): standing is SeedStanding => Boolean(standing));
 }
