@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, reactive, ref, watch } from 'vue';
+import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import {
   createBaseConfig,
@@ -75,6 +75,9 @@ const editingItem = ref<BaseConfigItem | null>(null);
 const errorMessage = ref('');
 const items = ref<BaseConfigItem[]>([]);
 const total = ref(0);
+const missingPlayerCount = ref<number>();
+const deletingId = ref<string | null>(null);
+let loadRequestId = 0;
 const filters = reactive({
   page: 1,
   pageSize: 100,
@@ -98,13 +101,16 @@ const isPlayerType = computed(() => activeType.value === 'player-types');
 const isPotentialRange = computed(() => activeType.value === 'potential-ranges');
 const isCity = computed(() => activeType.value === 'cities');
 const showEnabled = computed(() => isPosition.value || isPlayerType.value);
+const showPlayerCount = computed(() => !isPlayerType.value && !isPotentialRange.value);
 const dialogTitle = computed(() =>
   editingItem.value ? `编辑${activeTab.value.label}` : `新增${activeTab.value.label}`
 );
 
 async function loadConfigs() {
+  const requestId = ++loadRequestId;
   loading.value = true;
   errorMessage.value = '';
+  missingPlayerCount.value = undefined;
 
   try {
     const result = await fetchBaseConfigs(activeType.value, {
@@ -112,13 +118,16 @@ async function loadConfigs() {
       pageSize: filters.pageSize,
       keyword: filters.keyword || undefined
     });
+    if (requestId !== loadRequestId) return;
     items.value = result.items;
     total.value = result.total;
+    missingPlayerCount.value = result.missingPlayerCount;
   } catch (error) {
+    if (requestId !== loadRequestId) return;
     errorMessage.value = error instanceof Error ? error.message : '基础配置加载失败。';
     ElMessage.error(errorMessage.value);
   } finally {
-    loading.value = false;
+    if (requestId === loadRequestId) loading.value = false;
   }
 }
 
@@ -229,32 +238,45 @@ async function saveConfig() {
 }
 
 async function confirmDelete(row: BaseConfigItem) {
+  if (deletingId.value) return;
+  if (showPlayerCount.value && (row.playerCount ?? 0) > 0) {
+    ElMessage.warning('请先在球员资料中解绑后再删除。');
+    return;
+  }
+  deletingId.value = row.id;
+  const type = activeType.value;
+  const tabLabel = activeTab.value.label;
   const label = row.name || row.code || row.uid || row.id;
 
   try {
     await ElMessageBox.confirm(
       `确定要删除「${label}」吗？如果已有球员或其他资料引用，系统会阻止删除。`,
-      `删除${activeTab.value.label}`,
+      `删除${tabLabel}`,
       {
         confirmButtonText: '确认删除',
         cancelButtonText: '取消',
         type: 'warning'
       }
     );
-    await deleteBaseConfig(activeType.value, row.id);
+    await deleteBaseConfig(type, row.id);
     ElMessage.success('基础配置已删除。');
-    optionStore.invalidate(activeType.value);
+    optionStore.invalidate(type);
     await loadConfigs();
   } catch (error) {
-    if (error === 'cancel') {
+    if (error === 'cancel' || error === 'close') {
       return;
     }
 
     ElMessage.error(error instanceof Error ? error.message : '删除基础配置失败。');
+  } finally {
+    deletingId.value = null;
   }
 }
 
 watch(activeType, () => {
+  items.value = [];
+  total.value = 0;
+  missingPlayerCount.value = undefined;
   filters.keyword = '';
   filters.page = 1;
   resetForm();
@@ -270,6 +292,10 @@ watch(
 
 onMounted(() => {
   void loadConfigs();
+});
+
+onBeforeUnmount(() => {
+  loadRequestId += 1;
 });
 </script>
 
@@ -294,12 +320,15 @@ onMounted(() => {
       :label="activeTab.label"
       :items="items"
       :total="total"
+      :missing-player-count="missingPlayerCount"
       :loading="loading"
       :filters="filters"
       :is-confederation="isConfederation"
       :is-city="isCity"
       :is-position="isPosition"
       :show-enabled="showEnabled"
+      :show-player-count="showPlayerCount"
+      :deleting-id="deletingId"
       @edit="openEditDialog"
       @delete="confirmDelete"
     />

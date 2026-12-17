@@ -8,6 +8,60 @@ export type ManualClubSeed = Omit<SeedClub, 'uid'> & {
 
 export const MANUAL_CLUB_SEEDS: ManualClubSeed[] = [
   {
+    uid: '2096',
+    name: '马拉加',
+    englishName: 'Málaga CF',
+    shortName: '马拉加',
+    formerName: 'Club Atlético Malagueño',
+    alias: 'Málaga Club de Fútbol、Malaga CF',
+    countryName: '西班牙',
+    confederationCode: 'UEFA',
+    externalUrl: 'https://en.wikipedia.org/wiki/M%C3%A1laga_CF',
+    remark:
+      '现俱乐部源自1948年成立的Club Atlético Malagueño，1994年更名Málaga CF；与1992年解散的CD Málaga分别统计，旧CD Málaga的联赛名次不归入本队。',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
+    uid: '432278',
+    name: '克赖斯特彻奇联',
+    englishName: 'Christchurch United',
+    shortName: '克赖斯特彻奇联',
+    alias: '基督城联、Christchurch United FC',
+    countryName: '新西兰',
+    confederationCode: 'OFC',
+    externalUrl: 'https://en.wikipedia.org/wiki/Christchurch_United',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
+    uid: '29130446',
+    name: '达灵顿',
+    englishName: 'Darlington FC',
+    shortName: '达灵顿',
+    formerName: 'Darlington 1883',
+    alias: 'Darlington F.C.',
+    countryName: '英格兰',
+    confederationCode: 'UEFA',
+    externalUrl: 'https://en.wikipedia.org/wiki/Darlington_F.C.',
+    remark:
+      '球队传统始于1883年，2012年重建后曾使用Darlington 1883名称，2017年恢复Darlington FC；本档案按俱乐部传统保留重建前后的赛季资料。',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
+    uid: '9000000005',
+    name: 'IFK斯德哥尔摩',
+    englishName: 'IFK Stockholm',
+    shortName: 'IFK斯德哥尔摩',
+    alias: 'IFK斯德哥尔摩足球俱乐部',
+    countryName: '瑞典',
+    confederationCode: 'UEFA',
+    visibleInCatalog: false,
+    remark:
+      '哈姆林1972年球员生涯末段效力球队，联赛10场5球；9000000005为用户指定的自建UID，不是已核实FM UID，不与AIK或其他斯德哥尔摩球队合并。来源：https://it.wikipedia.org/wiki/Kurt_Hamrin；https://web.archive.org/web/20160314000519/http://www.aik.se/fotboll/historik/500aikare/kurthamr.html'
+  },
+  {
     uid: '1026',
     name: '诺德韦克',
     englishName: 'VV Noordwijk',

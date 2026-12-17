@@ -33,10 +33,10 @@ test('瑞典历史全国锦标赛保留1896至1925三十届，仅决赛冠亚军
   );
 });
 
-test('仅库内四队9冠5亚14条，AIK六冠两亚及其他球队的年份逐项匹配，库外46条留空', () => {
+test('仅库内五队9冠6亚15条，AIK六冠两亚及其他球队的年份逐项匹配，库外45条留空', () => {
   const rows = editions.flatMap((row) => row.standings);
-  assert.equal(rows.length, 14);
-  assert.equal(editions.length * 2 - rows.length, 46);
+  assert.equal(rows.length, 15);
+  assert.equal(editions.length * 2 - rows.length, 45);
   assert.deepEqual(
     Object.fromEntries(
       Object.keys(expected).map((name) => [
@@ -59,6 +59,10 @@ test('仅库内四队9冠5亚14条，AIK六冠两亚及其他球队的年份逐�
   assert.deepEqual(years('IFK哥德堡', 'CHAMPION'), [1908, 1910, 1918]);
   assert.deepEqual(years('赫尔辛堡', 'RUNNER_UP'), [1914, 1918]);
   assert.deepEqual(years('哈马比', 'RUNNER_UP'), [1922]);
+  assert.deepEqual(years('IFK斯德哥尔摩', 'RUNNER_UP'), [1905]);
+  assert.deepEqual(years('IFK斯德哥尔摩', 'CHAMPION'), []);
+  assert.match(edition(1905).remark!, /亚军IFK斯德哥尔摩（来源名IFK Stockholm）/);
+  assert.ok(!edition(1905).remark!.includes('库外名次留空：冠军Örgryte IS、亚军IFK Stockholm'));
 });
 
 test('弃权仍保留正式冠军，二队不归一队，历史拼写及重赛说明可追溯且不挂失效链接', () => {

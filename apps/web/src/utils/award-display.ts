@@ -28,6 +28,7 @@ export function isLineupAward(award?: AwardDisplayRef | null) {
       award.code === 'WORLD_SOCCER_WORLD_XI' ||
       award.code === 'ONZE_TEAM_OF_THE_YEAR' ||
       award.code === 'GUERIN_SPORTIVO_SERIE_A_TEAM_OF_THE_YEAR' ||
+      award.code === 'CORRIERE_DELLO_SPORT_SERIE_A_TEAM_OF_THE_YEAR' ||
       award.code === 'GUERIN_SPORTIVO_WORLD_TEAM_OF_THE_YEAR' ||
       award.code === 'SPAIN_MUNDO_DEPORTIVO_LA_LIGA_TEAM_OF_THE_YEAR' ||
       Boolean(award.category?.includes('阵容奖')))

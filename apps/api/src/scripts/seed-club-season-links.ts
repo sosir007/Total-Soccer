@@ -68,6 +68,216 @@ const SAO_PAULO_UID = '337';
 const KASHIWA_REYSOL_UID = '1190';
 const GREMIO_UID = '324';
 const BAYER_LEVERKUSEN_UID = '901';
+const VARDAR_UID = '1239';
+const RED_STAR_BELGRADE_UID = '1955';
+const FORTUNA_DUSSELDORF_UID = '921';
+const SUNDERLAND_UID = '722';
+const MALAGA_UID = '2096';
+const MAINZ_05_UID = '918';
+const VALENCIA_UID = '1775';
+const CHRISTCHURCH_UNITED_UID = '432278';
+const SHIMIZU_S_PULSE_UID = '1194';
+const SWANSEA_CITY_UID = '724';
+const DARLINGTON_UID = '29130446';
+const FALKIRK_UID = '1563';
+const CARDIFF_CITY_UID = '625';
+const PANATHINAIKOS_UID = '983';
+const HANNOVER_96_UID = '927';
+
+const SUNDERLAND_SEASON_LINKS = [
+  {
+    year: 1997,
+    season: '1996-97',
+    externalUrl: 'https://en.wikipedia.org/wiki/1996%E2%80%9397_Sunderland_A.F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2002,
+    season: '2001-02',
+    externalUrl: 'https://en.wikipedia.org/wiki/2001%E2%80%9302_FA_Premier_League',
+    remark: '赛事赛季页'
+  }
+] as const;
+
+const MALAGA_SEASON_LINKS = [
+  {
+    year: 2013,
+    season: '2012-13',
+    externalUrl: 'https://en.wikipedia.org/wiki/2012%E2%80%9313_M%C3%A1laga_CF_season',
+    remark: '俱乐部单季页'
+  }
+] as const;
+
+const MAINZ_05_SEASON_LINKS = [
+  {
+    year: 2006,
+    season: '2005-06',
+    externalUrl: 'https://en.wikipedia.org/wiki/2005%E2%80%9306_Bundesliga',
+    remark: '赛事赛季页'
+  }
+] as const;
+
+const VALENCIA_SEASON_LINKS = [
+  {
+    year: 1988,
+    season: '1987-88',
+    externalUrl: 'https://en.wikipedia.org/wiki/1987%E2%80%9388_La_Liga',
+    remark: '赛事赛季页'
+  }
+] as const;
+
+const CHRISTCHURCH_UNITED_SEASON_LINKS = [
+  {
+    year: 1995,
+    season: '1995',
+    externalUrl: 'https://en.wikipedia.org/wiki/1995_New_Zealand_Superclub_League',
+    remark: '赛事赛季页'
+  }
+] as const;
+
+const SHIMIZU_S_PULSE_SEASON_LINKS = [
+  {
+    year: 1994,
+    season: '1994',
+    externalUrl: 'https://en.wikipedia.org/wiki/1994_Shimizu_S-Pulse_season',
+    remark: '俱乐部单季页'
+  }
+] as const;
+
+const SWANSEA_CITY_SEASON_LINKS = [
+  {
+    year: 1996,
+    season: '1995-96',
+    externalUrl: 'https://en.wikipedia.org/wiki/1995%E2%80%9396_Football_League',
+    remark: '赛事赛季页；Second Division为当时英格兰第三级别'
+  }
+] as const;
+
+const DARLINGTON_SEASON_LINKS = [
+  {
+    year: 2006,
+    season: '2005-06',
+    externalUrl: 'https://en.wikipedia.org/wiki/2005%E2%80%9306_Football_League',
+    remark: '赛事赛季页'
+  }
+] as const;
+
+const FALKIRK_SEASON_LINKS = [
+  {
+    year: 2007,
+    season: '2006-07',
+    externalUrl: 'https://en.wikipedia.org/wiki/2006%E2%80%9307_Falkirk_F.C._season',
+    remark: '俱乐部单季页'
+  }
+] as const;
+
+const CARDIFF_CITY_SEASON_LINKS = [
+  {
+    year: 2008,
+    season: '2007-08',
+    externalUrl: 'https://en.wikipedia.org/wiki/2007%E2%80%9308_Cardiff_City_F.C._season',
+    remark: '俱乐部单季页'
+  }
+] as const;
+
+const PANATHINAIKOS_SEASON_LINKS = [
+  {
+    year: 2017,
+    season: '2016-17',
+    externalUrl: 'https://en.wikipedia.org/wiki/2016%E2%80%9317_Panathinaikos_F.C._season',
+    remark: '俱乐部单季页'
+  }
+] as const;
+
+const HANNOVER_96_SEASON_LINKS = [
+  {
+    year: 2011,
+    season: '2010-11',
+    externalUrl: 'https://en.wikipedia.org/wiki/2010%E2%80%9311_Hannover_96_season',
+    remark: '俱乐部单季页'
+  }
+] as const;
+
+const VARDAR_SEASON_LINKS = [
+  {
+    year: 1983,
+    season: '1982-83',
+    externalUrl: 'https://en.wikipedia.org/wiki/1982%E2%80%9383_Yugoslav_First_League',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1984,
+    season: '1983-84',
+    externalUrl: 'https://en.wikipedia.org/wiki/1983%E2%80%9384_Yugoslav_First_League',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1985,
+    season: '1984-85',
+    externalUrl: 'https://en.wikipedia.org/wiki/1984%E2%80%9385_Yugoslav_First_League',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1986,
+    season: '1985-86',
+    externalUrl: 'https://en.wikipedia.org/wiki/1985%E2%80%9386_Yugoslav_First_League',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1987,
+    season: '1986-87',
+    externalUrl: 'https://en.wikipedia.org/wiki/1986%E2%80%9387_Yugoslav_First_League',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1988,
+    season: '1987-88',
+    externalUrl: 'https://en.wikipedia.org/wiki/1987%E2%80%9388_Yugoslav_First_League',
+    remark: '赛事赛季页'
+  }
+] as const;
+
+const RED_STAR_BELGRADE_SEASON_LINKS = [
+  {
+    year: 1989,
+    season: '1988-89',
+    externalUrl: 'https://en.wikipedia.org/wiki/1988%E2%80%9389_Yugoslav_First_League',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1990,
+    season: '1989-90',
+    externalUrl: 'https://en.wikipedia.org/wiki/1989%E2%80%9390_Yugoslav_First_League',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1991,
+    season: '1990-91',
+    externalUrl: 'https://en.wikipedia.org/wiki/1990%E2%80%9391_Yugoslav_First_League',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1992,
+    season: '1991-92',
+    externalUrl: 'https://en.wikipedia.org/wiki/1991%E2%80%9392_Yugoslav_First_League',
+    remark: '赛事赛季页'
+  }
+] as const;
+
+const FORTUNA_DUSSELDORF_SEASON_LINKS = [
+  {
+    year: 1996,
+    season: '1995-96',
+    externalUrl: 'https://en.wikipedia.org/wiki/1995%E2%80%9396_Fortuna_D%C3%BCsseldorf_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2013,
+    season: '2012-13',
+    externalUrl: 'https://en.wikipedia.org/wiki/2012%E2%80%9313_Bundesliga',
+    remark: '赛事赛季页'
+  }
+] as const;
 
 const GREMIO_SEASON_LINKS = [
   {
@@ -3201,6 +3411,18 @@ const KASHIWA_REYSOL_SEASON_LINKS = [
 ] as const;
 
 const CLUB_SEASON_LINK_SEEDS = [
+  { uid: SUNDERLAND_UID, links: SUNDERLAND_SEASON_LINKS },
+  { uid: MALAGA_UID, links: MALAGA_SEASON_LINKS },
+  { uid: MAINZ_05_UID, links: MAINZ_05_SEASON_LINKS },
+  { uid: VALENCIA_UID, links: VALENCIA_SEASON_LINKS },
+  { uid: CHRISTCHURCH_UNITED_UID, links: CHRISTCHURCH_UNITED_SEASON_LINKS },
+  { uid: SHIMIZU_S_PULSE_UID, links: SHIMIZU_S_PULSE_SEASON_LINKS },
+  { uid: SWANSEA_CITY_UID, links: SWANSEA_CITY_SEASON_LINKS },
+  { uid: DARLINGTON_UID, links: DARLINGTON_SEASON_LINKS },
+  { uid: FALKIRK_UID, links: FALKIRK_SEASON_LINKS },
+  { uid: CARDIFF_CITY_UID, links: CARDIFF_CITY_SEASON_LINKS },
+  { uid: PANATHINAIKOS_UID, links: PANATHINAIKOS_SEASON_LINKS },
+  { uid: HANNOVER_96_UID, links: HANNOVER_96_SEASON_LINKS },
   {
     uid: SANTOS_UID,
     links: SANTOS_SEASON_LINKS
@@ -3444,6 +3666,18 @@ const CLUB_SEASON_LINK_SEEDS = [
   {
     uid: BAYER_LEVERKUSEN_UID,
     links: BAYER_LEVERKUSEN_SEASON_LINKS
+  },
+  {
+    uid: VARDAR_UID,
+    links: VARDAR_SEASON_LINKS
+  },
+  {
+    uid: RED_STAR_BELGRADE_UID,
+    links: RED_STAR_BELGRADE_SEASON_LINKS
+  },
+  {
+    uid: FORTUNA_DUSSELDORF_UID,
+    links: FORTUNA_DUSSELDORF_SEASON_LINKS
   }
 ] as const;
 

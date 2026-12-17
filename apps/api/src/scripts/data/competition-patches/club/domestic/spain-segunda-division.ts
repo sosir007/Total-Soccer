@@ -46,13 +46,24 @@ export const SPAIN_SEGUNDA_DIVISION_PATCH_METADATA: CompetitionDataMetadata = {
       label: '1989–90 Segunda División - Wikipedia',
       url: 'https://en.wikipedia.org/wiki/1989%E2%80%9390_Segunda_Divisi%C3%B3n',
       remark: '第三名为毕尔巴鄂竞技B队；西班牙人联赛第五，通过附加赛升级。'
+    },
+    {
+      label: 'Málaga CF - Wikipedia',
+      url: 'https://en.wikipedia.org/wiki/M%C3%A1laga_CF',
+      remark: '核对现马拉加与旧CD Málaga的区别，以及1998-99冠军、2007-08亚军。'
+    },
+    {
+      label: '2018–19 Segunda División - Wikipedia',
+      url: 'https://en.wikipedia.org/wiki/2018%E2%80%9319_Segunda_Divisi%C3%B3n',
+      remark: '马拉加为积分榜第三名；皇家马略卡第五，通过升级附加赛晋级。'
     }
   ],
-  lastVerifiedAt: '2026-12-01',
+  lastVerifiedAt: '2026-12-17',
   notes: [
     '1929-2019 以维基赛季表为主；1949-50 至 1967-68 为南北组赛制，按双冠军录入并分摊冠军分。',
     '2019-20 以后按单季最终积分榜前三录入；缺失季军的赛季先保留冠亚军。',
     '2026-12-01 定向复核 1962-63 和 1989-90：补录西班牙人北组亚军，撤销将升级队误记为季军的记录。',
+    '2026-12-17 补录Málaga CF的1998-99冠军、2007-08亚军和2018-19季军；旧CD Málaga单独识别，不将其名次归入现队。',
     '本补录只写入当前数据库里已存在的西班牙俱乐部 standings，缺失俱乐部对应名次先留空。'
   ]
 };
@@ -104,7 +115,8 @@ const CLUB_NAME_MAP: Record<string, string> = {
   Logroñés: '洛格罗尼奥',
   Mallorca: '皇家马略卡',
   Murcia: '穆尔西亚',
-  Málaga: '马拉加',
+  Málaga: '马拉加CD（历史）',
+  'Málaga CF': '马拉加',
   Mérida: '梅里达',
   Numancia: '努曼西亚',
   Osasuna: '奥萨苏纳',
@@ -149,6 +161,7 @@ const INCLUDED_SEGUNDA_CLUB_NAMES = new Set([
   '赫罗纳',
   '拉斯帕尔马斯',
   '皇家马略卡',
+  '马拉加',
   '奥萨苏纳',
   '皇家奥维耶多',
   '皇家社会',
@@ -537,7 +550,7 @@ const RAW_SEGUNDA_DIVISION_ROWS: RawStandingRow[] = [
   },
   {
     season: '1998-99',
-    champions: ['Málaga'],
+    champions: ['Málaga CF'],
     runnerUp: 'Atlético Madrid B',
     thirdPlace: 'Numancia'
   },
@@ -592,7 +605,7 @@ const RAW_SEGUNDA_DIVISION_ROWS: RawStandingRow[] = [
   {
     season: '2007-08',
     champions: ['Numancia'],
-    runnerUp: 'Málaga',
+    runnerUp: 'Málaga CF',
     thirdPlace: 'Sporting Gijón'
   },
   {
@@ -661,7 +674,9 @@ const RAW_SEGUNDA_DIVISION_ROWS: RawStandingRow[] = [
     season: '2018-19',
     champions: ['Osasuna'],
     runnerUp: 'Granada',
-    thirdPlace: 'Mallorca'
+    thirdPlace: 'Málaga CF',
+    previousThirdPlace: 'Mallorca',
+    remark: '按联赛最终积分榜录入；皇家马略卡为第五名及升级附加赛胜者，并非联赛第三名。'
   },
   {
     season: '2019-20',

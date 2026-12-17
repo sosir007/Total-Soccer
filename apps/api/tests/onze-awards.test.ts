@@ -119,7 +119,8 @@ test('媒体阵容仅在荣誉清单回归正常栏目，计分和矩阵仍保�
   const recipients = [
     recipient('cabrini', ONZE_TEAM_OF_THE_YEAR_CODE, 1978),
     recipient('cabrini', 'GUERIN_SPORTIVO_SERIE_A_TEAM_OF_THE_YEAR', 1982),
-    recipient('cabrini', 'GUERIN_SPORTIVO_WORLD_TEAM_OF_THE_YEAR', 1983)
+    recipient('cabrini', 'GUERIN_SPORTIVO_WORLD_TEAM_OF_THE_YEAR', 1983),
+    recipient('cabrini', 'CORRIERE_DELLO_SPORT_SERIE_A_TEAM_OF_THE_YEAR', 1962)
   ].map((r) => ({
     ...r,
     rank: null,
@@ -129,7 +130,7 @@ test('媒体阵容仅在荣誉清单回归正常栏目，计分和矩阵仍保�
       award: { ...r.edition.award, scopeType: AwardScopeType.MEDIA, category: '附加分' }
     }
   }));
-  const expected = ['continentalAward', 'domesticLeagueAward', 'worldAward'];
+  const expected = ['continentalAward', 'domesticLeagueAward', 'worldAward', 'domesticLeagueAward'];
   for (const [index, record] of recipients.entries()) {
     assert.equal(
       service['resolveHonorListAwardDisplayColumn'](record.edition.award as never),
@@ -154,11 +155,12 @@ test('媒体阵容仅在荣誉清单回归正常栏目，计分和矩阵仍保�
   const list = service['buildPlayerHonorListRow'](player as never, rules as never, []);
   assert.match(list.cells.continentalAward.text, /ONZE_TEAM_OF_THE_YEAR/);
   assert.match(list.cells.domesticLeagueAward.text, /GUERIN_SPORTIVO_SERIE_A/);
+  assert.match(list.cells.domesticLeagueAward.text, /CORRIERE_DELLO_SPORT_SERIE_A/);
   assert.match(list.cells.worldAward.text, /GUERIN_SPORTIVO_WORLD/);
   assert.equal(list.cells.mediaAward.items.length, 0);
   const score = service['buildPlayerHonorSummaryRow'](player as never, rules as never, []);
-  assert.equal(score.awardScore, 3);
-  assert.equal(score.scores.mediaAward, 3);
+  assert.equal(score.awardScore, 4);
+  assert.equal(score.scores.mediaAward, 4);
   assert.equal(score.scores.worldAward, 0);
   assert.equal(score.scores.continentalAward, 0);
   assert.equal(score.scores.domesticLeagueAward, 0);

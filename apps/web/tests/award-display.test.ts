@@ -12,6 +12,7 @@ test('媒体阵容附加奖使用最佳阵容布局，不按计分分类推定�
   for (const code of [
     'ONZE_TEAM_OF_THE_YEAR',
     'GUERIN_SPORTIVO_SERIE_A_TEAM_OF_THE_YEAR',
+    'CORRIERE_DELLO_SPORT_SERIE_A_TEAM_OF_THE_YEAR',
     'GUERIN_SPORTIVO_WORLD_TEAM_OF_THE_YEAR'
   ]) {
     assert.equal(isLineupAward({ code, targetType: 'PLAYER', category: '附加分' }), true);
@@ -32,6 +33,7 @@ test('所有阵容结果统一显示入选，不误读银球为第二名或保�
     { code: 'BRAZIL_BOLA_DE_PRATA', category: '国联二级阵容奖' },
     { code: 'FIFA_WORLD_CUP_ALL_STAR_TEAM', category: '世界杯二级阵容奖' },
     { code: 'ONZE_TEAM_OF_THE_YEAR', category: '附加分' },
+    { code: 'CORRIERE_DELLO_SPORT_SERIE_A_TEAM_OF_THE_YEAR', category: '附加分' },
     { code: 'SPAIN_MUNDO_DEPORTIVO_LA_LIGA_TEAM_OF_THE_YEAR', category: null }
   ]) {
     for (const recipient of [

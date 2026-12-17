@@ -2890,7 +2890,13 @@ export class PlayersService {
       if (['ONZE_TEAM_OF_THE_YEAR', 'ESM_TEAM_OF_THE_SEASON'].includes(award.code))
         return 'continentalAward';
       if (award.code === 'GUERIN_SPORTIVO_WORLD_TEAM_OF_THE_YEAR') return 'worldAward';
-      if (award.code === 'GUERIN_SPORTIVO_SERIE_A_TEAM_OF_THE_YEAR') return 'domesticLeagueAward';
+      if (
+        [
+          'GUERIN_SPORTIVO_SERIE_A_TEAM_OF_THE_YEAR',
+          'CORRIERE_DELLO_SPORT_SERIE_A_TEAM_OF_THE_YEAR'
+        ].includes(award.code)
+      )
+        return 'domesticLeagueAward';
     }
 
     const column = this.resolveHonorListAwardColumn(award);
@@ -2946,6 +2952,7 @@ export class PlayersService {
         'WORLD_SOCCER_WORLD_XI',
         'ONZE_TEAM_OF_THE_YEAR',
         'GUERIN_SPORTIVO_SERIE_A_TEAM_OF_THE_YEAR',
+        'CORRIERE_DELLO_SPORT_SERIE_A_TEAM_OF_THE_YEAR',
         'GUERIN_SPORTIVO_WORLD_TEAM_OF_THE_YEAR',
         'SPAIN_MUNDO_DEPORTIVO_LA_LIGA_TEAM_OF_THE_YEAR'
       ].includes(award.code)

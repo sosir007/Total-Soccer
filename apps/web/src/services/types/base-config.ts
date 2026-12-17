@@ -1,3 +1,5 @@
+import type { PaginationResult } from './common';
+
 export type BaseConfigType =
   | 'confederations'
   | 'positions'
@@ -17,6 +19,9 @@ export interface BaseConfigItem {
   description?: string | null;
   enabled?: boolean | null;
   sortOrder: number;
+  countryCount?: number;
+  clubCount?: number;
+  playerCount?: number;
   countryId?: string | null;
   country?: {
     id: string;
@@ -31,6 +36,10 @@ export interface BaseConfigListParams {
   page?: number;
   pageSize?: number;
   keyword?: string;
+}
+
+export interface BaseConfigListResult extends PaginationResult<BaseConfigItem> {
+  missingPlayerCount?: number;
 }
 
 export interface BaseConfigPayload {

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import ClubOverviewContent from '@/components/catalog/ClubOverviewContent.vue';
 import CareerTimelineContent from '@/components/CareerTimelineContent.vue';
 import DetailHero from '@/components/DetailHero.vue';
 import HonorGroupList from '@/components/honors/HonorGroupList.vue';
@@ -201,6 +202,8 @@ function countLineupItems(groups?: LineupPositionGroup[]) {
       @open-player="emit('openPlayer', $event)"
     />
   </SectionCard>
+
+  <ClubOverviewContent :key="country.id" :country-id="country.id" />
 </template>
 
 <style scoped lang="scss">

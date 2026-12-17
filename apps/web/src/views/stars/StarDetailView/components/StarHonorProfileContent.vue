@@ -18,7 +18,7 @@ import {
   findPlayerMediaAwardCareer,
   getPlayerAwardProfileScope,
   isPlayerMediaExtraAward,
-  GUERIN_SERIE_A_LINEUP_CODE
+  isPlayerMediaLeagueLineup
 } from '@/utils/player-award-profile';
 import { getConfederationVariant, getPlacementTextColor } from '@/utils/tag-theme';
 
@@ -334,7 +334,8 @@ function resolvePersonalHonorGroup(
     const career = findPlayerMediaAwardCareer(
       honor.edition.award,
       honor.edition.year,
-      player.profileClubCareers ?? []
+      player.profileClubCareers ?? [],
+      honor.edition.season
     );
     return career ? ensureCareerGroup(groupMap, career) : null;
   }
@@ -384,17 +385,16 @@ function buildAwardHonorLine(honor: AwardRecipientRecord): HonorLine {
   const competition = honor.edition.competitionEdition?.competition ?? award.competition;
   const period = buildAwardHonorPeriod(honor);
   const placementInfo = formatAwardPlacement(honor);
-  const isGuerinLeagueLineup =
-    award.scopeType === 'MEDIA' && award.code === GUERIN_SERIE_A_LINEUP_CODE;
+  const isMediaLeagueLineup = isPlayerMediaLeagueLineup(award);
 
   return {
     key: `award-${award.id}-${normalizePlacementKey(placementInfo.text)}${honor.isScoring === false ? '-non-scoring' : ''}`,
     subjectType: 'award',
     subjectId: award.id,
     subjectName: formatEntityName(award),
-    subjectCategory: competition?.category ?? (isGuerinLeagueLineup ? '国内' : null),
-    subjectLevel: competition?.level ?? (isGuerinLeagueLineup ? '一级' : null),
-    subjectFormat: competition?.format ?? (isGuerinLeagueLineup ? '联赛' : null),
+    subjectCategory: competition?.category ?? (isMediaLeagueLineup ? '国内' : null),
+    subjectLevel: competition?.level ?? (isMediaLeagueLineup ? '一级' : null),
+    subjectFormat: competition?.format ?? (isMediaLeagueLineup ? '联赛' : null),
     subjectSortOrder: award.sortOrder,
     placement: placementInfo.text,
     rank: honor.rank,

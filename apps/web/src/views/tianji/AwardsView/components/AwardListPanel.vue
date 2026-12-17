@@ -15,7 +15,6 @@ import {
   type SemanticTagVariant
 } from '@/utils/tag-theme';
 import { formatEntityName } from '@/utils/entity-name';
-import { isPlayerMediaExtraAward } from '@/utils/player-award-profile';
 import { vStickyTableHeader } from '@/directives/sticky-table-header';
 
 const props = withDefaults(
@@ -124,17 +123,12 @@ function formatDataUpdatedAt(value?: string | null) {
         </el-table-column>
         <el-table-column label="奖项" min-width="220" fixed="left">
           <template #default="{ row }">
-            <div class="award-name-with-tags">
-              <EntityNameCell
-                :id="row.id"
-                type="award"
-                :title="formatEntityName(row)"
-                :subtitle="row.englishName ? `${row.code} · ${row.englishName}` : row.code"
-              />
-              <SemanticTag v-if="isPlayerMediaExtraAward(row)" variant="source-media" size="small">
-                媒体
-              </SemanticTag>
-            </div>
+            <EntityNameCell
+              :id="row.id"
+              type="award"
+              :title="formatEntityName(row)"
+              :subtitle="row.englishName ? `${row.code} · ${row.englishName}` : row.code"
+            />
           </template>
         </el-table-column>
         <el-table-column label="范围" width="100" align="center" header-align="center">
@@ -279,17 +273,6 @@ function formatDataUpdatedAt(value?: string | null) {
 
 .score-value {
   color: var(--text-primary);
-}
-
-.award-name-with-tags {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-
-  .entity-name-cell {
-    flex: 1;
-    min-width: 0;
-  }
 }
 
 .score-value--with-tooltip {

@@ -199,6 +199,17 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     scope: 'custom'
   },
   {
+    key: 'nordic-football-championship',
+    label: '北欧足球锦标赛',
+    file: 'src/scripts/seeds/competitions/national-team/global/seed-nordic-football-championship.ts',
+    dataFiles: [
+      'src/scripts/data/competition-results/national-team/global/nordic-football-championship.ts'
+    ],
+    dataKind: 'competition-results',
+    target: 'national-team',
+    scope: 'custom'
+  },
+  {
     key: 'fifa-club-world-cup',
     label: '国际足联俱乐部世界杯',
     file: 'src/scripts/seeds/competitions/club/global/seed-fifa-club-world-cup.ts',

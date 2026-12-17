@@ -3,10 +3,10 @@ import { api } from '../api';
 import type {
   BaseConfigItem,
   BaseConfigListParams,
+  BaseConfigListResult,
   BaseConfigPayload,
   BaseConfigType
 } from '../types/base-config';
-import type { PaginationResult } from '../types/common';
 
 const prefix = ApiPrefix.BASE_CONFIG;
 
@@ -16,7 +16,7 @@ const API = {
 } as const;
 
 export async function fetchBaseConfigs(type: BaseConfigType, params: BaseConfigListParams) {
-  const response = await api.get<PaginationResult<BaseConfigItem>>(API.LIST(type), {
+  const response = await api.get<BaseConfigListResult>(API.LIST(type), {
     params
   });
 

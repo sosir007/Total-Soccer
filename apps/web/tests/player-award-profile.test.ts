@@ -5,7 +5,8 @@ import {
   findPlayerMediaAwardCareer,
   getPlayerAwardProfileScope,
   isPlayerMediaExtraAward,
-  GUERIN_SERIE_A_LINEUP_CODE
+  GUERIN_SERIE_A_LINEUP_CODE,
+  CORRIERE_SERIE_A_LINEUP_CODE
 } from '../src/utils/player-award-profile.ts';
 import { getSemanticTagStyle, semanticColorGroups } from '../src/utils/tag-theme.ts';
 
@@ -59,6 +60,10 @@ test('只调整指定媒体阵容的详情展示范围，不修改原始计分�
   );
   assert.equal(getPlayerAwardProfileScope(guerin), 'LEAGUE');
   assert.equal(
+    getPlayerAwardProfileScope({ code: CORRIERE_SERIE_A_LINEUP_CODE, scopeType: 'MEDIA' }),
+    'LEAGUE'
+  );
+  assert.equal(
     getPlayerAwardProfileScope({
       code: 'GUERIN_SPORTIVO_WORLD_TEAM_OF_THE_YEAR',
       scopeType: 'MEDIA'
@@ -99,6 +104,23 @@ test('按各次获奖年份匹配俱乐部，未知或转会年歧义不猜测�
     null
   );
   assert.equal(findPlayerMediaAwardCareer(guerin, 1982, [{ ...juve, startYear: null }]), null);
+});
+
+test('罗马体育报按已核实赛季归队，1958转会年分清帕多瓦和佛罗伦萨', () => {
+  const padova = { ...career('padova', 1957, 1958), startSeason: '1957-58', endSeason: '1957-58' };
+  const viola = { ...career('viola', 1958, 1967), startSeason: '1958-59', endSeason: '1966-67' };
+  const award = { code: CORRIERE_SERIE_A_LINEUP_CODE, scopeType: 'MEDIA' as const };
+  const careers = [viola, padova];
+  assert.equal(findPlayerMediaAwardCareer(award, 1958, careers, '1957-58'), padova);
+  assert.equal(findPlayerMediaAwardCareer(award, 1959, careers, '1958-59'), viola);
+  assert.equal(findPlayerMediaAwardCareer(award, 1966, careers, '1965-66'), viola);
+  assert.equal(findPlayerMediaAwardCareer(award, 1958, careers), null);
+  assert.equal(findPlayerMediaAwardCareer(award, 1958, careers, '1956-57'), null);
+  assert.equal(findPlayerMediaAwardCareer(award, 1958, [padova, padova], '1957-58'), null);
+  assert.equal(
+    findPlayerMediaAwardCareer(award, 1958, [{ ...padova, careerType: 'COUNTRY' }], '1957-58'),
+    null
+  );
 });
 
 test('媒体标签使用颜色系统变量并出现在色彩体系目录', () => {

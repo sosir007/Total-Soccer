@@ -17,12 +17,15 @@ const props = defineProps<{
   label: string;
   items: BaseConfigItem[];
   total: number;
+  missingPlayerCount?: number;
+  deletingId: string | null;
   loading: boolean;
   filters: BaseConfigFilters;
   isConfederation: boolean;
   isCity: boolean;
   isPosition: boolean;
   showEnabled: boolean;
+  showPlayerCount: boolean;
 }>();
 
 const emit = defineEmits<{
@@ -37,7 +40,16 @@ const filters = toRef(props, 'filters');
   <div class="panel">
     <div class="panel-header">
       <h3>{{ label }}列表</h3>
-      <span class="status-pill">{{ total }} 条</span>
+      <div class="base-config-counts">
+        <span class="status-pill">{{ total }} 条</span>
+        <span
+          v-if="showPlayerCount && !loading && (missingPlayerCount ?? 0) > 0"
+          class="status-pill"
+          title="全库尚未绑定此项配置的球员人数，不受搜索和分页影响"
+        >
+          缺 {{ missingPlayerCount }} 个球员
+        </span>
+      </div>
     </div>
 
     <el-skeleton v-if="loading && !items.length" :rows="8" animated />
@@ -65,12 +77,6 @@ const filters = toRef(props, 'filters');
         <el-table-column v-if="!isCity" prop="code" label="编码" min-width="96">
           <template #default="{ row }">{{ row.code || '-' }}</template>
         </el-table-column>
-        <el-table-column prop="name" label="名称" min-width="120">
-          <template #default="{ row }">
-            <CityTag v-if="isCity" :city="row" />
-            <span v-else>{{ row.name || '-' }}</span>
-          </template>
-        </el-table-column>
         <el-table-column v-if="isCity" label="管理国家" min-width="120">
           <template #default="{ row }">
             <EntityLink
@@ -80,6 +86,39 @@ const filters = toRef(props, 'filters');
               :name="formatEntityName(row.country)"
             />
           </template>
+        </el-table-column>
+        <el-table-column prop="name" label="名称" min-width="120">
+          <template #default="{ row }">
+            <CityTag v-if="isCity" :city="row" />
+            <span v-else>{{ row.name || '-' }}</span>
+          </template>
+        </el-table-column>
+        <el-table-column
+          v-if="isConfederation"
+          prop="countryCount"
+          label="国家数"
+          width="100"
+          align="center"
+        >
+          <template #default="{ row }">{{ row.countryCount ?? '-' }}</template>
+        </el-table-column>
+        <el-table-column
+          v-if="isConfederation"
+          prop="clubCount"
+          label="球队数"
+          width="100"
+          align="center"
+        >
+          <template #default="{ row }">{{ row.clubCount ?? '-' }}</template>
+        </el-table-column>
+        <el-table-column
+          v-if="showPlayerCount && (isConfederation || isCity)"
+          prop="playerCount"
+          label="球员数"
+          width="100"
+          align="center"
+        >
+          <template #default="{ row }">{{ row.playerCount ?? '-' }}</template>
         </el-table-column>
         <el-table-column v-if="isPosition" prop="group" label="位置组" width="100">
           <template #default="{ row }">{{ row.group || '-' }}</template>
@@ -93,12 +132,30 @@ const filters = toRef(props, 'filters');
         >
           <template #default="{ row }">{{ row.description || '-' }}</template>
         </el-table-column>
+        <el-table-column
+          v-if="showPlayerCount && isPosition"
+          prop="playerCount"
+          label="球员数"
+          width="100"
+          align="center"
+        >
+          <template #default="{ row }">{{ row.playerCount ?? '-' }}</template>
+        </el-table-column>
         <el-table-column v-if="showEnabled" label="状态" width="84">
           <template #default="{ row }">
             <SemanticTag :variant="row.enabled ? 'status-enabled' : 'status-disabled'">
               {{ row.enabled ? '启用' : '停用' }}
             </SemanticTag>
           </template>
+        </el-table-column>
+        <el-table-column
+          v-if="showPlayerCount && !isConfederation && !isCity && !isPosition"
+          prop="playerCount"
+          label="球员数"
+          width="100"
+          align="center"
+        >
+          <template #default="{ row }">{{ row.playerCount ?? '-' }}</template>
         </el-table-column>
         <el-table-column label="操作" width="172" fixed="right">
           <template #default="{ row }">
@@ -107,7 +164,14 @@ const filters = toRef(props, 'filters');
                 <IconFont name="edit" />
                 编辑
               </el-button>
-              <el-button link type="danger" @click="emit('delete', row)">
+              <el-button
+                v-if="!showPlayerCount || row.playerCount === 0"
+                link
+                type="danger"
+                :loading="deletingId === row.id"
+                :disabled="deletingId !== null"
+                @click="emit('delete', row)"
+              >
                 <IconFont name="delete" />
                 删除
               </el-button>
@@ -130,6 +194,13 @@ const filters = toRef(props, 'filters');
 </template>
 
 <style scoped lang="scss">
+.base-config-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
 .base-config-table {
   max-width: 100%;
   width: 100%;

@@ -24,6 +24,7 @@ export class BaseConfigService {
     this.assertType(type);
     const pagination = resolvePagination(query);
     const keyword = this.cleanKeyword(query.keyword);
+    const missingPlayerCount = await this.getMissingPlayerCount(type);
 
     switch (type) {
       case 'confederations': {
@@ -39,6 +40,7 @@ export class BaseConfigService {
         const [items, total] = await this.prisma.$transaction([
           this.prisma.confederation.findMany({
             where,
+            include: { _count: { select: { countries: true, clubs: true, players: true } } },
             orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }],
             skip: pagination.skip,
             take: pagination.take
@@ -46,7 +48,18 @@ export class BaseConfigService {
           this.prisma.confederation.count({ where })
         ]);
 
-        return { items, page: pagination.page, pageSize: pagination.pageSize, total };
+        return {
+          items: items.map(({ _count, ...item }) => ({
+            ...item,
+            countryCount: _count.countries,
+            clubCount: _count.clubs,
+            playerCount: _count.players
+          })),
+          missingPlayerCount,
+          page: pagination.page,
+          pageSize: pagination.pageSize,
+          total
+        };
       }
       case 'positions': {
         const where: Prisma.PositionWhereInput = keyword
@@ -68,8 +81,20 @@ export class BaseConfigService {
           }),
           this.prisma.position.count({ where })
         ]);
+        const counts = await this.prisma.player.groupBy({
+          by: ['primaryRole'],
+          where: { primaryRole: { in: items.map((item) => item.code) } },
+          _count: { _all: true }
+        });
+        const countByCode = new Map(counts.map((row) => [row.primaryRole, row._count._all]));
 
-        return { items, page: pagination.page, pageSize: pagination.pageSize, total };
+        return {
+          items: items.map((item) => ({ ...item, playerCount: countByCode.get(item.code) ?? 0 })),
+          missingPlayerCount,
+          page: pagination.page,
+          pageSize: pagination.pageSize,
+          total
+        };
       }
       case 'player-types': {
         const where = this.buildNamedWhere<Prisma.PlayerTypeWhereInput>(keyword);
@@ -104,6 +129,7 @@ export class BaseConfigService {
         const [items, total] = await this.prisma.$transaction([
           this.prisma.ethnicity.findMany({
             where,
+            include: { _count: { select: { players: true } } },
             orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }],
             skip: pagination.skip,
             take: pagination.take
@@ -111,13 +137,20 @@ export class BaseConfigService {
           this.prisma.ethnicity.count({ where })
         ]);
 
-        return { items, page: pagination.page, pageSize: pagination.pageSize, total };
+        return {
+          items: this.withPlayerCounts(items),
+          missingPlayerCount,
+          page: pagination.page,
+          pageSize: pagination.pageSize,
+          total
+        };
       }
       case 'hair-colors': {
         const where = this.buildNamedWhere<Prisma.HairColorWhereInput>(keyword);
         const [items, total] = await this.prisma.$transaction([
           this.prisma.hairColor.findMany({
             where,
+            include: { _count: { select: { players: true } } },
             orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }],
             skip: pagination.skip,
             take: pagination.take
@@ -125,13 +158,20 @@ export class BaseConfigService {
           this.prisma.hairColor.count({ where })
         ]);
 
-        return { items, page: pagination.page, pageSize: pagination.pageSize, total };
+        return {
+          items: this.withPlayerCounts(items),
+          missingPlayerCount,
+          page: pagination.page,
+          pageSize: pagination.pageSize,
+          total
+        };
       }
       case 'preferred-feet': {
         const where = this.buildNamedWhere<Prisma.PreferredFootWhereInput>(keyword);
         const [items, total] = await this.prisma.$transaction([
           this.prisma.preferredFoot.findMany({
             where,
+            include: { _count: { select: { players: true } } },
             orderBy: [{ sortOrder: 'asc' }, { name: 'asc' }],
             skip: pagination.skip,
             take: pagination.take
@@ -139,7 +179,13 @@ export class BaseConfigService {
           this.prisma.preferredFoot.count({ where })
         ]);
 
-        return { items, page: pagination.page, pageSize: pagination.pageSize, total };
+        return {
+          items: this.withPlayerCounts(items),
+          missingPlayerCount,
+          page: pagination.page,
+          pageSize: pagination.pageSize,
+          total
+        };
       }
       case 'cities': {
         const where: Prisma.CityWhereInput = keyword
@@ -155,6 +201,7 @@ export class BaseConfigService {
         const items = await this.prisma.city.findMany({
           where,
           include: {
+            _count: { select: { players: true } },
             country: {
               select: {
                 id: true,
@@ -164,8 +211,10 @@ export class BaseConfigService {
             }
           }
         });
-        // UID存为文本，按数值排序后再分页，避免不同页之间顺序错乱。
+        // 先按球员数降序，再按UID数值升序，排序后分页以保持跨页顺序。
         items.sort((a, b) => {
+          const playerCountDifference = b._count.players - a._count.players;
+          if (playerCountDifference) return playerCountDifference;
           const aNumeric = /^\d+$/.test(a.uid);
           const bNumeric = /^\d+$/.test(b.uid);
           if (aNumeric !== bNumeric) return aNumeric ? -1 : 1;
@@ -177,13 +226,46 @@ export class BaseConfigService {
         });
 
         return {
-          items: items.slice(pagination.skip, pagination.skip + pagination.take),
+          items: this.withPlayerCounts(
+            items.slice(pagination.skip, pagination.skip + pagination.take)
+          ),
+          missingPlayerCount,
           page: pagination.page,
           pageSize: pagination.pageSize,
           total: items.length
         };
       }
     }
+  }
+
+  private withPlayerCounts<T extends { _count: { players: number } }>(items: T[]) {
+    return items.map(({ _count, ...item }) => ({ ...item, playerCount: _count.players }));
+  }
+
+  private async getMissingPlayerCount(type: BaseConfigType) {
+    const fields = {
+      confederations: 'confederationId',
+      ethnicities: 'ethnicityId',
+      'hair-colors': 'hairColorId',
+      'preferred-feet': 'preferredFootId',
+      cities: 'birthCityId'
+    } as const;
+    if (type in fields) {
+      const field = fields[type as keyof typeof fields];
+      return this.prisma.player.count({ where: { [field]: null } });
+    }
+    if (type === 'positions') {
+      const positions = await this.prisma.position.findMany({ select: { code: true } });
+      return this.prisma.player.count({
+        where: {
+          OR: [
+            { primaryRole: null },
+            { primaryRole: { notIn: positions.map((position) => position.code) } }
+          ]
+        }
+      });
+    }
+    return undefined;
   }
 
   async create(type: BaseConfigType, body: BaseConfigBody) {
@@ -309,42 +391,77 @@ export class BaseConfigService {
     this.assertType(type);
 
     try {
-      switch (type) {
-        case 'confederations':
-          await this.prisma.confederation.delete({ where: { id } });
-          break;
-        case 'positions':
-          await this.prisma.position.delete({ where: { id } });
-          break;
-        case 'player-types':
-          await this.prisma.playerType.delete({ where: { id } });
-          break;
-        case 'potential-ranges':
-          await this.prisma.potentialRange.delete({ where: { id } });
-          break;
-        case 'ethnicities':
-          await this.prisma.ethnicity.delete({ where: { id } });
-          break;
-        case 'hair-colors':
-          await this.prisma.$transaction(async (tx) => {
-            await tx.player.updateMany({
-              where: { hairColorId: id },
-              data: { hairColor: null }
-            });
-            await tx.hairColor.delete({ where: { id } });
-          });
-          break;
-        case 'preferred-feet':
-          await this.prisma.preferredFoot.delete({ where: { id } });
-          break;
-        case 'cities':
-          await this.prisma.city.delete({ where: { id } });
-          break;
-      }
-
-      return { id };
+      return await this.prisma.$transaction(
+        async (tx) => {
+          await this.assertNoLinkedPlayers(tx, type, id);
+          switch (type) {
+            case 'confederations':
+              await tx.confederation.delete({ where: { id } });
+              break;
+            case 'positions':
+              await tx.position.delete({ where: { id } });
+              break;
+            case 'player-types':
+              await tx.playerType.delete({ where: { id } });
+              break;
+            case 'potential-ranges':
+              await tx.potentialRange.delete({ where: { id } });
+              break;
+            case 'ethnicities':
+              await tx.ethnicity.delete({ where: { id } });
+              break;
+            case 'hair-colors':
+              await tx.hairColor.delete({ where: { id } });
+              break;
+            case 'preferred-feet':
+              await tx.preferredFoot.delete({ where: { id } });
+              break;
+            case 'cities':
+              await tx.city.delete({ where: { id } });
+              break;
+          }
+          return { id };
+        },
+        { isolationLevel: Prisma.TransactionIsolationLevel.Serializable }
+      );
     } catch (error) {
       this.handlePrismaError(error);
+    }
+  }
+
+  private async assertNoLinkedPlayers(
+    tx: Prisma.TransactionClient,
+    type: BaseConfigType,
+    id: string
+  ) {
+    let where: Prisma.PlayerWhereInput;
+    switch (type) {
+      case 'confederations':
+        where = { confederationId: id };
+        break;
+      case 'positions': {
+        const position = await tx.position.findUnique({ where: { id }, select: { code: true } });
+        if (!position) throw new NotFoundException('基础配置不存在。');
+        where = { primaryRole: position.code };
+        break;
+      }
+      case 'ethnicities':
+        where = { ethnicityId: id };
+        break;
+      case 'hair-colors':
+        where = { hairColorId: id };
+        break;
+      case 'preferred-feet':
+        where = { preferredFootId: id };
+        break;
+      case 'cities':
+        where = { birthCityId: id };
+        break;
+      default:
+        return;
+    }
+    if (await tx.player.count({ where })) {
+      throw new BadRequestException('该配置已绑定球员，请先在球员资料中解绑后再删除。');
     }
   }
 
