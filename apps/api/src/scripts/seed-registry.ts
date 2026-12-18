@@ -923,6 +923,35 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     scope: 'domestic'
   },
   {
+    key: 'serbian-superliga',
+    label: '塞尔维亚超级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-serbian-superliga.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/serbian-superliga.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'serbia-montenegro-first-league',
+    label: '塞尔维亚和黑山甲级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-serbia-montenegro-first-league.ts',
+    dataFiles: [
+      'src/scripts/data/competition-results/club/domestic/serbia-montenegro-first-league.ts'
+    ],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'yugoslav-first-league',
+    label: '南斯拉夫足球甲级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-yugoslav-first-league.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/yugoslav-first-league.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
     key: 'czechoslovak-first-league',
     label: '捷克斯洛伐克甲级联赛',
     file: 'src/scripts/seeds/competitions/club/domestic/seed-czechoslovak-first-league.ts',

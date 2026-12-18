@@ -8,6 +8,18 @@ export type ManualClubSeed = Omit<SeedClub, 'uid'> & {
 
 export const MANUAL_CLUB_SEEDS: ManualClubSeed[] = [
   {
+    uid: '1957',
+    name: '伏伊伏丁那',
+    englishName: 'FK Vojvodina',
+    shortName: '伏伊伏丁那',
+    alias: 'Vojvodina Novi Sad',
+    countryName: '塞尔维亚',
+    confederationCode: 'UEFA',
+    externalUrl: 'https://en.wikipedia.org/wiki/FK_Vojvodina',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
     uid: '2096',
     name: '马拉加',
     englishName: 'Málaga CF',
