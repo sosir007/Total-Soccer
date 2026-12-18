@@ -87,6 +87,13 @@ function getPlacementStyle(placement: CompetitionStandingPlacement) {
           {{ group.competition.level }}
         </SemanticTag>
         <SemanticTag
+          v-if="group.competition.includeInStats === false"
+          size="small"
+          variant="status-excluded"
+        >
+          仅展示
+        </SemanticTag>
+        <SemanticTag
           size="small"
           :variant="getLifecycleStatusVariant(getCompetitionLifecycleStatus(group))"
         >

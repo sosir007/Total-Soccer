@@ -81,14 +81,14 @@ test('伏伊伏丁那1957关联塞尔维亚，只录两冠三亚两季', () => {
   assert.deepEqual(seasons('伏伊伏丁那', 'THIRD_PLACE'), ['1958-59', '1991-92']);
 });
 
-test('六队128条荣誉采用一级联赛计分，库外名次保留来源且不造球队', () => {
+test('八队136条荣誉采用一级联赛计分，库外名次保留来源且不造球队', () => {
   const rows = editions.flatMap((row) => row.standings);
   const placements = ['CHAMPION', 'RUNNER_UP', 'THIRD_PLACE'];
-  assert.equal(rows.length, 128);
-  assert.equal(new Set(rows.map((row) => row.clubName)).size, 6);
+  assert.equal(rows.length, 136);
+  assert.equal(new Set(rows.map((row) => row.clubName)).size, 8);
   assert.deepEqual(
     placements.map((placement) => rows.filter((row) => row.placement === placement).length),
-    [45, 46, 37]
+    [48, 49, 39]
   );
   assert.deepEqual(
     Object.fromEntries(
@@ -106,7 +106,7 @@ test('六队128条荣誉采用一级联赛计分，库外名次保留来源且�
     Number(
       rows.reduce((sum, row) => sum + [4, 1.6, 1][placements.indexOf(row.placement)], 0).toFixed(2)
     ),
-    290.6
+    309.4
   );
   assert.match(edition('1923').remark!, /库外名次留空：冠军Građanski Zagreb、亚军SAŠK Sarajevo/);
   for (const row of editions) {

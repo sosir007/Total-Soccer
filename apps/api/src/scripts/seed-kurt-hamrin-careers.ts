@@ -83,7 +83,7 @@ const clubSeeds = [
     note: '按用户确认采用29场3球：联赛22场3球、意大利杯6场0球、博览会杯1场0球；不计英意杯5场2球，含该部分的更广合计为34场5球。首末赛季1969-70至1970-71已核实。'
   },
   {
-    uid: '9000000005',
+    uid: '2581',
     name: 'IFK斯德哥尔摩',
     startYear: 1972,
     endYear: 1972,
@@ -147,9 +147,7 @@ async function main() {
     }
     if (validateOnly && !ifkMatches.length) {
       assert.equal(before.careers.length, 0, '发现已有经历，须重新核对后录入');
-      console.log(
-        '预检通过：哈姆林无已有经历，六家俱乐部及瑞典已匹配；需补建自建UID的IFK斯德哥尔摩。'
-      );
+      console.log('预检通过：哈姆林无已有经历，六家俱乐部及瑞典已匹配；需补建IFK斯德哥尔摩。');
       return before.id;
     }
     if (!ifkMatches.length) {
@@ -286,7 +284,7 @@ async function main() {
   assert.equal(detail.initialClubRef?.uid, '1780');
   assert.deepEqual(
     detail.profileClubNames,
-    clubSeeds.filter((seed) => seed.uid !== '9000000005').map((seed) => seed.name)
+    clubSeeds.filter((seed) => seed.uid !== '2581').map((seed) => seed.name)
   );
   assert.deepEqual(
     detail.careers.filter((row) => row.isLegend).map((row) => row.club?.uid),
@@ -303,11 +301,11 @@ async function main() {
     const rows = club.careerTimeline
       .flatMap((group) => group.items)
       .filter((row) => row.player.id === playerId);
-    if (seed.uid === '9000000005') {
+    if (seed.uid === '2581') {
       assert.equal(career.showInProfile, true);
       assert.equal(career.showInClubProfile, false);
       assert.equal(rows.length, 0, '球队不展示的经历不能出现在球队时间线');
-      console.log('IFK斯德哥尔摩UID 9000000005：保留球员经历，球队不展示。');
+      console.log('IFK斯德哥尔摩UID 2581：保留球员经历，球队不展示。');
       continue;
     }
     assert.equal(rows.length, 1, `${seed.name}时间线必须唯一包含哈姆林`);

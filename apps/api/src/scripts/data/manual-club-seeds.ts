@@ -8,6 +8,68 @@ export type ManualClubSeed = Omit<SeedClub, 'uid'> & {
 
 export const MANUAL_CLUB_SEEDS: ManualClubSeed[] = [
   {
+    uid: '130495',
+    name: '安郅马哈奇卡拉',
+    englishName: 'FC Anzhi Makhachkala',
+    shortName: '安郅',
+    alias: '安致马哈奇卡拉、Anji Makhachkala、Анжи Махачкала',
+    countryName: '俄罗斯',
+    confederationCode: 'UEFA',
+    externalUrl: 'https://en.wikipedia.org/wiki/FC_Anzhi_Makhachkala',
+    remark:
+      '2022年失去职业参赛资格并停止职业队运营；2025年获品牌授权的业余球队以安郅名义恢复参赛。“是否存在”按品牌球队仍在活动记录，不代表原职业俱乐部法律主体延续。复出公告：https://t.me/fc_anji_ru/323',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
+    uid: '20040260',
+    name: '迈阿密戴德',
+    englishName: 'Miami Dade',
+    shortName: '迈阿密戴德',
+    alias: 'Miami Dade FC',
+    countryName: '美国',
+    confederationCode: 'CONCACAF',
+    externalUrl: 'https://www.miamidadefc.com/',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
+    uid: '1300153',
+    name: '萨拉热窝',
+    englishName: 'FK Sarajevo',
+    shortName: '萨拉热窝',
+    alias: 'Fudbalski klub Sarajevo',
+    countryName: '波斯尼亚和黑塞哥维那',
+    confederationCode: 'UEFA',
+    externalUrl: 'https://en.wikipedia.org/wiki/FK_Sarajevo',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
+    uid: '1300156',
+    name: '萨拉热窝铁路工人',
+    englishName: 'FK Željezničar Sarajevo',
+    shortName: '萨拉热窝铁路工人',
+    alias: 'Željezničar、Zeljeznicar Sarajevo、萨拉热窝泽列兹尼察',
+    countryName: '波斯尼亚和黑塞哥维那',
+    confederationCode: 'UEFA',
+    externalUrl: 'https://en.wikipedia.org/wiki/FK_%C5%BDeljezni%C4%8Dar_Sarajevo',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
+    uid: '3503604',
+    name: '奥比利奇',
+    englishName: 'FK Obilić',
+    shortName: '奥比利奇',
+    alias: 'Obilic、Obilić Belgrade',
+    countryName: '塞尔维亚',
+    confederationCode: 'UEFA',
+    externalUrl: 'https://en.wikipedia.org/wiki/FK_Obili%C4%87',
+    exists: false,
+    visibleInCatalog: false
+  },
+  {
     uid: '1957',
     name: '伏伊伏丁那',
     englishName: 'FK Vojvodina',
@@ -62,7 +124,7 @@ export const MANUAL_CLUB_SEEDS: ManualClubSeed[] = [
     visibleInCatalog: false
   },
   {
-    uid: '9000000005',
+    uid: '2581',
     name: 'IFK斯德哥尔摩',
     englishName: 'IFK Stockholm',
     shortName: 'IFK斯德哥尔摩',
@@ -71,7 +133,21 @@ export const MANUAL_CLUB_SEEDS: ManualClubSeed[] = [
     confederationCode: 'UEFA',
     visibleInCatalog: false,
     remark:
-      '哈姆林1972年球员生涯末段效力球队，联赛10场5球；9000000005为用户指定的自建UID，不是已核实FM UID，不与AIK或其他斯德哥尔摩球队合并。来源：https://it.wikipedia.org/wiki/Kurt_Hamrin；https://web.archive.org/web/20160314000519/http://www.aik.se/fotboll/historik/500aikare/kurthamr.html'
+      '哈姆林1972年球员生涯末段效力球队，联赛10场5球；不与AIK或其他斯德哥尔摩球队合并。来源：https://it.wikipedia.org/wiki/Kurt_Hamrin；https://web.archive.org/web/20160314000519/http://www.aik.se/fotboll/historik/500aikare/kurthamr.html'
+  },
+  {
+    uid: '91200468',
+    name: '巴姆贝克',
+    englishName: 'HSV Barmbek-Uhlenhorst',
+    shortName: '巴姆贝克',
+    alias: '巴姆贝克-乌伦霍斯特、Hamburger Sportverein Barmbek-Uhlenhorst von 1923 e.V.、BU',
+    countryName: '德国',
+    confederationCode: 'UEFA',
+    externalUrl: 'https://en.wikipedia.org/wiki/HSV_Barmbek-Uhlenhorst',
+    remark:
+      '1923年成立于德国汉堡的俱乐部。主要地方荣誉：1963、1966年汉堡业余联赛冠军，2014-15赛季汉堡杯冠军；汉堡杯是地区协会杯，不是德国足协杯。布雷默曾在本队青训及成年队效力。来源：https://www.hsv-bu.de/historie；https://en.wikipedia.org/wiki/HSV_Barmbek-Uhlenhorst',
+    exists: true,
+    visibleInCatalog: false
   },
   {
     uid: '1026',

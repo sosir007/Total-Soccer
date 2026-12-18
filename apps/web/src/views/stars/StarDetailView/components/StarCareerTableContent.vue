@@ -5,7 +5,7 @@ import PositionTags from '@/components/PositionTags.vue';
 import SemanticTag from '@/components/SemanticTag.vue';
 import type { PlayerDetail } from '@/services/types/catalog';
 import { compareCareerStart } from '@/utils/career-order';
-import { formatPlayerCareerPeriod } from '@/utils/player-detail-careers';
+import { formatPlayerCareerPeriod, isGoalkeeperPosition } from '@/utils/player-detail-careers';
 import { getConfederationVariant } from '@/utils/tag-theme';
 
 type Career = NonNullable<PlayerDetail['careers']>[number];
@@ -196,11 +196,6 @@ function getCareerTableCellSpan({
   }
 
   return { rowspan: 1, colspan: 1 };
-}
-
-function isGoalkeeperPosition(position?: string | null) {
-  const normalized = (position ?? '').trim().toUpperCase();
-  return normalized === 'GK' || normalized.includes('门将') || normalized.includes('守门');
 }
 </script>
 

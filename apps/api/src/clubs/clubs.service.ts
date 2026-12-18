@@ -741,8 +741,7 @@ export class ClubsService {
         clubId,
         edition: {
           competition: {
-            targetType: CompetitionTargetType.CLUB,
-            includeInStats: true
+            targetType: CompetitionTargetType.CLUB
           }
         }
       },

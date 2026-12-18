@@ -39,7 +39,7 @@ export const SWEDEN_FOOTBALL_CHAMPIONSHIP_CLUBS: SeedClub[] = [
   { uid: '1803', name: 'IFK哥德堡' },
   { uid: '1798', name: '赫尔辛堡' },
   { uid: '1797', name: '哈马比' },
-  { uid: '9000000005', name: 'IFK斯德哥尔摩' }
+  { uid: '2581', name: 'IFK斯德哥尔摩' }
 ];
 
 export const SWEDEN_FOOTBALL_CHAMPIONSHIP_EXPECTED_COUNTS: Record<string, [number, number]> = {

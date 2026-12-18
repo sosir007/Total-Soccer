@@ -3,7 +3,10 @@ import test from 'node:test';
 import type { PlayerCareer } from '../src/services/types/catalog';
 import {
   buildPlayerDetailCareers,
-  formatPlayerCareerPeriod
+  formatPlayerCareerPeriod,
+  formatPlayerCareerStats,
+  isGoalkeeperPosition,
+  summarizePlayerCareerSpells
 } from '../src/utils/player-detail-careers';
 
 function career(id: string, overrides: Partial<PlayerCareer> = {}): PlayerCareer {
@@ -131,4 +134,57 @@ test('详情优先显示实际起止年份，赛季回退和国家队均使用�
   );
   assert.equal(formatPlayerCareerPeriod({ startYear: 1995, endYear: 1995 }), '1995');
   assert.equal(formatPlayerCareerPeriod({}), '-');
+});
+
+test('荣誉汇总同队多次效力，重复引用不重复累计且保留分段年份', () => {
+  const first = career('first', {
+    startYear: 1987,
+    endYear: 1989,
+    appearances: 21,
+    cleanSheets: 0,
+    goalsConceded: 28
+  });
+  const second = career('second', {
+    startYear: 1990,
+    endYear: 1991,
+    appearances: 5,
+    cleanSheets: null,
+    goalsConceded: 8
+  });
+  const input = [second, first, first, second];
+  const before = structuredClone(input);
+  const summary = summarizePlayerCareerSpells(input);
+
+  assert.equal(summary.period, '1987 - 1989、1990 - 1991');
+  assert.equal(summary.appearances, 26);
+  assert.equal(summary.cleanSheets, 0);
+  assert.equal(summary.goalsConceded, 36);
+  assert.equal(summary.goals, null);
+  assert.equal(summary.assists, null);
+  assert.deepEqual(input, before);
+});
+
+test('荣誉统计区分门将和非门将，缺项保留位置且不隐藏零值', () => {
+  const keeper = career('keeper', { appearances: 21, goals: 0, goalsConceded: 28 });
+  assert.equal(formatPlayerCareerStats(keeper, true), '场次 21 / 零封 - / 失球 28');
+  assert.equal(formatPlayerCareerStats(keeper, false), '场次 21 / 进球 0 / 助攻 -');
+  assert.equal(formatPlayerCareerStats(career('empty'), true), '');
+  assert.equal(
+    formatPlayerCareerStats(career('zero', { appearances: 0 }), true),
+    '场次 0 / 零封 - / 失球 -'
+  );
+});
+
+test('荣誉门将判定与经历列表的位置回退一致，单边年份仍显示', () => {
+  const rows = buildPlayerDetailCareers({
+    profileClubCareers: [career('keeper', { startYear: 1991 })],
+    primaryRole: 'GK'
+  });
+  assert.equal(
+    rows.some((row) => isGoalkeeperPosition(row.position)),
+    true
+  );
+  assert.equal(summarizePlayerCareerSpells(rows).period, '1991');
+  assert.equal(isGoalkeeperPosition('守门员'), true);
+  assert.equal(isGoalkeeperPosition('MC'), false);
 });

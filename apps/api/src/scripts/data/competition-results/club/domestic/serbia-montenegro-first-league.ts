@@ -24,7 +24,7 @@ export const SERBIA_MONTENEGRO_FIRST_LEAGUE_METADATA: CompetitionDataMetadata = 
   dataKind: 'competition-patches',
   target: 'club',
   scope: 'domestic',
-  lastVerifiedAt: '2026-12-17',
+  lastVerifiedAt: '2026-12-18',
   sources: [
     { label: '赛事沿革、14届最终前三及单季链接', url: SERBIA_MONTENEGRO_FIRST_LEAGUE_URL },
     {
@@ -38,7 +38,7 @@ export const SERBIA_MONTENEGRO_FIRST_LEAGUE_METADATA: CompetitionDataMetadata = 
   ],
   notes: [
     '1992-93至2005-06共14届；南斯拉夫联盟共和国甲级联赛、2003改国名后的塞黑甲级及2005-06塞黑超级联赛合为本赛事。1991-92及以前旧南甲、2006-07起塞尔维亚和黑山各自联赛独立。',
-    '只关联库内三队33条，游击8冠5亚1季、红星5冠8亚1季、伏伊伏丁那5季，共13冠13亚7季79.8分；九条库外名次留空保留来源，包括奥比利奇1997-98冠军，不自动新增球队或关联球员奖杯。',
+    '只关联库内四队37条，游击8冠5亚1季、红星5冠8亚1季、伏伊伏丁那5季、奥比利奇1冠1亚2季，共14冠14亚9季87.4分；五条库外名次留空保留来源，不自动新增球队或关联球员奖杯。',
     '1993-94至1995-96采用包含秋季奖励分的春季IA最终名次，1996-97和1997-98采用IA最终榜；秋季、IB组或其他阶段不重复授冠。1994-95秋季榜首伏伊伏丁那最终季军。',
     '1998-99因战争提前结束，1999年6月12日正式授予游击冠军；按最终榜保留奥比利奇亚军、红星季军，明确中止背景，不将赛季当作无冠军。',
     '直接关联单独补建的塞尔维亚和黑山历史国家，未知FM UID按系统规范用-占位，避免误用旧南斯拉夫586或现代塞尔维亚802；不改变原国家继承关系。',
@@ -47,6 +47,7 @@ export const SERBIA_MONTENEGRO_FIRST_LEAGUE_METADATA: CompetitionDataMetadata = 
 };
 
 export const SERBIA_MONTENEGRO_FIRST_LEAGUE_CLUBS: SeedClub[] = [
+  { uid: '3503604', name: '奥比利奇', countryName: '塞尔维亚' },
   { uid: '1952', name: '贝尔格莱德游击', countryName: '塞尔维亚' },
   { uid: '1955', name: '贝尔格莱德红星', countryName: '塞尔维亚' },
   { uid: '1957', name: '伏伊伏丁那', countryName: '塞尔维亚' }
@@ -55,6 +56,7 @@ export const SERBIA_MONTENEGRO_FIRST_LEAGUE_EXPECTED_COUNTS: Record<
   string,
   [number, number, number]
 > = {
+  奥比利奇: [1, 1, 2],
   贝尔格莱德游击: [8, 5, 1],
   贝尔格莱德红星: [5, 8, 1],
   伏伊伏丁那: [0, 0, 5]
@@ -78,6 +80,7 @@ const PODIUM_ROWS: Array<[string, string, string, string]> = [
   ['2005-06', 'Red Star Belgrade', 'Partizan', 'Voždovac']
 ];
 const SOURCE_CLUBS: Record<string, string> = {
+  Obilić: '奥比利奇',
   Partizan: '贝尔格莱德游击',
   'Red Star Belgrade': '贝尔格莱德红星',
   Vojvodina: '伏伊伏丁那'

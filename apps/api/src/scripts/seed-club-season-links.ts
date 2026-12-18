@@ -83,6 +83,88 @@ const FALKIRK_UID = '1563';
 const CARDIFF_CITY_UID = '625';
 const PANATHINAIKOS_UID = '983';
 const HANNOVER_96_UID = '927';
+const LAZIO_UID = '1140';
+
+const LAZIO_SEASON_LINKS = [
+  {
+    year: 1994,
+    season: '1993-94',
+    externalUrl: 'https://en.wikipedia.org/wiki/1993%E2%80%9394_SS_Lazio_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1995,
+    season: '1994-95',
+    externalUrl: 'https://en.wikipedia.org/wiki/1994%E2%80%9395_SS_Lazio_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1996,
+    season: '1995-96',
+    externalUrl: 'https://en.wikipedia.org/wiki/1995%E2%80%9396_SS_Lazio_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1998,
+    season: '1997-98',
+    externalUrl: 'https://en.wikipedia.org/wiki/1997%E2%80%9398_SS_Lazio_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1999,
+    season: '1998-99',
+    externalUrl: 'https://en.wikipedia.org/wiki/1998%E2%80%9399_SS_Lazio_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2000,
+    season: '1999-00',
+    externalUrl: 'https://en.wikipedia.org/wiki/1999%E2%80%932000_SS_Lazio_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2001,
+    season: '2000-01',
+    externalUrl: 'https://en.wikipedia.org/wiki/2000%E2%80%9301_Serie_A',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 2002,
+    season: '2001-02',
+    externalUrl: 'https://en.wikipedia.org/wiki/2001%E2%80%9302_Serie_A',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 2003,
+    season: '2002-03',
+    externalUrl: 'https://en.wikipedia.org/wiki/2002%E2%80%9303_Serie_A',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 2004,
+    season: '2003-04',
+    externalUrl: 'https://en.wikipedia.org/wiki/2003%E2%80%9304_Serie_A',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 2005,
+    season: '2004-05',
+    externalUrl: 'https://en.wikipedia.org/wiki/2004%E2%80%9305_Serie_A',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 2006,
+    season: '2005-06',
+    externalUrl: 'https://en.wikipedia.org/wiki/2005%E2%80%9306_Serie_A',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 2007,
+    season: '2006-07',
+    externalUrl: 'https://en.wikipedia.org/wiki/2006%E2%80%9307_Serie_A',
+    remark: '赛事赛季页'
+  }
+] as const;
 
 const SUNDERLAND_SEASON_LINKS = [
   {
@@ -3411,6 +3493,7 @@ const KASHIWA_REYSOL_SEASON_LINKS = [
 ] as const;
 
 const CLUB_SEASON_LINK_SEEDS = [
+  { uid: LAZIO_UID, links: LAZIO_SEASON_LINKS },
   { uid: SUNDERLAND_UID, links: SUNDERLAND_SEASON_LINKS },
   { uid: MALAGA_UID, links: MALAGA_SEASON_LINKS },
   { uid: MAINZ_05_UID, links: MAINZ_05_SEASON_LINKS },

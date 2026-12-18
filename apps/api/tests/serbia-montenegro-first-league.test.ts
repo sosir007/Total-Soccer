@@ -54,22 +54,26 @@ test('春季和IA最终排名只计一次，伏伊伏丁那秋季榜首不授冠
   ]);
 });
 
-test('1998-99提前结束但正式授冠，奥比利奇等库外名次保留原始来源', () => {
+test('1998-99提前结束但正式授冠，奥比利奇入库后保留原始来源', () => {
   assert.match(edition('1998-99').remark!, /5月14日.*中止.*6月12日.*授予游击冠军/);
   assert.deepEqual(
     edition('1998-99').standings.map((row) => [row.placement, row.clubName]),
     [
       ['CHAMPION', '贝尔格莱德游击'],
+      ['RUNNER_UP', '奥比利奇'],
       ['THIRD_PLACE', '贝尔格莱德红星']
     ]
   );
-  assert.match(edition('1997-98').remark!, /库外名次留空：冠军奥比利奇/);
-  assert.ok(!edition('1997-98').standings.some((row) => row.placement === 'CHAMPION'));
+  assert.doesNotMatch(edition('1997-98').remark!, /库外名次留空/);
+  assert.equal(
+    edition('1997-98').standings.find((row) => row.placement === 'CHAMPION')?.clubName,
+    '奥比利奇'
+  );
   assert.match(edition('2002-03').remark!, /季军OFK贝尔格莱德（来源名OFK Beograd）/);
   assert.equal(edition('2002-03').standings.length, 2);
 });
 
-test('三队33条次数与冠军年份一致，按国内一级联赛计79.8分', () => {
+test('四队37条次数与冠军年份一致，按国内一级联赛计87.4分', () => {
   assert.deepEqual(seasons('贝尔格莱德游击', 'CHAMPION'), [
     '1992-93',
     '1993-94',
@@ -89,11 +93,11 @@ test('三队33条次数与冠军年份一致，按国内一级联赛计79.8分',
   ]);
   const rows = editions.flatMap((row) => row.standings);
   const placements = ['CHAMPION', 'RUNNER_UP', 'THIRD_PLACE'];
-  assert.equal(rows.length, 33);
-  assert.equal(new Set(rows.map((row) => row.clubName)).size, 3);
+  assert.equal(rows.length, 37);
+  assert.equal(new Set(rows.map((row) => row.clubName)).size, 4);
   assert.deepEqual(
     placements.map((placement) => rows.filter((row) => row.placement === placement).length),
-    [13, 13, 7]
+    [14, 14, 9]
   );
   assert.deepEqual(
     Object.fromEntries(
@@ -111,7 +115,7 @@ test('三队33条次数与冠军年份一致，按国内一级联赛计79.8分',
     Number(
       rows.reduce((sum, row) => sum + [4, 1.6, 1][placements.indexOf(row.placement)], 0).toFixed(2)
     ),
-    79.8
+    87.4
   );
   for (const row of editions) {
     assert.equal(row.standingMode, 'LEAGUE_TOP_THREE');

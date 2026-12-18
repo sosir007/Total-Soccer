@@ -12,7 +12,7 @@ export const YUGOSLAV_FIRST_LEAGUE_METADATA: CompetitionDataMetadata = {
   dataKind: 'competition-patches',
   target: 'club',
   scope: 'domestic',
-  lastVerifiedAt: '2026-12-17',
+  lastVerifiedAt: '2026-12-18',
   sources: [
     { label: '赛事沿革、历届冠亚军及战后前三', url: YUGOSLAV_FIRST_LEAGUE_URL },
     { label: 'RSSSF历届完整积分榜，补足战前联赛第三名', url: YUGOSLAV_FIRST_LEAGUE_RSSSF_URL },
@@ -25,7 +25,7 @@ export const YUGOSLAV_FIRST_LEAGUE_METADATA: CompetitionDataMetadata = {
   ],
   notes: [
     '1923至1939-40战前17届、1946-47至1991-92战后46届，共63届。1934未办、战时全国联赛停办不建正常荣誉；1945共和国及军队代表队锦标赛、1945-46塞尔维亚地区冠军及1992-93起南联盟联赛独立。',
-    '只关联库内6家有荣誉球队，45冠46亚37季共128条、290.6分；55条已知库外名次留空并保留来源。六届早期淘汰赛不推定季军，参赛数未逐届核实留空，不自动关联球员奖杯。',
+    '只关联库内8家有荣誉球队，48冠49亚39季共136条、309.4分；47条已知库外名次留空并保留来源。已补萨拉热窝2冠2亚、萨拉热窝铁路工人1冠1亚2季；SAŠK Sarajevo及Slavija Sarajevo为其他历史球队，不归FK Sarajevo。六届早期淘汰赛不推定季军，参赛数未逐届核实留空，不自动关联球员奖杯。',
     '1985-86与1986-87按最终裁定均为游击冠军；1986-87最终前三游击、维列兹、红星，瓦尔达尔撤销扣分后第五。当时欧冠参赛及临时授冠不另造荣誉。',
     '战前Građanski Zagreb五冠保持历史实体独立，不归萨格勒布迪纳摩或NK Zagreb。1952按最终争冠组、1978-79按官方最终排名，不把阶段榜首或未获足协承认的争议冠军另行授冠。',
     '关联既有历史国家南斯拉夫586及欧足联，国内一级联赛；基础8/3.2/2乘默认质量系数0.5，实际冠亚季4/1.6/1分，无频率、规模或冠军分摊。'
@@ -33,6 +33,8 @@ export const YUGOSLAV_FIRST_LEAGUE_METADATA: CompetitionDataMetadata = {
 };
 
 export const YUGOSLAV_FIRST_LEAGUE_CLUBS: SeedClub[] = [
+  { uid: '1300153', name: '萨拉热窝', countryName: '波斯尼亚和黑塞哥维那' },
+  { uid: '1300156', name: '萨拉热窝铁路工人', countryName: '波斯尼亚和黑塞哥维那' },
   { uid: '1955', name: '贝尔格莱德红星', countryName: '塞尔维亚' },
   { uid: '1952', name: '贝尔格莱德游击', countryName: '塞尔维亚' },
   { uid: '433', name: '哈伊杜克斯普利特', countryName: '克罗地亚' },
@@ -45,6 +47,8 @@ export const YUGOSLAV_FIRST_LEAGUE_CLUBS: SeedClub[] = [
 ];
 
 export const YUGOSLAV_FIRST_LEAGUE_EXPECTED_COUNTS: Record<string, [number, number, number]> = {
+  萨拉热窝: [2, 2, 0],
+  萨拉热窝铁路工人: [1, 1, 2],
   贝尔格莱德红星: [19, 9, 7],
   贝尔格莱德游击: [11, 9, 8],
   哈伊杜克斯普利特: [9, 11, 9],
@@ -124,6 +128,8 @@ const PODIUM_ROWS: Array<[string, string, string, string | null]> = [
 ];
 
 const SOURCE_CLUBS: Record<string, string> = {
+  'FK Sarajevo': '萨拉热窝',
+  Željezničar: '萨拉热窝铁路工人',
   'Red Star': '贝尔格莱德红星',
   Partizan: '贝尔格莱德游击',
   'Hajduk Split': '哈伊杜克斯普利特',

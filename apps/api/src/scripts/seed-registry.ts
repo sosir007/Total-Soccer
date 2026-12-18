@@ -923,10 +923,28 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     scope: 'domestic'
   },
   {
+    key: 'serbian-cup',
+    label: '塞尔维亚杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-serbian-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/serbian-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
     key: 'serbian-superliga',
     label: '塞尔维亚超级联赛',
     file: 'src/scripts/seeds/competitions/club/domestic/seed-serbian-superliga.ts',
     dataFiles: ['src/scripts/data/competition-results/club/domestic/serbian-superliga.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'serbia-montenegro-cup',
+    label: '塞尔维亚和黑山杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-serbia-montenegro-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/serbia-montenegro-cup.ts'],
     dataKind: 'competition-patches',
     target: 'club',
     scope: 'domestic'
@@ -938,6 +956,24 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     dataFiles: [
       'src/scripts/data/competition-results/club/domestic/serbia-montenegro-first-league.ts'
     ],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'yugoslav-super-cup',
+    label: '南斯拉夫超级杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-yugoslav-super-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/yugoslav-super-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'yugoslav-cup',
+    label: '南斯拉夫杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-yugoslav-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/yugoslav-cup.ts'],
     dataKind: 'competition-patches',
     target: 'club',
     scope: 'domestic'

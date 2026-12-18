@@ -18,7 +18,7 @@ import {
 } from '../../../../data/competition-results/club/domestic/serbia-montenegro-first-league.js';
 
 const prisma = new PrismaClient();
-const expected = { editions: 14, standings: 33 };
+const expected = { editions: 14, standings: 37 };
 const placements = ['CHAMPION', 'RUNNER_UP', 'THIRD_PLACE'];
 const profile = {
   name: '塞尔维亚和黑山甲级联赛',
@@ -50,7 +50,7 @@ function validateCounts(rows: Array<{ placement: string; clubName?: string }>) {
   assert.equal(rows.length, expected.standings);
   assert.deepEqual(
     placements.map((placement) => rows.filter((row) => row.placement === placement).length),
-    [13, 13, 7]
+    [14, 14, 9]
   );
   assert.deepEqual(
     Object.fromEntries(
@@ -227,7 +227,7 @@ async function verify(db: Prisma.TransactionClient) {
       assert.equal(row.club?.uid, clubs.find((club) => club.name === row.club?.name)?.uid);
     }
   }
-  console.log('回读通过：塞黑甲14届、三队13冠13亚7季共33条，79.8分；九条库外名次保留来源。');
+  console.log('回读通过：塞黑甲14届、四队14冠14亚9季共37条，87.4分；五条库外名次保留来源。');
 }
 
 async function main() {
@@ -238,7 +238,7 @@ async function main() {
       const { country: existingCountry, federation, existing } = await preflight(tx);
       if (process.argv.includes('--validate-only')) {
         console.log(
-          `预检通过：14届33条，待新增历史国家${existingCountry ? 0 : 1}个，既有赛事${existing ? 1 : 0}项。`
+          `预检通过：14届37条，待新增历史国家${existingCountry ? 0 : 1}个，既有赛事${existing ? 1 : 0}项。`
         );
         return;
       }
@@ -284,7 +284,7 @@ async function main() {
         prisma: tx as PrismaClient,
         patches,
         expected,
-        completedMessage: '塞黑甲14届33条荣誉录入完成。'
+        completedMessage: '塞黑甲14届37条荣誉录入完成。'
       });
       await verify(tx);
       assert.equal(await tx.country.count(), before.countries.length + (existingCountry ? 0 : 1));

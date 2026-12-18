@@ -92,8 +92,16 @@ const infoFields = computed<InfoField[]>(() => [
   { label: '赛制', value: props.formatCompetitionFormat(props.competition) },
   {
     label: '分值',
-    value: formatHonorScores(props.competition.scoreBreakdown),
-    title: describeHonorScores(props.competition.scoreBreakdown)
+    value:
+      props.competition.includeInStats === false
+        ? '仅展示，不计分'
+        : formatHonorScores(props.competition.scoreBreakdown),
+    kind: props.competition.includeInStats === false ? 'tag' : 'text',
+    variant: props.competition.includeInStats === false ? 'status-excluded' : undefined,
+    title:
+      props.competition.includeInStats === false
+        ? '赛事荣誉仅供展示，不参与荣誉数量与荣誉分统计。'
+        : describeHonorScores(props.competition.scoreBreakdown)
   },
   {
     label: '赛事状态',

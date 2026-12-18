@@ -13,7 +13,12 @@ import { formatAwardRecipientPlacementDisplay, isLineupAward } from '@/utils/awa
 import { formatEntityName } from '@/utils/entity-name';
 import { formatHonorEditionLabel } from '@/utils/honor';
 import { placementLabels } from '@/utils/honor';
-import { formatPlayerCareerPeriod } from '@/utils/player-detail-careers';
+import {
+  buildPlayerDetailCareers,
+  formatPlayerCareerStats,
+  isGoalkeeperPosition,
+  summarizePlayerCareerSpells
+} from '@/utils/player-detail-careers';
 import {
   findPlayerMediaAwardCareer,
   getPlayerAwardProfileScope,
@@ -87,6 +92,9 @@ type HonorGroup = {
   appearances?: number | null;
   goals?: number | null;
   assists?: number | null;
+  cleanSheets?: number | null;
+  goalsConceded?: number | null;
+  clubCareers?: PlayerCareer[];
   trophies: HonorLine[];
   awards: HonorLine[];
   achievements: AchievementLine[];
@@ -105,6 +113,8 @@ type HonorGroupBase = Pick<
   | 'appearances'
   | 'goals'
   | 'assists'
+  | 'cleanSheets'
+  | 'goalsConceded'
   | 'sortOrder'
 >;
 type HonorGroupView = Omit<HonorGroup, 'trophies' | 'awards'> & {
@@ -122,6 +132,9 @@ const props = defineProps<{
   player: PlayerDetail;
 }>();
 
+const isGoalkeeperPlayer = computed(() =>
+  buildPlayerDetailCareers(props.player).some((career) => isGoalkeeperPosition(career.position))
+);
 const honorGroups = computed<HonorGroupView[]>(() => buildHonorGroups(props.player));
 const honorSections = computed(() =>
   (['personal', 'club', 'country'] as const)
@@ -244,14 +257,19 @@ function ensureCareerGroup(groupMap: Map<string, HonorGroup>, career: PlayerCare
     countryName: teamType === 'club' ? formatOptionalEntityName(countryRef) : null,
     federationName: federationRef?.name ?? federationRef?.code ?? null
   };
-  const key =
-    teamType === 'country'
-      ? `${teamType}-${team?.id ?? career.countryId ?? team?.name ?? 'unknown'}`
-      : career.id || `${teamType}-${team?.id ?? team?.name ?? 'unknown'}`;
+  const teamId = team?.id ?? (teamType === 'club' ? career.clubId : career.countryId);
+  const key = `${teamType}-${teamId ?? team?.name ?? career.id}`;
   const existing = groupMap.get(key);
 
   if (existing) {
     fillGroupMeta(existing, meta);
+    if (teamType === 'club') {
+      existing.clubCareers ??= [];
+      if (!existing.clubCareers.some((spell) => spell.id === career.id)) {
+        existing.clubCareers.push(career);
+        Object.assign(existing, summarizePlayerCareerSpells(existing.clubCareers));
+      }
+    }
     return existing;
   }
 
@@ -259,15 +277,13 @@ function ensureCareerGroup(groupMap: Map<string, HonorGroup>, career: PlayerCare
   const group: HonorGroup = {
     key,
     type: teamType,
-    teamId: team?.id,
+    teamId,
     teamName: formatEntityName(team, true),
     countryId: meta.countryId,
     countryName: meta.countryName,
     federationName: meta.federationName,
-    period: showCareerMeta ? formatPlayerCareerPeriod(career) : undefined,
-    appearances: showCareerMeta ? career.appearances : undefined,
-    goals: showCareerMeta ? career.goals : undefined,
-    assists: showCareerMeta ? career.assists : undefined,
+    ...(showCareerMeta ? summarizePlayerCareerSpells([career]) : {}),
+    clubCareers: teamType === 'club' ? [career] : undefined,
     trophies: [],
     awards: [],
     achievements: [],
@@ -919,23 +935,12 @@ function isCareerInYear(career: PlayerCareer, year?: number | null) {
   return year >= start && year <= end;
 }
 
-function formatCareerStats(group: HonorGroupBase) {
-  const values = [group.appearances, group.goals, group.assists].filter(
-    (value) => value !== null && value !== undefined
-  );
-
-  return values.length ? values.join('/') : '';
-}
-
-function formatGroupMeta(group: HonorGroupBase) {
-  const period = group.period ? `（${group.period}）` : '';
-  const stats = formatCareerStats(group);
-
-  return `${period}${stats}`;
+function formatGroupStats(group: HonorGroupBase) {
+  return formatPlayerCareerStats(group, isGoalkeeperPlayer.value);
 }
 
 function hasGroupMeta(group: HonorGroupBase) {
-  return Boolean(formatGroupMeta(group));
+  return Boolean(group.period || formatGroupStats(group));
 }
 </script>
 
@@ -964,7 +969,10 @@ function hasGroupMeta(group: HonorGroupBase) {
             />
             <strong v-else>{{ group.teamName }}</strong>
             <span v-if="hasGroupMeta(group)" class="honor-profile-group__meta">
-              {{ formatGroupMeta(group) }}
+              <span v-if="group.period" class="honor-profile-group__period">
+                （{{ group.period }}）
+              </span>
+              <span v-if="formatGroupStats(group)">{{ formatGroupStats(group) }}</span>
             </span>
             <span v-if="group.type !== 'personal'" class="honor-profile-group__tags">
               <EntityLink
@@ -1257,10 +1265,14 @@ function hasGroupMeta(group: HonorGroupBase) {
 
 .honor-profile-group__meta {
   display: inline-flex;
-  gap: 0;
+  gap: 4px;
   align-items: center;
   color: #666;
   font-weight: 600;
+}
+
+.honor-profile-group__period {
+  color: var(--text-color-secondary);
 }
 
 .honor-profile-group__tags {

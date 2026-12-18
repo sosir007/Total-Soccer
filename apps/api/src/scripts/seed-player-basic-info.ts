@@ -94,8 +94,8 @@ async function main() {
     );
 
     const brehme = players.find((player) => player.uid === '41060321');
-    if (findInitialClubCareer(brehme?.careers ?? [])?.club?.name !== '萨尔布吕肯') {
-      throw new Error('布雷默最早已录入经历与萨尔布吕肯不符，取消本次更新。');
+    if (findInitialClubCareer(brehme?.careers ?? [])?.club?.name !== '巴姆贝克') {
+      throw new Error('布雷默最早已录入经历与巴姆贝克不符，取消本次更新。');
     }
   });
 }

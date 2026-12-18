@@ -18,7 +18,7 @@ import {
 } from '../../../../data/competition-results/club/domestic/yugoslav-first-league.js';
 
 const prisma = new PrismaClient();
-const expected = { editions: 63, standings: 128 };
+const expected = { editions: 63, standings: 136 };
 const placements = ['CHAMPION', 'RUNNER_UP', 'THIRD_PLACE'];
 const newClubs = ['1957'].map((uid) => {
   const club = MANUAL_CLUB_SEEDS.find((row) => row.uid === uid);
@@ -53,7 +53,7 @@ function validateCounts(rows: Array<{ placement: string; clubName?: string }>) {
   assert.equal(rows.length, expected.standings);
   assert.deepEqual(
     placements.map((placement) => rows.filter((row) => row.placement === placement).length),
-    [45, 46, 37]
+    [48, 49, 39]
   );
   assert.deepEqual(
     Object.fromEntries(
@@ -241,7 +241,7 @@ async function verify(db: Prisma.TransactionClient) {
     assert.equal(row.englishName, club.englishName);
     assert.equal(row.exists, true);
   }
-  console.log('回读通过：南甲63届、6队45冠46亚37季共128条，计290.6分；伏伊伏丁那1957为2冠3亚2季。');
+  console.log('回读通过：南甲63届、8队48冠49亚39季共136条，计309.4分；伏伊伏丁那1957为2冠3亚2季。');
 }
 
 async function main() {
@@ -252,7 +252,7 @@ async function main() {
       const { country, clubCountry, federation, existing, missingClubs } = await preflight(tx);
       if (process.argv.includes('--validate-only')) {
         console.log(
-          `预检通过：63届128条，待新增俱乐部${missingClubs}家，既有赛事${existing ? 1 : 0}项。`
+          `预检通过：63届136条，待新增俱乐部${missingClubs}家，既有赛事${existing ? 1 : 0}项。`
         );
         return;
       }
@@ -310,7 +310,7 @@ async function main() {
         prisma: tx as PrismaClient,
         patches,
         expected,
-        completedMessage: '南甲63届128条荣誉录入完成。'
+        completedMessage: '南甲63届136条荣誉录入完成。'
       });
       await verify(tx);
       assert.equal(await tx.club.count(), before.clubs.length + missingClubs);
