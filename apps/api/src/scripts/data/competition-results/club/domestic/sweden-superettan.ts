@@ -1,6 +1,7 @@
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
+import { SWEDEN_HONOR_CLUBS, SWEDEN_SOURCE_CLUB_NAMES } from '../../../sweden-clubs.js';
 
 export const SWEDEN_SUPERETTAN_CODE = 'SWEDEN_SUPERETTAN';
 export const SWEDEN_SUPERETTAN_URL = 'https://en.wikipedia.org/wiki/Superettan';
@@ -11,7 +12,7 @@ export const SWEDEN_SUPERETTAN_METADATA: CompetitionDataMetadata = {
   dataKind: 'competition-patches',
   target: 'club',
   scope: 'domestic',
-  lastVerifiedAt: '2026-12-17',
+  lastVerifiedAt: '2026-12-18',
   sources: [
     { label: 'Superettan沿革、赛制及2000起历届名次', url: SWEDEN_SUPERETTAN_URL },
     {
@@ -45,35 +46,42 @@ export const SWEDEN_SUPERETTAN_METADATA: CompetitionDataMetadata = {
   ],
   notes: [
     '2000年创办的现行瑞典全国第二级别联赛，名称瑞典足球超甲级联赛、简称瑞典超甲，Superettan；按用户确认追加别名瑞典冠军联赛。历史Division 2及1987-1999旧Division 1另行整理，不混入现代Ettan第三级、Division 2第四级。',
-    '2000-2026共27个完赛自然年赛季，各16队；只关联库内球队3冠1亚1季共5条3.65分：马尔默2000亚军、AIK索尔纳2005冠军、哈马比2014冠军、赫尔辛堡2018冠军及2021季军。IFK哥德堡无此项荣誉。76条库外名次留空并保留原始名称及来源，不新增球队，不自动关联球员奖杯，2027未赛不预录。',
+    '2000-2026共27个完赛自然年赛季，各16队；关联库内18支获荣誉球队18冠13亚11季共42条25.95分。39条库外名次留空并保留原始名称及来源，不自动关联球员奖杯，2027未赛不预录。',
     '只取常规联赛最终积分榜前三，采用LEAGUE_TOP_THREE，不以升级资格或附加赛胜负改写名次；2021赫尔辛堡通过附加赛升级仍为第三，2014哈马比与松兹瓦尔同积61分，哈马比净胜球优势单独夺冠。',
     '2026总表的附加赛栏仍写To be decided，单季积分榜及RSSSF最终榜明确北雪平冠军、法尔肯堡亚军、瓦尔贝里季军，按最终联赛排名记录，2026赫尔辛堡第11无前三。',
     '沿用CLUB_DOMESTIC_LEVEL_2_LEAGUE，基础冠亚季2/0.8/0.5乘默认国家质量系数0.5为1/0.4/0.25分；每季单冠，无频率、规模或冠军分摊。'
   ]
 };
 
-export const SWEDEN_SUPERETTAN_CLUBS: SeedClub[] = [
-  { uid: '1816', name: '马尔默' },
-  { uid: '1780', name: 'AIK索尔纳' },
-  { uid: '1803', name: 'IFK哥德堡' },
-  { uid: '1798', name: '赫尔辛堡' },
-  { uid: '1797', name: '哈马比' }
-];
+export const SWEDEN_SUPERETTAN_CLUBS: SeedClub[] = SWEDEN_HONOR_CLUBS;
 
 export const SWEDEN_SUPERETTAN_EXPECTED_COUNTS: Record<string, [number, number, number]> = {
   马尔默: [0, 1, 0],
-  AIK索尔纳: [1, 0, 0],
   IFK哥德堡: [0, 0, 0],
+  AIK索尔纳: [1, 0, 0],
+  北雪平: [2, 1, 0],
+  埃尔夫斯堡: [0, 0, 0],
+  哈尔姆斯塔德: [1, 1, 2],
+  卡尔马: [2, 1, 0],
+  赫根: [1, 1, 1],
+  斯莱普纳: [0, 0, 0],
+  尤尔加登: [1, 0, 0],
+  米亚尔比: [2, 0, 2],
+  天狼星: [1, 0, 1],
+  厄勒布鲁: [0, 2, 0],
+  代格福什: [1, 1, 0],
+  哥德堡盖斯: [0, 1, 1],
+  奥斯达: [2, 2, 1],
+  奥尔格里特: [1, 0, 1],
+  兰斯克鲁纳: [0, 1, 1],
+  桑德维肯: [0, 0, 0],
+  阿特维达堡: [1, 1, 0],
+  IFK斯德哥尔摩: [0, 0, 0],
   赫尔辛堡: [1, 0, 1],
   哈马比: [1, 0, 0]
 };
 
-const CLUB_NAMES: Record<string, string> = {
-  'Malmö FF': '马尔默',
-  AIK: 'AIK索尔纳',
-  'Helsingborgs IF': '赫尔辛堡',
-  'Hammarby IF': '哈马比'
-};
+const CLUB_NAMES: Record<string, string> = SWEDEN_SOURCE_CLUB_NAMES;
 
 // 自然年赛季、冠军、亚军、联赛第三；升级附加赛胜者不替代联赛排名。
 const PODIUM_ROWS: Array<[number, string, string, string]> = [
@@ -132,7 +140,7 @@ export const SWEDEN_SUPERETTAN_PATCHES: SeedCompetitionPatch[] = PODIUM_ROWS.map
         names
           .map((name, index) => `${labels[index]}${CLUB_NAMES[name] ?? name}（来源名${name}）`)
           .join('，') + '。',
-        `库外名次留空：${missing.join('、')}。`,
+        missing.length ? `库外名次留空：${missing.join('、')}。` : null,
         year === 2014 ? '哈马比与松兹瓦尔同积61分，以净胜球优势单独夺冠。' : null,
         year === 2021 ? '赫尔辛堡联赛第三，虽通过升级附加赛升级，仍仅记一次季军。' : null,
         year === 2026

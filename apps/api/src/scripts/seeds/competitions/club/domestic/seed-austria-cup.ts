@@ -13,6 +13,7 @@ import { CONFEDERATION_SEEDS, pickSeedCountries } from '../../../../helpers/seed
 import {
   AUSTRIA_CUP_CLUBS,
   AUSTRIA_CUP_CODE,
+  AUSTRIA_CUP_METADATA,
   AUSTRIA_CUP_PATCHES,
   AUSTRIA_CUP_URL
 } from '../../../../data/competition-results/club/domestic/austria-cup.js';
@@ -51,9 +52,8 @@ async function main() {
     description:
       '奥地利足球协会主办的全国性杯赛，1918-19首届，早期维也纳杯沿用同一历史。1930-31采用积分循环制，其他届次按最终决赛结果记录。1938-44德国杯、1945非官方解放杯及2007-08业余杯不并入。',
     dataComplete: false,
-    dataUpdatedAt: new Date('2026-12-03T00:00:00.000Z'),
-    dataRemark:
-      '1918-19至2025-26共91届，关联库内五队50冠、35亚共85条；库外名次留空，仅冠亚军，不推定季殿军。蓝白林茨按用户确认历史合并口径关联老FC林茨1977-78、1993-94亚军并注明时名；萨尔茨堡沿用库内既有分段。国家系数0.5后冠军1.5分、亚军0.75分，不折半；不自动关联球员。',
+    dataUpdatedAt: new Date('2026-12-18T00:00:00.000Z'),
+    dataRemark: AUSTRIA_CUP_METADATA.notes!.join(' '),
     enabled: true,
     includeInStats: true,
     sortOrder: 7552
@@ -73,7 +73,7 @@ async function main() {
     scope: { countryNames: ['奥地利'] },
     editions: validateOnly ? AUSTRIA_CUP_PATCHES : [],
     buildStandings: (edition) => edition.standings,
-    expected: validateOnly ? { editions: 91, standings: 85 } : { editions: 0, standings: 0 },
+    expected: validateOnly ? { editions: 91, standings: 104 } : { editions: 0, standings: 0 },
     allowPartialStandings: true,
     validateOnly,
     completedMessage: '奥地利杯赛事资料已建立。'
@@ -83,8 +83,8 @@ async function main() {
   await runCompetitionPatchSeed({
     prisma,
     patches: AUSTRIA_CUP_PATCHES,
-    expected: { editions: 91, standings: 85 },
-    completedMessage: '奥地利杯91届 / 库内五队85条冠亚军荣誉录入完成。'
+    expected: { editions: 91, standings: 104 },
+    completedMessage: '奥地利杯91届 / 库内八队104条冠亚军荣誉录入完成。'
   });
 }
 

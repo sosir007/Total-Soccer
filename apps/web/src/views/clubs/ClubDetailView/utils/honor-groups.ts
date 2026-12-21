@@ -5,6 +5,7 @@ const ENGLISH_TOP_FLIGHT_CODES = ['ENGLAND_PREMIER_LEAGUE', 'ENGLAND_FIRST_DIVIS
 const ENGLISH_SECOND_TIER_CODES = ['ENGLAND_CHAMPIONSHIP', 'ENGLAND_SECOND_DIVISION'] as const;
 const GERMAN_TOP_FLIGHT_CODES = ['GERMANY_BUNDESLIGA', 'GERMAN_FOOTBALL_CHAMPIONSHIP'] as const;
 const SWEDISH_TOP_FLIGHT_CODES = ['SWEDEN_ALLSVENSKAN', 'SWEDEN_FOOTBALL_CHAMPIONSHIP'] as const;
+const AUSTRIAN_TOP_FLIGHT_CODES = ['AUSTRIA_BUNDESLIGA', 'AUSTRIA_FOOTBALL_CHAMPIONSHIP'] as const;
 const DUTCH_TOP_FLIGHT_CODES = [
   'NETHERLANDS_EREDIVISIE',
   'NETHERLANDS_FOOTBALL_CHAMPIONSHIP'
@@ -48,6 +49,14 @@ export function mergeSwedishTopFlightGroups(groups: HonorGroupedRecord[]) {
     codes: SWEDISH_TOP_FLIGHT_CODES,
     code: 'SWEDEN_TOP_FLIGHT',
     shortName: '瑞典顶级联赛'
+  });
+}
+
+export function mergeAustrianTopFlightGroups(groups: HonorGroupedRecord[]) {
+  return mergeTopFlightGroups(groups, {
+    codes: AUSTRIAN_TOP_FLIGHT_CODES,
+    code: 'AUSTRIA_TOP_FLIGHT',
+    shortName: '奥地利顶级联赛'
   });
 }
 

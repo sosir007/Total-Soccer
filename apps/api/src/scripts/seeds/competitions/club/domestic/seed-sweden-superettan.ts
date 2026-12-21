@@ -17,7 +17,7 @@ import {
 } from '../../../../data/competition-results/club/domestic/sweden-superettan.js';
 
 const prisma = new PrismaClient();
-const expected = { editions: 27, standings: 5 };
+const expected = { editions: 27, standings: 42 };
 const placements = ['CHAMPION', 'RUNNER_UP', 'THIRD_PLACE'];
 const profile = {
   name: '瑞典足球超甲级联赛',
@@ -47,7 +47,7 @@ function validateCounts(rows: Array<{ placement: string; clubName?: string }>) {
   assert.equal(rows.length, expected.standings);
   assert.deepEqual(
     placements.map((p) => rows.filter((row) => row.placement === p).length),
-    [3, 1, 1]
+    [18, 13, 11]
   );
   assert.deepEqual(
     Object.fromEntries(
@@ -203,7 +203,7 @@ async function verify(db: Prisma.TransactionClient) {
     }
   }
   console.log(
-    '回读通过：瑞典超甲2000至2026共27届，库内四队3冠1亚1季5条、3.65分，76个库外名次留空。'
+    '回读通过：瑞典超甲2000至2026共27届，库内18队18冠13亚11季42条、25.95分，39个库外名次留空。'
   );
 }
 
@@ -215,7 +215,7 @@ async function main() {
       const { country, federation, existing } = await preflight(tx);
       if (process.argv.includes('--validate-only')) {
         console.log(
-          `预检通过：27届5条，五队UID与国家关联一致，既有瑞典足球超甲级联赛${existing ? 1 : 0}项。`
+          `预检通过：27届42条，库内球队UID与国家关联一致，既有瑞典足球超甲级联赛${existing ? 1 : 0}项。`
         );
         return;
       }
@@ -253,7 +253,7 @@ async function main() {
         prisma: tx as PrismaClient,
         patches,
         expected,
-        completedMessage: '瑞典超甲27届5条荣誉录入完成。'
+        completedMessage: '瑞典超甲27届42条荣誉录入完成。'
       });
       await verify(tx);
       assert.deepEqual(

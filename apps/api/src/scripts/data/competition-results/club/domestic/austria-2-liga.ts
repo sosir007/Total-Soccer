@@ -12,7 +12,7 @@ export const AUSTRIA_2_LIGA_METADATA: CompetitionDataMetadata = {
   dataKind: 'competition-patches',
   target: 'club',
   scope: 'domestic',
-  lastVerifiedAt: '2026-12-03',
+  lastVerifiedAt: '2026-12-18',
   sources: [
     { label: '奥乙官方积分榜', url: 'https://www.2liga.at/de/tabelle' },
     {
@@ -35,7 +35,7 @@ export const AUSTRIA_2_LIGA_METADATA: CompetitionDataMetadata = {
   ],
   notes: [
     '先建1974-75至2025-26现代全国二级联赛52届，统一Nationalliga、2. Division、Erste Division、Erste Liga及2. Liga名称；1974年前维也纳第二等级、国家B级及地区第二级别暂不并入，2026-27未完赛不录。',
-    '仅关联现有蓝白林茨与奥地利萨尔茨堡两队4冠1亚1季共6条；库外球队名次留空，不新增球队、不自动关联球员，不把二队、列弗宁成绩记给一线队。',
+    '关联库内五队9冠4亚3季共16条；已补林茨竞技4冠2亚2季、沃尔夫斯贝格1冠、弗洛里茨多夫1亚。库外球队名次留空，不自动关联球员，不把二队、列弗宁成绩记给一线队。',
     '44个普通赛季按最终二级联赛积分榜前三；升级附加赛、升级许可和降级处罚不代替最终积分榜，2020-21冠军蓝白林茨未升级仍记完整冠军。',
     '1985-86至1992-93八届为一、二级混合附加赛时期，不直接把秋季、中间附加赛或下组前三认作奥乙冠亚季军。1990-91老林茨秋季第二、混合附加赛第一并升级，正式二级冠军认定待核；本批撤下此前关联的冠军，所有待核名次留空。',
     '萨尔茨堡1986-87冠军在英文联赛及红牛汇总中出现，但德文附加赛表和萨尔茨堡档案不一致；1988-89升级也不自动视作冠军，两届冠军均先留空。',
@@ -47,7 +47,10 @@ export const AUSTRIA_2_LIGA_METADATA: CompetitionDataMetadata = {
 
 export const AUSTRIA_2_LIGA_CLUBS: SeedClub[] = [
   { uid: '137962', name: '蓝白林茨' },
-  { uid: '16046867', name: '奥地利萨尔茨堡' }
+  { uid: '16046867', name: '奥地利萨尔茨堡' },
+  { uid: '154', name: '林茨竞技' },
+  { uid: '16034828', name: '沃尔夫斯贝格' },
+  { uid: '137947', name: '弗洛里茨多夫' }
 ];
 
 type LeagueRow = [
@@ -115,7 +118,11 @@ const LEAGUE_ROWS: LeagueRow[] = [
 const aliases: Record<string, string> = {
   'SV Austria Salzburg': '奥地利萨尔茨堡',
   'FC Linz': '蓝白林茨',
-  'FC Blau-Weiß Linz': '蓝白林茨'
+  'FC Blau-Weiß Linz': '蓝白林茨',
+  'Linzer ASK': '林茨竞技',
+  'LASK Linz': '林茨竞技',
+  'Wolfsberger AC/SK St. Andrä': '沃尔夫斯贝格',
+  'Floridsdorfer AC': '弗洛里茨多夫'
 };
 
 function seasonUrl(season: string) {

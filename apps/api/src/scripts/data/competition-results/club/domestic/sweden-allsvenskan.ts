@@ -1,6 +1,7 @@
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
+import { SWEDEN_HONOR_CLUBS, SWEDEN_SOURCE_CLUB_NAMES } from '../../../sweden-clubs.js';
 
 export const SWEDEN_ALLSVENSKAN_CODE = 'SWEDEN_ALLSVENSKAN';
 export const SWEDEN_ALLSVENSKAN_URL = 'https://en.wikipedia.org/wiki/Allsvenskan';
@@ -10,7 +11,7 @@ export const SWEDEN_ALLSVENSKAN_METADATA: CompetitionDataMetadata = {
   dataKind: 'competition-patches',
   target: 'club',
   scope: 'domestic',
-  lastVerifiedAt: '2026-12-17',
+  lastVerifiedAt: '2026-12-18',
   sources: [
     { label: '瑞超沿革、赛制与常规赛榜首统计', url: SWEDEN_ALLSVENSKAN_URL },
     {
@@ -28,7 +29,7 @@ export const SWEDEN_ALLSVENSKAN_METADATA: CompetitionDataMetadata = {
     { label: 'RSSSF：2026最终积分榜', url: 'https://www.rsssf.org/tablesz/zwed2026.html' }
   ],
   notes: [
-    '1924-25至2026共102个完赛赛季，库内5队53冠56亚46季共155条，142条已知库外名次留空并保留结果和来源。2027未赛不录。',
+    '1924-25至2026共102个完赛赛季，关联库内22支获荣誉球队102冠99亚93季共294条；剩余3个库外名次为1949-50亚军延雪平南区、1950-51亚军Råå IF、1960亚军马尔默IFK，留空并保留结果和来源。2027未赛不录。',
     '1924-25至1929-30保留联赛冠军，但不称全国冠军；早期Svenska Mästerskapet及Svenska Serien独立，不并入。',
     '1982-1990采用季后赛最终冠亚军，四强只在届次备注展示，不推定唯一或并列季军；1991-1992采用冠军组最终前三。常规赛榜首不另授冠，不重复计分。',
     '1957-58为33轮过渡长赛季，只计一届；1959起自然年赛季。按名次记冠亚季，瑞典第四名铜牌不误作季军。',
@@ -37,45 +38,36 @@ export const SWEDEN_ALLSVENSKAN_METADATA: CompetitionDataMetadata = {
   ]
 };
 
-export const SWEDEN_ALLSVENSKAN_CLUBS: SeedClub[] = [
-  { uid: '1816', name: '马尔默' },
-  { uid: '1803', name: 'IFK哥德堡' },
-  { uid: '1780', name: 'AIK索尔纳' },
-  { uid: '1798', name: '赫尔辛堡' },
-  { uid: '1797', name: '哈马比' }
-];
+export const SWEDEN_ALLSVENSKAN_CLUBS: SeedClub[] = SWEDEN_HONOR_CLUBS;
 
 export const SWEDEN_ALLSVENSKAN_EXPECTED_COUNTS: Record<string, [number, number, number]> = {
   马尔默: [24, 16, 8],
   IFK哥德堡: [15, 12, 14],
   AIK索尔纳: [6, 15, 12],
+  北雪平: [13, 11, 5],
+  埃尔夫斯堡: [6, 8, 5],
+  哈尔姆斯塔德: [4, 2, 2],
+  卡尔马: [1, 1, 2],
+  赫根: [1, 1, 2],
+  斯莱普纳: [1, 1, 1],
+  尤尔加登: [8, 5, 11],
+  米亚尔比: [1, 0, 0],
+  天狼星: [1, 0, 0],
+  厄勒布鲁: [0, 1, 2],
+  代格福什: [0, 2, 2],
+  哥德堡盖斯: [4, 4, 4],
+  奥斯达: [4, 3, 4],
+  奥尔格里特: [3, 2, 5],
+  兰斯克鲁纳: [0, 0, 1],
+  桑德维肯: [0, 0, 1],
+  阿特维达堡: [2, 2, 0],
+  IFK斯德哥尔摩: [0, 0, 0],
   赫尔辛堡: [7, 8, 8],
   哈马比: [1, 5, 4]
 };
 
 const CLUB_NAMES: Record<string, string> = {
-  'Malmö FF': '马尔默',
-  'IFK Göteborg': 'IFK哥德堡',
-  AIK: 'AIK索尔纳',
-  'Helsingborgs IF': '赫尔辛堡',
-  'Hammarby IF': '哈马比',
-  'IFK Norrköping': '北雪平',
-  'Djurgårdens IF': '尤尔加登',
-  'IF Elfsborg': '埃尔夫斯堡',
-  GAIS: '哥德堡盖斯',
-  'Östers IF': '厄斯特',
-  'Örgryte IS': '奥尔格里特',
-  'Halmstads BK': '哈尔姆斯塔德',
-  'Kalmar FF': '卡尔马',
-  'Åtvidabergs FF': '阿特维达堡',
-  'BK Häcken': '赫根',
-  'Örebro SK': '厄勒布鲁',
-  'Degerfors IF': '代格福什',
-  'IK Sleipner': '斯莱普纳',
-  'Mjällby AIF': '米亚尔比',
-  'IK Sirius': '天狼星',
-  'Landskrona BoIS': '兰斯克鲁纳',
-  'Sandvikens IF': '桑德维肯',
+  ...SWEDEN_SOURCE_CLUB_NAMES,
   'IFK Malmö': '马尔默IFK',
   'Jönköpings Södra IF': '延雪平南区',
   'Råå IF': 'Råå IF'
@@ -194,10 +186,10 @@ const PLAYOFF_CONTEXT: Record<string, [string, string, string]> = {
   '1984': ['IFK哥德堡', '哈马比', '布拉格（IK Brage）'],
   '1985': ['马尔默', '卡尔马', '马尔默'],
   '1986': ['马尔默', 'IFK哥德堡', '北雪平'],
-  '1987': ['马尔默', '北雪平', '厄斯特'],
+  '1987': ['马尔默', '北雪平', '奥斯达'],
   '1988': ['马尔默', 'IFK哥德堡', '奥尔格里特'],
   '1989': ['马尔默', '哥德堡盖斯', '厄勒布鲁'],
-  '1990': ['IFK哥德堡', '厄勒布鲁', '厄斯特']
+  '1990': ['IFK哥德堡', '厄勒布鲁', '奥斯达']
 };
 const existingNames = new Set(SWEDEN_ALLSVENSKAN_CLUBS.map((club) => club.name));
 const placements = [

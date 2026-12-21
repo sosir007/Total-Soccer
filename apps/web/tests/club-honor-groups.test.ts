@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import type { HonorGroupedRecord } from '../src/services/types/catalog';
 import {
+  mergeAustrianTopFlightGroups,
   mergeEnglishTopFlightGroups,
   mergeJapaneseHonorGroups,
   mergeSwedishTopFlightGroups
@@ -282,4 +283,130 @@ test('瑞典空数据和单阶段维持原样，输入顺序相反时仍保留�
     merged.placements.CHAMPION?.map((e) => e.season),
     ['1900', '2018']
   );
+});
+
+test('奥地利维也纳新旧顶级联赛汇总24冠19亚17季，保留赛事与赛季入口，杯赛和二级联赛独立', () => {
+  const history = group(
+    'AUSTRIA_FOOTBALL_CHAMPIONSHIP',
+    {
+      CHAMPION: [
+        '1923-24',
+        '1925-26',
+        '1948-49',
+        '1949-50',
+        '1952-53',
+        '1960-61',
+        '1961-62',
+        '1962-63',
+        '1968-69',
+        '1969-70'
+      ],
+      RUNNER_UP: [
+        '1919-20',
+        '1920-21',
+        '1922-23',
+        '1924-25',
+        '1936-37',
+        '1945-46',
+        '1951-52',
+        '1953-54',
+        '1963-64',
+        '1971-72'
+      ],
+      THIRD_PLACE: [
+        '1933-34',
+        '1937-38',
+        '1947-48',
+        '1950-51',
+        '1956-57',
+        '1965-66',
+        '1966-67',
+        '1967-68'
+      ]
+    },
+    'DISCONTINUED'
+  );
+  const league = group('AUSTRIA_BUNDESLIGA', {
+    CHAMPION: [
+      '1975-76',
+      '1977-78',
+      '1978-79',
+      '1979-80',
+      '1980-81',
+      '1983-84',
+      '1984-85',
+      '1985-86',
+      '1990-91',
+      '1991-92',
+      '1992-93',
+      '2002-03',
+      '2005-06',
+      '2012-13'
+    ],
+    RUNNER_UP: [
+      '1981-82',
+      '1982-83',
+      '1986-87',
+      '1987-88',
+      '1989-90',
+      '1993-94',
+      '2003-04',
+      '2009-10',
+      '2016-17'
+    ],
+    THIRD_PLACE: [
+      '1976-77',
+      '1988-89',
+      '2004-05',
+      '2007-08',
+      '2008-09',
+      '2010-11',
+      '2015-16',
+      '2021-22',
+      '2024-25'
+    ]
+  });
+  const cup = group('AUSTRIA_CUP', { CHAMPION: ['2002-03'] });
+  const secondTier = group('AUSTRIA_2_LIGA', { CHAMPION: ['2022-23'] });
+  const international = group('UEFA_CUP_WINNERS_CUP', { RUNNER_UP: ['1977-78'] }, 'DISCONTINUED');
+  const input = [history, league, cup, secondTier, international];
+  const snapshot = structuredClone(input);
+  const merged = mergeAustrianTopFlightGroups(input);
+  assert.deepEqual(
+    merged.map((row) => row.competition.code),
+    ['AUSTRIA_TOP_FLIGHT', 'AUSTRIA_CUP', 'AUSTRIA_2_LIGA', 'UEFA_CUP_WINNERS_CUP']
+  );
+  assert.equal(merged[0].competition.shortName, '奥地利顶级联赛');
+  assert.equal(merged[0].competition.lifecycleStatus, 'CURRENT');
+  assert.deepEqual(
+    (['CHAMPION', 'RUNNER_UP', 'THIRD_PLACE'] as const).map(
+      (placement) => merged[0].placements[placement]?.length
+    ),
+    [24, 19, 17]
+  );
+  assert.deepEqual(
+    merged[0].titleLinks?.map((link) => link.id),
+    ['AUSTRIA_BUNDESLIGA-id', 'AUSTRIA_FOOTBALL_CHAMPIONSHIP-id']
+  );
+  for (const placement of ['CHAMPION', 'RUNNER_UP', 'THIRD_PLACE'] as const)
+    assert.deepEqual(merged[0].placements[placement], [
+      ...history.placements[placement]!,
+      ...league.placements[placement]!
+    ]);
+  assert.deepEqual(input, snapshot);
+  assert.deepEqual(mergeAustrianTopFlightGroups(merged), merged);
+});
+
+test('奥地利空数据及单一历史或现行阶段维持原样', () => {
+  assert.deepEqual(mergeAustrianTopFlightGroups([]), []);
+  for (const code of ['AUSTRIA_BUNDESLIGA', 'AUSTRIA_FOOTBALL_CHAMPIONSHIP']) {
+    const input = [
+      group(
+        code,
+        { CHAMPION: ['2002-03'] },
+        code === 'AUSTRIA_BUNDESLIGA' ? 'CURRENT' : 'DISCONTINUED'
+      )
+    ];
+    assert.deepEqual(mergeAustrianTopFlightGroups(input), input);
+  }
 });

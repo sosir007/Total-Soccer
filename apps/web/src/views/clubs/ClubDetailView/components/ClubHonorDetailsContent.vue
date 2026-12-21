@@ -4,6 +4,7 @@ import NoDataView from '@/components/NoDataView.vue';
 import HonorGroupList from '@/components/honors/HonorGroupList.vue';
 import type { HonorGroupedRecord } from '@/services/types/catalog';
 import {
+  mergeAustrianTopFlightGroups,
   mergeDutchTopFlightGroups,
   mergeEnglishSecondTierGroups,
   mergeEnglishTopFlightGroups,
@@ -17,11 +18,13 @@ const props = defineProps<{
 }>();
 
 const mergedHonorGroups = computed(() =>
-  mergeSwedishTopFlightGroups(
-    mergeJapaneseHonorGroups(
-      mergeDutchTopFlightGroups(
-        mergeGermanTopFlightGroups(
-          mergeEnglishSecondTierGroups(mergeEnglishTopFlightGroups(props.groups ?? []))
+  mergeAustrianTopFlightGroups(
+    mergeSwedishTopFlightGroups(
+      mergeJapaneseHonorGroups(
+        mergeDutchTopFlightGroups(
+          mergeGermanTopFlightGroups(
+            mergeEnglishSecondTierGroups(mergeEnglishTopFlightGroups(props.groups ?? []))
+          )
         )
       )
     )

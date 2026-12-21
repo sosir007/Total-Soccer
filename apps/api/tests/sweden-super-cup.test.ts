@@ -31,12 +31,12 @@ test('瑞典超级杯仅2007至2015九届，按举办年归档，赛历调整不
   assert.equal(COMPETITION_SEEDS.filter((row) => row.key === 'sweden-super-cup').length, 1);
 });
 
-test('库内四队6冠7亚13条4.75分，哈马比无荣誉，五个库外名次保留原结果', () => {
+test('七队9冠9亚18条6.75分全部补齐，不重复生成冠亚军', () => {
   const rows = editions.flatMap((row) => row.standings);
-  assert.equal(rows.length, 13);
+  assert.equal(rows.length, 18);
   assert.deepEqual(
     ['CHAMPION', 'RUNNER_UP'].map((p) => rows.filter((row) => row.placement === p).length),
-    [6, 7]
+    [9, 9]
   );
   assert.deepEqual(
     Object.fromEntries(
@@ -51,18 +51,22 @@ test('库内四队6冠7亚13条4.75分，哈马比无荣誉，五个库外名次
   );
   assert.equal(
     rows.reduce((sum, row) => sum + (row.placement === 'CHAMPION' ? 0.5 : 0.25), 0),
-    4.75
+    6.75
   );
-  assert.equal(new Set(rows.map((row) => row.clubName)).size, 4);
+  assert.equal(new Set(rows.map((row) => row.clubName)).size, 7);
   for (const [year, placement, name] of [
-    [2007, '冠军', 'IF Elfsborg'],
-    [2008, '亚军', 'Kalmar FF'],
-    [2009, '冠军', 'Kalmar FF'],
-    [2014, '亚军', 'IF Elfsborg'],
-    [2015, '冠军', 'IFK Norrköping']
+    [2007, 'CHAMPION', '埃尔夫斯堡'],
+    [2008, 'RUNNER_UP', '卡尔马'],
+    [2009, 'CHAMPION', '卡尔马'],
+    [2014, 'RUNNER_UP', '埃尔夫斯堡'],
+    [2015, 'CHAMPION', '北雪平']
   ] as const) {
-    assert.equal(edition(year).standings.length, 1);
-    assert.ok(edition(year).remark!.includes(`库外名次留空：${placement}${name}`));
+    assert.equal(edition(year).standings.length, 2);
+    assert.equal(
+      edition(year).standings.find((row) => row.placement === placement)?.clubName,
+      name
+    );
+    assert.ok(!edition(year).remark!.includes('库外名次留空'));
   }
 });
 

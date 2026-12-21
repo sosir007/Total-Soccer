@@ -20,7 +20,7 @@ test('瑞典杯70个已授冠届次保留自然年与跨年赛季，停办及未
     assert.equal(edition(season).championShare, null);
     assert.equal(edition(season).championGroupKey, null);
   }
-  assert.equal(edition('1990-91').standings.length, 0);
+  assert.equal(edition('1990-91').standings.length, 2);
   assert.deepEqual(
     edition('1991').standings.map((row) => row.clubName),
     ['IFK哥德堡', 'AIK索尔纳']
@@ -30,12 +30,12 @@ test('瑞典杯70个已授冠届次保留自然年与跨年赛季，停办及未
   assert.equal(edition('2002').year, 2002);
 });
 
-test('仅关联五队38冠28亚，历史拼写归同一队，库外球队保留结果且不建空实体', () => {
+test('关联库内21队68冠65亚，历史拼写归同一队，库外球队保留结果且不建空实体', () => {
   const rows = editions.flatMap((row) => row.standings);
-  assert.equal(rows.length, 66);
+  assert.equal(rows.length, 133);
   assert.deepEqual(
     ['CHAMPION', 'RUNNER_UP'].map((p) => rows.filter((row) => row.placement === p).length),
-    [38, 28]
+    [68, 65]
   );
   assert.deepEqual(
     Object.fromEntries(
@@ -54,14 +54,19 @@ test('仅关联五队38冠28亚，历史拼写归同一队，库外球队保留�
   assert.match(edition('1948').remark!, /Råå IF/);
   assert.deepEqual(
     edition('2025-26').standings.map((row) => [row.placement, row.clubName]),
-    [['RUNNER_UP', '哈马比']]
+    [
+      ['CHAMPION', '米亚尔比'],
+      ['RUNNER_UP', '哈马比']
+    ]
   );
-  assert.match(edition('2025-26').remark!, /库外名次留空：冠军Mjällby AIF/);
+  assert.ok(!edition('2025-26').remark!.includes('库外名次留空'));
+  assert.equal(edition('1969-70').standings[1].clubName, '桑德维肯');
+  assert.equal(edition('1976-77').standings[0].clubName, '奥斯达');
 });
 
 test('重赛两回合只计一届，来源分歧明确保留，无推定季军或失效红链', () => {
   assert.match(edition('1943').remark!, /重赛5-2/);
-  assert.equal(edition('1943').standings[0].clubName, 'AIK索尔纳');
+  assert.equal(edition('1943').standings[0].clubName, '北雪平');
   assert.equal(edition('1997-98').standings[0].clubName, '赫尔辛堡');
   assert.match(edition('1979-80').remark!, /5-5.*3-3/);
   assert.equal(edition('1979-80').standings[0].clubName, '马尔默');

@@ -28,8 +28,8 @@ test('瑞超跨年改自然年保留102季，长赛季只计一次，2027不预�
 
 test('季后赛最终冠军覆盖常规赛榜首，不授予推定季军，冠军组按最终排名', () => {
   assert.equal(club('1983', 'CHAMPION'), 'IFK哥德堡');
-  assert.equal(club('1983', 'RUNNER_UP'), undefined);
-  assert.equal(club('1985', 'CHAMPION'), undefined);
+  assert.equal(club('1983', 'RUNNER_UP'), '奥斯达');
+  assert.equal(club('1985', 'CHAMPION'), '奥尔格里特');
   assert.equal(club('1985', 'RUNNER_UP'), 'IFK哥德堡');
   assert.equal(club('1987', 'CHAMPION'), 'IFK哥德堡');
   assert.equal(club('1987', 'RUNNER_UP'), '马尔默');
@@ -42,13 +42,13 @@ test('季后赛最终冠军覆盖常规赛榜首，不授予推定季军，冠�
   assert.equal(club('2026', 'RUNNER_UP'), '哈马比');
 });
 
-test('只关联库内五队，155条荣誉与两个指定UID一致，缺失结果仍可追溯', () => {
+test('扩展库内球队后294条荣誉完整关联，既有球队统计保留，三个库外亚军可追溯', () => {
   const rows = editions.flatMap((row) => row.standings);
-  assert.equal(rows.length, 155);
+  assert.equal(rows.length, 294);
   const placements = ['CHAMPION', 'RUNNER_UP', 'THIRD_PLACE'];
   assert.deepEqual(
     placements.map((p) => rows.filter((row) => row.placement === p).length),
-    [53, 56, 46]
+    [102, 99, 93]
   );
   assert.deepEqual(
     Object.fromEntries(
@@ -62,8 +62,25 @@ test('只关联库内五队，155条荣誉与两个指定UID一致，缺失结�
     counts
   );
   for (const [uid, name] of [
+    ['1806', '北雪平'],
     ['1798', '赫尔辛堡'],
-    ['1797', '哈马比']
+    ['1802', '埃尔夫斯堡'],
+    ['1796', '哈尔姆斯塔德'],
+    ['1797', '哈马比'],
+    ['1809', '卡尔马'],
+    ['1783', '赫根'],
+    ['2165', '斯莱普纳'],
+    ['1787', '尤尔加登'],
+    ['1817', '米亚尔比'],
+    ['2164', '天狼星'],
+    ['1842', '厄勒布鲁'],
+    ['1786', '代格福什'],
+    ['2153', '哥德堡盖斯'],
+    ['1844', '奥斯达'],
+    ['1843', '奥尔格里特'],
+    ['1811', '兰斯克鲁纳'],
+    ['1825', '桑德维肯'],
+    ['1841', '阿特维达堡']
   ]) {
     const matches = MANUAL_CLUB_SEEDS.filter((row) => row.uid === uid || row.name === name);
     assert.equal(matches.length, 1);
@@ -72,12 +89,27 @@ test('只关联库内五队，155条荣誉与两个指定UID一致，缺失结�
     assert.equal(matches[0].countryName, '瑞典');
     assert.equal(matches[0].confederationCode, 'UEFA');
   }
+  for (const [uid, alias] of [
+    ['2153', '加尔斯'],
+    ['1844', '厄斯特什'],
+    ['1843', '奥基迪']
+  ])
+    assert.ok(
+      MANUAL_CLUB_SEEDS.find((row) => row.uid === uid)
+        ?.alias?.split('、')
+        .includes(alias)
+    );
   assert.ok(
     editions.every(
       (row) => row.externalUrl && row.championShare === null && row.championGroupKey === null
     )
   );
-  assert.equal(edition('1960').standings.length, 0);
+  assert.equal(edition('1960').standings.length, 2);
   assert.match(edition('1960').remark!, /冠军北雪平/);
+  assert.match(edition('1960').remark!, /库外名次留空：亚军马尔默IFK/);
+  assert.equal(club('1937-38', 'THIRD_PLACE'), '兰斯克鲁纳');
+  assert.equal(club('1935-36', 'THIRD_PLACE'), '桑德维肯');
+  assert.equal(club('2025', 'CHAMPION'), '米亚尔比');
+  assert.equal(club('2026', 'CHAMPION'), '天狼星');
   assert.equal(COMPETITION_SEEDS.filter((row) => row.key === 'sweden-allsvenskan').length, 1);
 });

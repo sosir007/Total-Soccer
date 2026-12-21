@@ -11,7 +11,11 @@ const existingClubs: SeedClub[] = [
   { uid: '155', name: '维也纳快速' },
   { uid: '158', name: '萨尔茨堡红牛' },
   { uid: '16046867', name: '奥地利萨尔茨堡' },
-  { uid: '137962', name: '蓝白林茨' }
+  { uid: '137962', name: '蓝白林茨' },
+  { uid: '156', name: '格拉茨风暴' },
+  { uid: '154', name: '林茨竞技' },
+  { uid: '16034828', name: '沃尔夫斯贝格' },
+  { uid: '137947', name: '弗洛里茨多夫' }
 ];
 
 const aliases: Record<string, string> = {
@@ -24,7 +28,12 @@ const aliases: Record<string, string> = {
   'SV Austria Salzburg': '奥地利萨尔茨堡',
   'RB Salzburg': '萨尔茨堡红牛',
   'VÖEST Linz': '蓝白林茨',
-  'VOEST Linz': '蓝白林茨'
+  'VOEST Linz': '蓝白林茨',
+  'SK Sturm Graz': '格拉茨风暴',
+  'Linzer ASK': '林茨竞技',
+  'LASK Linz': '林茨竞技',
+  'Wolfsberger AC': '沃尔夫斯贝格',
+  'Floridsdorfer AC': '弗洛里茨多夫'
 };
 
 export function buildAustriaTopFlightData(code: string, modern: boolean) {
@@ -98,7 +107,7 @@ export function austriaTopFlightMetadata(code: string, name: string): Competitio
     dataKind: 'competition-patches',
     target: 'club',
     scope: 'domestic',
-    lastVerifiedAt: '2026-12-03',
+    lastVerifiedAt: '2026-12-18',
     sources: [
       {
         label: '奥地利职业联赛官方历史：1911起、1974改制',
@@ -118,6 +127,9 @@ export function austriaTopFlightMetadata(code: string, name: string): Competitio
     notes: [
       '两个国内一级联赛阶段：1911-12至1973-74锦标赛，1974-75起Bundesliga。1944-45中止、未授冠军，不录中途排名；2026-27尚未完赛不录。',
       '只关联已核对UID的库内球队，库外名次保留来源时名而不创建球队；不自动关联球员，不创建奥地利杯、二级或地区联赛。',
+      code === 'AUSTRIA_BUNDESLIGA'
+        ? '现行阶段52届，关联库内八队122条冠亚季荣誉；已补格拉茨风暴、林茨竞技、沃尔夫斯贝格。'
+        : '历史阶段62届，关联库内七队91条冠亚季荣誉；已补格拉茨风暴、林茨竞技、弗洛里茨多夫。',
       AUSTRIA_LINZ_HISTORY_REMARK,
       '萨尔茨堡沿用库内既有历史实体分段：2005年前SV Austria Salzburg关联UID16046867，红牛时期关联UID158；不迁移既有欧联和中欧杯名次，不由相似队名新增继承关系。',
       '按最终积分榜或最终争冠组录前三；基础8/3.2/2乘奥地利默认系数0.5后为4/1.6/1分，不因春秋阶段或常规赛积分折半再折减荣誉分。'

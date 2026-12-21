@@ -12,7 +12,10 @@ import {
   type SeedCompetitionPatch
 } from './competition-seed.js';
 import { CONFEDERATION_SEEDS, pickSeedCountries } from './seed-data.js';
-import { AUSTRIA_LINZ_HISTORY_REMARK } from '../data/competition-results/club/domestic/austria-top-flight-shared.js';
+import {
+  AUSTRIA_LINZ_HISTORY_REMARK,
+  austriaTopFlightMetadata
+} from '../data/competition-results/club/domestic/austria-top-flight-shared.js';
 
 type AustriaTopFlightSeed = {
   code: string;
@@ -56,8 +59,8 @@ export async function runAustriaTopFlightSeed(config: AustriaTopFlightSeed) {
         ? '1974-75起的奥地利最高级别职业联赛，中文亦称奥甲；1993年前部分时期称1. Division。与1911起的历史锦标赛分阶段建档，采用最终争冠组前三名，不把常规赛榜首或阶段第一另记冠军。'
         : '1911-12至1973-74奥地利历史顶级联赛，包含第一等级、第一联赛、国家联赛等阶段；早期主要由维也纳球队参加。德奥合并时期地区冠军按通行奥地利历史统计记录，与德国全国锦标赛头衔独立；1944-45未完赛不授冠。',
       dataComplete: false,
-      dataUpdatedAt: new Date('2026-12-03T00:00:00.000Z'),
-      dataRemark: `${config.modern ? '1974-75至2025-26共52届，库内五队94条' : '1911-12至1973-74共62个已完赛届次，库内四队82条'}冠亚季军荣誉。库外名次留空；老FC林茨按用户确认历史合并口径归蓝白林茨UID137962并逐届注明时名，非官方实体继承认定。萨尔茨堡沿用既有库内分段，不迁移旧荣誉。默认国家系数0.5后冠军4分、亚军1.6分、季军1分，不折半。`,
+      dataUpdatedAt: new Date('2026-12-18T00:00:00.000Z'),
+      dataRemark: austriaTopFlightMetadata(config.code, config.name).notes!.join(' '),
       enabled: true,
       includeInStats: true,
       sortOrder: config.modern ? 7550 : 7551

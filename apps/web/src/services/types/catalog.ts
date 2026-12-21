@@ -181,6 +181,7 @@ export interface PlayerTeamHonor {
   sourceType: PlayerTeamHonorSourceType;
   status: PlayerTeamHonorStatus;
   isScoring?: boolean;
+  competitionChampionScore?: number | null;
   remark?: string | null;
   standing: TeamHonorStandingOption;
   career?: PlayerCareer | null;

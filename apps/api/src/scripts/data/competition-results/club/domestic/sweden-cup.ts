@@ -1,6 +1,7 @@
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
+import { SWEDEN_HONOR_CLUBS, SWEDEN_SOURCE_CLUB_NAMES } from '../../../sweden-clubs.js';
 
 export const SWEDEN_CUP_CODE = 'SWEDEN_CUP';
 export const SWEDEN_CUP_URL = 'https://en.wikipedia.org/wiki/Svenska_Cupen';
@@ -12,7 +13,7 @@ export const SWEDEN_CUP_METADATA: CompetitionDataMetadata = {
   dataKind: 'competition-patches',
   target: 'club',
   scope: 'domestic',
-  lastVerifiedAt: '2026-12-17',
+  lastVerifiedAt: '2026-12-18',
   sources: [
     { label: '瑞典杯沿革、现行赛制和俱乐部次数', url: SWEDEN_CUP_URL },
     { label: '历届决赛、结果、场地及赛季外链', url: FINALS_URL },
@@ -22,7 +23,7 @@ export const SWEDEN_CUP_METADATA: CompetitionDataMetadata = {
     }
   ],
   notes: [
-    '1941至2025-26共70个已授冠届次，关联库内5队38冠28亚共66条、78分；74条库外名次留空，逐届保留原结果及来源，不新增球队，不自动关联球员奖杯。',
+    '1941至2025-26共70个已授冠届次，关联库内21支获荣誉球队68冠65亚共133条、150.75分；7条库外名次留空，逐届保留原结果及来源，不自动关联球员奖杯。',
     '1952、1954-1966停办，1968、1991-92、2012无独立授冠届次；2026-27未完赛不录。1990-91与1991是两届独立赛事，同在1991年结束仍分别完整计分，不合并或折半。',
     '自然年与跨年赛季名称保留原口径，year取赛季结束年；重赛、两回合、加时和点球每届只记录一次冠亚军。',
     '早期Svenska Mästerskapet、Rosenska Pokalen、Svenska Fotbollpokalen、地区选拔队Svenska Fotbollsveckan、瑞典超级杯及女子杯赛独立，不并入。1948虽无顶级联赛球队参加，仍保留正式瑞典杯届次。',
@@ -31,31 +32,37 @@ export const SWEDEN_CUP_METADATA: CompetitionDataMetadata = {
   ]
 };
 
-export const SWEDEN_CUP_CLUBS: SeedClub[] = [
-  { uid: '1816', name: '马尔默' },
-  { uid: '1780', name: 'AIK索尔纳' },
-  { uid: '1803', name: 'IFK哥德堡' },
-  { uid: '1798', name: '赫尔辛堡' },
-  { uid: '1797', name: '哈马比' }
-];
+export const SWEDEN_CUP_CLUBS: SeedClub[] = SWEDEN_HONOR_CLUBS;
 
 export const SWEDEN_CUP_EXPECTED_COUNTS: Record<string, [number, number]> = {
   马尔默: [16, 7],
-  AIK索尔纳: [8, 8],
   IFK哥德堡: [8, 5],
+  AIK索尔纳: [8, 8],
+  北雪平: [6, 5],
+  埃尔夫斯堡: [3, 3],
+  哈尔姆斯塔德: [1, 0],
+  卡尔马: [3, 3],
+  赫根: [4, 2],
+  斯莱普纳: [0, 1],
+  尤尔加登: [5, 5],
+  米亚尔比: [1, 1],
+  天狼星: [0, 0],
+  厄勒布鲁: [0, 2],
+  代格福什: [1, 0],
+  哥德堡盖斯: [1, 1],
+  奥斯达: [1, 4],
+  奥尔格里特: [1, 1],
+  兰斯克鲁纳: [1, 4],
+  桑德维肯: [0, 1],
+  阿特维达堡: [2, 4],
+  IFK斯德哥尔摩: [0, 0],
   赫尔辛堡: [5, 3],
   哈马比: [1, 5]
 };
 
-const CLUB_NAMES: Record<string, string> = {
-  'Malmö FF': '马尔默',
-  AIK: 'AIK索尔纳',
-  'IFK Göteborg': 'IFK哥德堡',
-  'Helsingborgs IF': '赫尔辛堡',
-  'Hammarby IF': '哈马比'
-};
+const CLUB_NAMES: Record<string, string> = SWEDEN_SOURCE_CLUB_NAMES;
 
-// 赛季、来源时名冠军/亚军、决赛结果、决赛场地。只关联上列五队。
+// 赛季、来源时名冠军/亚军、决赛结果、决赛场地。仅关联库内球队。
 const FINAL_ROWS: Array<[string, string, string, string, string]> = [
   ['1941', 'Helsingborgs IF', 'IK Sleipner', '3-1', 'Råsunda'],
   ['1942', 'GAIS', 'IF Elfsborg', '2-1', 'Råsunda'],

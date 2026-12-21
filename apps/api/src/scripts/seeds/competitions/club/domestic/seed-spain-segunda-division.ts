@@ -88,14 +88,14 @@ async function main() {
     completedMessage: 'Spain Segunda Division seed completed.'
   });
 
-  // 只补本次核实的两届，保留其他赛季和既有名次 ID。
+  // 定向修复已核实的三届，保留其他赛季和既有名次 ID。
   await runCompetitionPatchSeed({
     prisma,
     patches: SPAIN_SEGUNDA_DIVISION_PATCHES.filter((patch) =>
-      ['1962-63', '1989-90'].includes(patch.name ?? '')
+      ['1940-41', '1962-63', '1989-90'].includes(patch.name ?? '')
     ),
     validateOnly,
-    completedMessage: '西班牙人西乙北组亚军及升级名次口径已修正。'
+    completedMessage: '拉科鲁尼亚西乙季军及西班牙人北组亚军、升级名次口径已修正。'
   });
   if (validateOnly) return;
 

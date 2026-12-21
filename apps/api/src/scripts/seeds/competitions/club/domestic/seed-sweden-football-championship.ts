@@ -17,7 +17,7 @@ import {
 } from '../../../../data/competition-results/club/domestic/sweden-football-championship.js';
 
 const prisma = new PrismaClient();
-const expected = { editions: 30, standings: 15 };
+const expected = { editions: 30, standings: 45 };
 const placements = ['CHAMPION', 'RUNNER_UP'];
 const profile = {
   name: '瑞典足球锦标赛',
@@ -47,7 +47,7 @@ function validateCounts(rows: Array<{ placement: string; clubName?: string }>) {
   assert.equal(rows.length, expected.standings);
   assert.deepEqual(
     placements.map((p) => rows.filter((row) => row.placement === p).length),
-    [9, 6]
+    [26, 19]
   );
   assert.deepEqual(
     Object.fromEntries(
@@ -195,7 +195,7 @@ async function verify(db: Prisma.TransactionClient) {
     }
   }
   console.log(
-    '回读通过：瑞典足球锦标赛1896至1925共30届，库内五队9冠6亚15条、45.6分，45个库外名次留空。'
+    '回读通过：瑞典足球锦标赛1896至1925共30届，库内10队26冠19亚45条、134.4分，15个库外名次留空。'
   );
 }
 
@@ -207,7 +207,7 @@ async function main() {
       const { country, federation, existing } = await preflight(tx);
       if (process.argv.includes('--validate-only')) {
         console.log(
-          `预检通过：30届15条，六队UID与国家关联一致，既有瑞典足球锦标赛${existing ? 1 : 0}项。`
+          `预检通过：30届45条，库内球队UID与国家关联一致，既有瑞典足球锦标赛${existing ? 1 : 0}项。`
         );
         return;
       }
@@ -245,7 +245,7 @@ async function main() {
         prisma: tx as PrismaClient,
         patches,
         expected,
-        completedMessage: '瑞典足球锦标赛30届15条荣誉录入完成。'
+        completedMessage: '瑞典足球锦标赛30届45条荣誉录入完成。'
       });
       await verify(tx);
       assert.deepEqual(

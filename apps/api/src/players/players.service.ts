@@ -1198,6 +1198,22 @@ export class PlayersService {
     return {
       ...this.attachPlayerRelations(enrichedPlayer),
       honorScore: scoreRow.totalScore,
+      teamHonors: player.teamHonors.map((honor) => {
+        const edition = honor.standing.edition;
+        return {
+          ...honor,
+          competitionChampionScore:
+            this.resolveCompetitionStandingScoreDetail(
+              honorRules,
+              edition.competition,
+              CompetitionStandingPlacement.CHAMPION,
+              edition.year,
+              edition.quantity,
+              edition.championShare,
+              edition.standingMode
+            )?.score ?? null
+        };
+      }),
       personalHonors: player.awardRecipients.map((recipient) => {
         const rule = this.findMatchingPlayerAwardRule(sortedRules, {
           scopeType: recipient.edition.award.scopeType,

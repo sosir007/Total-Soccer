@@ -16,5 +16,5 @@ void runAustriaTopFlightSeed({
   modern: true,
   clubs: AUSTRIA_BUNDESLIGA_CLUBS,
   patches: AUSTRIA_BUNDESLIGA_PATCHES,
-  expected: { editions: 52, standings: 94 }
+  expected: { editions: 52, standings: 122 }
 });

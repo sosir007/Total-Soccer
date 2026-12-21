@@ -84,6 +84,56 @@ const CARDIFF_CITY_UID = '625';
 const PANATHINAIKOS_UID = '983';
 const HANNOVER_96_UID = '927';
 const LAZIO_UID = '1140';
+const DEPORTIVO_LA_CORUNA_UID = '1705';
+const AUSTRIA_VIENNA_UID = '152';
+
+const AUSTRIA_VIENNA_SEASON_LINKS = [
+  {
+    year: 2003,
+    season: '2002-03',
+    externalUrl: 'https://en.wikipedia.org/wiki/2002%E2%80%9303_Austrian_Football_Bundesliga',
+    remark: '联赛赛季页'
+  }
+];
+
+const DEPORTIVO_LA_CORUNA_SEASON_LINKS = [
+  {
+    year: 1998,
+    season: '1997-98',
+    externalUrl: 'https://en.wikipedia.org/wiki/1997%E2%80%9398_La_Liga',
+    remark: '联赛赛季页'
+  },
+  {
+    year: 1999,
+    season: '1998-99',
+    externalUrl: 'https://en.wikipedia.org/wiki/1998%E2%80%9399_La_Liga',
+    remark: '联赛赛季页'
+  },
+  {
+    year: 2000,
+    season: '1999-00',
+    externalUrl: 'https://en.wikipedia.org/wiki/1999%E2%80%932000_La_Liga',
+    remark: '联赛赛季页'
+  },
+  {
+    year: 2001,
+    season: '2000-01',
+    externalUrl: 'https://en.wikipedia.org/wiki/2000%E2%80%9301_La_Liga',
+    remark: '联赛赛季页'
+  },
+  {
+    year: 2002,
+    season: '2001-02',
+    externalUrl: 'https://en.wikipedia.org/wiki/2001%E2%80%9302_La_Liga',
+    remark: '联赛赛季页'
+  },
+  {
+    year: 2004,
+    season: '2003-04',
+    externalUrl: 'https://en.wikipedia.org/wiki/2003%E2%80%9304_La_Liga',
+    remark: '联赛赛季页'
+  }
+];
 
 const LAZIO_SEASON_LINKS = [
   {
@@ -3493,6 +3543,8 @@ const KASHIWA_REYSOL_SEASON_LINKS = [
 ] as const;
 
 const CLUB_SEASON_LINK_SEEDS = [
+  { uid: AUSTRIA_VIENNA_UID, links: AUSTRIA_VIENNA_SEASON_LINKS },
+  { uid: DEPORTIVO_LA_CORUNA_UID, links: DEPORTIVO_LA_CORUNA_SEASON_LINKS },
   { uid: LAZIO_UID, links: LAZIO_SEASON_LINKS },
   { uid: SUNDERLAND_UID, links: SUNDERLAND_SEASON_LINKS },
   { uid: MALAGA_UID, links: MALAGA_SEASON_LINKS },

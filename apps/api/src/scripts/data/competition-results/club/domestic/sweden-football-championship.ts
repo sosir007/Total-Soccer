@@ -1,6 +1,7 @@
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
+import { SWEDEN_HONOR_CLUBS, SWEDEN_SOURCE_CLUB_NAMES } from '../../../sweden-clubs.js';
 
 export const SWEDEN_FOOTBALL_CHAMPIONSHIP_CODE = 'SWEDEN_FOOTBALL_CHAMPIONSHIP';
 export const SWEDEN_FOOTBALL_CHAMPIONSHIP_URL =
@@ -13,7 +14,7 @@ export const SWEDEN_FOOTBALL_CHAMPIONSHIP_METADATA: CompetitionDataMetadata = {
   dataKind: 'competition-patches',
   target: 'club',
   scope: 'domestic',
-  lastVerifiedAt: '2026-12-17',
+  lastVerifiedAt: '2026-12-18',
   sources: [
     {
       label: 'Svenska Mästerskapet：1896-1925沿革及历届冠亚军',
@@ -26,38 +27,42 @@ export const SWEDEN_FOOTBALL_CHAMPIONSHIP_METADATA: CompetitionDataMetadata = {
   notes: [
     '1896-1925共30届，已停办；淘汰赛决定全国冠军。与瑞超、早期Svenska Serien及1941起瑞典杯分别建档，不将全国冠军头衔再建一套重复计分记录。',
     '按用户确认参照德国足球锦标赛，使用国内一级联赛计分档位及FINAL_ONLY，只录明确冠亚军，不推定季军。基础8/3.2乘瑞典默认国家质量系数0.5为4/1.6分，无频率、规模或冠军分摊。',
-    '仅关联库内球队9冠6亚共15条45.6分：AIK索尔纳6冠2亚27.2分、IFK哥德堡3冠12分、赫尔辛堡2亚3.2分、哈马比1亚1.6分、IFK斯德哥尔摩1905亚军1.6分；马尔默无此项荣誉。45条库外名次留空并逐届保留来源，不新增球队，不自动关联球员奖杯。',
+    '关联库内10支获荣誉球队26冠19亚共45条134.4分；其中奥尔格里特11冠3亚、尤尔加登4冠7亚、哥德堡盖斯2冠、斯莱普纳2亚、天狼星1亚。15条库外名次留空并逐届保留来源，二队不归并一队，不自动关联球员奖杯。',
     '球队详情按用户确认合并瑞超与本赛事，次数和年份汇总，保留两个赛事入口及原始赛季来源；赛事本体和计分各自独立，不改变瑞超已有名次。',
     '1901AIK因对手Örgryte IS第二队弃权获冠，按正式结果记一次冠军及亚军，第二队不归并为一队。1914和1918的Hälsingborgs IF映射既有赫尔辛堡，1922的Hammarby FF映射哈马比。重赛和加时只记一次荣誉。',
     '未逐届核实参赛总数，quantity留空；有单季条目的使用有效链接，其余使用RSSSF逐年锚点，避免维基红链。1924、1925与瑞超初创期并存，各为独立赛事；该时段瑞超榜首不称全国冠军。'
   ]
 };
 
-export const SWEDEN_FOOTBALL_CHAMPIONSHIP_CLUBS: SeedClub[] = [
-  { uid: '1816', name: '马尔默' },
-  { uid: '1780', name: 'AIK索尔纳' },
-  { uid: '1803', name: 'IFK哥德堡' },
-  { uid: '1798', name: '赫尔辛堡' },
-  { uid: '1797', name: '哈马比' },
-  { uid: '2581', name: 'IFK斯德哥尔摩' }
-];
+export const SWEDEN_FOOTBALL_CHAMPIONSHIP_CLUBS: SeedClub[] = SWEDEN_HONOR_CLUBS;
 
 export const SWEDEN_FOOTBALL_CHAMPIONSHIP_EXPECTED_COUNTS: Record<string, [number, number]> = {
   马尔默: [0, 0],
-  AIK索尔纳: [6, 2],
   IFK哥德堡: [3, 0],
+  AIK索尔纳: [6, 2],
+  北雪平: [0, 0],
+  埃尔夫斯堡: [0, 0],
+  哈尔姆斯塔德: [0, 0],
+  卡尔马: [0, 0],
+  赫根: [0, 0],
+  斯莱普纳: [0, 2],
+  尤尔加登: [4, 7],
+  米亚尔比: [0, 0],
+  天狼星: [0, 1],
+  厄勒布鲁: [0, 0],
+  代格福什: [0, 0],
+  哥德堡盖斯: [2, 0],
+  奥斯达: [0, 0],
+  奥尔格里特: [11, 3],
+  兰斯克鲁纳: [0, 0],
+  桑德维肯: [0, 0],
+  阿特维达堡: [0, 0],
+  IFK斯德哥尔摩: [0, 1],
   赫尔辛堡: [0, 2],
-  哈马比: [0, 1],
-  IFK斯德哥尔摩: [0, 1]
+  哈马比: [0, 1]
 };
 
-const CLUB_NAMES: Record<string, string> = {
-  AIK: 'AIK索尔纳',
-  'IFK Göteborg': 'IFK哥德堡',
-  'Hälsingborgs IF': '赫尔辛堡',
-  'Hammarby IF': '哈马比',
-  'IFK Stockholm': 'IFK斯德哥尔摩'
-};
+const CLUB_NAMES: Record<string, string> = SWEDEN_SOURCE_CLUB_NAMES;
 
 // 自然年、冠军、亚军、明确的决赛说明；二队保留独立来源名，不映射为一队。
 const FINAL_ROWS: Array<[number, string, string, string?]> = [

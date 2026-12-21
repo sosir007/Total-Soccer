@@ -695,6 +695,15 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     scope: 'domestic'
   },
   {
+    key: 'austria-super-cup',
+    label: '奥地利超级杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-austria-super-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/austria-super-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
     key: 'austria-cup',
     label: '奥地利杯',
     file: 'src/scripts/seeds/competitions/club/domestic/seed-austria-cup.ts',

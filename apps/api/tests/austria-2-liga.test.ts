@@ -11,19 +11,24 @@ function edition(season: string) {
   return row;
 }
 
-test('现代奥乙52届连续建档，只关联两队6条已确认荣誉', () => {
+test('现代奥乙52届连续建档，关联五队16条已确认荣誉', () => {
   assert.equal(AUSTRIA_2_LIGA_PATCHES.length, 52);
   assert.equal(new Set(AUSTRIA_2_LIGA_PATCHES.map((item) => item.name)).size, 52);
   assert.deepEqual(
     AUSTRIA_2_LIGA_CLUBS.map((club) => [club.uid, club.name]),
     [
       ['137962', '蓝白林茨'],
-      ['16046867', '奥地利萨尔茨堡']
+      ['16046867', '奥地利萨尔茨堡'],
+      ['154', '林茨竞技'],
+      ['16034828', '沃尔夫斯贝格'],
+      ['137947', '弗洛里茨多夫']
     ]
   );
   assert.deepEqual(
     AUSTRIA_2_LIGA_PATCHES.flatMap((item) =>
-      item.standings.map((row) => [item.name, row.clubName, row.placement])
+      item.standings
+        .filter((row) => ['蓝白林茨', '奥地利萨尔茨堡'].includes(row.clubName!))
+        .map((row) => [item.name, row.clubName, row.placement])
     ),
     [
       ['1977-78', '奥地利萨尔茨堡', 'CHAMPION'],
@@ -34,6 +39,7 @@ test('现代奥乙52届连续建档，只关联两队6条已确认荣誉', () =>
       ['2022-23', '蓝白林茨', 'CHAMPION']
     ]
   );
+  assert.equal(AUSTRIA_2_LIGA_PATCHES.flatMap((item) => item.standings).length, 16);
   for (let start = 1974; start <= 2025; start++) {
     const row = edition(`${start}-${String(start + 1).slice(-2)}`);
     assert.equal(row.year, start + 1);
@@ -59,13 +65,17 @@ test('一二级混合附加赛不推导前三，1991升级不认作已确认冠�
   assert.ok(edition('1990-91').remark?.includes('正式冠军认定待核'));
   assert.ok(edition('1990-91').remark?.includes('不计荣誉数量和分数'));
   for (const season of ['1993-94', '1995-96']) {
-    assert.ok(edition(season).standings[0].remark?.includes('非同一法律实体'));
+    assert.ok(
+      edition(season)
+        .standings.find((row) => row.clubName === '蓝白林茨')
+        ?.remark?.includes('非同一法律实体')
+    );
   }
   assert.ok(!edition('2020-21').standings[0].remark?.includes('老FC林茨'));
 });
 
 test('库外球队及二队名次留空，未升级冠军保留，季军不被前排缺队补位', () => {
-  for (const season of ['2013-14', '2014-15', '2016-17', '2019-20']) {
+  for (const season of ['2013-14', '2019-20']) {
     assert.equal(edition(season).standings.length, 0);
     assert.ok(edition(season).remark?.includes('FC Liefering'));
   }
@@ -74,7 +84,36 @@ test('库外球队及二队名次留空，未升级冠军保留，季军不被�
     ['蓝白林茨']
   );
   assert.ok(edition('2020-21').remark?.includes('未申请升级许可不影响冠军'));
-  assert.ok(edition('2021-22').remark?.includes('未入库球队对应名次留空'));
-  assert.equal(edition('2021-22').standings[0].placement, 'THIRD_PLACE');
+  assert.ok(edition('2021-22').remark?.includes('未入库球队对应名次留空：冠军SC Austria Lustenau'));
+  assert.deepEqual(
+    edition('2021-22').standings.map((row) => [row.placement, row.clubName]),
+    [
+      ['RUNNER_UP', '弗洛里茨多夫'],
+      ['THIRD_PLACE', '蓝白林茨']
+    ]
+  );
   assert.equal(edition('2025-26').standings.length, 0);
+});
+
+test('新增LASK、沃尔夫斯贝格、弗洛里茨多夫的10条奥乙名次不补位', () => {
+  const names = new Set(['林茨竞技', '沃尔夫斯贝格', '弗洛里茨多夫']);
+  assert.deepEqual(
+    AUSTRIA_2_LIGA_PATCHES.flatMap((item) =>
+      item.standings
+        .filter((row) => names.has(row.clubName!))
+        .map((row) => [item.name, row.clubName, row.placement])
+    ),
+    [
+      ['1978-79', '林茨竞技', 'CHAMPION'],
+      ['1993-94', '林茨竞技', 'CHAMPION'],
+      ['2005-06', '林茨竞技', 'RUNNER_UP'],
+      ['2006-07', '林茨竞技', 'CHAMPION'],
+      ['2011-12', '沃尔夫斯贝格', 'CHAMPION'],
+      ['2011-12', '林茨竞技', 'THIRD_PLACE'],
+      ['2014-15', '林茨竞技', 'THIRD_PLACE'],
+      ['2015-16', '林茨竞技', 'RUNNER_UP'],
+      ['2016-17', '林茨竞技', 'CHAMPION'],
+      ['2021-22', '弗洛里茨多夫', 'RUNNER_UP']
+    ]
+  );
 });

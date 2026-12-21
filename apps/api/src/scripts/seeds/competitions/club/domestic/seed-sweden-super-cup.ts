@@ -17,7 +17,7 @@ import {
 } from '../../../../data/competition-results/club/domestic/sweden-super-cup.js';
 
 const prisma = new PrismaClient();
-const expected = { editions: 9, standings: 13 };
+const expected = { editions: 9, standings: 18 };
 const placements = ['CHAMPION', 'RUNNER_UP'];
 const profile = {
   name: '瑞典超级杯',
@@ -33,7 +33,7 @@ const profile = {
   lifecycleStatus: LifecycleStatus.DISCONTINUED,
   description:
     '瑞典足协男子国内超级杯，2007-2015共九届，现已停办。联赛冠军对杯赛冠军，双冠由联赛亚军递补；每届单场决胜，2007-2012春季、2013起秋季举办，按实际举办年记录最终冠亚军，与联赛、瑞典杯及女子赛事独立。',
-  dataComplete: false,
+  dataComplete: true,
   dataUpdatedAt: new Date(`${metadata.lastVerifiedAt}T00:00:00.000Z`),
   dataRemark: metadata.notes!.join(' '),
   enabled: true,
@@ -47,7 +47,7 @@ function validateCounts(rows: Array<{ placement: string; clubName?: string }>) {
   assert.equal(rows.length, expected.standings);
   assert.deepEqual(
     placements.map((p) => rows.filter((row) => row.placement === p).length),
-    [6, 7]
+    [9, 9]
   );
   assert.deepEqual(
     Object.fromEntries(
@@ -194,9 +194,7 @@ async function verify(db: Prisma.TransactionClient) {
       assert.equal(row.club?.uid, clubs.find((club) => club.name === row.club?.name)?.uid);
     }
   }
-  console.log(
-    '回读通过：瑞典超级杯2007至2015共9届，库内四队6冠7亚13条、4.75分，五个库外名次留空。'
-  );
+  console.log('回读通过：瑞典超级杯2007至2015共9届，库内七队9冠9亚18条、6.75分，全部名次已补齐。');
 }
 
 async function main() {
@@ -207,7 +205,7 @@ async function main() {
       const { country, federation, existing } = await preflight(tx);
       if (process.argv.includes('--validate-only')) {
         console.log(
-          `预检通过：9届13条，五队UID与国家关联一致，既有瑞典超级杯${existing ? 1 : 0}项。`
+          `预检通过：9届18条，库内球队UID与国家关联一致，既有瑞典超级杯${existing ? 1 : 0}项。`
         );
         return;
       }
@@ -245,7 +243,7 @@ async function main() {
         prisma: tx as PrismaClient,
         patches,
         expected,
-        completedMessage: '瑞典超级杯9届13条荣誉录入完成。'
+        completedMessage: '瑞典超级杯9届18条荣誉录入完成。'
       });
       await verify(tx);
       assert.deepEqual(

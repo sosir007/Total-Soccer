@@ -11,14 +11,14 @@ function edition(name: string) {
   return result;
 }
 
-test('正式杯赛91届仅关联库内五队50冠35亚，与逐队历史汇总一致', () => {
+test('正式杯赛91届关联库内八队60冠44亚，与逐队历史汇总一致', () => {
   assert.equal(AUSTRIA_CUP_PATCHES.length, 91);
   assert.equal(new Set(AUSTRIA_CUP_PATCHES.map((item) => item.name)).size, 91);
   const standings = AUSTRIA_CUP_PATCHES.flatMap((item) => item.standings);
-  assert.equal(standings.length, 85);
-  assert.equal(standings.filter((item) => item.placement === 'CHAMPION').length, 50);
-  assert.equal(standings.filter((item) => item.placement === 'RUNNER_UP').length, 35);
-  assert.equal(AUSTRIA_CUP_CLUBS.length, 5);
+  assert.equal(standings.length, 104);
+  assert.equal(standings.filter((item) => item.placement === 'CHAMPION').length, 60);
+  assert.equal(standings.filter((item) => item.placement === 'RUNNER_UP').length, 44);
+  assert.equal(AUSTRIA_CUP_CLUBS.length, 8);
   const names = new Set(AUSTRIA_CUP_CLUBS.map((club) => club.name));
   assert.ok(standings.every((item) => names.has(item.clubName!)));
   for (const [name, champions, runners] of [
@@ -26,7 +26,10 @@ test('正式杯赛91届仅关联库内五队50冠35亚，与逐队历史汇总�
     ['维也纳快速', 14, 16],
     ['萨尔茨堡红牛', 9, 1],
     ['奥地利萨尔茨堡', 0, 4],
-    ['蓝白林茨', 0, 2]
+    ['蓝白林茨', 0, 2],
+    ['格拉茨风暴', 7, 4],
+    ['林茨竞技', 2, 5],
+    ['沃尔夫斯贝格', 1, 0]
   ] as const) {
     const rows = standings.filter((item) => item.clubName === name);
     assert.equal(rows.filter((item) => item.placement === 'CHAMPION').length, champions, name);
@@ -55,8 +58,14 @@ test('历史前身、停办、德国杯和业余杯不混入；循环制取前�
   );
   assert.ok(edition('1930-31').remark?.includes('16分冠军'));
   assert.ok(edition('1930-31').remark?.includes('15分亚军'));
-  assert.equal(edition('1964-65').standings.length, 0);
-  assert.equal(edition('2025-26').standings.length, 0);
+  assert.deepEqual(
+    edition('1964-65').standings.map((row) => [row.placement, row.clubName]),
+    [['CHAMPION', '林茨竞技']]
+  );
+  assert.deepEqual(
+    edition('2025-26').standings.map((row) => [row.placement, row.clubName]),
+    [['CHAMPION', '林茨竞技']]
+  );
   assert.ok(edition('2025-26').remark?.includes('LASK Linz'));
   for (const item of AUSTRIA_CUP_PATCHES) {
     assert.equal(item.standingMode, 'FINAL_ONLY');
@@ -96,6 +105,9 @@ test('林茨仅合并老FC林茨两次亚军，萨尔茨堡四次旧队亚军保
   }
   assert.deepEqual(
     edition('2017-18').standings.map((item) => [item.placement, item.clubName]),
-    [['RUNNER_UP', '萨尔茨堡红牛']]
+    [
+      ['CHAMPION', '格拉茨风暴'],
+      ['RUNNER_UP', '萨尔茨堡红牛']
+    ]
   );
 });

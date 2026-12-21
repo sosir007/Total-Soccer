@@ -38,6 +38,11 @@ export const SPAIN_SEGUNDA_DIVISION_PATCH_METADATA: CompetitionDataMetadata = {
       remark: '用于核对 2020-21 至 2023-24 的第二级别最终积分榜前三。'
     },
     {
+      label: '1940–41 Segunda División - Wikipedia',
+      url: 'https://en.wikipedia.org/wiki/1940%E2%80%9341_Segunda_Divisi%C3%B3n',
+      remark: '最终升级组前三为格拉纳达、皇家社会、拉科鲁尼亚；卡斯特利翁第四。'
+    },
+    {
       label: '1962–63 Segunda División - Wikipedia',
       url: 'https://en.wikipedia.org/wiki/1962%E2%80%9363_Segunda_Divisi%C3%B3n',
       remark: '西班牙人为北组第二名，不能记作联赛季军。'
@@ -58,12 +63,13 @@ export const SPAIN_SEGUNDA_DIVISION_PATCH_METADATA: CompetitionDataMetadata = {
       remark: '马拉加为积分榜第三名；皇家马略卡第五，通过升级附加赛晋级。'
     }
   ],
-  lastVerifiedAt: '2026-12-17',
+  lastVerifiedAt: '2026-12-18',
   notes: [
     '1929-2019 以维基赛季表为主；1949-50 至 1967-68 为南北组赛制，按双冠军录入并分摊冠军分。',
     '2019-20 以后按单季最终积分榜前三录入；缺失季军的赛季先保留冠亚军。',
     '2026-12-01 定向复核 1962-63 和 1989-90：补录西班牙人北组亚军，撤销将升级队误记为季军的记录。',
     '2026-12-17 补录Málaga CF的1998-99冠军、2007-08亚军和2018-19季军；旧CD Málaga单独识别，不将其名次归入现队。',
+    '2026-12-18 定向复核1940-41：最终升级组拉科鲁尼亚第三、卡斯特利翁第四，修正旧季军归属；1939-40拉科鲁尼亚亚军保留，不将1952-53西甲保级组名次计作西乙荣誉。',
     '本补录只写入当前数据库里已存在的西班牙俱乐部 standings，缺失俱乐部对应名次先留空。'
   ]
 };
@@ -226,7 +232,10 @@ const RAW_SEGUNDA_DIVISION_ROWS: RawStandingRow[] = [
     season: '1940-41',
     champions: ['Granada'],
     runnerUp: 'Real Sociedad',
-    thirdPlace: 'Castellón'
+    thirdPlace: 'Deportivo La Coruña',
+    previousThirdPlace: 'Castellón',
+    remark:
+      '按最终升级组排名：格拉纳达第一、皇家社会第二、拉科鲁尼亚第三、卡斯特利翁第四；皇家社会与拉科鲁尼亚同积6分，按相互战绩排序。'
   },
   {
     season: '1941-42',

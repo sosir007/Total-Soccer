@@ -1,6 +1,7 @@
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
+import { SWEDEN_HONOR_CLUBS, SWEDEN_SOURCE_CLUB_NAMES } from '../../../sweden-clubs.js';
 
 export const SWEDEN_SUPER_CUP_CODE = 'SWEDEN_SUPER_CUP';
 export const SWEDEN_SUPER_CUP_URL = 'https://en.wikipedia.org/wiki/Svenska_Supercupen';
@@ -11,7 +12,7 @@ export const SWEDEN_SUPER_CUP_METADATA: CompetitionDataMetadata = {
   dataKind: 'competition-patches',
   target: 'club',
   scope: 'domestic',
-  lastVerifiedAt: '2026-12-17',
+  lastVerifiedAt: '2026-12-18',
   sources: [
     { label: '瑞典超级杯沿革、九届赛果和球队次数', url: SWEDEN_SUPER_CUP_URL },
     {
@@ -24,35 +25,42 @@ export const SWEDEN_SUPER_CUP_METADATA: CompetitionDataMetadata = {
     }
   ],
   notes: [
-    '2007-2015共九届，已停办；仅关联库内四支获荣誉球队6冠7亚共13条、4.75分，哈马比无此项荣誉。埃尔夫斯堡、卡尔马、北雪平未入库，五个库外名次留空并保留原赛果，不新增球队，不自动关联球员奖杯。',
+    '2007-2015共九届，已停办；七支获荣誉球队全部入库，9冠9亚共18条、6.75分，冠亚军完整，不自动关联球员奖杯。',
     '2007-2012春季举行，对应上一年联赛及杯赛；2013起改为赛季结束后的秋季比赛。按超级杯实际举办自然年归档，不按资格来源年份倒推荣誉，也不为未举办的2013春季额外赛事创建届次。',
     '联赛冠军对杯赛冠军，双冠由联赛亚军递补；2010的IFK哥德堡及2012的AIK以联赛亚军身份参赛，不能反推其获得杯赛冠军。与瑞超、瑞典杯及女子超级杯分别记录。',
     '每届2队、单场决胜，采用FINAL_ONLY；2014加时2-2、点球5-4只记一次马尔默冠军。国内三级为项目计分档位，基础冠亚军1/0.5乘默认国家质量系数0.5为0.5/0.25分，无频率、规模或冠军分摊，不推定季殿军。'
   ]
 };
 
-export const SWEDEN_SUPER_CUP_CLUBS: SeedClub[] = [
-  { uid: '1816', name: '马尔默' },
-  { uid: '1780', name: 'AIK索尔纳' },
-  { uid: '1803', name: 'IFK哥德堡' },
-  { uid: '1798', name: '赫尔辛堡' },
-  { uid: '1797', name: '哈马比' }
-];
+export const SWEDEN_SUPER_CUP_CLUBS: SeedClub[] = SWEDEN_HONOR_CLUBS;
 
 export const SWEDEN_SUPER_CUP_EXPECTED_COUNTS: Record<string, [number, number]> = {
   马尔默: [2, 1],
-  AIK索尔纳: [1, 1],
   IFK哥德堡: [1, 4],
+  AIK索尔纳: [1, 1],
+  北雪平: [1, 0],
+  埃尔夫斯堡: [1, 1],
+  哈尔姆斯塔德: [0, 0],
+  卡尔马: [1, 1],
+  赫根: [0, 0],
+  斯莱普纳: [0, 0],
+  尤尔加登: [0, 0],
+  米亚尔比: [0, 0],
+  天狼星: [0, 0],
+  厄勒布鲁: [0, 0],
+  代格福什: [0, 0],
+  哥德堡盖斯: [0, 0],
+  奥斯达: [0, 0],
+  奥尔格里特: [0, 0],
+  兰斯克鲁纳: [0, 0],
+  桑德维肯: [0, 0],
+  阿特维达堡: [0, 0],
+  IFK斯德哥尔摩: [0, 0],
   赫尔辛堡: [2, 1],
   哈马比: [0, 0]
 };
 
-const CLUB_NAMES: Record<string, string> = {
-  'Malmö FF': '马尔默',
-  AIK: 'AIK索尔纳',
-  'IFK Göteborg': 'IFK哥德堡',
-  'Helsingborgs IF': '赫尔辛堡'
-};
+const CLUB_NAMES: Record<string, string> = SWEDEN_SOURCE_CLUB_NAMES;
 
 // 举办年、来源时名冠军/亚军、冠军视角比分及实际场地。
 const FINAL_ROWS: Array<[number, string, string, string, string]> = [

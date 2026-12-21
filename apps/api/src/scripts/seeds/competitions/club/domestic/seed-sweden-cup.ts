@@ -17,7 +17,7 @@ import {
 } from '../../../../data/competition-results/club/domestic/sweden-cup.js';
 
 const prisma = new PrismaClient();
-const expected = { editions: 70, standings: 66 };
+const expected = { editions: 70, standings: 133 };
 const placements = ['CHAMPION', 'RUNNER_UP'];
 const profile = {
   name: '瑞典杯',
@@ -47,7 +47,7 @@ function validateCounts(rows: Array<{ placement: string; clubName?: string }>) {
   assert.equal(rows.length, expected.standings);
   assert.deepEqual(
     placements.map((p) => rows.filter((row) => row.placement === p).length),
-    [38, 28]
+    [68, 65]
   );
   assert.deepEqual(
     Object.fromEntries(
@@ -194,7 +194,9 @@ async function verify(db: Prisma.TransactionClient) {
       assert.equal(row.club?.uid, clubs.find((club) => club.name === row.club?.name)?.uid);
     }
   }
-  console.log('回读通过：瑞典杯1941至2025-26共70届，库内5队38冠28亚66条、78分，74条库外名次留空。');
+  console.log(
+    '回读通过：瑞典杯1941至2025-26共70届，库内21队68冠65亚133条、150.75分，7条库外名次留空。'
+  );
 }
 
 async function main() {
@@ -204,7 +206,9 @@ async function main() {
     async (tx) => {
       const { country, federation, existing } = await preflight(tx);
       if (process.argv.includes('--validate-only')) {
-        console.log(`预检通过：70届66条，五队UID与国家关联一致，既有瑞典杯${existing ? 1 : 0}项。`);
+        console.log(
+          `预检通过：70届133条，库内球队UID与国家关联一致，既有瑞典杯${existing ? 1 : 0}项。`
+        );
         return;
       }
       const before = {
@@ -237,7 +241,7 @@ async function main() {
         prisma: tx as PrismaClient,
         patches,
         expected,
-        completedMessage: '瑞典杯70届66条荣誉录入完成。'
+        completedMessage: '瑞典杯70届133条荣誉录入完成。'
       });
       await verify(tx);
       assert.deepEqual(

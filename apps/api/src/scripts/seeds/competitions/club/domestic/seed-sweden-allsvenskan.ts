@@ -18,13 +18,9 @@ import {
 } from '../../../../data/competition-results/club/domestic/sweden-allsvenskan.js';
 
 const prisma = new PrismaClient();
-const expected = { editions: 102, standings: 155 };
+const expected = { editions: 102, standings: 294 };
 const placements = ['CHAMPION', 'RUNNER_UP', 'THIRD_PLACE'];
-const newClubs = ['1798', '1797'].map((uid) => {
-  const club = MANUAL_CLUB_SEEDS.find((row) => row.uid === uid);
-  assert.ok(club);
-  return club;
-});
+const newClubs = MANUAL_CLUB_SEEDS.filter((club) => club.countryName === '瑞典');
 const profile = {
   name: '瑞典足球超级联赛',
   englishName: 'Allsvenskan',
@@ -53,7 +49,7 @@ function validateCounts(rows: Array<{ placement: string; clubName?: string }>) {
   assert.equal(rows.length, expected.standings);
   assert.deepEqual(
     placements.map((placement) => rows.filter((row) => row.placement === placement).length),
-    [53, 56, 46]
+    [102, 99, 93]
   );
   assert.deepEqual(
     Object.fromEntries(
@@ -226,7 +222,7 @@ async function verify(db: Prisma.TransactionClient) {
   const malmo = await db.club.findFirstOrThrow({ where: { uid: '1816', name: '马尔默' } });
   assert.equal(malmo.countryUid, '797');
   console.log(
-    '回读通过：瑞超102届、5队53冠56亚46季共155条，计347.6分；赫尔辛堡1798为7冠8亚8季，哈马比1797为1冠5亚4季。'
+    '回读通过：瑞超102届、22队102冠99亚93季共294条，计659.4分；赫尔辛堡1798为7冠8亚8季，哈马比1797为1冠5亚4季。'
   );
 }
 
@@ -238,7 +234,7 @@ async function main() {
       const { country, federation, existing, missingClubs } = await preflight(tx);
       if (process.argv.includes('--validate-only')) {
         console.log(
-          `预检通过：102届155条，待新增俱乐部${missingClubs}家，既有赛事${existing ? 1 : 0}项。`
+          `预检通过：102届294条，待新增俱乐部${missingClubs}家，既有赛事${existing ? 1 : 0}项。`
         );
         return;
       }
@@ -291,7 +287,7 @@ async function main() {
         prisma: tx as PrismaClient,
         patches,
         expected,
-        completedMessage: '瑞超102届155条荣誉录入完成。'
+        completedMessage: '瑞超102届294条荣誉录入完成。'
       });
       await verify(tx);
       assert.equal(await tx.club.count(), before.clubs + missingClubs);
@@ -324,7 +320,7 @@ async function main() {
         );
       }
       console.log(
-        '边界核验通过：只新增指定两家俱乐部及瑞超数据，其他赛事与球员奖杯未变，马尔默国家UID已修正。'
+        '边界核验通过：只补录库内瑞典球队及瑞超数据，其他赛事与球员奖杯未变，马尔默国家UID已修正。'
       );
     },
     { timeout: 60000 }

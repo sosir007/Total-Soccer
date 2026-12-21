@@ -13,6 +13,7 @@ import { formatAwardRecipientPlacementDisplay, isLineupAward } from '@/utils/awa
 import { formatEntityName } from '@/utils/entity-name';
 import { formatHonorEditionLabel } from '@/utils/honor';
 import { placementLabels } from '@/utils/honor';
+import { comparePlayerTrophySubjects } from '@/utils/player-trophy-sort';
 import {
   buildPlayerDetailCareers,
   formatPlayerCareerStats,
@@ -44,6 +45,7 @@ type HonorLine = {
   subjectLevel?: string | null;
   subjectFormat?: string | null;
   subjectSortOrder?: number | null;
+  subjectChampionScore?: number | null;
   placement: string;
   rank?: number | null;
   awardScopeType?: AwardScopeType | null;
@@ -62,6 +64,7 @@ type HonorSubjectGroup = {
   subjectLevel?: string | null;
   subjectFormat?: string | null;
   subjectSortOrder?: number | null;
+  subjectChampionScore?: number | null;
   awardScopeType?: AwardScopeType | null;
   isMediaExtra?: boolean;
   placements: HonorLine[];
@@ -181,14 +184,7 @@ function buildHonorGroups(player: PlayerDetail): HonorGroupView[] {
 
       return {
         ...group,
-        trophies: groupHonorLines(
-          group.trophies,
-          shouldSortClubCompetitionHonors
-            ? 'clubCompetitionHonors'
-            : group.type === 'country'
-              ? 'countryCompetitionHonors'
-              : 'default'
-        ),
+        trophies: groupHonorLines(group.trophies, 'trophies'),
         awards,
         awardScopeGroups:
           group.type === 'personal'
@@ -386,6 +382,7 @@ function buildTeamHonorLine(honor: PlayerTeamHonor): HonorLine {
     subjectLevel: competition.level,
     subjectFormat: competition.format,
     subjectSortOrder: competition.sortOrder,
+    subjectChampionScore: honor.competitionChampionScore,
     placement,
     rank: null,
     awardScopeType: null,
@@ -443,6 +440,10 @@ function addHonorLine(lines: HonorLine[], nextLine: HonorLine) {
   }
 
   existing.periods.push(...nextLine.periods);
+  existing.subjectChampionScore = maxChampionScore(
+    existing.subjectChampionScore,
+    nextLine.subjectChampionScore
+  );
   existing.sortYear = Math.min(existing.sortYear, nextLine.sortYear);
 }
 
@@ -458,7 +459,7 @@ function sortAchievementLines(lines: AchievementLine[]) {
 
 function groupHonorLines(
   lines: HonorLine[],
-  sortMode: 'default' | 'clubCompetitionHonors' | 'countryCompetitionHonors' = 'default'
+  sortMode: 'default' | 'clubCompetitionHonors' | 'trophies' = 'default'
 ) {
   const map = new Map<string, HonorSubjectGroup>();
 
@@ -476,6 +477,7 @@ function groupHonorLines(
         subjectLevel: line.subjectLevel,
         subjectFormat: line.subjectFormat,
         subjectSortOrder: line.subjectSortOrder,
+        subjectChampionScore: line.subjectChampionScore,
         awardScopeType: line.awardScopeType,
         isMediaExtra: line.isMediaExtra,
         placements: [line],
@@ -489,6 +491,10 @@ function groupHonorLines(
     existing.subjectLevel = existing.subjectLevel ?? line.subjectLevel;
     existing.subjectFormat = existing.subjectFormat ?? line.subjectFormat;
     existing.subjectSortOrder = existing.subjectSortOrder ?? line.subjectSortOrder;
+    existing.subjectChampionScore = maxChampionScore(
+      existing.subjectChampionScore,
+      line.subjectChampionScore
+    );
     existing.awardScopeType = existing.awardScopeType ?? line.awardScopeType;
     existing.sortYear = Math.min(existing.sortYear, line.sortYear);
   }
@@ -499,13 +505,11 @@ function groupHonorLines(
       placements: sortHonorPlacements(group.placements)
     }))
     .sort((left, right) => {
-      if (sortMode !== 'default') {
-        const categorySortValue =
-          sortMode === 'clubCompetitionHonors'
-            ? clubCompetitionHonorCategorySortValue
-            : countryCompetitionHonorCategorySortValue;
-        const leftCategory = categorySortValue(left);
-        const rightCategory = categorySortValue(right);
+      if (sortMode === 'trophies') return comparePlayerTrophySubjects(left, right);
+
+      if (sortMode === 'clubCompetitionHonors') {
+        const leftCategory = clubCompetitionHonorCategorySortValue(left);
+        const rightCategory = clubCompetitionHonorCategorySortValue(right);
 
         if (leftCategory !== rightCategory) {
           return leftCategory - rightCategory;
@@ -558,15 +562,9 @@ function clubCompetitionHonorCategorySortValue(group: HonorSubjectGroup) {
   return 99;
 }
 
-function countryCompetitionHonorCategorySortValue(group: HonorSubjectGroup) {
-  const order: Record<string, number> = {
-    国际: 1,
-    洲际: 2,
-    国内: 3,
-    其他: 4
-  };
-
-  return group.subjectCategory ? (order[group.subjectCategory] ?? 99) : 99;
+function maxChampionScore(left?: number | null, right?: number | null) {
+  // 同一赛事跨届合并时，按这些届次中的最高单次冠军分排序。
+  return left == null ? right : right == null ? left : Math.max(left, right);
 }
 
 function competitionLevelSortValue(level?: string | null) {
