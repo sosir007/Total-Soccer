@@ -2,11 +2,50 @@ import type { SeedClub } from '../helpers/competition-seed.js';
 
 export type ManualClubSeed = Omit<SeedClub, 'uid'> & {
   uid: string;
+  importKey?: string;
   countryName: string;
   confederationCode: string;
 };
 
 export const MANUAL_CLUB_SEEDS: ManualClubSeed[] = [
+  {
+    uid: '106813',
+    name: '水原三星蓝翼',
+    englishName: 'Suwon Samsung Bluewings',
+    shortName: '水原三星',
+    alias: '水原三星、Suwon Bluewings',
+    countryName: '韩国',
+    confederationCode: 'AFC',
+    externalUrl: 'https://en.wikipedia.org/wiki/Suwon_Samsung_Bluewings',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
+    uid: '1535',
+    name: '利雅得青年',
+    englishName: 'Al-Shabab FC',
+    shortName: '利雅得青年',
+    alias: '利雅得沙巴布、Al-Shabab (Riyadh)',
+    countryName: '沙特阿拉伯',
+    confederationCode: 'AFC',
+    externalUrl: 'https://en.wikipedia.org/wiki/Al_Shabab_FC_(Riyadh)',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
+    uid: '9000000005',
+    importKey: 'manual-club:thai-farmers-bank',
+    name: '泰国农民银行',
+    englishName: 'Thai Farmers Bank FC',
+    shortName: '泰国农民银行',
+    alias: 'Thai Farmers Bank、Kasikornbank FC',
+    countryName: '泰国',
+    confederationCode: 'AFC',
+    externalUrl: 'https://en.wikipedia.org/wiki/Thai_Farmers_Bank_F.C.',
+    remark: '已解散的泰国历史俱乐部；UID9000000005为用户指定的站内编号。',
+    exists: false,
+    visibleInCatalog: false
+  },
   {
     uid: '156',
     name: '格拉茨风暴',
@@ -52,6 +91,81 @@ export const MANUAL_CLUB_SEEDS: ManualClubSeed[] = [
     countryName: '奥地利',
     confederationCode: 'UEFA',
     externalUrl: 'https://en.wikipedia.org/wiki/Floridsdorfer_AC',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
+    uid: '137973',
+    name: '阿尔特阿赫',
+    englishName: 'SC Rheindorf Altach',
+    shortName: '阿尔特阿赫',
+    alias: '阿尔塔奇、SCR Altach、Altach',
+    countryName: '奥地利',
+    confederationCode: 'UEFA',
+    externalUrl: 'https://en.wikipedia.org/wiki/SCR_Altach',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
+    uid: '159',
+    name: '里德',
+    englishName: 'SV Ried',
+    shortName: '里德',
+    alias: 'SV Ried im Innkreis、SV Ried/Innkreis',
+    countryName: '奥地利',
+    confederationCode: 'UEFA',
+    externalUrl: 'https://en.wikipedia.org/wiki/SV_Ried',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
+    uid: '16309710',
+    name: '格拉茨AK',
+    englishName: 'Grazer AK',
+    shortName: '格拉茨AK',
+    alias: 'GAK、GAK 1902、Grazer AK',
+    countryName: '奥地利',
+    confederationCode: 'UEFA',
+    externalUrl: 'https://en.wikipedia.org/wiki/Grazer_AK',
+    remark: '2014年经母协会认可延续原格拉茨AK传统，统一统计重建前后的历史成绩。',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
+    uid: '101154',
+    name: '第一维也纳',
+    englishName: 'First Vienna FC',
+    shortName: '第一维也纳',
+    alias: '维也纳第一、First Vienna、First Vienna FC 1894',
+    countryName: '奥地利',
+    confederationCode: 'UEFA',
+    externalUrl: 'https://en.wikipedia.org/wiki/First_Vienna_FC',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
+    uid: '5603779',
+    name: '瓦克尔因斯布鲁克',
+    englishName: 'FC Wacker Innsbruck',
+    shortName: '瓦克尔因斯布鲁克',
+    alias: 'FC Wacker Tirol、Wacker Innsbruck',
+    countryName: '奥地利',
+    confederationCode: 'UEFA',
+    externalUrl: 'https://en.wikipedia.org/wiki/FC_Wacker_Innsbruck_(2002)',
+    remark:
+      'UID5603779对应2002年成立的FC Wacker Innsbruck；不自动继承老Wacker Innsbruck、FC Tirol Innsbruck等历史实体荣誉。',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
+    uid: '16324690',
+    name: 'WSG蒂罗尔',
+    englishName: 'WSG Tirol',
+    shortName: 'WSG蒂罗尔',
+    alias: '瓦滕斯、WSG Wattens、Wattens',
+    countryName: '奥地利',
+    confederationCode: 'UEFA',
+    externalUrl: 'https://en.wikipedia.org/wiki/WSG_Tirol',
     exists: true,
     visibleInCatalog: false
   },

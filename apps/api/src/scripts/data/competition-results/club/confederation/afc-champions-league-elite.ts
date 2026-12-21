@@ -12,7 +12,7 @@ export const AFC_CHAMPIONS_LEAGUE_ELITE_METADATA: CompetitionDataMetadata = {
   dataKind: 'competition-patches',
   target: 'club',
   scope: 'confederation',
-  lastVerifiedAt: '2026-12-16',
+  lastVerifiedAt: '2026-12-18',
   sources: [
     { label: '赛事历史沿革、通行赛季名称及球队冠亚军纪录', url: AFC_CHAMPIONS_LEAGUE_ELITE_URL },
     {
@@ -35,8 +35,8 @@ export const AFC_CHAMPIONS_LEAGUE_ELITE_METADATA: CompetitionDataMetadata = {
   ],
   notes: [
     '统一保存1967起亚洲冠军俱乐部赛事、1985-86起亚俱杯、2002-03起亚冠及2024-25起亚冠精英联赛的最高级别赛事纪录；截至2025-26共44届已授冠。1972取消及其他未举办年份不建荣誉，2026-27未完赛不预录。',
-    '关联当前库内20队25冠21亚5季2殿共53条；本次补入古河电工（千叶市原）1986冠军及町田泽维亚2025-26亚军。库外名次在届次备注保留，dataComplete=false；不自动关联球员，吉达国民尚未入库。',
-    '俱乐部洲际一级杯赛CLUB_CONTINENTAL_LEVEL_1_CUP，亚足联系数0.6后冠军9.6分、亚军4.8分；5条季军和2条殿军仅展示。不作频率、规模或冠军分摊，与亚洲优胜者杯、亚洲超级杯、亚足联杯及亚冠二级联赛分开。',
+    '关联当前库内23队29冠22亚6季3殿共60条；已补水原三星蓝翼、利雅得青年、泰国农民银行的7条名次。库外名次在届次备注保留，dataComplete=false；不自动关联球员，吉达国民尚未入库。',
+    '俱乐部洲际一级杯赛CLUB_CONTINENTAL_LEVEL_1_CUP，亚足联系数0.6后冠军9.6分、亚军4.8分；6条季军和3条殿军仅展示。不作频率、规模或冠军分摊，与亚洲优胜者杯、亚洲超级杯、亚足联杯及亚冠二级联赛分开。',
     '读卖Yomiuri及川崎绿茵Verdy Kawasaki归东京绿茵，不归川崎前锋；日产Nissan归横滨水手；一和天马归城南FC；安养LG归首尔FC；东洋工业归广岛三箭；广州恒大归广州队。吉达国民与迪拜国民、吉达联合与叙利亚伊蒂哈德分别识别。',
     '保留1986、1987、1991、1995等通行赛季名；year单独表示实际结束年份。1987届读卖因新月退出获授冠军，1988年结束；1990-91与1991、1994-95与1995虽在同一自然年结束，仍各为独立届次，不合并或折半。2022亚冠决赛延期至2023年5月，仍归2022届。',
     '1986届为四队决赛循环赛，按最终排名录冠亚季，第四名在备注保留；LEAGUE_TOP_THREE仅表示名次形态，赛事仍为洲际一级杯赛。其他有季军赛的历史届次保留明确名次，现代无季军赛的四强不推定季殿军。早期以色列球队当时参加亚洲赛事，赛事范围仍为AFC。参赛队数未逐届核实，暂留空。'
@@ -63,7 +63,10 @@ export const AFC_CHAMPIONS_LEAGUE_ELITE_CLUBS: SeedClub[] = [
   { uid: '1193', name: '广岛三箭', countryName: '日本' },
   { uid: '3400801', name: '赖扬', countryName: '卡塔尔' },
   { uid: '1187', name: '千叶市原', countryName: '日本' },
-  { uid: '788837', name: '町田泽维亚', countryName: '日本' }
+  { uid: '788837', name: '町田泽维亚', countryName: '日本' },
+  { uid: '106813', name: '水原三星蓝翼', countryName: '韩国' },
+  { uid: '1535', name: '利雅得青年', countryName: '沙特阿拉伯' },
+  { uid: '9000000005', name: '泰国农民银行', countryName: '泰国' }
 ];
 
 // 冠、亚、季、殿，独立于下面逐届数据核对每队的录入数量。
@@ -90,7 +93,10 @@ export const AFC_CHAMPIONS_LEAGUE_ELITE_EXPECTED_COUNTS: Record<
   广岛三箭: [0, 0, 1, 0],
   赖扬: [0, 0, 1, 0],
   千叶市原: [1, 0, 0, 0],
-  町田泽维亚: [0, 1, 0, 0]
+  町田泽维亚: [0, 1, 0, 0],
+  水原三星蓝翼: [2, 0, 0, 1],
+  利雅得青年: [0, 1, 0, 0],
+  泰国农民银行: [2, 0, 1, 0]
 };
 
 type FinalRow = {
@@ -327,7 +333,10 @@ const existingAliases: Record<string, string> = {
   'Toyo Kogyo': '广岛三箭',
   'Al-Rayyan': '赖扬',
   'Furukawa Electric': '千叶市原',
-  'Machida Zelvia': '町田泽维亚'
+  'Machida Zelvia': '町田泽维亚',
+  'Suwon Samsung Bluewings': '水原三星蓝翼',
+  'Al-Shabab (Riyadh)': '利雅得青年',
+  'Thai Farmers Bank': '泰国农民银行'
 };
 
 export const AFC_CHAMPIONS_LEAGUE_ELITE_PATCHES: SeedCompetitionPatch[] = FINAL_ROWS.map((row) => {

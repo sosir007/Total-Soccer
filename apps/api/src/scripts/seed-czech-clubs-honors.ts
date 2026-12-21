@@ -101,7 +101,8 @@ async function verify(db: Prisma.TransactionClient) {
     assert.equal(rows[0].countryRef?.uid, '763');
     assert.equal(rows[0].federationRef?.code, 'UEFA');
   }
-  assert.equal(await db.club.count({ where: { uid: '9000000005' } }), 0);
+  // 旧编号已由普日布拉姆迁出，可被其他俱乐部使用，不能再断言全库无人使用。
+  assert.equal(await db.club.count({ where: { uid: '9000000005', name: '普日布拉姆' } }), 0);
   for (const batch of batches) {
     const competition = await db.competition.findUniqueOrThrow({
       where: { code: batch.metadata.competitionCode },

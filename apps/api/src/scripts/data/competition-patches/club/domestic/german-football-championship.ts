@@ -29,7 +29,7 @@ export const GERMAN_FOOTBALL_CHAMPIONSHIP_PATCH_METADATA: CompetitionDataMetadat
       remark: '用于核对 1903-1963 德国全国冠军决赛阶段的冠亚军、停赛年份和无冠军年份。'
     }
   ],
-  lastVerifiedAt: '2026-09-03',
+  lastVerifiedAt: '2026-12-18',
   notes: [
     '本补录只写入当前数据库已存在的俱乐部 standings，库外历史球队对应名次直接过滤，不创建新俱乐部。',
     '本赛事为德甲成立前德国全国冠军决赛阶段，不并入德国足球甲级联赛。',
@@ -41,6 +41,14 @@ export const GERMAN_FOOTBALL_CHAMPIONSHIP_PATCH_METADATA: CompetitionDataMetadat
 };
 
 export const GERMAN_FOOTBALL_CHAMPIONSHIP_REQUIRED_CLUBS: SeedClub[] = [
+  {
+    uid: '101154',
+    name: '第一维也纳',
+    englishName: 'First Vienna FC',
+    countryName: '奥地利',
+    confederationCode: 'UEFA',
+    visibleInCatalog: false
+  },
   {
     uid: '3600077',
     name: '莱比锡火车头',
@@ -232,7 +240,7 @@ const RAW_GERMAN_FOOTBALL_CHAMPIONSHIP_ROWS: GermanFootballChampionshipRow[] = [
     runnerUp: '沙尔克04',
     remark: '维也纳快速为奥地利俱乐部，因当时奥地利被并入德国而参加德国锦标赛。'
   },
-  { year: 1942, champion: '沙尔克04' },
+  { year: 1942, champion: '沙尔克04', runnerUp: '第一维也纳' },
   { year: 1943, runnerUp: '萨尔布吕肯' },
   { year: 1948, champion: '纽伦堡', runnerUp: '凯泽斯劳滕' },
   { year: 1949, runnerUp: '多特蒙德' },

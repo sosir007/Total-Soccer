@@ -27,7 +27,7 @@ export const DFB_POKAL_PATCH_METADATA: CompetitionDataMetadata = {
       remark: '用于交叉核对历届决赛名单。'
     }
   ],
-  lastVerifiedAt: '2026-09-03',
+  lastVerifiedAt: '2026-12-18',
   notes: [
     '本补录只写入当前数据库已存在的俱乐部 standings，库外历史俱乐部对应名次直接过滤，不创建新俱乐部。',
     '1934-43 早期历史与 Tschammer-Pokal 一并统计，1943-52 无赛事，1952-53 起恢复为 DFB-Pokal。',
@@ -36,6 +36,14 @@ export const DFB_POKAL_PATCH_METADATA: CompetitionDataMetadata = {
 };
 
 export const DFB_POKAL_REQUIRED_CLUBS: SeedClub[] = [
+  {
+    uid: '101154',
+    name: '第一维也纳',
+    englishName: 'First Vienna FC',
+    countryName: '奥地利',
+    confederationCode: 'UEFA',
+    visibleInCatalog: false
+  },
   ...GERMANY_BUNDESLIGA_REQUIRED_CLUBS,
   {
     uid: '3600077',
@@ -62,6 +70,7 @@ const CLUB_NAME_MAP: Record<string, string> = {
   'VfB Leipzig': '莱比锡火车头',
   'Fortuna Düsseldorf': '杜塞尔多夫',
   'Rapid Wien': '维也纳快速',
+  'Vienna Wien': '第一维也纳',
   'VfB Stuttgart': '斯图加特',
   '1. FC Köln': '科隆',
   'Hamburger SV': '汉堡',

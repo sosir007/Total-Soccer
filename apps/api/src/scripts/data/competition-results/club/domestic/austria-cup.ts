@@ -24,7 +24,7 @@ export const AUSTRIA_CUP_METADATA: CompetitionDataMetadata = {
     }
   ],
   notes: [
-    '1918-19至2025-26共91个正式届次，早期Wiener Cup沿用同一赛事；关联库内八队60冠、44亚共104条荣誉，库外名次留空，不自动关联球员。已补格拉茨风暴7冠4亚、林茨竞技2冠5亚、沃尔夫斯贝格1冠。',
+    '1918-19至2025-26共91个正式届次，早期Wiener Cup沿用同一赛事；关联库内十二队69冠、55亚共124条荣誉，库外名次留空，不自动关联球员。已补格拉茨风暴7冠4亚、林茨竞技2冠5亚、沃尔夫斯贝格1冠、第一维也纳3冠6亚、格拉茨AK4冠2亚、里德2冠2亚、阿尔特阿赫1亚。',
     '不录1906-07、1914-15及1917-18前身比赛，1938-44德国杯成绩和1945非官方解放杯不并入；1949-50至1957-58停办，2026-27未完赛。',
     '2007-08足协归档为ÖFB-Amateurcup，常规杯赛未举办，本批不作为国内一级杯赛录入。',
     '1930-31采用积分循环制，维也纳AC16分冠军、奥地利维也纳15分亚军；仅录前二，不推定季殿军。两回合、重赛、客场进球或抛硬币决胜均只计一个最终冠军。',
@@ -42,7 +42,11 @@ export const AUSTRIA_CUP_CLUBS: SeedClub[] = [
   { uid: '137962', name: '蓝白林茨' },
   { uid: '156', name: '格拉茨风暴' },
   { uid: '154', name: '林茨竞技' },
-  { uid: '16034828', name: '沃尔夫斯贝格' }
+  { uid: '16034828', name: '沃尔夫斯贝格' },
+  { uid: '101154', name: '第一维也纳' },
+  { uid: '16309710', name: '格拉茨AK' },
+  { uid: '159', name: '里德' },
+  { uid: '137973', name: '阿尔特阿赫' }
 ];
 
 const FINAL_ROWS: Array<[season: string, champion: string, runnerUp: string]> = [
@@ -150,7 +154,11 @@ const existingAliases: Record<string, string> = {
   'Sturm Graz': '格拉茨风暴',
   'Linzer ASK': '林茨竞技',
   'LASK Linz': '林茨竞技',
-  'Wolfsberger AC': '沃尔夫斯贝格'
+  'Wolfsberger AC': '沃尔夫斯贝格',
+  'First Vienna': '第一维也纳',
+  'Grazer AK': '格拉茨AK',
+  'SV Ried': '里德',
+  'SCR Altach': '阿尔特阿赫'
 };
 
 function seasonUrl(season: string) {

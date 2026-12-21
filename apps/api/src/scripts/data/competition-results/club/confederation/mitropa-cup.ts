@@ -34,7 +34,7 @@ export const MITROPA_CUP_METADATA: CompetitionDataMetadata = {
       remark: '用于交叉核对 1970s-1990s 后期届次冠亚军。'
     }
   ],
-  lastVerifiedAt: '2026-12-17',
+  lastVerifiedAt: '2026-12-18',
   notes: [
     '米特罗帕杯创办于 1927 年，是中欧俱乐部跨国杯赛；战前地位较高，战后尤其 1980 年代含金量下降。',
     '项目统一按俱乐部其他二级杯赛处理，只记录最终冠军和亚军，不按欧足联洲际赛事计分。',
@@ -47,6 +47,7 @@ export const MITROPA_CUP_METADATA: CompetitionDataMetadata = {
 };
 
 export const MITROPA_CUP_REQUIRED_CLUBS: SeedClub[] = [
+  { uid: '101154', name: '第一维也纳', englishName: 'First Vienna FC', countryName: '奥地利' },
   { uid: '1300301', name: '俄斯特拉发矿工', englishName: 'Baník Ostrava', countryName: '捷克' },
   { uid: '1300309', name: '特普利采', englishName: 'Teplice', countryName: '捷克' },
   { uid: '476', name: '布拉格斯巴达', englishName: 'Sparta Prague', countryName: '捷克' },
@@ -312,9 +313,11 @@ function buildStanding(
   const isHistoricalDukla = year < 1996 && clubName === '布拉格杜克拉';
   const resolvedClubName = isHistoricalDukla
     ? '普日布拉姆'
-    : clubName === '俄斯特拉发巴尼克'
-      ? '俄斯特拉发矿工'
-      : clubName;
+    : clubName === '维也纳第一'
+      ? '第一维也纳'
+      : clubName === '俄斯特拉发巴尼克'
+        ? '俄斯特拉发矿工'
+        : clubName;
   if (!resolvedClubName || !SEEDED_CLUB_NAMES.has(resolvedClubName)) return null;
 
   return {

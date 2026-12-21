@@ -18,7 +18,7 @@ export const AUSTRIA_SUPER_CUP_METADATA: CompetitionDataMetadata = {
     { label: '奥地利超级杯沿革与赛事入口', url: AUSTRIA_SUPER_CUP_URL }
   ],
   notes: [
-    '1986-2004共19届正式赛事，现已停办；按举办自然年建档，仅关联库内五队15冠7亚共22条荣誉，库外4冠12亚共16条名次留空，数据未补齐。不新增俱乐部、不自动关联球员奖杯。',
+    '1986-2004共19届正式赛事，现已停办；按举办自然年建档，仅关联库内七队17冠9亚共26条荣誉，库外2冠10亚共12条名次留空，数据未补齐。不新增俱乐部、不自动关联球员奖杯。',
     '2008维也纳快速7-1霍恩属于非官方比赛，不创建正式届次，不计入快速的3次正式超级杯冠军。',
     '联赛冠军对杯赛冠军；1986、1987、1989、1992、1999、2003、2004为双冠，由杯赛亚军递补。1986快速、1989阿德米拉瓦克尔以递补身份夺冠；不据此反推联赛或杯赛冠军。',
     '2002联赛冠军FC Tirol Innsbruck未获次季参赛许可，由联赛亚军格拉茨风暴替补，决赛格拉茨AK3-0获胜，风暴只记亚军。',
@@ -33,7 +33,9 @@ export const AUSTRIA_SUPER_CUP_CLUBS: SeedClub[] = [
   { uid: '155', name: '维也纳快速' },
   { uid: '16046867', name: '奥地利萨尔茨堡' },
   { uid: '156', name: '格拉茨风暴' },
-  { uid: '154', name: '林茨竞技' }
+  { uid: '154', name: '林茨竞技' },
+  { uid: '16309710', name: '格拉茨AK' },
+  { uid: '159', name: '里德' }
 ];
 
 export const AUSTRIA_SUPER_CUP_EXPECTED_COUNTS: Record<string, [number, number]> = {
@@ -41,7 +43,9 @@ export const AUSTRIA_SUPER_CUP_EXPECTED_COUNTS: Record<string, [number, number]>
   维也纳快速: [3, 2],
   奥地利萨尔茨堡: [3, 0],
   格拉茨风暴: [3, 2],
-  林茨竞技: [0, 1]
+  林茨竞技: [0, 1],
+  格拉茨AK: [2, 1],
+  里德: [0, 1]
 };
 
 const CLUB_NAMES: Record<string, string> = {
@@ -49,7 +53,9 @@ const CLUB_NAMES: Record<string, string> = {
   Rapid: '维也纳快速',
   'Austria Salzburg': '奥地利萨尔茨堡',
   'Sturm Graz': '格拉茨风暴',
-  'LASK Linz': '林茨竞技'
+  'LASK Linz': '林茨竞技',
+  'Grazer AK': '格拉茨AK',
+  'SV Ried': '里德'
 };
 
 // 举办自然年、最终冠军、最终亚军、冠军视角比分；不将来源左列联赛冠军当作比赛胜者。

@@ -75,7 +75,7 @@ async function main() {
     scope: { countryNames: ['奥地利'] },
     editions: validateOnly ? AUSTRIA_2_LIGA_PATCHES : [],
     buildStandings: (edition) => edition.standings,
-    expected: validateOnly ? { editions: 52, standings: 16 } : { editions: 0, standings: 0 },
+    expected: validateOnly ? { editions: 52, standings: 49 } : { editions: 0, standings: 0 },
     allowPartialStandings: true,
     validateOnly,
     completedMessage: '奥地利足球乙级联赛赛事资料已建立。'
@@ -101,8 +101,8 @@ async function main() {
   await runCompetitionPatchSeed({
     prisma,
     patches: AUSTRIA_2_LIGA_PATCHES,
-    expected: { editions: 52, standings: 16 },
-    completedMessage: '奥乙52届 / 库内五队16条已核实冠亚季军荣誉录入完成。'
+    expected: { editions: 52, standings: 49 },
+    completedMessage: '奥乙52届 / 库内十一队49条已核实冠亚季军荣誉录入完成。'
   });
 }
 

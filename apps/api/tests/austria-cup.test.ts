@@ -11,14 +11,14 @@ function edition(name: string) {
   return result;
 }
 
-test('正式杯赛91届关联库内八队60冠44亚，与逐队历史汇总一致', () => {
+test('正式杯赛91届关联库内十二队69冠55亚，与逐队历史汇总一致', () => {
   assert.equal(AUSTRIA_CUP_PATCHES.length, 91);
   assert.equal(new Set(AUSTRIA_CUP_PATCHES.map((item) => item.name)).size, 91);
   const standings = AUSTRIA_CUP_PATCHES.flatMap((item) => item.standings);
-  assert.equal(standings.length, 104);
-  assert.equal(standings.filter((item) => item.placement === 'CHAMPION').length, 60);
-  assert.equal(standings.filter((item) => item.placement === 'RUNNER_UP').length, 44);
-  assert.equal(AUSTRIA_CUP_CLUBS.length, 8);
+  assert.equal(standings.length, 124);
+  assert.equal(standings.filter((item) => item.placement === 'CHAMPION').length, 69);
+  assert.equal(standings.filter((item) => item.placement === 'RUNNER_UP').length, 55);
+  assert.equal(AUSTRIA_CUP_CLUBS.length, 12);
   const names = new Set(AUSTRIA_CUP_CLUBS.map((club) => club.name));
   assert.ok(standings.every((item) => names.has(item.clubName!)));
   for (const [name, champions, runners] of [
@@ -29,7 +29,11 @@ test('正式杯赛91届关联库内八队60冠44亚，与逐队历史汇总一�
     ['蓝白林茨', 0, 2],
     ['格拉茨风暴', 7, 4],
     ['林茨竞技', 2, 5],
-    ['沃尔夫斯贝格', 1, 0]
+    ['沃尔夫斯贝格', 1, 0],
+    ['第一维也纳', 3, 6],
+    ['格拉茨AK', 4, 2],
+    ['里德', 2, 2],
+    ['阿尔特阿赫', 0, 1]
   ] as const) {
     const rows = standings.filter((item) => item.clubName === name);
     assert.equal(rows.filter((item) => item.placement === 'CHAMPION').length, champions, name);
@@ -64,7 +68,10 @@ test('历史前身、停办、德国杯和业余杯不混入；循环制取前�
   );
   assert.deepEqual(
     edition('2025-26').standings.map((row) => [row.placement, row.clubName]),
-    [['CHAMPION', '林茨竞技']]
+    [
+      ['CHAMPION', '林茨竞技'],
+      ['RUNNER_UP', '阿尔特阿赫']
+    ]
   );
   assert.ok(edition('2025-26').remark?.includes('LASK Linz'));
   for (const item of AUSTRIA_CUP_PATCHES) {

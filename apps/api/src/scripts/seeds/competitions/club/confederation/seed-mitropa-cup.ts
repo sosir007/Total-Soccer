@@ -82,7 +82,7 @@ async function main() {
     buildStandings: buildMitropaCupStandings,
     expected: {
       editions: 50,
-      standings: 51
+      standings: 52
     },
     allowPartialStandings: true,
     completedMessage: 'Mitropa Cup seed completed.'

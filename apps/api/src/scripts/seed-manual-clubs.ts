@@ -21,13 +21,22 @@ async function main() {
       where: {
         OR: club.uid === '-' ? [{ name: club.name }] : [{ uid: club.uid }, { name: club.name }]
       },
-      select: { uid: true, name: true }
+      select: { id: true, uid: true, name: true }
     });
     if (
       matches.length > 1 ||
       matches.some((match) => match.uid !== club.uid || match.name !== club.name)
     ) {
       throw new Error(`Club UID/name conflict: ${club.name} (${club.uid})`);
+    }
+    if (!matches.length) {
+      const importKey = club.importKey ?? `manual-club:${club.uid === '-' ? club.name : club.uid}`;
+      const importKeyOwner = await prisma.club.findUnique({ where: { importKey } });
+      if (importKeyOwner) {
+        throw new Error(
+          `Club importKey conflict: ${club.name} (${club.uid}), owned by ${importKeyOwner.name}`
+        );
+      }
     }
   }
   if (validateOnly) {
@@ -95,7 +104,10 @@ async function upsertManualClub(prisma: PrismaClient, club: ManualClubSeed) {
   }
 
   const data = {
-    importKey: existing?.importKey ?? `manual-club:${club.uid === '-' ? club.name : club.uid}`,
+    importKey:
+      existing?.importKey ??
+      club.importKey ??
+      `manual-club:${club.uid === '-' ? club.name : club.uid}`,
     uid: club.uid,
     name: club.name,
     englishName: club.englishName ?? existing?.englishName ?? null,

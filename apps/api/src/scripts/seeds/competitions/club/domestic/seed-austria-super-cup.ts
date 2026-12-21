@@ -17,7 +17,7 @@ import {
 } from '../../../../data/competition-results/club/domestic/austria-super-cup.js';
 
 const prisma = new PrismaClient();
-const expected = { editions: 19, standings: 22 };
+const expected = { editions: 19, standings: 26 };
 const placements = ['CHAMPION', 'RUNNER_UP'];
 const profile = {
   name: '奥地利超级杯',
@@ -47,7 +47,7 @@ function validateCounts(rows: Array<{ placement: string; clubName?: string }>) {
   assert.equal(rows.length, expected.standings);
   assert.deepEqual(
     placements.map((p) => rows.filter((row) => row.placement === p).length),
-    [15, 7]
+    [17, 9]
   );
   assert.deepEqual(
     Object.fromEntries(
@@ -207,7 +207,7 @@ async function verify(db: Prisma.TransactionClient) {
     }
   }
   console.log(
-    '回读通过：奥地利超级杯1986至2004共19届，库内五队15冠7亚22条、9.25分；库外16条名次留空，2008非官方比赛未录。'
+    '回读通过：奥地利超级杯1986至2004共19届，库内七队17冠9亚26条、10.75分；库外12条名次留空，2008非官方比赛未录。'
   );
 }
 
@@ -219,7 +219,7 @@ async function main() {
       const { country, federation, existing } = await preflight(tx);
       if (process.argv.includes('--validate-only')) {
         console.log(
-          `预检通过：19届22条，库内球队UID与国家关联一致，既有奥地利超级杯${existing ? 1 : 0}项。`
+          `预检通过：19届26条，库内球队UID与国家关联一致，既有奥地利超级杯${existing ? 1 : 0}项。`
         );
         return;
       }
@@ -257,7 +257,7 @@ async function main() {
         prisma: tx as PrismaClient,
         patches,
         expected,
-        completedMessage: '奥地利超级杯19届22条荣誉录入完成。'
+        completedMessage: '奥地利超级杯19届26条荣誉录入完成。'
       });
       await verify(tx);
       assert.deepEqual(

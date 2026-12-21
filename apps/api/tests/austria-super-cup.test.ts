@@ -29,12 +29,12 @@ test('奥地利超级杯只有1986至2004正式19届，不录2008非官方比赛
   assert.equal(COMPETITION_SEEDS.filter((seed) => seed.key === 'austria-super-cup').length, 1);
 });
 
-test('库内五队15冠7亚22条9.25分，萨尔茨堡与LASK映射正确', () => {
+test('库内七队17冠9亚26条10.75分，萨尔茨堡与LASK映射正确', () => {
   const rows = editions.flatMap((row) => row.standings);
-  assert.equal(rows.length, 22);
+  assert.equal(rows.length, 26);
   assert.deepEqual(
     ['CHAMPION', 'RUNNER_UP'].map((p) => rows.filter((r) => r.placement === p).length),
-    [15, 7]
+    [17, 9]
   );
   assert.deepEqual(
     Object.fromEntries(
@@ -49,7 +49,7 @@ test('库内五队15冠7亚22条9.25分，萨尔茨堡与LASK映射正确', () =
   );
   assert.equal(
     rows.reduce((sum, row) => sum + (row.placement === 'CHAMPION' ? 0.5 : 0.25), 0),
-    9.25
+    10.75
   );
   for (const [uid, name, placement, years] of [
     ['152', '奥地利维也纳', 'CHAMPION', [1990, 1991, 1992, 1993, 2003, 2004]],
@@ -59,7 +59,10 @@ test('库内五队15冠7亚22条9.25分，萨尔茨堡与LASK映射正确', () =
     ['16046867', '奥地利萨尔茨堡', 'CHAMPION', [1994, 1995, 1997]],
     ['156', '格拉茨风暴', 'CHAMPION', [1996, 1998, 1999]],
     ['156', '格拉茨风暴', 'RUNNER_UP', [1997, 2002]],
-    ['154', '林茨竞技', 'RUNNER_UP', [1999]]
+    ['154', '林茨竞技', 'RUNNER_UP', [1999]],
+    ['16309710', '格拉茨AK', 'CHAMPION', [2000, 2002]],
+    ['16309710', '格拉茨AK', 'RUNNER_UP', [2004]],
+    ['159', '里德', 'RUNNER_UP', [1998]]
   ] as const) {
     assert.equal(clubs.find((club) => club.name === name)?.uid, uid);
     assert.deepEqual(
@@ -75,10 +78,13 @@ test('库内五队15冠7亚22条9.25分，萨尔茨堡与LASK映射正确', () =
 });
 
 test('库外冠军留空不由已入库对手补位，六次FC Tirol亚军不乱归属', () => {
-  for (const year of [1989, 2000, 2001]) assert.deepEqual(edition(year).standings, []);
+  for (const year of [1989, 2001]) assert.deepEqual(edition(year).standings, []);
   assert.deepEqual(
     edition(2002).standings.map((row) => [row.placement, row.clubName]),
-    [['RUNNER_UP', '格拉茨风暴']]
+    [
+      ['CHAMPION', '格拉茨AK'],
+      ['RUNNER_UP', '格拉茨风暴']
+    ]
   );
   assert.match(edition(2002).remark!, /联赛冠军FC Tirol Innsbruck未获.*联赛亚军身份替补/);
   for (const year of [1987, 1989, 1990, 1993, 2000, 2001]) {

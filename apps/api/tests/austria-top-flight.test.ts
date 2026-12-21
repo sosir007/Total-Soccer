@@ -19,11 +19,11 @@ function row(season: string) {
   return result;
 }
 
-test('114个完赛赛季按1974改制分段，旧锦标赛62届91条、奥超52届122条', () => {
+test('114个完赛赛季按1974改制分段，旧锦标赛62届115条、奥超52届132条', () => {
   assert.equal(AUSTRIA_TOP_FLIGHT_ROWS.length, 114);
   for (const [patches, clubs, editions, standings] of [
-    [AUSTRIA_FOOTBALL_CHAMPIONSHIP_PATCHES, AUSTRIA_FOOTBALL_CHAMPIONSHIP_CLUBS, 62, 91],
-    [AUSTRIA_BUNDESLIGA_PATCHES, AUSTRIA_BUNDESLIGA_CLUBS, 52, 122]
+    [AUSTRIA_FOOTBALL_CHAMPIONSHIP_PATCHES, AUSTRIA_FOOTBALL_CHAMPIONSHIP_CLUBS, 62, 115],
+    [AUSTRIA_BUNDESLIGA_PATCHES, AUSTRIA_BUNDESLIGA_CLUBS, 52, 132]
   ] as const) {
     assert.equal(patches.length, editions);
     assert.equal(patches.flatMap((edition) => edition.standings).length, standings);
@@ -159,4 +159,28 @@ test('新增四队UID与37条顶级荣誉对应，LASK不归蓝白林茨', () =>
   }
   assert.equal(row('1964-65').standings[0].clubName, '林茨竞技');
   assert.ok(!row('1964-65').standings.some((item) => item.clubName === '蓝白林茨'));
+});
+
+test('新补四队顶级联赛34条名次，现代瓦克尔和WSG不继承旧因斯布鲁克', () => {
+  const placements = ['CHAMPION', 'RUNNER_UP', 'THIRD_PLACE'];
+  for (const [name, expected] of [
+    ['第一维也纳', [6, 6, 11]],
+    ['格拉茨AK', [1, 2, 6]],
+    ['里德', [0, 1, 0]],
+    ['阿尔特阿赫', [0, 0, 1]],
+    ['瓦克尔因斯布鲁克', [0, 0, 0]],
+    ['WSG蒂罗尔', [0, 0, 0]]
+  ] as const) {
+    const honors = all.flatMap((edition) => edition.standings).filter((s) => s.clubName === name);
+    assert.deepEqual(
+      placements.map((p) => honors.filter((s) => s.placement === p).length),
+      expected,
+      name
+    );
+  }
+  for (const season of ['1970-71', '1974-75', '1988-89', '1999-00']) {
+    assert.ok(
+      !row(season).standings.some((s) => ['瓦克尔因斯布鲁克', 'WSG蒂罗尔'].includes(s.clubName!))
+    );
+  }
 });

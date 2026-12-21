@@ -73,7 +73,7 @@ async function main() {
     scope: { countryNames: ['奥地利'] },
     editions: validateOnly ? AUSTRIA_CUP_PATCHES : [],
     buildStandings: (edition) => edition.standings,
-    expected: validateOnly ? { editions: 91, standings: 104 } : { editions: 0, standings: 0 },
+    expected: validateOnly ? { editions: 91, standings: 124 } : { editions: 0, standings: 0 },
     allowPartialStandings: true,
     validateOnly,
     completedMessage: '奥地利杯赛事资料已建立。'
@@ -83,8 +83,8 @@ async function main() {
   await runCompetitionPatchSeed({
     prisma,
     patches: AUSTRIA_CUP_PATCHES,
-    expected: { editions: 91, standings: 104 },
-    completedMessage: '奥地利杯91届 / 库内八队104条冠亚军荣誉录入完成。'
+    expected: { editions: 91, standings: 124 },
+    completedMessage: '奥地利杯91届 / 库内十二队124条冠亚军荣誉录入完成。'
   });
 }
 

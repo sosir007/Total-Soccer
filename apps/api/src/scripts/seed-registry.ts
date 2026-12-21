@@ -346,6 +346,15 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     scope: 'confederation'
   },
   {
+    key: 'asian-super-cup',
+    label: '亚洲超级杯',
+    file: 'src/scripts/seeds/competitions/club/confederation/seed-asian-super-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/confederation/asian-super-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'confederation'
+  },
+  {
     key: 'uefa-cup-winners-cup',
     label: '欧洲优胜者杯',
     file: 'src/scripts/seeds/competitions/club/confederation/seed-uefa-cup-winners-cup.ts',
@@ -1646,6 +1655,15 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     label: '巴拉纳州锦标赛',
     file: 'src/scripts/seeds/competitions/club/domestic/seed-campeonato-paranaense.ts',
     dataFiles: ['src/scripts/data/competition-results/club/domestic/campeonato-paranaense.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'campeonato-carioca',
+    label: '里约热内卢州锦标赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-campeonato-carioca.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/campeonato-carioca.ts'],
     dataKind: 'competition-patches',
     target: 'club',
     scope: 'domestic'

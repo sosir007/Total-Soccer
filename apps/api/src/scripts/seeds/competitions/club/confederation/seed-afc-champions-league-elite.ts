@@ -21,7 +21,7 @@ import {
 } from '../../../../data/competition-results/club/confederation/afc-champions-league-elite.js';
 
 const prisma = new PrismaClient();
-const expected = { editions: 44, standings: 53 };
+const expected = { editions: 44, standings: 60 };
 const placements = ['CHAMPION', 'RUNNER_UP', 'THIRD_PLACE', 'FOURTH_PLACE'];
 const profile = {
   name: metadata.name,
@@ -48,10 +48,10 @@ const profile = {
 
 function validateCounts(rows: Array<{ placement: string; clubName?: string }>) {
   assert.equal(rows.length, expected.standings);
-  assert.equal(new Set(rows.map((row) => row.clubName)).size, 20);
+  assert.equal(new Set(rows.map((row) => row.clubName)).size, 23);
   assert.deepEqual(
     placements.map((placement) => rows.filter((row) => row.placement === placement).length),
-    [25, 21, 5, 2]
+    [29, 22, 6, 3]
   );
   assert.deepEqual(
     Object.fromEntries(
@@ -208,7 +208,7 @@ async function preflight() {
     });
   }
   await verifyRule();
-  console.log('预检通过：20队UID/国家/足联一致，44届53条，沿用洲际一级与亚足联0.6系数。');
+  console.log('预检通过：23队UID/国家/足联一致，44届60条，沿用洲际一级与亚足联0.6系数。');
 }
 
 async function verify() {
@@ -281,13 +281,13 @@ async function verify() {
     }
   }
   await verifyRule();
-  console.log('回读通过：亚冠44届，20队25冠21亚5季2殿共53条，冠亚军9.6/4.8分，季殿军仅展示。');
+  console.log('回读通过：亚冠44届，23队29冠22亚6季3殿共60条，冠亚军9.6/4.8分，季殿军仅展示。');
 }
 
 async function main() {
   validateData();
   if (process.argv.includes('--validate-data')) {
-    console.log('数据校验通过：44届，20队25冠21亚5季2殿共53条。');
+    console.log('数据校验通过：44届，23队29冠22亚6季3殿共60条。');
     return;
   }
   if (process.argv.includes('--verify-only')) return verify();
@@ -322,7 +322,7 @@ async function main() {
     prisma,
     patches,
     expected,
-    completedMessage: '亚冠精英联赛44届、53条库内球队荣誉录入完成。'
+    completedMessage: '亚冠精英联赛44届、60条库内球队荣誉录入完成。'
   });
   await verify();
   assert.equal(await prisma.club.count(), before.clubs, '不得额外新增球队');
