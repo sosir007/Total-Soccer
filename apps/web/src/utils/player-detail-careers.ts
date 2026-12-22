@@ -32,7 +32,7 @@ export function formatPlayerCareerStats(
 ) {
   const stats = isGoalkeeper
     ? [career.appearances, career.cleanSheets, career.goalsConceded]
-    : [career.appearances, career.goals, career.assists];
+    : [career.appearances, career.goals, ...((career.assists ?? 0) > 0 ? [career.assists] : [])];
   if (stats.every((value) => value === null || value === undefined)) return '';
 
   const labels = isGoalkeeper ? ['场次', '零封', '失球'] : ['场次', '进球', '助攻'];

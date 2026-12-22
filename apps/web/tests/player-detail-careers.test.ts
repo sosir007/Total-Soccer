@@ -164,10 +164,26 @@ test('荣誉汇总同队多次效力，重复引用不重复累计且保留分�
   assert.deepEqual(input, before);
 });
 
-test('荣誉统计区分门将和非门将，缺项保留位置且不隐藏零值', () => {
+test('荣誉统计仅隐藏缺失或为零的助攻，其他统计保持原样', () => {
   const keeper = career('keeper', { appearances: 21, goals: 0, goalsConceded: 28 });
   assert.equal(formatPlayerCareerStats(keeper, true), '场次 21 / 零封 - / 失球 28');
-  assert.equal(formatPlayerCareerStats(keeper, false), '场次 21 / 进球 0 / 助攻 -');
+  assert.equal(formatPlayerCareerStats(keeper, false), '场次 21 / 进球 0');
+  assert.equal(
+    formatPlayerCareerStats(
+      career('zero-assists', { appearances: 29, goals: 10, assists: 0 }),
+      false
+    ),
+    '场次 29 / 进球 10'
+  );
+  assert.equal(
+    formatPlayerCareerStats(
+      career('positive-assists', { appearances: 27, goals: 17, assists: 1 }),
+      false
+    ),
+    '场次 27 / 进球 17 / 助攻 1'
+  );
+  assert.equal(formatPlayerCareerStats(career('empty-assists', { assists: null }), false), '');
+  assert.equal(formatPlayerCareerStats(career('only-zero-assists', { assists: 0 }), false), '');
   assert.equal(formatPlayerCareerStats(career('empty'), true), '');
   assert.equal(
     formatPlayerCareerStats(career('zero', { appearances: 0 }), true),

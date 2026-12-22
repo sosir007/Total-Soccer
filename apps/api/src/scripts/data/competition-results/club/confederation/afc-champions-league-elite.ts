@@ -66,7 +66,7 @@ export const AFC_CHAMPIONS_LEAGUE_ELITE_CLUBS: SeedClub[] = [
   { uid: '788837', name: '町田泽维亚', countryName: '日本' },
   { uid: '106813', name: '水原三星蓝翼', countryName: '韩国' },
   { uid: '1535', name: '利雅得青年', countryName: '沙特阿拉伯' },
-  { uid: '9000000005', name: '泰国农民银行', countryName: '泰国' }
+  { uid: '1860', name: '泰国农民银行', countryName: '泰国' }
 ];
 
 // 冠、亚、季、殿，独立于下面逐届数据核对每队的录入数量。

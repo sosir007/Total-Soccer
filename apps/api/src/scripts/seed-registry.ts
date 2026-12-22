@@ -903,6 +903,51 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     scope: 'domestic'
   },
   {
+    key: 'swiss-super-league',
+    label: '瑞士足球超级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-swiss-super-league.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/swiss-super-league.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'swiss-cup',
+    label: '瑞士杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-swiss-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/swiss-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'swiss-league-cup',
+    label: '瑞士联赛杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-swiss-league-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/swiss-league-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'swiss-super-cup',
+    label: '瑞士超级杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-swiss-super-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/swiss-super-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'swiss-challenge-league',
+    label: '瑞士足球挑战联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-swiss-challenge-league.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/swiss-challenge-league.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
     key: 'sweden-superettan',
     label: '瑞典足球超甲级联赛',
     file: 'src/scripts/seeds/competitions/club/domestic/seed-sweden-superettan.ts',

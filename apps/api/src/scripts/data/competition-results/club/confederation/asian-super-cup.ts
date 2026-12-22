@@ -36,7 +36,7 @@ export const ASIAN_SUPER_CUP_CLUBS: SeedClub[] = [
   { uid: '1194', name: '清水心跳', countryName: '日本' },
   { uid: '106813', name: '水原三星蓝翼', countryName: '韩国' },
   { uid: '1535', name: '利雅得青年', countryName: '沙特阿拉伯' },
-  { uid: '9000000005', name: '泰国农民银行', countryName: '泰国' }
+  { uid: '1860', name: '泰国农民银行', countryName: '泰国' }
 ];
 
 export const ASIAN_SUPER_CUP_EXPECTED_COUNTS: Record<string, [number, number]> = {

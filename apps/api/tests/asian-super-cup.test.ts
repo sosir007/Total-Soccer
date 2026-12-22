@@ -84,7 +84,7 @@ test('新增三队补齐原赛事名次，不混淆利雅得青年与迪拜青�
       super: [['2001', 'RUNNER_UP']]
     },
     {
-      uid: '9000000005',
+      uid: '1860',
       name: '泰国农民银行',
       champions: [
         ['1993-94', 'CHAMPION'],
@@ -114,5 +114,5 @@ test('新增三队补齐原赛事名次，不混淆利雅得青年与迪拜青�
     }
   }
   assert.equal(MANUAL_CLUB_SEEDS.find((row) => row.uid === '106813')!.shortName, '水原三星');
-  assert.equal(MANUAL_CLUB_SEEDS.find((row) => row.uid === '9000000005')!.exists, false);
+  assert.equal(MANUAL_CLUB_SEEDS.find((row) => row.uid === '1860')!.exists, false);
 });

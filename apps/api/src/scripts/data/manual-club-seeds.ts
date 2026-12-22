@@ -33,7 +33,7 @@ export const MANUAL_CLUB_SEEDS: ManualClubSeed[] = [
     visibleInCatalog: false
   },
   {
-    uid: '9000000005',
+    uid: '1860',
     importKey: 'manual-club:thai-farmers-bank',
     name: '泰国农民银行',
     englishName: 'Thai Farmers Bank FC',
@@ -42,7 +42,7 @@ export const MANUAL_CLUB_SEEDS: ManualClubSeed[] = [
     countryName: '泰国',
     confederationCode: 'AFC',
     externalUrl: 'https://en.wikipedia.org/wiki/Thai_Farmers_Bank_F.C.',
-    remark: '已解散的泰国历史俱乐部；UID9000000005为用户指定的站内编号。',
+    remark: '已解散的泰国历史俱乐部；UID1860为用户指定的站内编号。',
     exists: false,
     visibleInCatalog: false
   },
@@ -1375,6 +1375,30 @@ export const MANUAL_CLUB_SEEDS: ManualClubSeed[] = [
     visibleInCatalog: false
   },
   {
+    uid: '1854',
+    name: '苏黎世',
+    englishName: 'FC Zürich',
+    shortName: '苏黎世',
+    alias: 'FC Zurich',
+    countryName: '瑞士',
+    confederationCode: 'UEFA',
+    externalUrl: 'https://en.wikipedia.org/wiki/FC_Z%C3%BCrich',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
+    uid: '1853',
+    name: '圣加仑',
+    englishName: 'FC St. Gallen',
+    shortName: '圣加仑',
+    alias: 'St. Gallen、FC St. Gallen 1879',
+    countryName: '瑞士',
+    confederationCode: 'UEFA',
+    externalUrl: 'https://en.wikipedia.org/wiki/FC_St._Gallen',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
     uid: '725',
     name: '斯温登镇',
     englishName: 'Swindon Town',
@@ -1820,8 +1844,123 @@ export const MANUAL_CLUB_SEEDS: ManualClubSeed[] = [
     uid: '3600077',
     name: '莱比锡火车头',
     englishName: '1. FC Lokomotive Leipzig',
+    formerName: 'VfB莱比锡',
+    alias: 'VfB Leipzig、VfB莱比锡、Lokomotive Leipzig',
     countryName: '德国',
     confederationCode: 'UEFA',
+    externalUrl: 'https://en.wikipedia.org/wiki/1._FC_Lokomotive_Leipzig',
+    remark:
+      '沿用库内历史延续口径关联VfB Leipzig时期；潘采夫1994年租借效力时使用VfB Leipzig名称，不与RB莱比锡混同。',
+    visibleInCatalog: false
+  },
+  {
+    uid: '1852',
+    importKey: 'manual-club:fc-sion',
+    name: '锡永',
+    englishName: 'FC Sion',
+    shortName: '锡永',
+    alias: 'Sion、Football Club de Sion',
+    countryName: '瑞士',
+    confederationCode: 'UEFA',
+    externalUrl: 'https://en.wikipedia.org/wiki/FC_Sion',
+    remark: '瑞士历史俱乐部；UID1852为用户指定的俱乐部UID。',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
+    uid: '1850',
+    name: '卢加诺',
+    englishName: 'FC Lugano',
+    shortName: '卢加诺',
+    alias: 'Lugano',
+    countryName: '瑞士',
+    confederationCode: 'UEFA',
+    externalUrl: 'https://en.wikipedia.org/wiki/FC_Lugano',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
+    uid: '137909',
+    name: '拉夏德芳',
+    englishName: 'FC La Chaux-de-Fonds',
+    shortName: '拉夏德芳',
+    alias: '拉绍德封、La Chaux-de-Fonds',
+    countryName: '瑞士',
+    confederationCode: 'UEFA',
+    externalUrl: 'https://en.wikipedia.org/wiki/FC_La_Chaux-de-Fonds',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
+    uid: '1200101',
+    name: '温特图尔',
+    englishName: 'FC Winterthur',
+    shortName: '温特图尔',
+    alias: 'Winterthur',
+    countryName: '瑞士',
+    confederationCode: 'UEFA',
+    externalUrl: 'https://en.wikipedia.org/wiki/FC_Winterthur',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
+    uid: '137924',
+    name: '比尔',
+    englishName: 'FC Biel-Bienne',
+    shortName: '比尔',
+    alias: 'Biel-Bienne、比尔比恩',
+    countryName: '瑞士',
+    confederationCode: 'UEFA',
+    externalUrl: 'https://en.wikipedia.org/wiki/FC_Biel-Bienne',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
+    uid: '1101431',
+    name: '贝林佐纳',
+    englishName: 'AC Bellinzona',
+    shortName: '贝林佐纳',
+    alias: 'Bellinzona',
+    countryName: '瑞士',
+    confederationCode: 'UEFA',
+    externalUrl: 'https://en.wikipedia.org/wiki/AC_Bellinzona',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
+    uid: '5727277',
+    name: '布吕尔',
+    englishName: 'SC Brühl',
+    shortName: '布吕尔',
+    alias: 'Brühl Sankt Gallen',
+    countryName: '瑞士',
+    confederationCode: 'UEFA',
+    externalUrl: 'https://en.wikipedia.org/wiki/SC_Br%C3%BChl',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
+    uid: '5724406',
+    name: '格伦兴',
+    englishName: 'FC Grenchen',
+    shortName: '格伦兴',
+    alias: 'Grenchen',
+    countryName: '瑞士',
+    confederationCode: 'UEFA',
+    externalUrl: 'https://en.wikipedia.org/wiki/FC_Grenchen',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
+    uid: '137936',
+    name: '基亚索',
+    englishName: 'FC Chiasso',
+    shortName: '基亚索',
+    alias: 'Chiasso',
+    countryName: '瑞士',
+    confederationCode: 'UEFA',
+    externalUrl: 'https://en.wikipedia.org/wiki/FC_Chiasso',
+    exists: true,
     visibleInCatalog: false
   },
   {

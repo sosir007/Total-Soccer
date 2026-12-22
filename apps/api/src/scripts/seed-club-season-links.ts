@@ -86,6 +86,166 @@ const HANNOVER_96_UID = '927';
 const LAZIO_UID = '1140';
 const DEPORTIVO_LA_CORUNA_UID = '1705';
 const AUSTRIA_VIENNA_UID = '152';
+const VELEZ_SARSFIELD_UID = '98';
+const RACING_CLUB_UID = '93';
+const LOKOMOTIVE_LEIPZIG_UID = '3600077';
+const PISA_UID = '2215';
+const RACING_FRANCE_UID = '85036458';
+const PORTO_UID = '1478';
+const NA_HUSSEIN_DEY_UID = '5360150';
+
+const RACING_FRANCE_SEASON_LINKS = [
+  {
+    year: 1984,
+    season: '1983-84',
+    externalUrl: 'https://en.wikipedia.org/wiki/1983%E2%80%9384_French_Division_2',
+    remark: '联赛赛季页'
+  },
+  {
+    year: 1985,
+    season: '1984-85',
+    externalUrl: 'https://en.wikipedia.org/wiki/1984%E2%80%9385_French_Division_1',
+    remark: '联赛赛季页'
+  }
+];
+
+const PORTO_SEASON_LINKS = [
+  {
+    year: 1986,
+    season: '1985-86',
+    externalUrl: 'https://en.wikipedia.org/wiki/1985%E2%80%9386_Primeira_Liga',
+    remark: '联赛赛季页'
+  },
+  {
+    year: 1987,
+    season: '1986-87',
+    externalUrl: 'https://en.wikipedia.org/wiki/1986%E2%80%9387_Primeira_Liga',
+    remark: '联赛赛季页'
+  },
+  {
+    year: 1988,
+    season: '1987-88',
+    externalUrl: 'https://en.wikipedia.org/wiki/1987%E2%80%9388_Primeira_Liga',
+    remark: '联赛赛季页'
+  },
+  {
+    year: 1989,
+    season: '1988-89',
+    externalUrl: 'https://en.wikipedia.org/wiki/1988%E2%80%9389_Primeira_Liga',
+    remark: '联赛赛季页'
+  },
+  {
+    year: 1990,
+    season: '1989-90',
+    externalUrl: 'https://en.wikipedia.org/wiki/1989%E2%80%9390_Primeira_Liga',
+    remark: '联赛赛季页'
+  },
+  {
+    year: 1991,
+    season: '1990-91',
+    externalUrl: 'https://en.wikipedia.org/wiki/1990%E2%80%9391_Primeira_Divis%C3%A3o',
+    remark: '联赛赛季页'
+  },
+  {
+    year: 2017,
+    season: '2016-17',
+    externalUrl: 'https://en.wikipedia.org/wiki/2016%E2%80%9317_FC_Porto_season',
+    remark: '俱乐部单季页'
+  }
+];
+
+const NA_HUSSEIN_DEY_SEASON_LINKS = [
+  {
+    year: 1979,
+    season: '1978-79',
+    externalUrl: 'https://en.wikipedia.org/wiki/1978%E2%80%9379_Algerian_Championnat_National',
+    remark: '联赛赛季页'
+  },
+  {
+    year: 1980,
+    season: '1979-80',
+    externalUrl: 'https://en.wikipedia.org/wiki/1979%E2%80%9380_Algerian_Championnat_National',
+    remark: '联赛赛季页'
+  },
+  {
+    year: 1981,
+    season: '1980-81',
+    externalUrl: 'https://en.wikipedia.org/wiki/1980%E2%80%9381_Algerian_Championnat_National',
+    remark: '联赛赛季页'
+  },
+  {
+    year: 1982,
+    season: '1981-82',
+    externalUrl: 'https://en.wikipedia.org/wiki/1981%E2%80%9382_Algerian_Championnat_National',
+    remark: '联赛赛季页'
+  },
+  {
+    year: 1983,
+    season: '1982-83',
+    externalUrl: 'https://en.wikipedia.org/wiki/1982%E2%80%9383_Algerian_Championnat_National',
+    remark: '联赛赛季页'
+  }
+];
+
+const VELEZ_SARSFIELD_SEASON_LINKS = [
+  {
+    year: 1988,
+    season: '1987-88',
+    externalUrl: 'https://en.wikipedia.org/wiki/1987%E2%80%9388_Argentine_Primera_Divisi%C3%B3n',
+    remark: '联赛赛季页'
+  },
+  {
+    year: 1989,
+    season: '1988-89',
+    externalUrl: 'https://en.wikipedia.org/wiki/1988%E2%80%9389_Argentine_Primera_Divisi%C3%B3n',
+    remark: '联赛赛季页'
+  },
+  {
+    year: 1990,
+    season: '1989-90',
+    externalUrl: 'https://en.wikipedia.org/wiki/1989%E2%80%9390_Argentine_Primera_Divisi%C3%B3n',
+    remark: '联赛赛季页'
+  }
+];
+
+const RACING_CLUB_SEASON_LINKS = [
+  {
+    year: 2005,
+    season: '2004-05',
+    externalUrl: 'https://en.wikipedia.org/wiki/2004%E2%80%9305_Argentine_Primera_Divisi%C3%B3n',
+    remark: '联赛赛季页'
+  },
+  {
+    year: 2006,
+    season: '2005-06',
+    externalUrl: 'https://en.wikipedia.org/wiki/2005%E2%80%9306_Argentine_Primera_Divisi%C3%B3n',
+    remark: '联赛赛季页'
+  }
+];
+
+const LOKOMOTIVE_LEIPZIG_SEASON_LINKS = [
+  {
+    year: 1994,
+    season: '1993-94',
+    externalUrl: 'https://en.wikipedia.org/wiki/1993%E2%80%9394_VfB_Leipzig_season',
+    remark: '俱乐部单季页；当时名称为VfB Leipzig'
+  }
+];
+
+const PISA_SEASON_LINKS = [
+  {
+    year: 1991,
+    season: '1990-91',
+    externalUrl: 'https://en.wikipedia.org/wiki/1990%E2%80%9391_Serie_A',
+    remark: '联赛赛季页'
+  },
+  {
+    year: 1992,
+    season: '1991-92',
+    externalUrl: 'https://en.wikipedia.org/wiki/1991%E2%80%9392_Serie_B',
+    remark: '联赛赛季页'
+  }
+];
 
 const AUSTRIA_VIENNA_SEASON_LINKS = [
   {
@@ -3543,6 +3703,13 @@ const KASHIWA_REYSOL_SEASON_LINKS = [
 ] as const;
 
 const CLUB_SEASON_LINK_SEEDS = [
+  { uid: RACING_FRANCE_UID, links: RACING_FRANCE_SEASON_LINKS },
+  { uid: PORTO_UID, links: PORTO_SEASON_LINKS },
+  { uid: NA_HUSSEIN_DEY_UID, links: NA_HUSSEIN_DEY_SEASON_LINKS },
+  { uid: VELEZ_SARSFIELD_UID, links: VELEZ_SARSFIELD_SEASON_LINKS },
+  { uid: RACING_CLUB_UID, links: RACING_CLUB_SEASON_LINKS },
+  { uid: LOKOMOTIVE_LEIPZIG_UID, links: LOKOMOTIVE_LEIPZIG_SEASON_LINKS },
+  { uid: PISA_UID, links: PISA_SEASON_LINKS },
   { uid: AUSTRIA_VIENNA_UID, links: AUSTRIA_VIENNA_SEASON_LINKS },
   { uid: DEPORTIVO_LA_CORUNA_UID, links: DEPORTIVO_LA_CORUNA_SEASON_LINKS },
   { uid: LAZIO_UID, links: LAZIO_SEASON_LINKS },
