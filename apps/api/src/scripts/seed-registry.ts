@@ -337,6 +337,17 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     scope: 'confederation'
   },
   {
+    key: 'african-cup-winners-cup',
+    label: '非洲优胜者杯',
+    file: 'src/scripts/seeds/competitions/club/confederation/seed-african-cup-winners-cup.ts',
+    dataFiles: [
+      'src/scripts/data/competition-results/club/confederation/african-cup-winners-cup.ts'
+    ],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'confederation'
+  },
+  {
     key: 'asian-cup-winners-cup',
     label: '亚洲优胜者杯',
     file: 'src/scripts/seeds/competitions/club/confederation/seed-asian-cup-winners-cup.ts',
@@ -898,6 +909,33 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     label: '瑞典足球超级联赛',
     file: 'src/scripts/seeds/competitions/club/domestic/seed-sweden-allsvenskan.ts',
     dataFiles: ['src/scripts/data/competition-results/club/domestic/sweden-allsvenskan.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'algeria-super-cup',
+    label: '阿尔及利亚超级杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-algeria-super-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/algeria-super-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'algeria-cup',
+    label: '阿尔及利亚杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-algeria-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/algeria-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'algeria-ligue-1',
+    label: '阿尔及利亚足球甲级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-algeria-ligue-1.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/algeria-ligue-1.ts'],
     dataKind: 'competition-patches',
     target: 'club',
     scope: 'domestic'

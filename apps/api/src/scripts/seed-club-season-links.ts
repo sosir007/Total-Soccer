@@ -93,6 +93,140 @@ const PISA_UID = '2215';
 const RACING_FRANCE_UID = '85036458';
 const PORTO_UID = '1478';
 const NA_HUSSEIN_DEY_UID = '5360150';
+const CELTIC_UID = '1569';
+const HAMILTON_ACADEMICAL_UID = '1572';
+
+const CELTIC_SEASON_LINKS = [
+  {
+    year: 1971,
+    season: '1970-71',
+    externalUrl: 'https://en.wikipedia.org/wiki/1970%E2%80%9371_in_Scottish_football',
+    remark: '苏格兰足球赛季综述页'
+  },
+  {
+    year: 1972,
+    season: '1971-72',
+    externalUrl: 'https://en.wikipedia.org/wiki/1971%E2%80%9372_in_Scottish_football',
+    remark: '苏格兰足球赛季综述页'
+  },
+  {
+    year: 1973,
+    season: '1972-73',
+    externalUrl: 'https://en.wikipedia.org/wiki/1972%E2%80%9373_in_Scottish_football',
+    remark: '苏格兰足球赛季综述页'
+  },
+  {
+    year: 1974,
+    season: '1973-74',
+    externalUrl: 'https://en.wikipedia.org/wiki/1973%E2%80%9374_in_Scottish_football',
+    remark: '苏格兰足球赛季综述页'
+  },
+  {
+    year: 1975,
+    season: '1974-75',
+    externalUrl: 'https://en.wikipedia.org/wiki/1974%E2%80%9375_in_Scottish_football',
+    remark: '苏格兰足球赛季综述页'
+  },
+  {
+    year: 1976,
+    season: '1975-76',
+    externalUrl: 'https://en.wikipedia.org/wiki/1975%E2%80%9376_in_Scottish_football',
+    remark: '苏格兰足球赛季综述页'
+  },
+  {
+    year: 1977,
+    season: '1976-77',
+    externalUrl: 'https://en.wikipedia.org/wiki/1976%E2%80%9377_in_Scottish_football',
+    remark: '苏格兰足球赛季综述页'
+  },
+  {
+    year: 1978,
+    season: '1977-78',
+    externalUrl: 'https://en.wikipedia.org/wiki/1977%E2%80%9378_in_Scottish_football',
+    remark: '苏格兰足球赛季综述页'
+  },
+  {
+    year: 1979,
+    season: '1978-79',
+    externalUrl: 'https://en.wikipedia.org/wiki/1978%E2%80%9379_in_Scottish_football',
+    remark: '苏格兰足球赛季综述页'
+  },
+  {
+    year: 1980,
+    season: '1979-80',
+    externalUrl: 'https://en.wikipedia.org/wiki/1979%E2%80%9380_in_Scottish_football',
+    remark: '苏格兰足球赛季综述页'
+  },
+  {
+    year: 1981,
+    season: '1980-81',
+    externalUrl: 'https://en.wikipedia.org/wiki/1980%E2%80%9381_in_Scottish_football',
+    remark: '苏格兰足球赛季综述页'
+  },
+  {
+    year: 1982,
+    season: '1981-82',
+    externalUrl: 'https://en.wikipedia.org/wiki/1981%E2%80%9382_in_Scottish_football',
+    remark: '苏格兰足球赛季综述页'
+  },
+  {
+    year: 1983,
+    season: '1982-83',
+    externalUrl: 'https://en.wikipedia.org/wiki/1982%E2%80%9383_in_Scottish_football',
+    remark: '苏格兰足球赛季综述页'
+  },
+  {
+    year: 1984,
+    season: '1983-84',
+    externalUrl: 'https://en.wikipedia.org/wiki/1983%E2%80%9384_in_Scottish_football',
+    remark: '苏格兰足球赛季综述页'
+  },
+  {
+    year: 1985,
+    season: '1984-85',
+    externalUrl: 'https://en.wikipedia.org/wiki/1984%E2%80%9385_in_Scottish_football',
+    remark: '苏格兰足球赛季综述页'
+  },
+  {
+    year: 1986,
+    season: '1985-86',
+    externalUrl: 'https://en.wikipedia.org/wiki/1985%E2%80%9386_in_Scottish_football',
+    remark: '苏格兰足球赛季综述页'
+  },
+  {
+    year: 1987,
+    season: '1986-87',
+    externalUrl: 'https://en.wikipedia.org/wiki/1986%E2%80%9387_in_Scottish_football',
+    remark: '苏格兰足球赛季综述页'
+  },
+  {
+    year: 2010,
+    season: '2009-10',
+    externalUrl: 'https://en.wikipedia.org/wiki/2009%E2%80%9310_Celtic_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2025,
+    season: '2024-25',
+    externalUrl: 'https://en.wikipedia.org/wiki/2024%E2%80%9325_Celtic_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2026,
+    season: '2025-26',
+    externalUrl: 'https://en.wikipedia.org/wiki/2025%E2%80%9326_Celtic_F.C._season',
+    remark: '俱乐部单季页'
+  }
+];
+
+const HAMILTON_ACADEMICAL_SEASON_LINKS = [
+  {
+    year: 1988,
+    season: '1987-88',
+    externalUrl: 'https://en.wikipedia.org/wiki/1987%E2%80%9388_in_Scottish_football',
+    remark: '苏格兰足球赛季综述页'
+  }
+];
 
 const RACING_FRANCE_SEASON_LINKS = [
   {
@@ -3703,6 +3837,8 @@ const KASHIWA_REYSOL_SEASON_LINKS = [
 ] as const;
 
 const CLUB_SEASON_LINK_SEEDS = [
+  { uid: CELTIC_UID, links: CELTIC_SEASON_LINKS },
+  { uid: HAMILTON_ACADEMICAL_UID, links: HAMILTON_ACADEMICAL_SEASON_LINKS },
   { uid: RACING_FRANCE_UID, links: RACING_FRANCE_SEASON_LINKS },
   { uid: PORTO_UID, links: PORTO_SEASON_LINKS },
   { uid: NA_HUSSEIN_DEY_UID, links: NA_HUSSEIN_DEY_SEASON_LINKS },
