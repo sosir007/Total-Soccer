@@ -9,6 +9,16 @@ export type ManualClubSeed = Omit<SeedClub, 'uid'> & {
 
 export const MANUAL_CLUB_SEEDS: ManualClubSeed[] = [
   {
+    uid: '5100066',
+    name: '沃克索普镇',
+    englishName: 'Worksop Town',
+    countryName: '英格兰',
+    confederationCode: 'UEFA',
+    externalUrl: 'https://www.worksoptownfc.com/',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
     uid: '727',
     name: '托基联',
     englishName: 'Torquay United',

@@ -95,6 +95,169 @@ const PORTO_UID = '1478';
 const NA_HUSSEIN_DEY_UID = '5360150';
 const CELTIC_UID = '1569';
 const HAMILTON_ACADEMICAL_UID = '1572';
+const SHEFFIELD_WEDNESDAY_UID = '709';
+const BRADFORD_CITY_UID = '616';
+const BURNLEY_UID = '622';
+const TORQUAY_UNITED_UID = '727';
+const MIDDLESBROUGH_UID = '685';
+const HAJDUK_SPLIT_UID = '433';
+
+const MIDDLESBROUGH_SEASON_LINKS = [
+  {
+    year: 1997,
+    season: '1996-97',
+    externalUrl: 'https://en.wikipedia.org/wiki/1996%E2%80%9397_Middlesbrough_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1998,
+    season: '1997-98',
+    externalUrl: 'https://en.wikipedia.org/wiki/1997%E2%80%9398_Middlesbrough_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1999,
+    season: '1998-99',
+    externalUrl: 'https://en.wikipedia.org/wiki/1998%E2%80%9399_Middlesbrough_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2000,
+    season: '1999-00',
+    externalUrl: 'https://en.wikipedia.org/wiki/1999%E2%80%932000_Middlesbrough_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2001,
+    season: '2000-01',
+    externalUrl: 'https://en.wikipedia.org/wiki/2000%E2%80%9301_Middlesbrough_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2002,
+    season: '2001-02',
+    externalUrl: 'https://en.wikipedia.org/wiki/2001%E2%80%9302_Middlesbrough_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2003,
+    season: '2002-03',
+    externalUrl: 'https://en.wikipedia.org/wiki/2002%E2%80%9303_Middlesbrough_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2004,
+    season: '2003-04',
+    externalUrl: 'https://en.wikipedia.org/wiki/2003%E2%80%9304_Middlesbrough_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2005,
+    season: '2004-05',
+    externalUrl: 'https://en.wikipedia.org/wiki/2004%E2%80%9305_Middlesbrough_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2006,
+    season: '2005-06',
+    externalUrl: 'https://en.wikipedia.org/wiki/2005%E2%80%9306_Middlesbrough_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2007,
+    season: '2006-07',
+    externalUrl: 'https://en.wikipedia.org/wiki/2006%E2%80%9307_Middlesbrough_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 2008,
+    season: '2007-08',
+    externalUrl: 'https://en.wikipedia.org/wiki/2007%E2%80%9308_Middlesbrough_F.C._season',
+    remark: '俱乐部单季页'
+  }
+] as const;
+
+const HAJDUK_SPLIT_SEASON_LINKS = [
+  {
+    year: 1988,
+    season: '1987-88',
+    externalUrl: 'https://en.wikipedia.org/wiki/1987%E2%80%9388_NK_Hajduk_Split_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1989,
+    season: '1988-89',
+    externalUrl: 'https://en.wikipedia.org/wiki/1988%E2%80%9389_NK_Hajduk_Split_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1990,
+    season: '1989-90',
+    externalUrl: 'https://en.wikipedia.org/wiki/1989%E2%80%9390_NK_Hajduk_Split_season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1991,
+    season: '1990-91',
+    externalUrl: 'https://en.wikipedia.org/wiki/1990%E2%80%9391_NK_Hajduk_Split_season',
+    remark: '俱乐部单季页'
+  }
+] as const;
+
+const SHEFFIELD_WEDNESDAY_SEASON_LINKS = [
+  {
+    year: 1993,
+    season: '1992-93',
+    externalUrl: 'https://en.wikipedia.org/wiki/1992%E2%80%9393_Sheffield_Wednesday_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1994,
+    season: '1993-94',
+    externalUrl: 'https://en.wikipedia.org/wiki/1993%E2%80%9394_Sheffield_Wednesday_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1995,
+    season: '1994-95',
+    externalUrl: 'https://en.wikipedia.org/wiki/1994%E2%80%9395_Sheffield_Wednesday_F.C._season',
+    remark: '俱乐部单季页'
+  },
+  {
+    year: 1996,
+    season: '1995-96',
+    externalUrl: 'https://en.wikipedia.org/wiki/1995%E2%80%9396_Sheffield_Wednesday_F.C._season',
+    remark: '俱乐部单季页'
+  }
+] as const;
+
+const BRADFORD_CITY_SEASON_LINKS = [
+  {
+    year: 1997,
+    season: '1996-97',
+    externalUrl: 'https://en.wikipedia.org/wiki/1996%E2%80%9397_Bradford_City_A.F.C._season',
+    remark: '俱乐部单季页'
+  }
+] as const;
+
+const BURNLEY_SEASON_LINKS = [
+  {
+    year: 1998,
+    season: '1997-98',
+    externalUrl: 'https://en.wikipedia.org/wiki/1997%E2%80%9398_Burnley_F.C._season',
+    remark: '俱乐部单季页'
+  }
+] as const;
+
+const TORQUAY_UNITED_SEASON_LINKS = [
+  {
+    year: 1999,
+    season: '1998-99',
+    externalUrl: 'https://www.rsssf.org/engpaul/FLA/1998-99.html',
+    sourceName: 'RSSSF',
+    remark: '英格兰联赛赛季资料；用户提供的托基联单季维基页面不存在，使用本页Third Division积分榜。'
+  }
+] as const;
 
 const CELTIC_SEASON_LINKS = [
   {
@@ -3837,6 +4000,12 @@ const KASHIWA_REYSOL_SEASON_LINKS = [
 ] as const;
 
 const CLUB_SEASON_LINK_SEEDS = [
+  { uid: MIDDLESBROUGH_UID, links: MIDDLESBROUGH_SEASON_LINKS },
+  { uid: HAJDUK_SPLIT_UID, links: HAJDUK_SPLIT_SEASON_LINKS },
+  { uid: SHEFFIELD_WEDNESDAY_UID, links: SHEFFIELD_WEDNESDAY_SEASON_LINKS },
+  { uid: BRADFORD_CITY_UID, links: BRADFORD_CITY_SEASON_LINKS },
+  { uid: BURNLEY_UID, links: BURNLEY_SEASON_LINKS },
+  { uid: TORQUAY_UNITED_UID, links: TORQUAY_UNITED_SEASON_LINKS },
   { uid: CELTIC_UID, links: CELTIC_SEASON_LINKS },
   { uid: HAMILTON_ACADEMICAL_UID, links: HAMILTON_ACADEMICAL_SEASON_LINKS },
   { uid: RACING_FRANCE_UID, links: RACING_FRANCE_SEASON_LINKS },

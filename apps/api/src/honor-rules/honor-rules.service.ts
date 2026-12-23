@@ -25,6 +25,7 @@ import { competitionScaleCoefficient } from './competition-scale-coefficient.js'
 import { leagueThirdPlaceShareCoefficient } from './league-third-place-share.js';
 import { regionalChampionCoefficient } from './regional-champion-coefficient.js';
 import { EVENT_TEAM_BONUS_COMPETITION_CODES, resolveTeamBonusScore } from './team-bonus-scoring.js';
+import { ANNUAL_TEAM_HONOR_RULES } from './annual-team-honor-rules.js';
 
 interface RecalculateTargetStats {
   championCount: number;
@@ -93,6 +94,7 @@ const EMPTY_TARGET_STATS: RecalculateTargetStats = {
 const DEPRECATED_RULE_CODES = ['CLUB_INTERNATIONAL_LEVEL_2_OTHER'];
 
 const DEFAULT_TEAM_HONOR_RULES: TeamHonorRuleDefaultDefinition[] = [
+  ...ANNUAL_TEAM_HONOR_RULES,
   {
     code: 'CLUB_WORLD_ANNUAL_RANKING_1',
     name: '俱乐部世界年度排名第一',
@@ -141,17 +143,6 @@ const DEFAULT_TEAM_HONOR_RULES: TeamHonorRuleDefaultDefinition[] = [
     remark: '劳伦斯年度最佳团队、金球奖年度俱乐部等白名单团队奖。'
   },
   {
-    code: 'CLUB_MEDIA_TEAM_OF_THE_YEAR',
-    name: '俱乐部媒体年度团队',
-    targetType: AwardTargetType.CLUB,
-    scopeType: AwardScopeType.MEDIA,
-    category: '年度最佳团队',
-    baseScore: 1,
-    coefficient: 1,
-    sortOrder: 10120,
-    remark: 'World Soccer 年度最佳球队、《米兰体育报》年度世界最佳球队等白名单媒体奖。'
-  },
-  {
     code: 'CLUB_FAIR_PLAY',
     name: '俱乐部公平竞赛奖',
     targetType: AwardTargetType.CLUB,
@@ -171,17 +162,6 @@ const DEFAULT_TEAM_HONOR_RULES: TeamHonorRuleDefaultDefinition[] = [
     coefficient: 1,
     sortOrder: 20100,
     remark: '劳伦斯年度最佳团队等白名单国家队团队奖。'
-  },
-  {
-    code: 'COUNTRY_MEDIA_TEAM_OF_THE_YEAR',
-    name: '国家队媒体年度团队',
-    targetType: AwardTargetType.COUNTRY,
-    scopeType: AwardScopeType.MEDIA,
-    category: '年度最佳团队',
-    baseScore: 1,
-    coefficient: 1,
-    sortOrder: 20120,
-    remark: 'World Soccer 年度最佳球队、《米兰体育报》年度世界最佳球队等白名单媒体奖。'
   },
   {
     code: 'COUNTRY_FAIR_PLAY',
@@ -911,6 +891,11 @@ export class HonorRulesService {
       'CLUB_WORLD_ANNUAL_RANKING_3'
     ]);
     const countryRankingRule = this.pickTeamRules(rules, ['COUNTRY_WORLD_ANNUAL_RANKING_1']);
+    const bestMoverRules = this.pickTeamRules(rules, [
+      'COUNTRY_WORLD_BEST_MOVER_1',
+      'COUNTRY_WORLD_BEST_MOVER_2',
+      'COUNTRY_WORLD_BEST_MOVER_3'
+    ]);
     const teamOfYearRules = this.pickTeamRules(rules, [
       'CLUB_TEAM_OF_THE_YEAR',
       'COUNTRY_TEAM_OF_THE_YEAR'
@@ -920,6 +905,9 @@ export class HonorRulesService {
       'COUNTRY_MEDIA_TEAM_OF_THE_YEAR'
     ]);
     const fairPlayRules = this.pickTeamRules(rules, ['CLUB_FAIR_PLAY', 'COUNTRY_FAIR_PLAY']);
+    const confederationTeamRules = this.pickTeamRules(rules, [
+      'COUNTRY_CONFEDERATION_TEAM_OF_THE_YEAR'
+    ]);
 
     return [
       {
@@ -951,6 +939,19 @@ export class HonorRulesService {
         remark: '当前只计年度最终榜第一名，不强补后续名次。'
       },
       {
+        id: 'world-annual-best-mover-country',
+        name: '国家队年度最佳进步榜',
+        targetTypes: [AwardTargetType.COUNTRY],
+        scopeType: AwardScopeType.WORLD,
+        category: '年度国家队进步奖',
+        typicalAwards: '国际足联年度最佳进步奖',
+        scoring: `年度最终榜前三按 ${this.formatRuleScore(bestMoverRules[0])} / ${this.formatRuleScore(bestMoverRules[1])} / ${this.formatRuleScore(bestMoverRules[2])}`,
+        enabled: this.areTeamRulesEnabled(bestMoverRules),
+        sortOrder: 25,
+        remark:
+          '同一奖项保存正式奖历史与2007年起年度进步榜；并列名次按原榜，不录月度涨幅或自动关联球员。'
+      },
+      {
         id: 'team-of-the-year',
         name: '权威年度最佳团队',
         targetTypes: [AwardTargetType.COUNTRY, AwardTargetType.CLUB],
@@ -974,6 +975,18 @@ export class HonorRulesService {
         remark: '必须能确认是赛事官方团队奖。'
       },
       {
+        id: 'confederation-team-of-the-year',
+        name: '洲际年度最佳国家队',
+        targetTypes: [AwardTargetType.COUNTRY],
+        scopeType: AwardScopeType.CONFEDERATION,
+        category: '年度最佳团队',
+        typicalAwards: '非洲年度最佳国家队（男子）',
+        scoring: `成年队获奖 ${this.formatRuleScore(confederationTeamRules[0])}；青年队仅展示 +0.00`,
+        enabled: this.areTeamRulesEnabled(confederationTeamRules),
+        sortOrder: 45,
+        remark: '仅录最终获奖者；青年队或国奥队在获奖名次中明确标注仅展示，不计成年国家队分数。'
+      },
+      {
         id: 'media-team-of-the-year',
         name: '媒体年度团队奖',
         targetTypes: [AwardTargetType.COUNTRY, AwardTargetType.CLUB],
@@ -983,7 +996,7 @@ export class HonorRulesService {
         scoring: `获奖 ${this.formatRuleScore(mediaTeamOfYearRules[0])}`,
         enabled: this.areTeamRulesEnabled(mediaTeamOfYearRules),
         sortOrder: 50,
-        remark: '低优先级白名单，后续遇到具体奖项再逐个确认是否纳入。'
+        remark: '已确认的全球年度媒体团队奖与劳伦斯同为2分；其他奖项仍须逐项确认。'
       }
     ].sort((left, right) => left.sortOrder - right.sortOrder);
   }

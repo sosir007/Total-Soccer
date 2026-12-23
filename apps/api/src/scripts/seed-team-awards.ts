@@ -1,4 +1,5 @@
 import { AwardScopeType, AwardTargetType, LifecycleStatus, PrismaClient } from '@prisma/client';
+import { ANNUAL_TEAM_HONOR_RULES } from '../honor-rules/annual-team-honor-rules.js';
 
 const prisma = new PrismaClient();
 
@@ -1656,49 +1657,11 @@ async function seedTeamHonorRules() {
     });
   }
 
-  const mediaTeamHonorRules = [
-    {
-      code: 'CLUB_MEDIA_TEAM_OF_THE_YEAR',
-      name: '俱乐部媒体年度团队',
-      targetType: AwardTargetType.CLUB,
-      sortOrder: 10120,
-      remark: 'World Soccer 年度最佳球队、《米兰体育报》年度世界最佳球队等白名单媒体奖。'
-    },
-    {
-      code: 'COUNTRY_MEDIA_TEAM_OF_THE_YEAR',
-      name: '国家队媒体年度团队',
-      targetType: AwardTargetType.COUNTRY,
-      sortOrder: 20120,
-      remark: 'World Soccer 年度最佳球队、《米兰体育报》年度世界最佳球队等白名单媒体奖。'
-    }
-  ] as const;
-
-  for (const rule of mediaTeamHonorRules) {
+  for (const rule of ANNUAL_TEAM_HONOR_RULES) {
     await prisma.teamHonorRule.upsert({
       where: { code: rule.code },
-      create: {
-        code: rule.code,
-        name: rule.name,
-        targetType: rule.targetType,
-        scopeType: AwardScopeType.MEDIA,
-        category: '年度最佳团队',
-        baseScore: 1,
-        coefficient: 1,
-        enabled: true,
-        sortOrder: rule.sortOrder,
-        remark: rule.remark
-      },
-      update: {
-        name: rule.name,
-        targetType: rule.targetType,
-        scopeType: AwardScopeType.MEDIA,
-        category: '年度最佳团队',
-        baseScore: 1,
-        coefficient: 1,
-        enabled: true,
-        sortOrder: rule.sortOrder,
-        remark: rule.remark
-      }
+      create: rule,
+      update: rule
     });
   }
 

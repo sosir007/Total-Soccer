@@ -197,6 +197,17 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     scope: 'custom'
   },
   {
+    key: 'arab-games-mens-football',
+    label: '阿拉伯运动会男子足球赛',
+    file: 'src/scripts/seeds/competitions/national-team/global/seed-arab-games-mens-football.ts',
+    dataFiles: [
+      'src/scripts/data/competition-results/national-team/global/arab-games-mens-football.ts'
+    ],
+    dataKind: 'competition-results',
+    target: 'national-team',
+    scope: 'custom'
+  },
+  {
     key: 'mediterranean-games-mens-football',
     label: '地中海运动会男子足球赛',
     file: 'src/scripts/seeds/competitions/national-team/global/seed-mediterranean-games-mens-football.ts',
