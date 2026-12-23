@@ -16,6 +16,10 @@ import { resolvePagination, toInteger } from '../common/pagination.js';
 import { PrismaService } from '../database/prisma.service.js';
 import { competitionScaleCoefficient } from '../honor-rules/competition-scale-coefficient.js';
 import { leagueThirdPlaceShareCoefficient } from '../honor-rules/league-third-place-share.js';
+import {
+  regionalChampionCoefficient,
+  REGIONAL_CHAMPION_SCORE_NOTE
+} from '../honor-rules/regional-champion-coefficient.js';
 import type {
   ClubHonorListQuery,
   ClubHonorSummaryQuery,
@@ -1386,14 +1390,19 @@ export class ClubsService {
         quantity,
         placement,
         championShare
-      ) * leagueThirdPlaceShareCoefficient(competition, placement, standingMode);
+      ) *
+      leagueThirdPlaceShareCoefficient(competition, placement, standingMode) *
+      regionalChampionCoefficient(competition.code, year, placement);
 
     return {
       score: this.round(placementScore * qualityCoefficient * conversionCoefficient),
       placementScore,
       qualityCoefficient: this.round(qualityCoefficient),
       conversionCoefficient: this.round(conversionCoefficient),
-      ruleName: rule.name
+      ruleName:
+        regionalChampionCoefficient(competition.code, year, placement) === 0
+          ? `${rule.name}（${REGIONAL_CHAMPION_SCORE_NOTE}）`
+          : rule.name
     };
   }
 

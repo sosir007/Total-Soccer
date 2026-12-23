@@ -57,12 +57,12 @@ export const ALGERIA_SUPER_CUP_METADATA: CompetitionDataMetadata = {
 };
 
 export const ALGERIA_SUPER_CUP_CLUBS: SeedClub[] = [
-  { uid: '9000000005', name: '卡比利亚' },
-  { uid: '9000000006', name: '阿尔及尔穆卢迪亚' },
-  { uid: '9000000007', name: '贝鲁扎达' },
-  { uid: '9000000008', name: '塞蒂夫' },
-  { uid: '9000000009', name: 'USM阿尔及尔' },
-  { uid: '9000000010', name: '奥兰穆卢迪亚' },
+  { uid: '5340072', name: '卡比利亚' },
+  { uid: '5340073', name: '阿尔及尔穆卢迪亚' },
+  { uid: '5340078', name: '贝鲁扎达' },
+  { uid: '5340079', name: '塞蒂夫' },
+  { uid: '5340080', name: 'USM阿尔及尔' },
+  { uid: '529013', name: '奥兰穆卢迪亚' },
   { uid: '5360150', name: '侯赛因德尔胜利竞技' }
 ];
 export const ALGERIA_SUPER_CUP_EXPECTED = { editions: 15, standings: 25 };

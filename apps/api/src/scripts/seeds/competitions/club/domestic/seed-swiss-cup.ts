@@ -17,7 +17,7 @@ import {
 } from '../../../../data/competition-results/club/domestic/swiss-cup.js';
 
 const prisma = new PrismaClient();
-const expected = { editions: 101, standings: 185 };
+const expected = { editions: 101, standings: 187 };
 const placements = ['CHAMPION', 'RUNNER_UP'];
 const profile = {
   name: '瑞士杯',
@@ -47,7 +47,7 @@ function validateCounts(rows: Array<{ placement: string; clubName?: string }>) {
   assert.equal(rows.length, expected.standings);
   assert.deepEqual(
     placements.map((p) => rows.filter((row) => row.placement === p).length),
-    [98, 87]
+    [98, 89]
   );
   assert.deepEqual(
     Object.fromEntries(
@@ -195,7 +195,7 @@ async function verify(db: Prisma.TransactionClient) {
     }
   }
   console.log(
-    '回读通过：瑞士杯1925-26至2025-26共101届，库内17队98冠87亚185条、212.25分；17条库外名次保留原结果。'
+    '回读通过：瑞士杯1925-26至2025-26共101届，库内18队98冠89亚187条、213.75分；15条库外名次保留原结果。'
   );
 }
 
@@ -207,7 +207,7 @@ async function main() {
       const { country, federation, existing } = await preflight(tx);
       if (process.argv.includes('--validate-only')) {
         console.log(
-          `预检通过：101届185条，库内球队UID与国家关联一致，既有瑞士杯${existing ? 1 : 0}项。`
+          `预检通过：101届187条，库内球队UID与国家关联一致，既有瑞士杯${existing ? 1 : 0}项。`
         );
         return;
       }
@@ -245,7 +245,7 @@ async function main() {
         prisma: tx as PrismaClient,
         patches,
         expected,
-        completedMessage: '瑞士杯101届185条荣誉录入完成。'
+        completedMessage: '瑞士杯101届187条荣誉录入完成。'
       });
       await verify(tx);
       assert.deepEqual(

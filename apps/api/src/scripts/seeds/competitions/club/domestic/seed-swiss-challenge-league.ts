@@ -48,7 +48,7 @@ function validateCounts(rows: Array<{ placement: string; clubName?: string }>) {
   assert.equal(rows.length, expected.standings);
   assert.deepEqual(
     placements.map((placement) => rows.filter((row) => row.placement === placement).length),
-    [68, 44, 38]
+    [70, 47, 40]
   );
   assert.deepEqual(
     Object.fromEntries(
@@ -178,7 +178,7 @@ async function verify(db: Prisma.TransactionClient) {
     );
   }
   console.log(
-    '回读通过：瑞士挑128个赛季档案、135个届次，库内19队68冠44亚38季共150条；1930-31无冠军，分组冠军已拆分。'
+    '回读通过：瑞士挑128个赛季档案、135个届次，库内20队70冠47亚40季共157条；1930-31无冠军，分组冠军已拆分。'
   );
 }
 
@@ -227,7 +227,7 @@ async function main() {
         prisma: tx as PrismaClient,
         patches,
         expected,
-        completedMessage: '瑞士足球挑战联赛128个赛季档案、135个届次、150条库内荣誉录入完成。'
+        completedMessage: '瑞士足球挑战联赛128个赛季档案、135个届次、157条库内荣誉录入完成。'
       });
       await verify(tx);
       assert.equal(await tx.club.count(), before.clubs.length);

@@ -20,7 +20,8 @@ export const SWISS_CUP_METADATA: CompetitionDataMetadata = {
     '1925-26至2025-26共101个正式授冠届次；1925年前的Anglo Cup与Och Cup是独立前身赛事，不并入瑞士杯。',
     '本批只关联当前库内瑞士俱乐部；库外球队完整保留在届次备注中，不临时创建球队。',
     '重赛、两回合、加时、点球及1966-67判罚赛均只建立一届，不推定季军。',
-    '国内一级杯赛，基础冠军/亚军3/1.5乘默认国家质量系数0.5，实际1.5/0.75分。'
+    '国内一级杯赛，基础冠军/亚军3/1.5乘默认国家质量系数0.5，实际1.5/0.75分。',
+    '补录图恩UID514173的1954-55、2018-19两次亚军；库内18家有荣誉球队98冠89亚共187条、213.75分，剩15条库外名次留空。'
   ]
 };
 
@@ -43,10 +44,11 @@ export const SWISS_CUP_CLUBS: SeedClub[] = [
   { uid: '1101431', name: '贝林佐纳', englishName: 'AC Bellinzona', countryName: '瑞士' },
   { uid: '5727277', name: '布吕尔', englishName: 'SC Brühl', countryName: '瑞士' },
   { uid: '5724406', name: '格伦兴', englishName: 'FC Grenchen', countryName: '瑞士' },
-  { uid: '137936', name: '基亚索', englishName: 'FC Chiasso', countryName: '瑞士' }
+  { uid: '137936', name: '基亚索', englishName: 'FC Chiasso', countryName: '瑞士' },
+  { uid: '514173', name: '图恩', englishName: 'FC Thun', countryName: '瑞士' }
 ];
 
-export const SWISS_CUP_EXPECTED = { editions: 101, standings: 185 };
+export const SWISS_CUP_EXPECTED = { editions: 101, standings: 187 };
 
 export const SWISS_CUP_EXPECTED_COUNTS: Record<string, [number, number]> = {
   伯尔尼年轻人: [8, 8],
@@ -67,7 +69,8 @@ export const SWISS_CUP_EXPECTED_COUNTS: Record<string, [number, number]> = {
   贝林佐纳: [0, 3],
   布吕尔: [0, 0],
   格伦兴: [1, 3],
-  基亚索: [0, 0]
+  基亚索: [0, 0],
+  图恩: [0, 2]
 };
 
 export const SWISS_CUP_PATCHES: SeedCompetitionPatch[] = [
@@ -786,6 +789,11 @@ export const SWISS_CUP_PATCHES: SeedCompetitionPatch[] = [
         placement: CompetitionStandingPlacement.CHAMPION,
         clubName: '拉夏德芳',
         remark: '来源名：FC La Chaux-de-Fonds。'
+      },
+      {
+        placement: CompetitionStandingPlacement.RUNNER_UP,
+        clubName: '图恩',
+        remark: '来源名：FC Thun。'
       }
     ]
   },
@@ -2392,6 +2400,11 @@ export const SWISS_CUP_PATCHES: SeedCompetitionPatch[] = [
         placement: CompetitionStandingPlacement.CHAMPION,
         clubName: '巴塞尔',
         remark: '来源名：FC Basel。'
+      },
+      {
+        placement: CompetitionStandingPlacement.RUNNER_UP,
+        clubName: '图恩',
+        remark: '来源名：FC Thun。'
       }
     ]
   },

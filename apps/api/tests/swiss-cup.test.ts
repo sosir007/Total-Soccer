@@ -57,7 +57,7 @@ test('正式瑞士杯连续101届，Anglo Cup与Och Cup及未完赛季不混入'
   }
 });
 
-test('17家现有获荣誉球队98冠87亚，与官方决赛累计数逐队对应', () => {
+test('18家现有获荣誉球队98冠89亚，与官方决赛累计数逐队对应', () => {
   const expected = {
     伯尔尼年轻人: [8, 8],
     卢塞恩: [3, 4],
@@ -77,14 +77,15 @@ test('17家现有获荣誉球队98冠87亚，与官方决赛累计数逐队对�
     贝林佐纳: [0, 3],
     布吕尔: [0, 0],
     格伦兴: [1, 3],
-    基亚索: [0, 0]
+    基亚索: [0, 0],
+    图恩: [0, 2]
   };
   const rows = editions.flatMap((row) => row.standings);
-  assert.equal(rows.length, 185);
-  assert.equal(new Set(rows.map((row) => row.clubName)).size, 17);
+  assert.equal(rows.length, 187);
+  assert.equal(new Set(rows.map((row) => row.clubName)).size, 18);
   assert.deepEqual(
     ['CHAMPION', 'RUNNER_UP'].map((p) => rows.filter((row) => row.placement === p).length),
-    [98, 87]
+    [98, 89]
   );
   assert.deepEqual(counts, expected);
   assert.deepEqual(
@@ -96,7 +97,7 @@ test('17家现有获荣誉球队98冠87亚，与官方决赛累计数逐队对�
     ),
     expected
   );
-  assert.equal(98 * 1.5 + 87 * 0.75, 212.25);
+  assert.equal(98 * 1.5 + 89 * 0.75, 213.75);
   assert.equal(clubs.find((club) => club.name === '锡永')?.uid, '1852');
 });
 
@@ -147,8 +148,8 @@ test('锡永前13次决赛全胜且2016-17为唯一亚军，不计入联赛荣�
   assert.match(edition('1996-97').remark!, /5-4/);
 });
 
-test('17条库外名次原样可追溯，同城与合并前实体不误关联', () => {
-  assert.equal(202 - editions.flatMap((row) => row.standings).length, 17);
+test('15条库外名次原样可追溯，同城与合并前实体不误关联', () => {
+  assert.equal(202 - editions.flatMap((row) => row.standings).length, 15);
   assert.deepEqual(
     edition('1928-29').standings.map((row) => row.clubName),
     ['伯尔尼年轻人']

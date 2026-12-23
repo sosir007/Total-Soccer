@@ -23,6 +23,7 @@ import type {
 } from './honor-rules.types.js';
 import { competitionScaleCoefficient } from './competition-scale-coefficient.js';
 import { leagueThirdPlaceShareCoefficient } from './league-third-place-share.js';
+import { regionalChampionCoefficient } from './regional-champion-coefficient.js';
 import { EVENT_TEAM_BONUS_COMPETITION_CODES, resolveTeamBonusScore } from './team-bonus-scoring.js';
 
 interface RecalculateTargetStats {
@@ -1285,7 +1286,8 @@ export class HonorRulesService {
         placement,
         championShare
       ) *
-      leagueThirdPlaceShareCoefficient(competition, placement, standingMode)
+      leagueThirdPlaceShareCoefficient(competition, placement, standingMode) *
+      regionalChampionCoefficient(competition.code, year, placement)
     );
   }
 

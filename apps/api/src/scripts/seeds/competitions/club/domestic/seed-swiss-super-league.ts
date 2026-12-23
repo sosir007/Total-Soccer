@@ -63,7 +63,7 @@ function validateCounts(rows: Array<{ placement: string; clubName?: string }>) {
   assert.equal(rows.length, expected.standings);
   assert.deepEqual(
     placements.map((placement) => rows.filter((row) => row.placement === placement).length),
-    [124, 115, 110]
+    [125, 116, 110]
   );
   assert.deepEqual(
     Object.fromEntries(
@@ -241,7 +241,7 @@ async function verify(db: Prisma.TransactionClient) {
     assert.equal(row.exists, true);
   }
   console.log(
-    '回读通过：瑞士超128届、19队124冠115亚110季共349条，计790分；含草蜢1897-98早期非正式冠军，草蜢27冠21亚13季。'
+    '回读通过：瑞士超128届、20队125冠116亚110季共351条，计795.6分；含草蜢1897-98早期非正式冠军，草蜢27冠21亚13季。'
   );
 }
 
@@ -253,7 +253,7 @@ async function main() {
       const { country, federation, existing, missingClubs } = await preflight(tx);
       if (process.argv.includes('--validate-only')) {
         console.log(
-          `预检通过：128届349条，待新增俱乐部${missingClubs}家，既有赛事${existing ? 1 : 0}项。`
+          `预检通过：128届351条，待新增俱乐部${missingClubs}家，既有赛事${existing ? 1 : 0}项。`
         );
         return;
       }
@@ -313,7 +313,7 @@ async function main() {
         prisma: tx as PrismaClient,
         patches,
         expected,
-        completedMessage: '瑞士超128届349条荣誉录入完成。'
+        completedMessage: '瑞士超128届351条荣誉录入完成。'
       });
       await verify(tx);
       assert.equal(await tx.club.count(), before.clubs.length + missingClubs);

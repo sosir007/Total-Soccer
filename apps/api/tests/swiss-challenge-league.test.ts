@@ -88,14 +88,14 @@ test('现代时期按最终积分榜，2022同积分不并列、2023第三升级
   assert.match(edition('2025-26').remark!, /FC Vaduz/);
 });
 
-test('库内19队150条统计与独立汇总一致，冠军分摊后93.1分且注册唯一', () => {
+test('库内20队157条统计与独立汇总一致，冠军分摊后96.8分且注册唯一', () => {
   const rows = editions.flatMap((row) => row.standings);
   const placements = ['CHAMPION', 'RUNNER_UP', 'THIRD_PLACE'];
-  assert.equal(clubs.length, 19);
-  assert.equal(rows.length, 150);
+  assert.equal(clubs.length, 20);
+  assert.equal(rows.length, 157);
   assert.deepEqual(
     placements.map((p) => rows.filter((row) => row.placement === p).length),
-    [68, 44, 38]
+    [70, 47, 40]
   );
   assert.deepEqual(
     Object.fromEntries(
@@ -123,6 +123,6 @@ test('库内19队150条统计与独立汇总一致，冠军分摊后93.1分且�
       ),
     0
   );
-  assert.equal(Number(score.toFixed(2)), 93.1);
+  assert.equal(Number(score.toFixed(2)), 96.8);
   assert.equal(COMPETITION_SEEDS.filter((row) => row.key === 'swiss-challenge-league').length, 1);
 });

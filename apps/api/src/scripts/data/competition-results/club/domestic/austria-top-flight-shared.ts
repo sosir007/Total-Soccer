@@ -70,7 +70,7 @@ export function buildAustriaTopFlightData(code: string, modern: boolean) {
             remark:
               clubName === '蓝白林茨'
                 ? `时名${sourceName}，为老FC林茨时期；按用户确认的历史合并口径关联蓝白林茨UID137962，非同一法律实体或官方继承认定。`
-                : `来源时名：${sourceName}。`
+                : `来源时名：${sourceName}。${season === '1940-41' && index === 0 ? '本届东部边区冠军保留历史荣誉及次数，仅展示不计分；同赛季1941德国全国冠军正常计分，避免上下级晋级体系重复计分。' : ''}`
           }
         ];
       });

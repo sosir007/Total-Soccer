@@ -55,6 +55,28 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     scope: 'confederation'
   },
   {
+    key: 'african-games-mens-football',
+    label: '非洲运动会男子足球赛',
+    file: 'src/scripts/seeds/competitions/national-team/confederation/seed-african-games-mens-football.ts',
+    dataFiles: [
+      'src/scripts/data/competition-results/national-team/confederation/african-games-mens-football.ts'
+    ],
+    dataKind: 'competition-results',
+    target: 'national-team',
+    scope: 'confederation'
+  },
+  {
+    key: 'african-nations-championship',
+    label: '非洲国家足球锦标赛',
+    file: 'src/scripts/seeds/competitions/national-team/confederation/seed-african-nations-championship.ts',
+    dataFiles: [
+      'src/scripts/data/competition-results/national-team/confederation/african-nations-championship.ts'
+    ],
+    dataKind: 'competition-results',
+    target: 'national-team',
+    scope: 'confederation'
+  },
+  {
     key: 'gold-cup',
     label: '中北美及加勒比海金杯赛',
     file: 'src/scripts/seeds/competitions/national-team/confederation/seed-gold-cup.ts',
@@ -106,6 +128,26 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     scope: 'global'
   },
   {
+    key: 'fifa-arab-cup',
+    label: '国际足联阿拉伯杯',
+    file: 'src/scripts/seeds/competitions/national-team/global/seed-fifa-arab-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/national-team/global/fifa-arab-cup.ts'],
+    dataKind: 'competition-results',
+    target: 'national-team',
+    scope: 'custom'
+  },
+  {
+    key: 'afro-asian-cup-of-nations',
+    label: '非亚国家杯',
+    file: 'src/scripts/seeds/competitions/national-team/global/seed-afro-asian-cup-of-nations.ts',
+    dataFiles: [
+      'src/scripts/data/competition-results/national-team/global/afro-asian-cup-of-nations.ts'
+    ],
+    dataKind: 'competition-results',
+    target: 'national-team',
+    scope: 'custom'
+  },
+  {
     key: 'finalissima',
     label: '南美洲-欧洲冠军杯',
     file: 'src/scripts/seeds/competitions/national-team/global/seed-finalissima.ts',
@@ -149,6 +191,17 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     file: 'src/scripts/seeds/competitions/national-team/global/seed-north-american-nations-cup.ts',
     dataFiles: [
       'src/scripts/data/competition-results/national-team/global/north-american-nations-cup.ts'
+    ],
+    dataKind: 'competition-results',
+    target: 'national-team',
+    scope: 'custom'
+  },
+  {
+    key: 'mediterranean-games-mens-football',
+    label: '地中海运动会男子足球赛',
+    file: 'src/scripts/seeds/competitions/national-team/global/seed-mediterranean-games-mens-football.ts',
+    dataFiles: [
+      'src/scripts/data/competition-results/national-team/global/mediterranean-games-mens-football.ts'
     ],
     dataKind: 'competition-results',
     target: 'national-team',

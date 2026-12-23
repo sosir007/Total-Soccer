@@ -147,11 +147,11 @@ const emit = defineEmits<{
           placeholder="选择荣誉数据更新时间"
         />
       </el-form-item>
-      <el-form-item label="统计">
+      <el-form-item label="统计与计分">
         <el-switch
           v-model="form.includeInStats"
-          active-text="纳入奖牌/荣誉统计"
-          inactive-text="排除统计"
+          active-text="纳入统计与计分"
+          inactive-text="仅展示，不计分"
         />
       </el-form-item>
       <el-form-item label="完整性备注" class="form-wide">

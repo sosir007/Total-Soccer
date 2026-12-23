@@ -37,7 +37,7 @@ export const AFRICAN_CUP_WINNERS_CUP_CLUBS: SeedClub[] = [
   { uid: '106756', name: '开罗国民', countryName: '埃及' },
   { uid: '131255', name: '沙希尔星', countryName: '突尼斯' },
   { uid: '5341691', name: '马赞姆贝', countryName: '民主刚果' },
-  { uid: '9000000005', name: '卡比利亚', countryName: '阿尔及利亚' },
+  { uid: '5340072', name: '卡比利亚', countryName: '阿尔及利亚' },
   { uid: '106755', name: '扎马雷克', countryName: '埃及' },
   { uid: '1201001', name: '卡萨布兰卡维达德', countryName: '摩洛哥' },
   { uid: '5360150', name: '侯赛因德尔胜利竞技', countryName: '阿尔及利亚' }

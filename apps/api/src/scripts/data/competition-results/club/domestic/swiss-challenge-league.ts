@@ -20,9 +20,9 @@ export const SWISS_CHALLENGE_LEAGUE_METADATA: CompetitionDataMetadata = {
     { label: 'RSSSF瑞士1930-2000最终积分榜', url: SWISS_CHALLENGE_LEAGUE_TABLES_URL }
   ],
   notes: [
-    '本批128个赛季档案、135个届次（含1930-31无冠档案和7个双区赛季），关联库内19队68冠44亚38季共150条，按现行规则合计93.1分。',
+    '本批128个赛季档案、135个届次（含1930-31无冠档案和7个双区赛季），关联库内20队70冠47亚40季共157条，按现行规则合计96.8分。',
     '1898-99至2025-26统一维护Serie B、Serie Promotion、1. Liga、Nationalliga B和Challenge League历史；1930-31没有最终决赛，保留赛季但不录冠军。',
-    '本批只关联当前库内19家俱乐部；库外球队和列支敦士登瓦杜兹保留在赛季备注中，不临时创建球队。',
+    '本批只关联当前库内20家俱乐部；库外球队和列支敦士登瓦杜兹保留在赛季备注中，不临时创建球队。',
     '冠军沿用RSSSF二级联赛历届索引：1987-88至1993-94东、西（含南/东）区分别建档，使用同季championGroupKey与championShare=2；1995-96至2002-03索引明确为LNB Qualifications，冠军备注标明资格赛阶段，不将混合升降级组另计冠军。该时期亚季军不由预赛、保级组或混合附加赛推定。',
     '1944-45至1986-87及2003-04起按二级联赛最终积分榜记录冠亚季；更早赛季有全国决赛时以决赛结果为准，地区名次不充当全国名次。1939-40战时冠军照RSSSF保留；没有升级不等于没有冠军。',
     '二队、已消失且未确认承继的同城队不归母队或现代同名队；Cantonal Neuchâtel不自动计入纳沙泰尔萨马克斯，Collège Cantonal Lausanne不自动计入洛桑体育。',
@@ -49,7 +49,8 @@ export const SWISS_CHALLENGE_LEAGUE_CLUBS: SeedClub[] = [
   { uid: '1101431', name: '贝林佐纳', countryName: '瑞士' },
   { uid: '5727277', name: '布吕尔', countryName: '瑞士' },
   { uid: '5724406', name: '格伦兴', countryName: '瑞士' },
-  { uid: '137936', name: '基亚索', countryName: '瑞士' }
+  { uid: '137936', name: '基亚索', countryName: '瑞士' },
+  { uid: '514173', name: '图恩', countryName: '瑞士' }
 ];
 
 const HISTORICAL_CHAMPIONS: Array<[string, string]> = [
@@ -192,6 +193,8 @@ const MODERN_TOP_THREE: Array<[string, string[]]> = [
 ];
 
 const ALIASES: Record<string, string> = {
+  'FC Thun': '图恩',
+  'FC Thun Berner Oberland': '图恩',
   'FC Basel': '巴塞尔',
   'FC Winterthur': '温特图尔',
   'FC Brühl St.Gallen': '布吕尔',
@@ -351,7 +354,7 @@ export const SWISS_CHALLENGE_LEAGUE_PATCHES: SeedCompetitionPatch[] = SEASONS.fl
 
 export const SWISS_CHALLENGE_LEAGUE_EXPECTED = {
   editions: 135,
-  standings: 150
+  standings: 157
 };
 
 export const SWISS_CHALLENGE_LEAGUE_EXPECTED_COUNTS: Record<string, [number, number, number]> = {
@@ -373,5 +376,6 @@ export const SWISS_CHALLENGE_LEAGUE_EXPECTED_COUNTS: Record<string, [number, num
   贝林佐纳: [4, 7, 2],
   布吕尔: [1, 0, 3],
   格伦兴: [3, 4, 2],
-  基亚索: [2, 3, 2]
+  基亚索: [2, 3, 2],
+  图恩: [2, 3, 2]
 };

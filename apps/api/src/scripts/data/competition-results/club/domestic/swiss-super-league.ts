@@ -24,7 +24,8 @@ export const SWISS_SUPER_LEAGUE_METADATA: CompetitionDataMetadata = {
     '赛事名称沿革覆盖Serie A、Nationalliga、Nationalliga A与2003年起Swiss Super League，统一为一条瑞士顶级联赛历史。',
     '本批只关联当前库内瑞士俱乐部；库外球队的冠军、亚军、季军保留在赛季备注中，不临时创建球队；参赛队数未逐届核准，留空。',
     '早期只计全国决赛，不以地区分组名次替代全国名次；并列第二不推定季军。后期只计冠军组最终结果，冠军加赛优先于常规积分榜。',
-    '国内一级联赛，基础冠亚季8/3.2/2乘默认质量系数0.5，实际4/1.6/1分；赛季单冠，不重复统计阶段排名。'
+    '国内一级联赛，基础冠亚季8/3.2/2乘默认质量系数0.5，实际4/1.6/1分；赛季单冠，不重复统计阶段排名。',
+    '补录图恩UID514173的2004-05亚军、2025-26冠军，后者按RSSSF争冠组最终38轮75分确认；库内20队125冠116亚110季共351条、795.6分。'
   ]
 };
 
@@ -47,10 +48,11 @@ export const SWISS_SUPER_LEAGUE_CLUBS: SeedClub[] = [
   { uid: '1101431', name: '贝林佐纳', englishName: 'AC Bellinzona', countryName: '瑞士' },
   { uid: '5727277', name: '布吕尔', englishName: 'SC Brühl', countryName: '瑞士' },
   { uid: '5724406', name: '格伦兴', englishName: 'FC Grenchen', countryName: '瑞士' },
-  { uid: '137936', name: '基亚索', englishName: 'FC Chiasso', countryName: '瑞士' }
+  { uid: '137936', name: '基亚索', englishName: 'FC Chiasso', countryName: '瑞士' },
+  { uid: '514173', name: '图恩', englishName: 'FC Thun', countryName: '瑞士' }
 ];
 
-export const SWISS_SUPER_LEAGUE_EXPECTED = { editions: 128, standings: 349 };
+export const SWISS_SUPER_LEAGUE_EXPECTED = { editions: 128, standings: 351 };
 export const SWISS_SUPER_LEAGUE_EXPECTED_COUNTS: Record<string, [number, number, number]> = {
   伯尔尼年轻人: [17, 20, 13],
   卢塞恩: [1, 2, 3],
@@ -70,7 +72,8 @@ export const SWISS_SUPER_LEAGUE_EXPECTED_COUNTS: Record<string, [number, number,
   贝林佐纳: [1, 0, 0],
   布吕尔: [1, 0, 0],
   格伦兴: [0, 4, 1],
-  基亚索: [0, 1, 2]
+  基亚索: [0, 1, 2],
+  图恩: [1, 1, 0]
 };
 
 export const SWISS_SUPER_LEAGUE_PATCHES: SeedCompetitionPatch[] = [
@@ -3118,6 +3121,11 @@ export const SWISS_SUPER_LEAGUE_PATCHES: SeedCompetitionPatch[] = [
         remark: '来源名：FC Basel。'
       },
       {
+        placement: CompetitionStandingPlacement.RUNNER_UP,
+        clubName: '图恩',
+        remark: '来源名：FC Thun。'
+      },
+      {
         placement: CompetitionStandingPlacement.THIRD_PLACE,
         clubName: '草蜢',
         remark: '来源名：Grasshopper-Club Zürich。'
@@ -3737,6 +3745,11 @@ export const SWISS_SUPER_LEAGUE_PATCHES: SeedCompetitionPatch[] = [
     externalUrl: 'https://www.rsssf.org/tablesz/zwit2026.html',
     remark: '全国最终名次：1:FC Thun，2:FC St.Gallen，3:FC Lugano。',
     standings: [
+      {
+        placement: CompetitionStandingPlacement.CHAMPION,
+        clubName: '图恩',
+        remark: '来源名：FC Thun。'
+      },
       {
         placement: CompetitionStandingPlacement.RUNNER_UP,
         clubName: '圣加仑',

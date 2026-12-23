@@ -65,6 +65,7 @@ test('全国决赛和冠军加赛优先，冠军组不重复计入预赛名次',
   assert.deepEqual(
     edition('2025-26').standings.map((row) => [row.clubName, row.placement]),
     [
+      ['图恩', 'CHAMPION'],
       ['圣加仑', 'RUNNER_UP'],
       ['卢加诺', 'THIRD_PLACE']
     ]
@@ -124,13 +125,13 @@ test('苏黎世13冠9亚8季与圣加仑2冠2亚4季逐年对应', () => {
   assert.deepEqual(seasons('圣加仑', 'THIRD_PLACE'), ['1917-18', '1982-83', '2000-01', '2012-13']);
 });
 
-test('库内19队349条名次与独立冠军统计一致，指定UID及赛事唯一注册', () => {
+test('库内20队351条名次与独立冠军统计一致，指定UID及赛事唯一注册', () => {
   const rows = editions.flatMap((row) => row.standings);
   const placements = ['CHAMPION', 'RUNNER_UP', 'THIRD_PLACE'];
-  assert.equal(clubs.length, 19);
+  assert.equal(clubs.length, 20);
   assert.deepEqual(
     placements.map((p) => rows.filter((row) => row.placement === p).length),
-    [124, 115, 110]
+    [125, 116, 110]
   );
   assert.deepEqual(
     Object.fromEntries(
@@ -164,7 +165,8 @@ test('库内19队349条名次与独立冠军统计一致，指定UID及赛事唯
       贝林佐纳: 1,
       布吕尔: 1,
       格伦兴: 0,
-      基亚索: 0
+      基亚索: 0,
+      图恩: 1
     }
   );
   for (const [uid, name] of [

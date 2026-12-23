@@ -9,19 +9,38 @@ export type ManualClubSeed = Omit<SeedClub, 'uid'> & {
 
 export const MANUAL_CLUB_SEEDS: ManualClubSeed[] = [
   {
-    uid: '9000000005',
+    uid: '727',
+    name: '托基联',
+    englishName: 'Torquay United',
+    countryName: '英格兰',
+    confederationCode: 'UEFA',
+    externalUrl: 'https://en.wikipedia.org/wiki/Torquay_United_F.C.',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
+    uid: '514173',
+    name: '图恩',
+    englishName: 'FC Thun',
+    countryName: '瑞士',
+    confederationCode: 'UEFA',
+    externalUrl: 'https://en.wikipedia.org/wiki/FC_Thun',
+    exists: true,
+    visibleInCatalog: false
+  },
+  {
+    uid: '5340072',
     importKey: 'manual-club:js-kabylie',
     name: '卡比利亚',
     englishName: 'JS Kabylie',
     countryName: '阿尔及利亚',
     confederationCode: 'CAF',
     externalUrl: 'https://en.wikipedia.org/wiki/JS_Kabylie',
-    remark: '用户指定使用站内临时UID，后续确认FM UID后替换。',
     exists: true,
     visibleInCatalog: false
   },
   {
-    uid: '9000000006',
+    uid: '5340073',
     importKey: 'manual-club:mc-alger',
     name: '阿尔及尔穆卢迪亚',
     englishName: 'MC Alger',
@@ -30,12 +49,11 @@ export const MANUAL_CLUB_SEEDS: ManualClubSeed[] = [
     countryName: '阿尔及利亚',
     confederationCode: 'CAF',
     externalUrl: 'https://en.wikipedia.org/wiki/MC_Alger',
-    remark: '用户指定使用站内临时UID，后续确认FM UID后替换。',
     exists: true,
     visibleInCatalog: false
   },
   {
-    uid: '9000000007',
+    uid: '5340078',
     importKey: 'manual-club:cr-belouizdad',
     name: '贝鲁扎达',
     englishName: 'CR Belouizdad',
@@ -43,24 +61,22 @@ export const MANUAL_CLUB_SEEDS: ManualClubSeed[] = [
     countryName: '阿尔及利亚',
     confederationCode: 'CAF',
     externalUrl: 'https://en.wikipedia.org/wiki/CR_Belouizdad',
-    remark: '用户指定使用站内临时UID，后续确认FM UID后替换。',
     exists: true,
     visibleInCatalog: false
   },
   {
-    uid: '9000000008',
+    uid: '5340079',
     importKey: 'manual-club:es-setif',
     name: '塞蒂夫',
     englishName: 'ES Sétif',
     countryName: '阿尔及利亚',
     confederationCode: 'CAF',
     externalUrl: 'https://en.wikipedia.org/wiki/ES_S%C3%A9tif',
-    remark: '用户指定使用站内临时UID，后续确认FM UID后替换。',
     exists: true,
     visibleInCatalog: false
   },
   {
-    uid: '9000000009',
+    uid: '5340080',
     importKey: 'manual-club:usm-alger',
     name: 'USM阿尔及尔',
     englishName: 'USM Alger',
@@ -68,12 +84,11 @@ export const MANUAL_CLUB_SEEDS: ManualClubSeed[] = [
     countryName: '阿尔及利亚',
     confederationCode: 'CAF',
     externalUrl: 'https://en.wikipedia.org/wiki/USM_Alger',
-    remark: '用户指定使用站内临时UID，后续确认FM UID后替换。',
     exists: true,
     visibleInCatalog: false
   },
   {
-    uid: '9000000010',
+    uid: '529013',
     importKey: 'manual-club:mc-oran',
     name: '奥兰穆卢迪亚',
     englishName: 'MC Oran',
@@ -82,7 +97,6 @@ export const MANUAL_CLUB_SEEDS: ManualClubSeed[] = [
     countryName: '阿尔及利亚',
     confederationCode: 'CAF',
     externalUrl: 'https://en.wikipedia.org/wiki/MC_Oran',
-    remark: '用户指定使用站内临时UID，后续确认FM UID后替换。',
     exists: true,
     visibleInCatalog: false
   },
