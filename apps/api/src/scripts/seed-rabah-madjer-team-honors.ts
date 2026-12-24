@@ -103,7 +103,7 @@ const seeds: Seed[] = [
     evidence: `个人荣誉表列项，1987-12-13对佩纳罗尔决赛加时进球夺冠；不与其他世俱杯实体重复关联。${personal}；https://www.rsssf.org/tablest/toyota87.html`
   },
   {
-    uid: '9000000007',
+    uid: '5624425',
     name: '卡塔尔体育',
     country: false,
     code: 'QATAR_STARS_LEAGUE',

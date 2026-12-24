@@ -33,7 +33,7 @@ export const YUGOSLAV_CUP_METADATA: CompetitionDataMetadata = {
 };
 
 export const YUGOSLAV_CUP_CLUBS: SeedClub[] = [
-  { uid: '9000000008', name: '里耶卡', countryName: '克罗地亚' },
+  { uid: '441', name: '里耶卡', countryName: '克罗地亚' },
   { uid: '1955', name: '贝尔格莱德红星', countryName: '塞尔维亚' },
   { uid: '433', name: '哈伊杜克斯普利特', countryName: '克罗地亚' },
   { uid: '432', name: '萨格勒布迪纳摩', countryName: '克罗地亚' },

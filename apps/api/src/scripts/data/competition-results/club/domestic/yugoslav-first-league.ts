@@ -33,7 +33,7 @@ export const YUGOSLAV_FIRST_LEAGUE_METADATA: CompetitionDataMetadata = {
 };
 
 export const YUGOSLAV_FIRST_LEAGUE_CLUBS: SeedClub[] = [
-  { uid: '9000000011', name: '萨格勒布火车头', countryName: '克罗地亚' },
+  { uid: '129859', name: '萨格勒布火车头', countryName: '克罗地亚' },
   { uid: '1300153', name: '萨拉热窝', countryName: '波斯尼亚和黑塞哥维那' },
   { uid: '1300156', name: '萨拉热窝铁路工人', countryName: '波斯尼亚和黑塞哥维那' },
   { uid: '1955', name: '贝尔格莱德红星', countryName: '塞尔维亚' },

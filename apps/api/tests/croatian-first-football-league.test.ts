@@ -61,12 +61,12 @@ test('同65分不授并列冠军，旧新瓦拉日丁分别保留原名而不自
   assert.doesNotMatch(edition('1996-97').remark!, /30 13 10/);
 });
 
-test('四队临时UID接续现有号码，补里耶卡南杯两冠一亚及火车头1952南甲季军', () => {
+test('四队使用已确认FM UID，补里耶卡南杯两冠一亚及火车头1952南甲季军', () => {
   const names = ['里耶卡', '奥西耶克', '斯拉文贝鲁波', '萨格勒布火车头'];
   names.forEach((name, index) => {
     const rows = MANUAL_CLUB_SEEDS.filter((row) => row.name === name);
     assert.equal(rows.length, 1);
-    assert.equal(rows[0].uid, String(9000000008 + index));
+    assert.equal(rows[0].uid, ['441', '440', '106749', '129859'][index]);
     assert.equal(rows[0].countryName, '克罗地亚');
     assert.equal(rows[0].confederationCode, 'UEFA');
     assert.equal(rows[0].visibleInCatalog, false);

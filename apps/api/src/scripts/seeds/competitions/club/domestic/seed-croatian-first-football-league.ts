@@ -34,7 +34,7 @@ const round = (n: number) => Math.round(n * 100) / 100;
 const digest = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const ordered = { orderBy: { id: 'asc' as const } };
 const newClubs = MANUAL_CLUB_SEEDS.filter((row) =>
-  ['9000000008', '9000000009', '9000000010', '9000000011'].includes(row.uid)
+  ['441', '440', '106749', '129859'].includes(row.uid)
 );
 const affectedNames = clubs.filter((row) => row.name !== '马尔索尼亚').map((row) => row.name);
 const legacyPatches = [

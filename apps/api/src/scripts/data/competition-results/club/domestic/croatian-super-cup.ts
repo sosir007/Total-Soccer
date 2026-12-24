@@ -36,7 +36,7 @@ export const CROATIAN_SUPER_CUP_METADATA: CompetitionDataMetadata = {
 export const CROATIAN_SUPER_CUP_CLUBS: SeedClub[] = [
   { uid: '432', name: '萨格勒布迪纳摩', countryName: '克罗地亚' },
   { uid: '433', name: '哈伊杜克斯普利特', countryName: '克罗地亚' },
-  { uid: '9000000008', name: '里耶卡', countryName: '克罗地亚' },
+  { uid: '441', name: '里耶卡', countryName: '克罗地亚' },
   { uid: '444', name: '萨格勒布', countryName: '克罗地亚' }
 ];
 export const CROATIAN_SUPER_CUP_EXPECTED = { editions: 14, standings: 27 };

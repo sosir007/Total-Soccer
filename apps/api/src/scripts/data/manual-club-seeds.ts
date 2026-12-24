@@ -1,3 +1,5 @@
+import { QATAR_BALKAN_CLUB_SEEDS } from './qatar-balkan-club-seeds.js';
+import { ROMANIAN_CLUB_SEEDS } from './romanian-club-seeds.js';
 import type { SeedClub } from '../helpers/competition-seed.js';
 
 export type ManualClubSeed = Omit<SeedClub, 'uid'> & {
@@ -8,51 +10,49 @@ export type ManualClubSeed = Omit<SeedClub, 'uid'> & {
 };
 
 export const MANUAL_CLUB_SEEDS: ManualClubSeed[] = [
+  ...QATAR_BALKAN_CLUB_SEEDS,
+  ...ROMANIAN_CLUB_SEEDS,
   {
-    uid: '9000000008',
+    uid: '441',
     importKey: 'manual-club:hnk-rijeka',
     name: '里耶卡',
     englishName: 'HNK Rijeka',
     countryName: '克罗地亚',
     confederationCode: 'UEFA',
     externalUrl: 'https://en.wikipedia.org/wiki/HNK_Rijeka',
-    remark: '临时站内UID，待确认FM UID后替换。',
     exists: true,
     visibleInCatalog: false
   },
   {
-    uid: '9000000009',
+    uid: '440',
     importKey: 'manual-club:nk-osijek',
     name: '奥西耶克',
     englishName: 'NK Osijek',
     countryName: '克罗地亚',
     confederationCode: 'UEFA',
     externalUrl: 'https://en.wikipedia.org/wiki/NK_Osijek',
-    remark: '临时站内UID，待确认FM UID后替换。',
     exists: true,
     visibleInCatalog: false
   },
   {
-    uid: '9000000010',
+    uid: '106749',
     importKey: 'manual-club:nk-slaven-belupo',
     name: '斯拉文贝鲁波',
     englishName: 'NK Slaven Belupo',
     countryName: '克罗地亚',
     confederationCode: 'UEFA',
     externalUrl: 'https://en.wikipedia.org/wiki/NK_Slaven_Belupo',
-    remark: '临时站内UID，待确认FM UID后替换。',
     exists: true,
     visibleInCatalog: false
   },
   {
-    uid: '9000000011',
+    uid: '129859',
     importKey: 'manual-club:nk-lokomotiva-zagreb',
     name: '萨格勒布火车头',
     englishName: 'NK Lokomotiva Zagreb',
     countryName: '克罗地亚',
     confederationCode: 'UEFA',
     externalUrl: 'https://en.wikipedia.org/wiki/NK_Lokomotiva_Zagreb',
-    remark: '临时站内UID，待确认FM UID后替换。',
     exists: true,
     visibleInCatalog: false
   },
@@ -2556,7 +2556,7 @@ export const MANUAL_CLUB_SEEDS: ManualClubSeed[] = [
       '巴西圣埃斯皮里图州维多利亚都会区的Rio Branco Atlético Clube（Rio Branco-ES），1913年成立，主场位于卡里亚西卡；与阿克里州、圣保罗州等同名俱乐部分别建档。2026-12-16用户指定站内UID 9000000004，非已核实的FM官方UID。阿尔代尔2005年短期效力记录待用户确认后补录，本次仅创建俱乐部。来源：https://en.wikipedia.org/wiki/Rio_Branco_Atl%C3%A9tico_Clube；https://ge.globo.com/es/futebol/times/rio-branco-es/noticia/ha-13-anos-rio-branco-es-quebrava-jejum-e-conquistava-a-serie-b-capixaba.ghtml'
   },
   {
-    uid: '9000000006',
+    uid: '2010',
     name: '图尔',
     englishName: 'Tours FC',
     countryName: '法国',
@@ -2564,10 +2564,10 @@ export const MANUAL_CLUB_SEEDS: ManualClubSeed[] = [
     externalUrl: 'https://en.wikipedia.org/wiki/FC_Tours',
     exists: true,
     visibleInCatalog: false,
-    remark: '用户指定的临时UID，待准确UID确认后替换；与图恩（FC Thun）不是同一俱乐部。'
+    remark: '与图恩（FC Thun）不是同一俱乐部。'
   },
   {
-    uid: '9000000007',
+    uid: '5624425',
     name: '卡塔尔体育',
     englishName: 'Qatar SC',
     shortName: '卡塔尔SC',
@@ -2578,7 +2578,6 @@ export const MANUAL_CLUB_SEEDS: ManualClubSeed[] = [
     externalUrl: 'https://en.wikipedia.org/wiki/Qatar_SC',
     exists: true,
     visibleInCatalog: false,
-    remark:
-      '用户指定的临时UID，待准确UID确认后替换；Al-Esteqlal于1981年更名为Qatar SC，赛事历史荣誉按同一俱乐部关联。'
+    remark: 'Al-Esteqlal于1981年更名为Qatar SC，赛事历史荣誉按同一俱乐部关联。'
   }
 ];

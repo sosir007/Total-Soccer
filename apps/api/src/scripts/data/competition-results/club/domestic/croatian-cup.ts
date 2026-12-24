@@ -35,10 +35,10 @@ export const CROATIAN_CUP_METADATA: CompetitionDataMetadata = {
 export const CROATIAN_CUP_CLUBS: SeedClub[] = [
   { uid: '432', name: '萨格勒布迪纳摩', countryName: '克罗地亚' },
   { uid: '433', name: '哈伊杜克斯普利特', countryName: '克罗地亚' },
-  { uid: '9000000008', name: '里耶卡', countryName: '克罗地亚' },
-  { uid: '9000000009', name: '奥西耶克', countryName: '克罗地亚' },
-  { uid: '9000000010', name: '斯拉文贝鲁波', countryName: '克罗地亚' },
-  { uid: '9000000011', name: '萨格勒布火车头', countryName: '克罗地亚' },
+  { uid: '441', name: '里耶卡', countryName: '克罗地亚' },
+  { uid: '440', name: '奥西耶克', countryName: '克罗地亚' },
+  { uid: '106749', name: '斯拉文贝鲁波', countryName: '克罗地亚' },
+  { uid: '129859', name: '萨格勒布火车头', countryName: '克罗地亚' },
   { uid: '444', name: '萨格勒布', countryName: '克罗地亚' },
   { uid: '24024682', name: '马尔索尼亚', countryName: '克罗地亚' }
 ];

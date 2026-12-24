@@ -58,8 +58,23 @@ function goBack(refresh = false) {
   void router.push({ name: 'stars-overview' });
 }
 
-function handleSaved() {
-  goBack(true);
+function handleSaved(savedPlayer: PlayerDetail) {
+  const detailTab = routeTabsStore.tabs.find((tab) => {
+    const target = router.resolve(tab.fullPath);
+    return (
+      target.name === 'stars-detail-id' &&
+      [savedPlayer.id, savedPlayer.uid].includes(String(target.params.id))
+    );
+  });
+
+  if (!detailTab) {
+    goBack(true);
+    return;
+  }
+
+  appStore.refreshPlayerList();
+  routeTabsStore.remove(route.fullPath);
+  void router.push(detailTab.fullPath);
 }
 
 watch([isStarFormRoute, playerId], () => {
