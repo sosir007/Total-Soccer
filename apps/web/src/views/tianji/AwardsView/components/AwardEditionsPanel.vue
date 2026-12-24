@@ -75,8 +75,8 @@ const hasSeasonEditionLabel = computed(() =>
 const editionColumnLabel = computed(() => (hasSeasonEditionLabel.value ? '赛季' : '年份'));
 const editionColumnMinWidth = computed(() => (hasSeasonEditionLabel.value ? 120 : 100));
 
-function getRecipientByRank(edition: AwardEdition, rank: RecipientRankColumn) {
-  return edition.recipients?.find((recipient) => getRecipientRank(recipient) === rank) ?? null;
+function getRecipientsByRank(edition: AwardEdition, rank: RecipientRankColumn) {
+  return edition.recipients?.filter((recipient) => getRecipientRank(recipient) === rank) ?? [];
 }
 
 function getLineupRecipients(edition: AwardEdition, column: LineupPositionColumn) {
@@ -634,78 +634,39 @@ function isImplicitFirstPlacement(placement: string) {
           <span v-else>{{ formatEditionYear(row) }}</span>
         </template>
       </el-table-column>
-      <el-table-column :label="getRankColumnLabel(1)" min-width="180" show-overflow-tooltip>
+      <el-table-column
+        v-for="rank in rankColumns"
+        :key="rank"
+        :label="getRankColumnLabel(rank)"
+        min-width="180"
+        show-overflow-tooltip
+      >
         <template #default="{ row }">
-          <template v-if="getRecipientByRank(row, 1)">
-            <EntityLink
-              v-if="getRecipientByRank(row, 1)?.player"
-              :id="getRecipientByRank(row, 1)?.player?.id"
-              type="player"
-              :name="getRecipientByRank(row, 1)?.player?.chineseName"
-            />
-            <EntityLink
-              v-else-if="getRecipientByRank(row, 1)?.country"
-              :id="getRecipientByRank(row, 1)?.country?.id"
-              type="country"
-              :name="formatEntityName(getRecipientByRank(row, 1)?.country)"
-            />
-            <EntityLink
-              v-else-if="getRecipientByRank(row, 1)?.club"
-              :id="getRecipientByRank(row, 1)?.club?.id"
-              type="club"
-              :name="formatEntityName(getRecipientByRank(row, 1)?.club, true)"
-            />
-          </template>
-          <span v-else>-</span>
-        </template>
-      </el-table-column>
-      <el-table-column :label="getRankColumnLabel(2)" min-width="180" show-overflow-tooltip>
-        <template #default="{ row }">
-          <template v-if="getRecipientByRank(row, 2)">
-            <EntityLink
-              v-if="getRecipientByRank(row, 2)?.player"
-              :id="getRecipientByRank(row, 2)?.player?.id"
-              type="player"
-              :name="getRecipientByRank(row, 2)?.player?.chineseName"
-            />
-            <EntityLink
-              v-else-if="getRecipientByRank(row, 2)?.country"
-              :id="getRecipientByRank(row, 2)?.country?.id"
-              type="country"
-              :name="formatEntityName(getRecipientByRank(row, 2)?.country)"
-            />
-            <EntityLink
-              v-else-if="getRecipientByRank(row, 2)?.club"
-              :id="getRecipientByRank(row, 2)?.club?.id"
-              type="club"
-              :name="formatEntityName(getRecipientByRank(row, 2)?.club, true)"
-            />
-          </template>
-          <span v-else>-</span>
-        </template>
-      </el-table-column>
-      <el-table-column :label="getRankColumnLabel(3)" min-width="180" show-overflow-tooltip>
-        <template #default="{ row }">
-          <template v-if="getRecipientByRank(row, 3)">
-            <EntityLink
-              v-if="getRecipientByRank(row, 3)?.player"
-              :id="getRecipientByRank(row, 3)?.player?.id"
-              type="player"
-              :name="getRecipientByRank(row, 3)?.player?.chineseName"
-            />
-            <EntityLink
-              v-else-if="getRecipientByRank(row, 3)?.country"
-              :id="getRecipientByRank(row, 3)?.country?.id"
-              type="country"
-              :name="formatEntityName(getRecipientByRank(row, 3)?.country)"
-            />
-            <EntityLink
-              v-else-if="getRecipientByRank(row, 3)?.club"
-              :id="getRecipientByRank(row, 3)?.club?.id"
-              type="club"
-              :name="formatEntityName(getRecipientByRank(row, 3)?.club, true)"
-            />
-          </template>
+          <div
+            v-if="getRecipientsByRank(row, rank).length"
+            class="inline-entity-list ranked-recipient-list"
+          >
+            <template v-for="recipient in getRecipientsByRank(row, rank)" :key="recipient.id">
+              <EntityLink
+                v-if="recipient.player"
+                :id="recipient.player.id"
+                type="player"
+                :name="recipient.player.chineseName"
+              />
+              <EntityLink
+                v-else-if="recipient.country"
+                :id="recipient.country.id"
+                type="country"
+                :name="formatEntityName(recipient.country)"
+              />
+              <EntityLink
+                v-else-if="recipient.club"
+                :id="recipient.club.id"
+                type="club"
+                :name="formatEntityName(recipient.club, true)"
+              />
+            </template>
+          </div>
           <span v-else>-</span>
         </template>
       </el-table-column>
@@ -975,6 +936,10 @@ function isImplicitFirstPlacement(placement: string) {
     font-weight: 650;
     line-height: 1.35;
   }
+}
+
+.ranked-recipient-list {
+  gap: 4px 8px;
 }
 
 .lineup-entity-list {

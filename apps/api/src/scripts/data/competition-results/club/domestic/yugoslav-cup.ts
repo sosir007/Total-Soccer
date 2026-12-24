@@ -25,7 +25,7 @@ export const YUGOSLAV_CUP_METADATA: CompetitionDataMetadata = {
   ],
   notes: [
     '按用户确认口径，1947至1991-92共44届，1991-92过渡届次归本赛事：游击冠军、红星亚军；后续塞黑杯从1992-93起，不重复录入。RSSSF汇总以1990-91为旧南斯拉夫43届终点，将1991-92列入后继阶段，本项目明确保留此归档差异。',
-    '只关联库内9队37冠31亚共68条78.75分；20条库外名次留空并保留原始结果和来源，不新增球队、不自动关联球员奖杯。',
+    '只关联库内10队39冠32亚共71条82.5分；17条库外名次留空并保留原始结果和来源，不新增球队、不自动关联球员奖杯。',
     '战前杯赛、地区及城市代表队赛事独立；保留1947-1955及1973、1974等原始自然年届次，其他采用来源跨年赛季，不按年份连续性补造1956或1975。1950重赛及各届两回合、加时、点球均只计一届。',
     'BSK/OFK Beograd四冠属库外OFK贝尔格莱德，不归游击或红星；Budućnost Titograd不归其他Budućnost球队，库外历史实体保留原名。',
     '直接关联既有历史国家南斯拉夫586及欧足联，国内一级杯赛、已停办。采用FINAL_ONLY，基础冠亚3/1.5乘默认质量系数0.5后为实际1.5/0.75分，无季殿军、频率或规模换算、冠军分摊；全国参赛总数未逐届核实留空，不用决赛两队代替。'
@@ -33,6 +33,7 @@ export const YUGOSLAV_CUP_METADATA: CompetitionDataMetadata = {
 };
 
 export const YUGOSLAV_CUP_CLUBS: SeedClub[] = [
+  { uid: '9000000008', name: '里耶卡', countryName: '克罗地亚' },
   { uid: '1955', name: '贝尔格莱德红星', countryName: '塞尔维亚' },
   { uid: '433', name: '哈伊杜克斯普利特', countryName: '克罗地亚' },
   { uid: '432', name: '萨格勒布迪纳摩', countryName: '克罗地亚' },
@@ -44,6 +45,7 @@ export const YUGOSLAV_CUP_CLUBS: SeedClub[] = [
   { uid: '1300156', name: '萨拉热窝铁路工人', countryName: '波斯尼亚和黑塞哥维那' }
 ];
 export const YUGOSLAV_CUP_EXPECTED_COUNTS: Record<string, [number, number]> = {
+  里耶卡: [2, 1],
   贝尔格莱德红星: [12, 8],
   哈伊杜克斯普利特: [9, 5],
   萨格勒布迪纳摩: [7, 8],
@@ -103,6 +105,7 @@ const FINAL_ROWS: Array<[string, string, string, string]> = [
   ['1991-92', 'Partizan Beograd', 'Crvena zvezda Beograd', '1-0、2-2，总比分3-2']
 ];
 const SOURCE_CLUBS: Record<string, string> = {
+  'NK Rijeka': '里耶卡',
   'Crvena zvezda Beograd': '贝尔格莱德红星',
   'Hajduk Split': '哈伊杜克斯普利特',
   'Dinamo Zagreb': '萨格勒布迪纳摩',

@@ -11,24 +11,53 @@ import { HonorRulesService } from '../src/honor-rules/honor-rules.service.js';
 import { resolveTeamBonusScore } from '../src/honor-rules/team-bonus-scoring.js';
 import {
   CAF_TEAM_AWARD_RESULTS as results,
+  CAF_TEAM_AWARD_COUNTRIES as countries,
+  CAF_TEAM_AWARD_URL,
+  CAF_TEAM_AWARD_RSSSF_URL,
   cafTeamAwardPlacement,
-  cafTeamAwardSource
+  cafTeamAwardSource,
+  cafTeamAwardEditionRemark
 } from '../src/scripts/data/caf-national-team-of-the-year.js';
 
-test('CAF只录已核实的男子主奖，青年队主奖与独立青年奖不混用', () => {
+test('非洲年度最佳国家队统一历史获奖，只有最终获奖者；青年队仅展示', () => {
   assert.deepEqual(
     results.map((row) => row.year),
-    [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2022, 2023, 2024, 2025, 2026]
+    Array.from({ length: 47 }, (_, i) => 1980 + i).filter((year) => ![2020, 2021].includes(year))
   );
-  assert.equal(results.filter((row) => row.team === '成年队').length, 11);
+  assert.equal(results.filter((row) => row.team === '成年队').length, 44);
+  assert.equal(countries.length, 14);
+  assert.deepEqual(
+    results.filter((row) => row.country === '阿尔及利亚').map((row) => row.year),
+    [1980, 1981, 1982, 1991, 2009, 2014, 2019]
+  );
+  assert.equal(results.filter((row) => row.country === '喀麦隆').length, 7);
+  assert.equal(results.filter((row) => row.country === '尼日利亚').length, 3);
   const youth = results.filter((row) => row.team !== '成年队');
   assert.equal(youth.length, 1);
   assert.equal(youth[0].country, '摩洛哥');
   assert.equal(youth[0].year, 2025);
   assert.equal(cafTeamAwardPlacement(youth[0]), '获奖（U20青年队，仅展示）');
   assert.equal(results.find((row) => row.year === 2013)!.country, '尼日利亚');
-  for (const row of results)
-    assert.ok(cafTeamAwardSource(row).startsWith('https://www.cafonline.com/'));
+  for (const row of results) {
+    assert.ok(cafTeamAwardSource(row).startsWith('https://'));
+    assert.equal(countries.filter((country) => country.name === row.country).length, 1);
+    assert.match(
+      cafTeamAwardEditionRemark(row),
+      row.year < 2004 ? /《法国足球》历史评选阶段/ : /CAF评选阶段/
+    );
+    if (row.year >= 2013)
+      assert.ok(cafTeamAwardSource(row).startsWith('https://www.cafonline.com/'));
+  }
+  for (const year of [1990, 1991]) {
+    const row = results.find((row) => row.year === year)!;
+    assert.equal(cafTeamAwardSource(row), CAF_TEAM_AWARD_URL);
+    assert.match(cafTeamAwardEditionRemark(row), /RSSSF本年留空，尚未交叉确认/);
+  }
+  const disputed = results.find((row) => row.year === 1992)!;
+  assert.equal(disputed.country, '科特迪瓦');
+  assert.match(cafTeamAwardEditionRemark(disputed), /RSSSF另列科特迪瓦与尼日利亚共同获奖/);
+  assert.equal(cafTeamAwardSource(results[0]), CAF_TEAM_AWARD_RSSSF_URL);
+  assert.match(cafTeamAwardEditionRemark(youth[0]), /仅展示0分/);
 });
 
 async function defaults() {
@@ -63,7 +92,7 @@ function recipient(scopeType = AwardScopeType.CONFEDERATION, placement = '获奖
       award: {
         id: 'award',
         code: 'CAF_MENS_NATIONAL_TEAM_OF_THE_YEAR',
-        name: '非洲年度最佳国家队（男子）',
+        name: '非洲年度最佳国家队',
         targetType: AwardTargetType.COUNTRY,
         scopeType,
         category: '年度最佳团队',

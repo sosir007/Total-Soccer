@@ -139,3 +139,69 @@ test('已有阵容和排名奖布局保持不变，国家队和俱乐部奖不�
     '银球奖'
   );
 });
+
+test('2009年度最佳进步奖同一名次保留全部并列对象，第二名空缺不顺延', () => {
+  const source = readFileSync(
+    new URL('../src/views/tianji/AwardsView/components/AwardEditionsPanel.vue', import.meta.url),
+    'utf8'
+  );
+  const script = source.slice(
+    source.indexOf('<script setup lang="ts">') + 24,
+    source.indexOf('</script>')
+  );
+  const ast = ts.createSourceFile('AwardEditionsPanel.ts', script, ts.ScriptTarget.Latest, true);
+  const names = new Set(['getRecipientsByRank', 'getRecipientRank', 'isImplicitFirstPlacement']);
+  const functions = ast.statements.filter(
+    (node): node is ts.FunctionDeclaration =>
+      ts.isFunctionDeclaration(node) && Boolean(node.name && names.has(node.name.text))
+  );
+  assert.equal(functions.length, 3);
+  const javascript = ts.transpileModule(functions.map((node) => node.getText(ast)).join('\n'), {
+    compilerOptions: { target: ts.ScriptTarget.ES2022 }
+  }).outputText;
+  type Recipient = { id: string; rank?: number | null; placement?: string };
+  const byRank = new Function(`${javascript}; return getRecipientsByRank;`)() as (
+    edition: { recipients?: Recipient[] },
+    rank: 1 | 2 | 3
+  ) => Recipient[];
+  const edition = {
+    recipients: [
+      { id: 'brazil', rank: 1, placement: '第一名' },
+      { id: 'algeria', rank: 1, placement: '第一名' },
+      { id: 'slovenia', rank: 3, placement: '第三名' }
+    ]
+  };
+  const before = structuredClone(edition);
+  assert.deepEqual(
+    byRank(edition, 1).map((row) => row.id),
+    ['brazil', 'algeria']
+  );
+  assert.deepEqual(byRank(edition, 2), []);
+  assert.deepEqual(
+    byRank(edition, 3).map((row) => row.id),
+    ['slovenia']
+  );
+  assert.deepEqual(edition, before);
+  const legacy = {
+    recipients: [
+      { id: 'winner', placement: '获奖' },
+      { id: 'second-a', placement: '第二名' },
+      { id: 'second-b', rank: 2 },
+      { id: 'third-a', placement: '季军' },
+      { id: 'third-b', rank: 3 }
+    ]
+  };
+  assert.deepEqual(
+    byRank(legacy, 1).map((row) => row.id),
+    ['winner']
+  );
+  assert.deepEqual(
+    byRank(legacy, 2).map((row) => row.id),
+    ['second-a', 'second-b']
+  );
+  assert.deepEqual(
+    byRank(legacy, 3).map((row) => row.id),
+    ['third-a', 'third-b']
+  );
+  assert.deepEqual(byRank({}, 1), []);
+});

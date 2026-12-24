@@ -60,7 +60,7 @@ test('争议赛季按最终裁决，不将欧冠参赛或阶段榜首另算冠�
   assert.deepEqual(seasons('瓦尔达尔', 'CHAMPION'), []);
   assert.deepEqual(
     edition('1952').standings.map((row) => row.clubName),
-    ['哈伊杜克斯普利特', '贝尔格莱德红星']
+    ['哈伊杜克斯普利特', '贝尔格莱德红星', '萨格勒布火车头']
   );
   assert.match(edition('1952').remark!, /最终争冠组/);
   assert.deepEqual(
@@ -81,14 +81,14 @@ test('伏伊伏丁那1957关联塞尔维亚，只录两冠三亚两季', () => {
   assert.deepEqual(seasons('伏伊伏丁那', 'THIRD_PLACE'), ['1958-59', '1991-92']);
 });
 
-test('八队136条荣誉采用一级联赛计分，库外名次保留来源且不造球队', () => {
+test('九队137条荣誉采用一级联赛计分，库外名次保留来源且不造球队', () => {
   const rows = editions.flatMap((row) => row.standings);
   const placements = ['CHAMPION', 'RUNNER_UP', 'THIRD_PLACE'];
-  assert.equal(rows.length, 136);
-  assert.equal(new Set(rows.map((row) => row.clubName)).size, 8);
+  assert.equal(rows.length, 137);
+  assert.equal(new Set(rows.map((row) => row.clubName)).size, 9);
   assert.deepEqual(
     placements.map((placement) => rows.filter((row) => row.placement === placement).length),
-    [48, 49, 39]
+    [48, 49, 40]
   );
   assert.deepEqual(
     Object.fromEntries(
@@ -106,7 +106,7 @@ test('八队136条荣誉采用一级联赛计分，库外名次保留来源且�
     Number(
       rows.reduce((sum, row) => sum + [4, 1.6, 1][placements.indexOf(row.placement)], 0).toFixed(2)
     ),
-    309.4
+    310.4
   );
   assert.match(edition('1923').remark!, /库外名次留空：冠军Građanski Zagreb、亚军SAŠK Sarajevo/);
   for (const row of editions) {

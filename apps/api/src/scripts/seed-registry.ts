@@ -1144,6 +1144,46 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     scope: 'domestic'
   },
   {
+    key: 'croatian-second-football-league',
+    label: '克罗地亚乙级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-croatian-second-football-league.ts',
+    dataFiles: [
+      'src/scripts/data/competition-results/club/domestic/croatian-second-football-league.ts'
+    ],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'croatian-super-cup',
+    label: '克罗地亚超级杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-croatian-super-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/croatian-super-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'croatian-cup',
+    label: '克罗地亚杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-croatian-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/croatian-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'croatian-first-football-league',
+    label: '克罗地亚甲级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-croatian-first-football-league.ts',
+    dataFiles: [
+      'src/scripts/data/competition-results/club/domestic/croatian-first-football-league.ts'
+    ],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
     key: 'yugoslav-first-league',
     label: '南斯拉夫足球甲级联赛',
     file: 'src/scripts/seeds/competitions/club/domestic/seed-yugoslav-first-league.ts',

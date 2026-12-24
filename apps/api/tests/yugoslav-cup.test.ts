@@ -68,8 +68,8 @@ test('库外冠亚军留空，BSK不归游击或红星，不虚构季殿军', ()
   for (const name of ['1953', '1955', '1961-62', '1965-66'])
     assert.ok(!edition(name).standings.some((row) => row.placement === 'CHAMPION'));
   assert.match(edition('1953').remark!, /库外名次留空：冠军BSK Beograd/);
-  assert.match(edition('1977-78').remark!, /冠军NK Rijeka、亚军Trepča Kos. Mitrovica/);
-  assert.equal(edition('1977-78').standings.length, 0);
+  assert.match(edition('1977-78').remark!, /库外名次留空：亚军Trepča Kos. Mitrovica/);
+  assert.equal(edition('1977-78').standings.length, 1);
   for (const row of editions) {
     assert.equal(row.standingMode, 'FINAL_ONLY');
     assert.equal(row.quantity, null);
@@ -81,15 +81,15 @@ test('库外冠亚军留空，BSK不归游击或红星，不虚构季殿军', ()
   }
 });
 
-test('九队37冠31亚68条合计78.75分，剩余20条保持未关联', () => {
+test('十队39冠32亚71条合计82.5分，剩余17条保持未关联', () => {
   const rows = editions.flatMap((row) => row.standings);
-  assert.equal(rows.length, 68);
-  assert.equal(44 * 2 - rows.length, 20);
-  assert.equal(new Set(rows.map((row) => row.clubName)).size, 9);
+  assert.equal(rows.length, 71);
+  assert.equal(44 * 2 - rows.length, 17);
+  assert.equal(new Set(rows.map((row) => row.clubName)).size, 10);
   const placements = ['CHAMPION', 'RUNNER_UP'];
   assert.deepEqual(
     placements.map((placement) => rows.filter((row) => row.placement === placement).length),
-    [37, 31]
+    [39, 32]
   );
   assert.deepEqual(
     Object.fromEntries(
@@ -105,6 +105,6 @@ test('九队37冠31亚68条合计78.75分，剩余20条保持未关联', () => {
   );
   assert.equal(
     rows.reduce((sum, row) => sum + (row.placement === 'CHAMPION' ? 1.5 : 0.75), 0),
-    78.75
+    82.5
   );
 });

@@ -980,7 +980,7 @@ export class HonorRulesService {
         targetTypes: [AwardTargetType.COUNTRY],
         scopeType: AwardScopeType.CONFEDERATION,
         category: '年度最佳团队',
-        typicalAwards: '非洲年度最佳国家队（男子）',
+        typicalAwards: '非洲年度最佳国家队',
         scoring: `成年队获奖 ${this.formatRuleScore(confederationTeamRules[0])}；青年队仅展示 +0.00`,
         enabled: this.areTeamRulesEnabled(confederationTeamRules),
         sortOrder: 45,

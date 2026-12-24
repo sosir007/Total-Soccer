@@ -17,7 +17,7 @@ import {
 } from '../../../../data/competition-results/club/domestic/yugoslav-cup.js';
 
 const prisma = new PrismaClient();
-const expected = { editions: 44, standings: 68 };
+const expected = { editions: 44, standings: 71 };
 const placements = ['CHAMPION', 'RUNNER_UP'];
 const profile = {
   name: '南斯拉夫杯',
@@ -47,7 +47,7 @@ function validateCounts(rows: Array<{ placement: string; clubName?: string }>) {
   assert.equal(rows.length, expected.standings);
   assert.deepEqual(
     placements.map((placement) => rows.filter((row) => row.placement === placement).length),
-    [37, 31]
+    [39, 32]
   );
   assert.deepEqual(
     Object.fromEntries(
@@ -205,7 +205,7 @@ async function verify(db: Prisma.TransactionClient) {
       assert.equal(row.club?.uid, clubs.find((club) => club.name === row.club?.name)?.uid);
     }
   }
-  console.log('回读通过：南斯拉夫杯44届、九队37冠31亚共68条，78.75分；20条库外名次保留来源。');
+  console.log('回读通过：南斯拉夫杯44届、十队39冠32亚共71条，82.5分；17条库外名次保留来源。');
 }
 
 async function main() {
@@ -215,7 +215,7 @@ async function main() {
     async (tx) => {
       const { country, federation, existing } = await preflight(tx);
       if (process.argv.includes('--validate-only')) {
-        console.log(`预检通过：44届68条，九家球队关联一致，既有赛事${existing ? 1 : 0}项。`);
+        console.log(`预检通过：44届71条，十家球队关联一致，既有赛事${existing ? 1 : 0}项。`);
         return;
       }
       const before = {
@@ -254,7 +254,7 @@ async function main() {
         prisma: tx as PrismaClient,
         patches,
         expected,
-        completedMessage: '南斯拉夫杯44届68条荣誉录入完成。'
+        completedMessage: '南斯拉夫杯44届71条荣誉录入完成。'
       });
       await verify(tx);
       assert.equal(await tx.country.count(), before.countries.length);
