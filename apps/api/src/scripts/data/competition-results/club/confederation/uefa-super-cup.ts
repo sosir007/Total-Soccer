@@ -64,9 +64,9 @@ export const UEFA_SUPER_CUP_REQUIRED_CLUBS: SeedClub[] = [
   { name: '阿斯顿维拉', countryName: '英格兰', confederationCode: 'UEFA' },
   { name: '尤文图斯', countryName: '意大利', confederationCode: 'UEFA' },
   {
-    uid: '1513',
-    name: '布加勒斯特星',
-    englishName: 'Steaua Bucuresti',
+    uid: '57141891',
+    name: 'CSA布加勒斯特星',
+    englishName: 'CSA Steaua București',
     countryName: '罗马尼亚',
     confederationCode: 'UEFA',
     visibleInCatalog: false
@@ -120,7 +120,7 @@ const RAW_RESULTS: RawUefaSuperCupResult[] = [
   [1982, '阿斯顿维拉', '巴塞罗那', '3-1', '加时赛。'],
   [1983, '阿伯丁', '汉堡', '2-0'],
   [1984, '尤文图斯', '利物浦', '2-0'],
-  [1986, '布加勒斯特星', '基辅迪纳摩', '1-0'],
+  [1986, 'CSA布加勒斯特星', '基辅迪纳摩', '1-0'],
   [1987, '波尔图', '阿贾克斯', '2-0'],
   [1988, '梅赫伦', '埃因霍温', '3-1'],
   [1989, 'AC米兰', '巴塞罗那', '2-1'],

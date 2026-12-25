@@ -101,8 +101,8 @@ export const UEFA_CHAMPIONS_LEAGUE_REQUIRED_CLUBS: SeedClub[] = [
   { uid: '603', name: '阿斯顿维拉', countryName: '英格兰', confederationCode: 'UEFA' },
   { uid: '1100', name: '罗马', countryName: '意大利', confederationCode: 'UEFA' },
   {
-    uid: '1513',
-    name: '布加勒斯特星',
+    uid: '57141891',
+    name: 'CSA布加勒斯特星',
     countryName: '罗马尼亚',
     confederationCode: 'UEFA',
     visibleInCatalog: false
@@ -284,7 +284,7 @@ const UCL_RESULTS: RawChampionsLeagueResult[] = [
   {
     season: '1985-86',
     year: 1986,
-    champion: '布加勒斯特星',
+    champion: 'CSA布加勒斯特星',
     runnerUp: '巴塞罗那',
     score: '0-0',
     note: '点球 2-0'
@@ -298,7 +298,7 @@ const UCL_RESULTS: RawChampionsLeagueResult[] = [
     score: '0-0',
     note: '点球 6-5'
   },
-  { season: '1988-89', year: 1989, champion: 'AC米兰', runnerUp: '布加勒斯特星', score: '4-0' },
+  { season: '1988-89', year: 1989, champion: 'AC米兰', runnerUp: 'CSA布加勒斯特星', score: '4-0' },
   { season: '1989-90', year: 1990, champion: 'AC米兰', runnerUp: '本菲卡', score: '1-0' },
   {
     season: '1990-91',

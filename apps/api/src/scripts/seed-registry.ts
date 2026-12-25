@@ -1173,6 +1173,24 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     scope: 'domestic'
   },
   {
+    key: 'romanian-liga-i',
+    label: '罗马尼亚甲级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-romanian-liga-i.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/romanian-liga-i.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'romanian-cup',
+    label: '罗马尼亚杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-romanian-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/romanian-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
     key: 'croatian-first-football-league',
     label: '克罗地亚甲级联赛',
     file: 'src/scripts/seeds/competitions/club/domestic/seed-croatian-first-football-league.ts',

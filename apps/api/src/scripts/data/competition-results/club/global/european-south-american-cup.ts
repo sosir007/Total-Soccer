@@ -91,8 +91,8 @@ export const EUROPEAN_SOUTH_AMERICAN_CUP_REQUIRED_CLUBS: SeedClub[] = [
   { uid: '78', name: '阿根廷青年人', countryName: '阿根廷', confederationCode: 'CONMEBOL' },
   { uid: '94', name: '河床竞技', countryName: '阿根廷', confederationCode: 'CONMEBOL' },
   {
-    uid: '1513',
-    name: '布加勒斯特星',
+    uid: '57141891',
+    name: 'CSA布加勒斯特星',
     countryName: '罗马尼亚',
     confederationCode: 'UEFA',
     visibleInCatalog: false
@@ -353,7 +353,7 @@ export const EUROPEAN_SOUTH_AMERICAN_CUP_RESULTS: FinalOnlyCompetitionResult[] =
     quantity: 2,
     mode: CompetitionEditionStandingMode.FINAL_ONLY,
     champion: '河床竞技',
-    runnerUp: '布加勒斯特星',
+    runnerUp: 'CSA布加勒斯特星',
     remark: '丰田杯阶段，决赛河床竞技 1-0 布加勒斯特星。'
   },
   {

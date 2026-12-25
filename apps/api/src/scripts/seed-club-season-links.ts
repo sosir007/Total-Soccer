@@ -101,6 +101,53 @@ const BURNLEY_UID = '622';
 const TORQUAY_UNITED_UID = '727';
 const MIDDLESBROUGH_UID = '685';
 const HAJDUK_SPLIT_UID = '433';
+const INDEPENDIENTE_UID = '89';
+
+const INDEPENDIENTE_SEASON_LINKS = [
+  {
+    year: 1998,
+    season: '1997-98',
+    externalUrl: 'https://en.wikipedia.org/wiki/1997%E2%80%9398_Argentine_Primera_Divisi%C3%B3n',
+    remark: '赛事赛季页；含独立竞技，分别列Apertura及Clausura。'
+  },
+  {
+    year: 1999,
+    season: '1998-99',
+    externalUrl: 'https://en.wikipedia.org/wiki/1998%E2%80%9399_Argentine_Primera_Divisi%C3%B3n',
+    remark: '赛事赛季页；含独立竞技，分别列Apertura及Clausura。'
+  },
+  {
+    year: 2000,
+    season: '1999-00',
+    externalUrl: 'https://en.wikipedia.org/wiki/1999%E2%80%932000_Argentine_Primera_Divisi%C3%B3n',
+    remark: '赛事赛季页；含独立竞技，分别列Apertura及Clausura。'
+  },
+  {
+    year: 2001,
+    season: '2000-01',
+    externalUrl: 'https://en.wikipedia.org/wiki/2000%E2%80%9301_Argentine_Primera_Divisi%C3%B3n',
+    remark: '赛事赛季页；含独立竞技，分别列Apertura及Clausura。'
+  },
+  {
+    year: 2002,
+    season: '2001-02',
+    externalUrl: 'https://en.wikipedia.org/wiki/2001%E2%80%9302_Argentine_Primera_Divisi%C3%B3n',
+    remark: '赛事赛季页；含独立竞技，分别列Apertura及Clausura。'
+  },
+  {
+    year: 2003,
+    season: '2002-03',
+    externalUrl: 'https://en.wikipedia.org/wiki/2002%E2%80%9303_Argentine_Primera_Divisi%C3%B3n',
+    remark: '赛事赛季页；独立竞技为Apertura 2002冠军，不合并为全年唯一冠军。'
+  },
+  {
+    year: 2012,
+    season: '2011-12',
+    externalUrl:
+      'https://en.wikipedia.org/wiki/2011%E2%80%9312_Club_Atl%C3%A9tico_Independiente_season',
+    remark: '俱乐部单季页；含Gabriel Milito阵容及队长标注。'
+  }
+] as const;
 
 const MIDDLESBROUGH_SEASON_LINKS = [
   {
@@ -4000,6 +4047,7 @@ const KASHIWA_REYSOL_SEASON_LINKS = [
 ] as const;
 
 const CLUB_SEASON_LINK_SEEDS = [
+  { uid: INDEPENDIENTE_UID, links: INDEPENDIENTE_SEASON_LINKS },
   { uid: MIDDLESBROUGH_UID, links: MIDDLESBROUGH_SEASON_LINKS },
   { uid: HAJDUK_SPLIT_UID, links: HAJDUK_SPLIT_SEASON_LINKS },
   { uid: SHEFFIELD_WEDNESDAY_UID, links: SHEFFIELD_WEDNESDAY_SEASON_LINKS },
