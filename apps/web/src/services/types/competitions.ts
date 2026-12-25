@@ -86,6 +86,7 @@ export interface CompetitionStanding {
 }
 
 export interface CompetitionEdition {
+  includeInStats?: boolean;
   id: string;
   name: string;
   season?: string | null;
@@ -132,6 +133,7 @@ export interface CreateCompetitionPayload {
 }
 
 export interface CreateCompetitionEditionPayload {
+  includeInStats?: boolean;
   name: string;
   season?: string;
   year?: number | null;

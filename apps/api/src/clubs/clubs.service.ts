@@ -872,6 +872,7 @@ export class ClubsService {
             }
           : {}),
         edition: {
+          includeInStats: true,
           ...(query.competitionId ? { competitionId: query.competitionId } : {}),
           competition: {
             targetType: CompetitionTargetType.CLUB,
@@ -1122,6 +1123,7 @@ export class ClubsService {
             season: string | null;
             host: string | null;
             externalUrl: string | null;
+            includeInStats?: boolean;
           }>
         >;
       }
@@ -1138,6 +1140,7 @@ export class ClubsService {
           season: string | null;
           host: string | null;
           externalUrl: string | null;
+          includeInStats?: boolean;
         }>()
       };
       group.placements[record.placement].push({
@@ -1146,6 +1149,7 @@ export class ClubsService {
         year: record.edition.year,
         season: record.edition.season,
         host: record.edition.host,
+        includeInStats: record.edition.includeInStats,
         externalUrl: record.edition.externalUrl
       });
       groupMap.set(competition.id, group);

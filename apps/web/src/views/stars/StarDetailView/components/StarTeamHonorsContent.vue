@@ -89,7 +89,11 @@ function formatSourceType(row: TeamHonor) {
           {{ formatTeamHonor(row) }}
         </a>
         <span v-else>{{ formatTeamHonor(row) }}</span>
-        <SemanticTag v-if="row.isScoring === false" variant="status-excluded" size="small">
+        <SemanticTag
+          v-if="row.isScoring === false || row.standing.edition.includeInStats === false"
+          variant="status-excluded"
+          size="small"
+        >
           仅展示
         </SemanticTag>
       </template>

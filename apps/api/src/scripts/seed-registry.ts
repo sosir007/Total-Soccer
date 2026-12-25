@@ -252,6 +252,15 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     scope: 'custom'
   },
   {
+    key: 'balkan-cup',
+    label: '巴尔干杯',
+    file: 'src/scripts/seeds/competitions/national-team/global/seed-balkan-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/national-team/global/balkan-cup.ts'],
+    dataKind: 'competition-results',
+    target: 'national-team',
+    scope: 'custom'
+  },
+  {
     key: 'british-home-championship',
     label: '英国本土锦标赛',
     file: 'src/scripts/seeds/competitions/national-team/global/seed-british-home-championship.ts',

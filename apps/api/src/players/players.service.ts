@@ -1214,7 +1214,8 @@ export class PlayersService {
               edition.year,
               edition.quantity,
               edition.championShare,
-              edition.standingMode
+              edition.standingMode,
+              edition.includeInStats
             )?.score ?? null
         };
       }),
@@ -3531,7 +3532,8 @@ export class PlayersService {
         standing.edition.year,
         standing.edition.quantity,
         standing.edition.championShare,
-        standing.edition.standingMode
+        standing.edition.standingMode,
+        standing.edition.includeInStats
       );
 
       if (!scoreDetail) {
@@ -3718,8 +3720,10 @@ export class PlayersService {
     year: number | null,
     quantity: number | null,
     championShare: number | null,
-    standingMode: CompetitionEditionStandingMode
+    standingMode: CompetitionEditionStandingMode,
+    includeInStats = true
   ) {
+    if (!includeInStats) return null;
     const rule = this.findMatchingCompetitionHonorRule(rules, competition, placement);
 
     if (!rule) {

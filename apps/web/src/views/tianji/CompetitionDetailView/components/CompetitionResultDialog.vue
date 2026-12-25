@@ -38,9 +38,9 @@ const gridTemplateColumns = computed(
   () =>
     `55px 120px 150px 120px 120px ${props.placementFields
       .map(() => '170px')
-      .join(' ')} 90px 160px 200px 220px 150px 72px`
+      .join(' ')} 130px 90px 160px 200px 220px 150px 72px`
 );
-const gridMinWidth = computed(() => `${1527 + props.placementFields.length * 180}px`);
+const gridMinWidth = computed(() => `${1657 + props.placementFields.length * 180}px`);
 const rowGridStyle = computed(() => ({
   gridTemplateColumns: gridTemplateColumns.value,
   width: gridMinWidth.value,
@@ -101,6 +101,7 @@ function hasDoubleRunnerUpRow(row: EditionRow) {
               {{ field.standingOrder }}
             </span>
           </span>
+          <span>届次统计</span>
           <span>数量</span>
           <span>冠军折算</span>
           <span>冠军分组标识</span>
@@ -172,6 +173,13 @@ function hasDoubleRunnerUpRow(row: EditionRow) {
               </template>
             </el-popover>
           </div>
+          <el-switch
+            v-model="row.includeInStats"
+            :disabled="saving || competition?.includeInStats === false"
+            active-text="计分"
+            inactive-text="仅展示"
+            aria-label="届次统计"
+          />
           <el-input-number
             v-model="row.quantity"
             :min="0"

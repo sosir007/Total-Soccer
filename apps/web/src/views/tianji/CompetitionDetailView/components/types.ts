@@ -18,6 +18,7 @@ export interface PlacementField {
 }
 
 export interface EditionRow {
+  includeInStats: boolean;
   clientId: string;
   id?: string;
   year: string;

@@ -25,6 +25,7 @@ import { useOptionStore } from '@/stores/options';
 import { useRouteTabsStore } from '@/stores/route-tabs';
 import { formatEntityName } from '@/utils/entity-name';
 import { getCountryEntityLinkId } from '@/utils/honor';
+import { compareCompetitionEditionPeriods } from '@/utils/competition-edition-order';
 import CompetitionDetailDialog from './components/CompetitionDetailDialog.vue';
 import CompetitionEditionTable from './components/CompetitionEditionTable.vue';
 import CompetitionHeroPanel from './components/CompetitionHeroPanel.vue';
@@ -311,6 +312,7 @@ async function saveResultRows() {
         championShare: row.championShare,
         championGroupKey: row.championGroupKey.trim() || null,
         standingMode: row.standingMode,
+        includeInStats: row.includeInStats,
         host: row.host.trim(),
         externalUrl: row.externalUrl.trim(),
         remark: row.remark.trim(),
@@ -450,6 +452,7 @@ function createBlankEditionRow(standingMode?: CompetitionEditionStandingMode): E
     season: '',
     quantity: undefined,
     championShare: 1,
+    includeInStats: true,
     championGroupKey: '',
     standingMode: standingMode ?? getDefaultStandingMode(),
     host: '',
@@ -490,6 +493,7 @@ function mapEditionToRow(edition: CompetitionEdition): EditionRow {
     season: edition.season ?? '',
     quantity: edition.quantity ?? undefined,
     championShare: edition.championShare ?? 1,
+    includeInStats: edition.includeInStats ?? true,
     championGroupKey: edition.championGroupKey ?? '',
     standingMode: edition.standingMode ?? 'THIRD_PLACE_MATCH',
     host: edition.host ?? '',
@@ -501,22 +505,15 @@ function mapEditionToRow(edition: CompetitionEdition): EditionRow {
 }
 
 function sortRows(rows: EditionRow[]) {
-  return [...rows].sort((a, b) => compareYearLike(a.year, b.year));
+  return [...rows].sort((a, b) =>
+    compareCompetitionEditionPeriods(competition.value?.code, a, b, sortAscending.value)
+  );
 }
 
 function sortEditions(editions: CompetitionEdition[]) {
-  return [...editions].sort((a, b) => compareYearLike(String(a.year ?? ''), String(b.year ?? '')));
-}
-
-function compareYearLike(a: string, b: string) {
-  const left = Number(a);
-  const right = Number(b);
-
-  if (Number.isFinite(left) && Number.isFinite(right)) {
-    return sortAscending.value ? left - right : right - left;
-  }
-
-  return sortAscending.value ? a.localeCompare(b) : b.localeCompare(a);
+  return [...editions].sort((a, b) =>
+    compareCompetitionEditionPeriods(competition.value?.code, a, b, sortAscending.value)
+  );
 }
 
 function buildEditionName(row: EditionRow) {

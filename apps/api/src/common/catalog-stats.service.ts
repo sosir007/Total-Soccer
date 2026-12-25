@@ -177,6 +177,7 @@ export class CatalogStatsService {
           in: [...new Set([...countryIds, ...historicalIds])]
         },
         edition: {
+          includeInStats: true,
           competition: {
             includeInStats: true
           }
@@ -226,6 +227,7 @@ export class CatalogStatsService {
           in: clubIds
         },
         edition: {
+          includeInStats: true,
           competition: {
             includeInStats: true
           }

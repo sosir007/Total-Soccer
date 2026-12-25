@@ -880,6 +880,7 @@ model CompetitionEdition {
   championGroupKey String?
   championShare Int?
   standingMode  CompetitionEditionStandingMode @default(THIRD_PLACE_MATCH)
+  includeInStats Boolean                       @default(true)
   host          String?
   externalUrl   String?
   remark        String?

@@ -51,6 +51,7 @@ export interface CreateCompetitionBody {
 export type UpdateCompetitionBody = CreateCompetitionBody;
 
 export interface CreateCompetitionEditionBody {
+  includeInStats?: boolean;
   name?: string;
   season?: string;
   year?: number | null;

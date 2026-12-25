@@ -1046,6 +1046,7 @@ export class CompetitionsService {
       quantity: this.toNullableNumber(body.quantity),
       championShare: this.parseChampionShare(body.championShare),
       championGroupKey: this.toNullableString(body.championGroupKey),
+      includeInStats: body.includeInStats ?? true,
       standingMode: this.parseStandingMode(
         body.standingMode ?? CompetitionEditionStandingMode.THIRD_PLACE_MATCH
       ),
@@ -1057,6 +1058,7 @@ export class CompetitionsService {
 
   private buildEditionUpdateData(body: UpdateCompetitionEditionBody) {
     return {
+      ...(body.includeInStats !== undefined ? { includeInStats: body.includeInStats } : {}),
       ...(body.name !== undefined ? { name: this.requiredString(body.name, '届次名称') } : {}),
       ...(body.season !== undefined ? { season: this.toNullableString(body.season) } : {}),
       ...(body.year !== undefined ? { year: this.toNullableNumber(body.year) } : {}),

@@ -995,6 +995,7 @@ export class CountriesService {
             }
           : {}),
         edition: {
+          includeInStats: true,
           ...(query.competitionId ? { competitionId: query.competitionId } : {}),
           competition: {
             targetType: CompetitionTargetType.COUNTRY,
@@ -1024,6 +1025,7 @@ export class CountriesService {
         where: {
           countryId,
           edition: {
+            includeInStats: true,
             competition: { targetType: CompetitionTargetType.COUNTRY, includeInStats: true }
           }
         },
@@ -1263,6 +1265,7 @@ export class CountriesService {
             season: string | null;
             host: string | null;
             externalUrl: string | null;
+            includeInStats?: boolean;
             sourceName?: string | null;
           }>
         >;
@@ -1280,6 +1283,7 @@ export class CountriesService {
           season: string | null;
           host: string | null;
           externalUrl: string | null;
+          includeInStats?: boolean;
           sourceName?: string | null;
         }>()
       };
@@ -1289,6 +1293,7 @@ export class CountriesService {
         year: record.edition.year,
         season: record.edition.season,
         host: record.edition.host,
+        includeInStats: record.edition.includeInStats,
         externalUrl: record.edition.externalUrl,
         sourceName: record.countryId === targetCountryId ? null : record.country?.name
       });

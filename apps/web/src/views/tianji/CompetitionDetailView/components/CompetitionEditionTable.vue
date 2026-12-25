@@ -8,6 +8,7 @@ import type {
 } from '@/services/types/competitions';
 import EntityLink from '@/components/EntityLink.vue';
 import IconFont from '@/components/IconFont.vue';
+import SemanticTag from '@/components/SemanticTag.vue';
 import HonorPlacementLabel from '@/components/honors/HonorPlacementLabel.vue';
 import NoDataView from '@/components/NoDataView.vue';
 import { formatEntityName } from '@/utils/entity-name';
@@ -339,6 +340,9 @@ function getPlacementStyle(placement: CompetitionStandingPlacement) {
             {{ formatTableEditionLabel(row) }}
           </a>
           <span v-else>{{ formatTableEditionLabel(row) }}</span>
+          <SemanticTag v-if="row.includeInStats === false" size="small" variant="status-excluded">
+            仅展示
+          </SemanticTag>
         </template>
       </el-table-column>
       <el-table-column

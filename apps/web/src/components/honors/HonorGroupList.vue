@@ -127,6 +127,15 @@ function getPlacementStyle(placement: CompetitionStandingPlacement) {
                   {{ formatEntry(entry) }}
                 </a>
                 <span v-else class="honor-entry-year">{{ formatEntry(entry) }}</span>
+                <SemanticTag
+                  v-if="
+                    entry.includeInStats === false && group.competition.includeInStats !== false
+                  "
+                  size="small"
+                  variant="status-excluded"
+                >
+                  仅展示
+                </SemanticTag>
               </template>
             </span>
           </div>

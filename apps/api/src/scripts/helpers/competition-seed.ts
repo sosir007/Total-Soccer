@@ -67,6 +67,7 @@ export type SeedStanding = {
 };
 
 export type SeedEdition = {
+  includeInStats?: boolean;
   name?: string;
   year?: number;
   season?: string | null;
@@ -644,6 +645,9 @@ export async function runCompetitionSeed<T extends SeedEdition>({
         quantity: editionData.quantity ?? null,
         championGroupKey: editionData.championGroupKey ?? null,
         championShare: editionData.championShare ?? null,
+        ...(editionData.includeInStats !== undefined
+          ? { includeInStats: editionData.includeInStats }
+          : {}),
         standingMode,
         remark: editionData.remark ?? null
       },
@@ -655,6 +659,9 @@ export async function runCompetitionSeed<T extends SeedEdition>({
         quantity: editionData.quantity ?? null,
         championGroupKey: editionData.championGroupKey ?? null,
         championShare: editionData.championShare ?? null,
+        ...(editionData.includeInStats !== undefined
+          ? { includeInStats: editionData.includeInStats }
+          : {}),
         standingMode,
         remark: editionData.remark ?? null
       },
@@ -1808,6 +1815,7 @@ async function applyCompetitionPatches<T extends SeedCompetitionPatch>(
         quantity: patch.quantity ?? null,
         championGroupKey: patch.championGroupKey ?? null,
         championShare: patch.championShare ?? null,
+        ...(patch.includeInStats !== undefined ? { includeInStats: patch.includeInStats } : {}),
         standingMode: patch.standingMode,
         remark: patch.remark ?? null
       },
@@ -1819,6 +1827,7 @@ async function applyCompetitionPatches<T extends SeedCompetitionPatch>(
         quantity: patch.quantity ?? null,
         championGroupKey: patch.championGroupKey ?? null,
         championShare: patch.championShare ?? null,
+        ...(patch.includeInStats !== undefined ? { includeInStats: patch.includeInStats } : {}),
         standingMode: patch.standingMode,
         remark: patch.remark ?? null
       },

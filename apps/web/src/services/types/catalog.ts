@@ -3,6 +3,7 @@ import type { LifecycleStatus, NamedRef } from './common';
 import type { CompetitionStandingPlacement } from './competitions';
 
 export interface HonorEditionRef {
+  includeInStats?: boolean;
   id: string;
   name: string;
   season?: string | null;
@@ -109,6 +110,7 @@ export interface HonorSummaryRow extends HonorSummaryCounts {
 }
 
 export interface HonorGroupedPlacementEntry {
+  includeInStats?: boolean;
   id: string;
   label: string;
   year?: number | null;

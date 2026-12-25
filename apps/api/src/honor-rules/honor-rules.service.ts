@@ -602,6 +602,7 @@ export class HonorRulesService {
       this.prisma.competitionStanding.findMany({
         where: {
           edition: {
+            includeInStats: true,
             competition: {
               includeInStats: true
             }

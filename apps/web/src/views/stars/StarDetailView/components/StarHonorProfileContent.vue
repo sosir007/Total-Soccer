@@ -369,12 +369,13 @@ function resolvePersonalHonorGroup(
 
 function buildTeamHonorLine(honor: PlayerTeamHonor): HonorLine {
   const competition = honor.standing.edition.competition;
+  const isScoring = honor.isScoring !== false && honor.standing.edition.includeInStats !== false;
   const period = buildTeamHonorPeriod(honor);
   const placement = placementLabels[honor.standing.placement] ?? honor.standing.placement;
   const tone = resolveTeamPlacementTone(honor.standing.placement);
 
   return {
-    key: `team-${competition.id}-${honor.standing.placement}${honor.isScoring === false ? '-non-scoring' : ''}`,
+    key: `team-${competition.id}-${honor.standing.placement}${isScoring ? '' : '-non-scoring'}`,
     subjectType: 'competition',
     subjectId: competition.id,
     subjectName: formatEntityName(competition),
@@ -386,7 +387,7 @@ function buildTeamHonorLine(honor: PlayerTeamHonor): HonorLine {
     placement,
     rank: null,
     awardScopeType: null,
-    isScoring: honor.isScoring,
+    isScoring,
     tone,
     periods: [period],
     sortYear: period.year ?? Number.MAX_SAFE_INTEGER
