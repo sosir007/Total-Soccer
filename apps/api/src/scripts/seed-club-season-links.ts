@@ -102,6 +102,38 @@ const TORQUAY_UNITED_UID = '727';
 const MIDDLESBROUGH_UID = '685';
 const HAJDUK_SPLIT_UID = '433';
 const INDEPENDIENTE_UID = '89';
+const RESITA_UID = '57131211';
+const UNIVERSITATEA_CRAIOVA_1948_UID = '57170797';
+
+const UNIVERSITATEA_CRAIOVA_1948_SEASON_LINKS = [
+  {
+    year: 1999,
+    season: '1998-99',
+    externalUrl: 'https://en.wikipedia.org/wiki/1998%E2%80%9399_Divizia_A',
+    remark: '赛事赛季页；旧FC克拉约瓦大学最终第十三名，按项目归属关联本档案。'
+  },
+  {
+    year: 2000,
+    season: '1999-00',
+    externalUrl: 'https://en.wikipedia.org/wiki/1999%E2%80%932000_Divizia_A',
+    remark: '赛事赛季页；旧FC克拉约瓦大学最终第十三名，按项目归属关联本档案。'
+  }
+] as const;
+
+const RESITA_SEASON_LINKS = [
+  {
+    year: 1997,
+    season: '1996-97',
+    externalUrl: 'https://en.wikipedia.org/wiki/1996%E2%80%9397_Divizia_B',
+    remark: '赛事赛季页；雷希察为第二组冠军并升级。'
+  },
+  {
+    year: 1998,
+    season: '1997-98',
+    externalUrl: 'https://en.wikipedia.org/wiki/1997%E2%80%9398_Divizia_A',
+    remark: '赛事赛季页；雷希察最终第七名。'
+  }
+] as const;
 
 const INDEPENDIENTE_SEASON_LINKS = [
   {
@@ -4047,6 +4079,8 @@ const KASHIWA_REYSOL_SEASON_LINKS = [
 ] as const;
 
 const CLUB_SEASON_LINK_SEEDS = [
+  { uid: UNIVERSITATEA_CRAIOVA_1948_UID, links: UNIVERSITATEA_CRAIOVA_1948_SEASON_LINKS },
+  { uid: RESITA_UID, links: RESITA_SEASON_LINKS },
   { uid: INDEPENDIENTE_UID, links: INDEPENDIENTE_SEASON_LINKS },
   { uid: MIDDLESBROUGH_UID, links: MIDDLESBROUGH_SEASON_LINKS },
   { uid: HAJDUK_SPLIT_UID, links: HAJDUK_SPLIT_SEASON_LINKS },

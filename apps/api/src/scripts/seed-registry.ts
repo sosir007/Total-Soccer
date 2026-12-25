@@ -1182,10 +1182,28 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     scope: 'domestic'
   },
   {
+    key: 'romanian-liga-ii',
+    label: '罗马尼亚乙级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-romanian-liga-ii.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/romanian-liga-ii.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
     key: 'romanian-cup',
     label: '罗马尼亚杯',
     file: 'src/scripts/seeds/competitions/club/domestic/seed-romanian-cup.ts',
     dataFiles: ['src/scripts/data/competition-results/club/domestic/romanian-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'romanian-super-cup',
+    label: '罗马尼亚超级杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-romanian-super-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/romanian-super-cup.ts'],
     dataKind: 'competition-patches',
     target: 'club',
     scope: 'domestic'

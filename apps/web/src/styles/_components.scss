@@ -63,6 +63,10 @@
   font-weight: 850;
 }
 
+.catalog-list-table .catalog-list-uid {
+  color: var(--text-color-secondary);
+}
+
 /* Clip without a scroll container; keep native header/body horizontal synchronization. */
 .el-table.has-sticky-header {
   overflow: clip;

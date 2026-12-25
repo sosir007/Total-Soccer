@@ -71,14 +71,6 @@ function formatRef(ref?: NamedRef | null) {
   return ref?.name ?? '-';
 }
 
-function formatSubtitle(englishName?: string | null) {
-  if (englishName) {
-    return `${englishName} · UID ${props.country.uid}`;
-  }
-
-  return `UID ${props.country.uid}`;
-}
-
 function countryExternalUrl() {
   return buildExternalUrl(props.country.externalUrl, formatEntityName(props.country) || '国家队');
 }
@@ -92,7 +84,7 @@ function countLineupItems(groups?: LineupPositionGroup[]) {
   <DetailHero
     :kicker="formatRef(country.federationRef)"
     :title="formatEntityName(country)"
-    :subtitle="formatSubtitle(country.englishName)"
+    :subtitle="country.englishName || undefined"
     :external-url="countryExternalUrl()"
   >
     <template #tags>

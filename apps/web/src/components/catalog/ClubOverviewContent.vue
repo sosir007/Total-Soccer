@@ -298,6 +298,7 @@ onBeforeUnmount(() => {
         <el-table
           v-sticky-table-header
           v-loading="loading"
+          class="catalog-list-table"
           :data="clubs"
           border
           :default-sort="{ prop: 'lineupTotalPa', order: 'descending' }"
@@ -305,6 +306,9 @@ onBeforeUnmount(() => {
         >
           <el-table-column label="序号" width="55" align="center" fixed>
             <template #default="{ $index }">{{ rowIndex($index) }}</template>
+          </el-table-column>
+          <el-table-column prop="uid" label="UID" width="110" class-name="catalog-list-uid" fixed>
+            <template #default="{ row }">{{ row.uid || '-' }}</template>
           </el-table-column>
           <el-table-column v-if="!countryId" label="足联" width="100" fixed>
             <template #default="{ row }">

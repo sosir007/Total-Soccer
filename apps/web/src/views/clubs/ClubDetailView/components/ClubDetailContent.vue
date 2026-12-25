@@ -53,14 +53,6 @@ function formatRef(ref?: NamedRef | null) {
   return ref?.name ?? '-';
 }
 
-function formatSubtitle(englishName?: string | null) {
-  if (englishName) {
-    return `${englishName} · UID ${props.club.uid}`;
-  }
-
-  return `UID ${props.club.uid}`;
-}
-
 function clubExternalUrl() {
   return buildExternalUrl(props.club.externalUrl, formatEntityName(props.club) || '俱乐部');
 }
@@ -92,7 +84,7 @@ const displayHonorGroups = computed(() =>
   <DetailHero
     :kicker="formatRef(club.federationRef)"
     :title="formatEntityName(club)"
-    :subtitle="formatSubtitle(club.englishName)"
+    :subtitle="club.englishName || undefined"
     :external-url="clubExternalUrl()"
   >
     <template #tags>

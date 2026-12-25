@@ -257,6 +257,7 @@ onMounted(() => {
       <template v-else>
         <el-table
           v-sticky-table-header
+          class="catalog-list-table"
           :data="countries"
           border
           :default-sort="{ prop: 'totalPa', order: 'descending' }"
@@ -264,6 +265,9 @@ onMounted(() => {
         >
           <el-table-column label="序号" width="55" align="center" fixed>
             <template #default="{ $index }">{{ rowIndex($index) }}</template>
+          </el-table-column>
+          <el-table-column prop="uid" label="UID" width="110" class-name="catalog-list-uid" fixed>
+            <template #default="{ row }">{{ row.uid || '-' }}</template>
           </el-table-column>
           <el-table-column label="足联" width="100" fixed>
             <template #default="{ row }">
