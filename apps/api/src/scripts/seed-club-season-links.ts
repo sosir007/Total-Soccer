@@ -104,6 +104,162 @@ const HAJDUK_SPLIT_UID = '433';
 const INDEPENDIENTE_UID = '89';
 const RESITA_UID = '57131211';
 const UNIVERSITATEA_CRAIOVA_1948_UID = '57170797';
+const DANUBIO_UID = '1918';
+const FENERBAHCE_UID = '1870';
+const ISTANBUL_BASAKSEHIR_UID = '130343';
+const VENEZIA_UID = '1179';
+const PANIONIOS_UID = '984';
+
+const FENERBAHCE_SEASON_LINKS = [
+  {
+    year: 2007,
+    season: '2006-07',
+    externalUrl: 'https://en.wikipedia.org/wiki/2006%E2%80%9307_S%C3%BCper_Lig',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 2008,
+    season: '2007-08',
+    externalUrl: 'https://en.wikipedia.org/wiki/2007%E2%80%9308_Fenerbah%C3%A7e_S.K._season',
+    remark: '球队赛季页'
+  },
+  {
+    year: 2009,
+    season: '2008-09',
+    externalUrl: 'https://en.wikipedia.org/wiki/2008%E2%80%9309_Fenerbah%C3%A7e_S.K._season',
+    remark: '球队赛季页'
+  },
+  {
+    year: 2010,
+    season: '2009-10',
+    externalUrl: 'https://en.wikipedia.org/wiki/2009%E2%80%9310_Fenerbah%C3%A7e_S.K._season',
+    remark: '球队赛季页'
+  },
+  {
+    year: 2011,
+    season: '2010-11',
+    externalUrl: 'https://en.wikipedia.org/wiki/2010%E2%80%9311_Fenerbah%C3%A7e_S.K._season',
+    remark: '球队赛季页'
+  },
+  {
+    year: 2012,
+    season: '2011-12',
+    externalUrl: 'https://en.wikipedia.org/wiki/2011%E2%80%9312_Fenerbah%C3%A7e_S.K._season',
+    remark: '球队赛季页'
+  },
+  {
+    year: 2013,
+    season: '2012-13',
+    externalUrl: 'https://en.wikipedia.org/wiki/2012%E2%80%9313_Fenerbah%C3%A7e_S.K._season',
+    remark: '球队赛季页'
+  },
+  {
+    year: 2014,
+    season: '2013-14',
+    externalUrl: 'https://en.wikipedia.org/wiki/2013%E2%80%9314_Fenerbah%C3%A7e_S.K._season',
+    remark: '球队赛季页'
+  },
+  {
+    year: 2015,
+    season: '2014-15',
+    externalUrl: 'https://en.wikipedia.org/wiki/2014%E2%80%9315_Fenerbah%C3%A7e_S.K._season',
+    remark: '球队赛季页'
+  },
+  {
+    year: 2020,
+    season: '2019-20',
+    externalUrl: 'https://en.wikipedia.org/wiki/2019%E2%80%9320_Fenerbah%C3%A7e_S.K._season',
+    remark: '球队赛季页'
+  }
+] as const;
+
+const ISTANBUL_BASAKSEHIR_SEASON_LINKS = [
+  {
+    year: 2016,
+    season: '2015-16',
+    externalUrl: 'https://en.wikipedia.org/wiki/2015%E2%80%9316_S%C3%BCper_Lig',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 2017,
+    season: '2016-17',
+    externalUrl:
+      'https://en.wikipedia.org/wiki/2016%E2%80%9317_%C4%B0stanbul_Ba%C5%9Fak%C5%9Fehir_F.K._season',
+    remark: '球队赛季页'
+  },
+  {
+    year: 2018,
+    season: '2017-18',
+    externalUrl: 'https://en.wikipedia.org/wiki/2017%E2%80%9318_S%C3%BCper_Lig',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 2019,
+    season: '2018-19',
+    externalUrl:
+      'https://en.wikipedia.org/wiki/2018%E2%80%9319_%C4%B0stanbul_Ba%C5%9Fak%C5%9Fehir_F.K._season',
+    remark: '球队赛季页'
+  }
+] as const;
+
+const VENEZIA_SEASON_LINKS = [
+  {
+    year: 1999,
+    season: '1998-99',
+    externalUrl: 'https://en.wikipedia.org/wiki/1998%E2%80%9399_Serie_A',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 2003,
+    season: '2002-03',
+    externalUrl: 'https://en.wikipedia.org/wiki/2002%E2%80%9303_Serie_B',
+    remark: '赛事赛季页'
+  }
+] as const;
+
+const PANIONIOS_SEASON_LINKS = [
+  {
+    year: 2009,
+    season: '2008-09',
+    externalUrl: 'https://en.wikipedia.org/wiki/2008%E2%80%9309_Super_League_Greece',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 2010,
+    season: '2009-10',
+    externalUrl: 'https://en.wikipedia.org/wiki/2009%E2%80%9310_Super_League_Greece',
+    remark: '赛事赛季页'
+  }
+] as const;
+
+const DANUBIO_SEASON_LINKS = [
+  {
+    year: 1994,
+    season: '1994',
+    externalUrl: 'https://en.wikipedia.org/wiki/1994_Uruguayan_Primera_Divisi%C3%B3n',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1995,
+    season: '1995',
+    externalUrl: 'https://en.wikipedia.org/wiki/1995_Uruguayan_Primera_Divisi%C3%B3n',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 2010,
+    season: '2009-10',
+    externalUrl:
+      'https://en.wikipedia.org/wiki/2009%E2%80%9310_Uruguayan_Primera_Divisi%C3%B3n_season',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 2011,
+    season: '2010-11',
+    externalUrl:
+      'https://en.wikipedia.org/wiki/2010%E2%80%9311_Uruguayan_Primera_Divisi%C3%B3n_season',
+    remark: '赛事赛季页'
+  }
+] as const;
 
 const UNIVERSITATEA_CRAIOVA_1948_SEASON_LINKS = [
   {
@@ -4079,6 +4235,11 @@ const KASHIWA_REYSOL_SEASON_LINKS = [
 ] as const;
 
 const CLUB_SEASON_LINK_SEEDS = [
+  { uid: FENERBAHCE_UID, links: FENERBAHCE_SEASON_LINKS },
+  { uid: ISTANBUL_BASAKSEHIR_UID, links: ISTANBUL_BASAKSEHIR_SEASON_LINKS },
+  { uid: VENEZIA_UID, links: VENEZIA_SEASON_LINKS },
+  { uid: PANIONIOS_UID, links: PANIONIOS_SEASON_LINKS },
+  { uid: DANUBIO_UID, links: DANUBIO_SEASON_LINKS },
   { uid: UNIVERSITATEA_CRAIOVA_1948_UID, links: UNIVERSITATEA_CRAIOVA_1948_SEASON_LINKS },
   { uid: RESITA_UID, links: RESITA_SEASON_LINKS },
   { uid: INDEPENDIENTE_UID, links: INDEPENDIENTE_SEASON_LINKS },

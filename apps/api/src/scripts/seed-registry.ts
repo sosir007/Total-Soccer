@@ -515,6 +515,15 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     scope: 'custom'
   },
   {
+    key: 'balkans-cup',
+    label: '巴尔干俱乐部杯',
+    file: 'src/scripts/seeds/competitions/club/confederation/seed-balkans-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/confederation/balkans-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'custom'
+  },
+  {
     key: 'uefa-super-cup',
     label: '欧洲超级杯',
     file: 'src/scripts/seeds/competitions/club/confederation/seed-uefa-super-cup.ts',
@@ -855,6 +864,26 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     file: 'src/scripts/seeds/competitions/club/domestic/seed-belgium-challenger-pro-league.ts',
     dataFiles: [
       'src/scripts/data/competition-results/club/domestic/belgium-challenger-pro-league.ts'
+    ],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'turkey-national-division',
+    label: '土耳其全国联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-turkey-national-division.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/turkey-national-division.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'turkey-football-championship',
+    label: '土耳其足球锦标赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-turkey-football-championship.ts',
+    dataFiles: [
+      'src/scripts/data/competition-results/club/domestic/turkey-football-championship.ts'
     ],
     dataKind: 'competition-patches',
     target: 'club',

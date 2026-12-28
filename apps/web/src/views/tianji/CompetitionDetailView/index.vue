@@ -24,7 +24,6 @@ import IconFont from '@/components/IconFont.vue';
 import { useOptionStore } from '@/stores/options';
 import { useRouteTabsStore } from '@/stores/route-tabs';
 import { formatEntityName } from '@/utils/entity-name';
-import { getCountryEntityLinkId } from '@/utils/honor';
 import { compareCompetitionEditionPeriods } from '@/utils/competition-edition-order';
 import CompetitionDetailDialog from './components/CompetitionDetailDialog.vue';
 import CompetitionEditionTable from './components/CompetitionEditionTable.vue';
@@ -32,7 +31,6 @@ import CompetitionHeroPanel from './components/CompetitionHeroPanel.vue';
 import CompetitionInfoPanel from './components/CompetitionInfoPanel.vue';
 import CompetitionResultDialog from './components/CompetitionResultDialog.vue';
 import type { EditionRow, PlacementField, StandingForm } from './components/types';
-import { getEditionTableStanding } from './components/edition-standings';
 
 defineOptions({
   name: 'CompetitionDetailView'
@@ -627,38 +625,6 @@ function getStandingFieldKey(
   return placement;
 }
 
-function getStandingEntityType(edition: CompetitionEdition, field: PlacementField) {
-  const standing = getEditionTableStanding(edition, field);
-
-  if (standing?.country) {
-    return 'country';
-  }
-
-  return 'club';
-}
-
-function getStandingEntityId(edition: CompetitionEdition, field: PlacementField) {
-  const standing = getEditionTableStanding(edition, field);
-
-  if (standing?.country) {
-    return getCountryEntityLinkId(standing.country);
-  }
-
-  return standing?.club?.id ?? null;
-}
-
-function getStandingEntityName(edition: CompetitionEdition, field: PlacementField) {
-  const standing = getEditionTableStanding(edition, field);
-
-  return standing?.country?.name ?? standing?.club?.name ?? '-';
-}
-
-function hasEditionStanding(edition: CompetitionEdition, field: PlacementField) {
-  const standing = getEditionTableStanding(edition, field);
-
-  return Boolean(standing?.country || standing?.club);
-}
-
 function hasDoubleRunnerUpEditions(editions: CompetitionEdition[]) {
   return editions.some((edition) => {
     const runnerUps = edition.standings.filter((standing) => standing.placement === 'RUNNER_UP');
@@ -791,10 +757,6 @@ onMounted(() => {
         :result-saving="resultSaving"
         :format-edition-label="formatEditionLabel"
         :format-text="formatText"
-        :has-edition-standing="hasEditionStanding"
-        :get-standing-entity-id="getStandingEntityId"
-        :get-standing-entity-type="getStandingEntityType"
-        :get-standing-entity-name="getStandingEntityName"
         @batch-edit="openResultDialog"
         @edit="openEditEditionDialog"
         @delete="confirmDeleteEdition"

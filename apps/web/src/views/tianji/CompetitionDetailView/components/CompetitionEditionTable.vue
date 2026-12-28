@@ -52,13 +52,6 @@ const props = defineProps<{
   resultSaving: boolean;
   formatEditionLabel: (edition: CompetitionEdition) => string;
   formatText: (value?: string | number | boolean | null) => string | number | boolean;
-  hasEditionStanding: (edition: CompetitionEdition, field: PlacementField) => boolean;
-  getStandingEntityId: (
-    edition: CompetitionEdition,
-    field: PlacementField
-  ) => string | null | undefined;
-  getStandingEntityType: (edition: CompetitionEdition, field: PlacementField) => 'country' | 'club';
-  getStandingEntityName: (edition: CompetitionEdition, field: PlacementField) => string;
 }>();
 
 const emit = defineEmits<{
@@ -72,6 +65,13 @@ function getStandingModeLabel(edition: CompetitionEdition) {
   return props.standingModeLabels[edition.standingMode] ?? '-';
 }
 
+const editionPlacementColumns = computed(() => {
+  const placements = new Set(props.placementFields.map((field) => field.placement));
+  for (const edition of props.editions) {
+    for (const standing of edition.standings) placements.add(standing.placement);
+  }
+  return placementOrder.filter((placement) => placements.has(placement));
+});
 const statisticsPlacementColumns = computed(() =>
   placementOrder.filter((placement) =>
     statisticsRows.value.some((row) => row.counts[placement] > 0)
@@ -80,6 +80,15 @@ const statisticsPlacementColumns = computed(() =>
 const statisticsRows = computed(() => buildStatisticsRows(props.editions));
 const editionMergeSpans = computed(() => buildEditionMergeSpans(props.editions));
 const isBrazilSerieA = computed(() => props.competitionCode === 'BRAZIL_SERIE_A');
+
+function getPlacementStandings(
+  edition: CompetitionEdition,
+  placement: CompetitionStandingPlacement
+) {
+  return edition.standings
+    .filter((standing) => standing.placement === placement && (standing.country || standing.club))
+    .sort((a, b) => a.standingOrder - b.standingOrder);
+}
 
 function buildEditionMergeSpans(editions: CompetitionEdition[]) {
   const spans = new Map<string, number>();
@@ -372,26 +381,25 @@ function getPlacementStyle(placement: CompetitionStandingPlacement) {
         <template #default="{ row }">{{ getStandingModeLabel(row) }}</template>
       </el-table-column>
       <el-table-column
-        v-for="field in placementFields"
-        :key="field.key"
+        v-for="placement in editionPlacementColumns"
+        :key="placement"
         min-width="140"
-        show-overflow-tooltip
       >
         <template #header>
           <span class="edition-placement-head">
-            <HonorPlacementLabel :placement="field.placement" />
-            <span v-if="field.standingOrder" class="edition-placement-order">
-              {{ field.standingOrder }}
-            </span>
+            <HonorPlacementLabel :placement="placement" />
           </span>
         </template>
         <template #default="{ row }">
-          <EntityLink
-            v-if="hasEditionStanding(row, field)"
-            :id="getStandingEntityId(row, field)"
-            :type="getStandingEntityType(row, field)"
-            :name="getStandingEntityName(row, field)"
-          />
+          <div v-if="getPlacementStandings(row, placement).length" class="inline-entity-list">
+            <EntityLink
+              v-for="standing in getPlacementStandings(row, placement)"
+              :id="standing.country ? getCountryEntityLinkId(standing.country) : standing.club?.id"
+              :key="standing.id"
+              :type="standing.country ? 'country' : 'club'"
+              :name="standing.country?.name ?? standing.club?.name"
+            />
+          </div>
           <span v-else>-</span>
         </template>
       </el-table-column>
@@ -465,10 +473,6 @@ function getPlacementStyle(placement: CompetitionStandingPlacement) {
   justify-content: center;
   gap: 4px;
   white-space: nowrap;
-}
-
-.edition-placement-order {
-  flex: 0 0 auto;
 }
 
 .edition-link {

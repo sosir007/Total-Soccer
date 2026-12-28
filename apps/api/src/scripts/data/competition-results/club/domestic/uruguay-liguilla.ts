@@ -13,7 +13,7 @@ export const URUGUAY_LIGUILLA_METADATA: CompetitionDataMetadata = {
   dataKind: 'competition-patches',
   target: 'club',
   scope: 'domestic',
-  lastVerifiedAt: '2026-12-07',
+  lastVerifiedAt: '2026-12-18',
   sources: [
     { label: '英文维基：历届冠军；亚军需区分赛事名次与出线资格', url: URUGUAY_LIGUILLA_URL },
     {
@@ -21,6 +21,10 @@ export const URUGUAY_LIGUILLA_METADATA: CompetitionDataMetadata = {
       url: 'https://es.wikipedia.org/wiki/Liguilla_Pre-Libertadores_de_Am%C3%A9rica'
     },
     { label: 'RSSSF：1974-2003逐届积分榜及争冠、出线附加赛', url: HISTORY_URL },
+    {
+      label: 'RSSSF：1988多瑙河循环赛第三，另行赢得出线资格附加赛',
+      url: 'https://www.rsssf.org/tablesu/uru88.html'
+    },
     {
       label: 'RSSSF：1995利物浦为赛事亚军，佩纳罗尔获第二个出线名额',
       url: 'https://www.rsssf.org/tablesu/uru95.html'
@@ -43,9 +47,9 @@ export const URUGUAY_LIGUILLA_METADATA: CompetitionDataMetadata = {
     '1974至2008-09共35届，2005未举办，2009-10与2010-11未举行，2011正式停办；不建立取消届次。',
     '独立于乌甲总冠军、乌拉圭杯及现行Copa de la Liga AUF；后期Copa Artigas沿用同一赛事，不和1909-1911的同名旧杯合并。',
     '按用户确认的俱乐部国内二级杯赛口径计分：基础冠军2分、亚军1分乘乌拉圭默认国家系数0.5，实际1/0.5分；级别是项目权重，并非官方定级。',
-    '赛制主要为短循环赛，部分届次分组后淘汰或同分争冠附加赛；系统FINAL_ONLY仅表示本批只录冠亚军，不表示每届都有决赛，不推定季殿军。',
+    '赛制主要为短循环赛，部分届次分组后淘汰或同分争冠附加赛；在既有冠亚军基础上补齐库内四队22次明确季军，仅展示、不计分。对应22届使用LEAGUE_TOP_THREE以保存最终前三，仍归国内二级杯赛，其他届次FINAL_ONLY；1986取决赛组而非初始分组名次，1997和2004无明确季军，不推定半决赛败者为季军。',
     '名次按本赛事最终成绩含争冠及同分排名附加赛；另行挑战出线资格不改写Liguilla亚军：1975多瑙河、1988防卫者竞技、1990蒙得维的亚竞技、1995蒙得维的亚利物浦、1996多瑙河。1998国民直接出线，亚军为佩纳罗尔。',
-    '只关联库内四队22冠19亚共41条：佩纳罗尔12冠4亚、国民8冠6亚、多瑙河1冠5亚、贝拉维斯塔1冠4亚；库外名次保留来源名称和备注，不新增俱乐部、不自动关联球员。',
+    '只关联库内四队22冠19亚22季共63条：佩纳罗尔12冠4亚7季（1979、1989、1990、1991、1993、1995、2007-08），国民8冠6亚4季（1974、1976、1984、2005-06），多瑙河1冠5亚7季（1988、1992、1999、2000、2001、2002、2006-07），贝拉维斯塔1冠4亚4季（1981、1982、1983、1987）。国内二级杯赛规则仅冠亚军计分，22次季军不加分；库外名次保留来源名称和备注，不新增俱乐部、不自动关联球员。',
     '跨年届次按所属赛季结束年归档，不按次年解放者杯年份归档；每届仅一个冠军，不作冠军分摊或频率、规模换算。'
   ]
 };
@@ -56,6 +60,41 @@ export const URUGUAY_LIGUILLA_CLUBS: SeedClub[] = [
   { uid: '1918', name: '多瑙河' },
   { uid: '1915', name: '贝拉维斯塔' }
 ];
+
+// 仅关联库内球队的明确最终季军；出线资格挑战赛不改变杯赛名次。
+export const URUGUAY_LIGUILLA_THIRD_PLACES: Record<string, string> = {
+  '1974': 'Nacional',
+  '1976': 'Nacional',
+  '1979': 'Peñarol',
+  '1981': 'Bella Vista',
+  '1982': 'Bella Vista',
+  '1983': 'Bella Vista',
+  '1984': 'Nacional',
+  '1987': 'Bella Vista',
+  '1988': 'Danubio',
+  '1989': 'Peñarol',
+  '1990': 'Peñarol',
+  '1991': 'Peñarol',
+  '1992': 'Danubio',
+  '1993': 'Peñarol',
+  '1995': 'Peñarol',
+  '1999': 'Danubio',
+  '2000': 'Danubio',
+  '2001': 'Danubio',
+  '2002': 'Danubio',
+  '2005-06': 'Nacional',
+  '2006-07': 'Danubio',
+  '2007-08': 'Peñarol'
+};
+
+const THIRD_PLACE_NOTES: Record<string, string> = {
+  '1981': '同分第二名附加赛佩纳罗尔4-0胜贝拉维斯塔，贝拉维斯塔为季军。',
+  '1986': '取决赛组最终排名；季军为库外的西班牙中心，不能将初始A组第三国民记为赛事季军。',
+  '1989': '四队同分后另赛决赛组，最终防卫者第一、普罗格雷索第二、佩纳罗尔第三。',
+  '1991': '同分第二名附加赛国民1-1后点球5-4胜佩纳罗尔，佩纳罗尔为季军。',
+  '1997': '淘汰阶段未设季军赛，不将两支半决赛败者推定为季军。',
+  '2004': '淘汰阶段未设季军赛，不将两支半决赛败者推定为季军。'
+};
 
 // 此处runnerUp为赛事本身亚军，不是另行附加赛确定的解放者杯第二个出线名额。
 const PODIUM_ROWS: Array<[season: string, quantity: number, champion: string, runnerUp: string]> = [
@@ -134,9 +173,19 @@ const EDITION_NOTES: Record<string, string> = {
 export const URUGUAY_LIGUILLA_PATCHES: SeedCompetitionPatch[] = PODIUM_ROWS.map(
   ([season, quantity, champion, runnerUp]) => {
     const year = season.includes('-') ? 2000 + Number(season.slice(-2)) : Number(season);
+    const thirdPlace = URUGUAY_LIGUILLA_THIRD_PLACES[season];
     const podium = [
       { placement: CompetitionStandingPlacement.CHAMPION, label: '冠军', source: champion },
-      { placement: CompetitionStandingPlacement.RUNNER_UP, label: '亚军', source: runnerUp }
+      { placement: CompetitionStandingPlacement.RUNNER_UP, label: '亚军', source: runnerUp },
+      ...(thirdPlace
+        ? [
+            {
+              placement: CompetitionStandingPlacement.THIRD_PLACE,
+              label: '季军',
+              source: thirdPlace
+            }
+          ]
+        : [])
     ].map((row) => ({ ...row, name: CLUB_NAMES[row.source] }));
     const isInDatabase = (name: string) =>
       URUGUAY_LIGUILLA_CLUBS.some((club) => club.name === name);
@@ -148,7 +197,9 @@ export const URUGUAY_LIGUILLA_PATCHES: SeedCompetitionPatch[] = PODIUM_ROWS.map(
       season,
       year,
       quantity,
-      standingMode: CompetitionEditionStandingMode.FINAL_ONLY,
+      standingMode: thirdPlace
+        ? CompetitionEditionStandingMode.LEAGUE_TOP_THREE
+        : CompetitionEditionStandingMode.FINAL_ONLY,
       championShare: null,
       championGroupKey: null,
       host: '乌拉圭',
@@ -162,13 +213,24 @@ export const URUGUAY_LIGUILLA_PATCHES: SeedCompetitionPatch[] = PODIUM_ROWS.map(
         missing.length
           ? `库外名次留空：${missing.map((row) => `${row.label}${row.name}`).join('、')}。`
           : null,
-        '仅录冠亚军；外部出线资格附加赛不改变本赛事名次。'
+        thirdPlace
+          ? `补录${CLUB_NAMES[thirdPlace]}明确季军，仅展示、不计分；外部出线资格附加赛不改变本赛事名次。${THIRD_PLACE_NOTES[season] ?? ''}`
+          : `仅关联库内冠亚军；季军为库外球队或无明确季军，不新增俱乐部。${THIRD_PLACE_NOTES[season] ?? ''}外部出线资格附加赛不改变本赛事名次。`
       ]
         .filter(Boolean)
         .join(''),
       standings: podium.flatMap((row) =>
         isInDatabase(row.name)
-          ? [{ placement: row.placement, clubName: row.name, remark: note ?? null }]
+          ? [
+              {
+                placement: row.placement,
+                clubName: row.name,
+                remark:
+                  row.placement === CompetitionStandingPlacement.THIRD_PLACE
+                    ? `赛事最终季军，仅展示、不计分；来源名${row.source}。${note ?? ''}${THIRD_PLACE_NOTES[season] ?? ''}`
+                    : (note ?? null)
+              }
+            ]
           : []
       )
     };
