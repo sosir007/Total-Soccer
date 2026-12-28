@@ -77,17 +77,18 @@ test('近名及历史归属不误关联，库外名次保留原名', () => {
   );
 });
 
-test('16队10冠13亚23条16.5分，仅已有俱乐部，另外33个名次留空', () => {
+test('17队10冠14亚24条17分，仅已有俱乐部，另外32个名次留空', () => {
   const rows = editions.flatMap((row) => row.standings);
-  assert.equal(clubs.length, 16);
-  assert.equal(new Set(clubs.map((row) => row.uid)).size, 16);
-  assert.equal(new Set(rows.map((row) => row.clubName)).size, 16);
-  assert.equal(rows.length, 23);
+  assert.equal(clubs.length, 17);
+  assert.equal(new Set(clubs.map((row) => row.uid)).size, 17);
+  assert.equal(new Set(rows.map((row) => row.clubName)).size, 17);
+  assert.equal(rows.length, 24);
   assert.equal(rows.filter((row) => row.placement === 'CHAMPION').length, 10);
-  assert.equal(rows.filter((row) => row.placement === 'RUNNER_UP').length, 13);
+  assert.equal(rows.filter((row) => row.placement === 'RUNNER_UP').length, 14);
   assert.equal(
     rows.reduce((sum, row) => sum + (row.placement === 'CHAMPION' ? 1 : 0.5), 0),
-    16.5
+    17
   );
-  assert.equal(finals.length * 2 - rows.length, 33);
+  assert.equal(finals.length * 2 - rows.length, 32);
+  assert.deepEqual(years('雅典AEK', 'RUNNER_UP'), ['1966-67']);
 });

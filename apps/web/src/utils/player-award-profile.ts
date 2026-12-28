@@ -1,10 +1,15 @@
-import type { AwardListItem } from '../services/types/awards';
+import type { AwardListItem, AwardScopeType } from '../services/types/awards';
 import type { PlayerCareer } from '../services/types/catalog';
 
 export const GUERIN_SERIE_A_LINEUP_CODE = 'GUERIN_SPORTIVO_SERIE_A_TEAM_OF_THE_YEAR';
 export const CORRIERE_SERIE_A_LINEUP_CODE = 'CORRIERE_DELLO_SPORT_SERIE_A_TEAM_OF_THE_YEAR';
 
 type ProfileAward = Pick<AwardListItem, 'code' | 'scopeType'>;
+export type PlayerAwardProfileScope = AwardScopeType | 'DOMESTIC';
+
+export function isPlayerUruguayDomesticAward(award: ProfileAward) {
+  return award.code === 'EL_PAIS_URUGUAY_DOMESTIC_PLAYER_OF_THE_YEAR';
+}
 
 export function isPlayerMediaLeagueLineup(award: ProfileAward) {
   return (
@@ -24,7 +29,8 @@ export function isPlayerMediaExtraAward(
 }
 
 // Display placement is independent of the stored scoring scope.
-export function getPlayerAwardProfileScope(award: ProfileAward) {
+export function getPlayerAwardProfileScope(award: ProfileAward): PlayerAwardProfileScope {
+  if (isPlayerUruguayDomesticAward(award)) return 'DOMESTIC';
   if (award.scopeType === 'MEDIA') {
     if (award.code === 'GUERIN_SPORTIVO_WORLD_TEAM_OF_THE_YEAR') return 'WORLD';
     if (['ONZE_TEAM_OF_THE_YEAR', 'ESM_TEAM_OF_THE_SEASON'].includes(award.code))

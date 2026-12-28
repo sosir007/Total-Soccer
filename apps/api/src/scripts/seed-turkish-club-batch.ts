@@ -92,7 +92,7 @@ const batches: Array<{
     metadata: balkans.BALKANS_CUP_METADATA,
     patches: balkans.BALKANS_CUP_PATCHES,
     editions: 28,
-    standings: 23
+    standings: 24
   }
 ];
 const codes = batches.map((batch) => batch.code);

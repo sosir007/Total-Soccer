@@ -14,6 +14,8 @@ import { CONFEDERATION_SEEDS, pickSeedCountries } from '../../../../helpers/seed
 import {
   JAPAN_SUPER_CUP_CLUBS as clubs,
   JAPAN_SUPER_CUP_CODE as code,
+  JAPAN_SUPER_CUP_DESCRIPTION as description,
+  JAPAN_SUPER_CUP_EXPECTED as expected,
   JAPAN_SUPER_CUP_EXPECTED_COUNTS as counts,
   JAPAN_SUPER_CUP_METADATA as metadata,
   JAPAN_SUPER_CUP_PATCHES as patches,
@@ -21,18 +23,17 @@ import {
 } from '../../../../data/competition-results/club/domestic/japan-super-cup.js';
 
 const prisma = new PrismaClient();
-const expected = { editions: 32, standings: 64 };
 const placements = ['CHAMPION', 'RUNNER_UP'];
 
 function validateRows(rows: Array<{ placement: string; clubName?: string }>) {
   assert.deepEqual(
     patches.map((row) => row.year),
-    Array.from({ length: 32 }, (_, i) => 1994 + i)
+    [1984, ...Array.from({ length: 32 }, (_, i) => 1994 + i)]
   );
-  assert.equal(new Set(patches.map((r) => r.name)).size, 32);
+  assert.equal(new Set(patches.map((r) => r.name)).size, expected.editions);
   assert.deepEqual(
     placements.map((v) => rows.filter((r) => r.placement === v).length),
-    [32, 32]
+    [33, 33]
   );
   assert.deepEqual(
     Object.fromEntries(
@@ -172,7 +173,7 @@ async function verify() {
     }
   }
   await verifyRule();
-  console.log('回读通过：日本超级杯32届，18队32冠32亚64条，逐届年份及外链一致，冠亚军0.5/0.25分。');
+  console.log('回读通过：日本超级杯33届，18队33冠33亚66条，含1984旧超级杯，冠亚军0.5/0.25分。');
 }
 
 async function main() {
@@ -180,7 +181,7 @@ async function main() {
   if (process.argv.includes('--verify-only')) return verify();
   await preflight();
   if (process.argv.includes('--validate-only')) {
-    console.log('只读预检通过：日本超级杯32届64条、18队实体及国内三级杯赛规则一致。');
+    console.log('只读预检通过：日本超级杯33届66条、18队实体及国内三级杯赛规则一致。');
     return;
   }
   const before = {
@@ -208,8 +209,7 @@ async function main() {
     level: '三级',
     format: '杯赛',
     lifecycleStatus: LifecycleStatus.CURRENT,
-    description:
-      '日本足协与J联赛主办的超级杯，1994首届。通常由上一届联赛冠军与天皇杯冠军参加，双冠时替补按当届规则确定；按超级杯自身年份建档。1994-2021富士施乐冠名，2022起富士胶片冠名，沿用同一赛事。',
+    description,
     dataComplete: false,
     dataUpdatedAt: new Date(`${metadata.lastVerifiedAt}T00:00:00.000Z`),
     dataRemark: metadata.notes!.join(' '),
@@ -239,7 +239,7 @@ async function main() {
     prisma,
     patches,
     expected,
-    completedMessage: '日本超级杯32届64条库内荣誉录入完成。'
+    completedMessage: '日本超级杯33届66条库内荣誉录入完成。'
   });
   await verify();
   assert.equal(await prisma.club.count(), before.clubs, '不得额外新增球队');

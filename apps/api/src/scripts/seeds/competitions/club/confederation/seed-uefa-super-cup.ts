@@ -13,6 +13,7 @@ import { withStandingMode } from '../../../../helpers/competition-results.js';
 import { CONFEDERATION_SEEDS, pickSeedCountries } from '../../../../helpers/seed-data.js';
 import {
   buildUefaSuperCupStandings,
+  UEFA_SUPER_CUP_METADATA,
   UEFA_SUPER_CUP_REQUIRED_CLUBS,
   UEFA_SUPER_CUP_RESULTS
 } from '../../../../data/competition-results/club/confederation/uefa-super-cup.js';
@@ -73,6 +74,9 @@ async function main() {
         format: '杯赛',
         description: '欧足联超级杯赛事，1973 年创办，冠军为欧冠冠军与欧联冠军之间的对决结果。',
         lifecycleStatus: LifecycleStatus.CURRENT,
+        dataComplete: true,
+        dataUpdatedAt: new Date(`${UEFA_SUPER_CUP_METADATA.lastVerifiedAt}T00:00:00Z`),
+        dataRemark: UEFA_SUPER_CUP_METADATA.notes!.join(' '),
         enabled: true,
         includeInStats: true,
         sortOrder: 33
@@ -91,6 +95,9 @@ async function main() {
         description: '欧足联超级杯赛事，1973 年创办，冠军为欧冠冠军与欧联冠军之间的对决结果。',
         countryId: null,
         lifecycleStatus: LifecycleStatus.CURRENT,
+        dataComplete: true,
+        dataUpdatedAt: new Date(`${UEFA_SUPER_CUP_METADATA.lastVerifiedAt}T00:00:00Z`),
+        dataRemark: UEFA_SUPER_CUP_METADATA.notes!.join(' '),
         enabled: true,
         includeInStats: true,
         sortOrder: 33
@@ -102,13 +109,13 @@ async function main() {
     editions: withStandingMode(
       UEFA_SUPER_CUP_RESULTS.map((result) => ({
         ...result,
-        externalUrl: getSuperCupEditionUrl(result)
+        externalUrl: result.externalUrl ?? getSuperCupEditionUrl(result)
       }))
     ),
     buildStandings: buildUefaSuperCupStandings,
     expected: {
-      editions: 50,
-      standings: 100
+      editions: 51,
+      standings: 102
     },
     completedMessage: 'UEFA Super Cup seed completed.'
   });

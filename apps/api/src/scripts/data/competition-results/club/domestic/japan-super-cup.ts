@@ -5,6 +5,11 @@ import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
 export const JAPAN_SUPER_CUP_CODE = 'JAPAN_SUPER_CUP';
 export const JAPAN_SUPER_CUP_URL = 'https://en.wikipedia.org/wiki/Japanese_Super_Cup';
 const HISTORY_URL = 'https://www.jleague.jp/supercup/2025/outline/history.html';
+const JSL_HISTORY_URL = `${JAPAN_SUPER_CUP_URL}#Super_Cup_in_JSL_era`;
+
+export const JAPAN_SUPER_CUP_EXPECTED = { editions: 33, standings: 66 };
+export const JAPAN_SUPER_CUP_DESCRIPTION =
+  '日本超级杯历史荣誉，纳入已核实的1984年JSL时期超级杯及1994-2025现代32届。现代赛事由日本足协与J联赛主办，1994首届；通常由上一届联赛冠军与天皇杯冠军参加，双冠时替补按当届规则确定。1977-1983旧阶段未在本批扩展，完整性标否。按超级杯自身比赛年份归档，旧阶段与现代阶段逐届注明。1994-2021富士施乐冠名，2022起富士胶片冠名。';
 
 export const JAPAN_SUPER_CUP_METADATA: CompetitionDataMetadata = {
   competitionCode: JAPAN_SUPER_CUP_CODE,
@@ -12,7 +17,7 @@ export const JAPAN_SUPER_CUP_METADATA: CompetitionDataMetadata = {
   dataKind: 'competition-patches',
   target: 'club',
   scope: 'domestic',
-  lastVerifiedAt: '2026-12-16',
+  lastVerifiedAt: '2026-12-28',
   sources: [
     { label: 'J联赛官方历届超级杯，1994首届及2022冠名变更', url: HISTORY_URL },
     {
@@ -20,10 +25,11 @@ export const JAPAN_SUPER_CUP_METADATA: CompetitionDataMetadata = {
       url: 'https://www.rsssf.org/tablesj/japsupcuphist.html'
     },
     { label: '2025官方赛事资料及广岛第五次夺冠', url: 'https://www.jleague.jp/supercup/2025/' },
-    { label: '赛事百科入口，本次访问超时，不作为逐届赛果核验依据', url: JAPAN_SUPER_CUP_URL }
+    { label: 'JSL时期超级杯历史，1984读卖2-0日产', url: JSL_HISTORY_URL }
   ],
   notes: [
-    '1994-2025共32届，关联库内18队32冠32亚共64条；本次补齐横滨飞翼1994、京都不死鸟2003、甲府风林2023三条亚军。',
+    '已核实并录入1984旧超级杯及1994-2025现代32届，共33届，关联库内18队33冠33亚66条。1984-03-25读卖2-0日产，冠军归东京绿茵1196、亚军归横滨水手1198；沿用国内三级杯赛计分。',
+    '1977-1983旧阶段不在本批补录范围，部分比赛兼作JSL开幕联赛，需逐届核实，不机械扩展或推定名次；dataComplete=false。',
     '国内三级杯赛CLUB_DOMESTIC_LEVEL_3_CUP、FINAL_ONLY，仅冠亚军；基础1/0.5乘日本默认国家系数0.5后为0.5/0.25分，无频率、规模或冠军分摊，不推定季殿军。',
     '按超级杯自身比赛年份归档，不按前一年参赛资格来源年份归档。联赛/天皇杯双冠时替补规则按当届核实，不从参赛资格反推其他奖杯；2025神户双冠，联赛亚军广岛参赛并夺杯。',
     '川崎绿茵及Tokyo Verdy 1969映射东京绿茵1196；平塚比马映射湘南比马1184；名古屋Grampus Eight映射名古屋鲸鱼1191；横滨飞翼不并入横滨水手。',
@@ -58,12 +64,12 @@ export const JAPAN_SUPER_CUP_EXPECTED_COUNTS: Record<string, [number, number]> =
   广岛三箭: [5, 0],
   川崎前锋: [3, 2],
   磐田喜悦: [3, 1],
-  东京绿茵: [3, 1],
+  东京绿茵: [4, 1],
   大阪钢巴: [2, 5],
   浦和红钻: [2, 4],
   名古屋鲸鱼: [2, 1],
   清水心跳: [2, 1],
-  横滨水手: [1, 5],
+  横滨水手: [1, 6],
   神户胜利船: [1, 2],
   柏太阳神: [1, 1],
   大阪樱花: [1, 0],
@@ -75,6 +81,7 @@ export const JAPAN_SUPER_CUP_EXPECTED_COUNTS: Record<string, [number, number]> =
 };
 
 export const JAPAN_SUPER_CUP_ROWS: Array<[number, string, string]> = [
+  [1984, '东京绿茵', '横滨水手'],
   [1994, '东京绿茵', '横滨飞翼'],
   [1995, '东京绿茵', '湘南比马'],
   [1996, '名古屋鲸鱼', '横滨水手'],
@@ -149,17 +156,23 @@ export const JAPAN_SUPER_CUP_PATCHES: SeedCompetitionPatch[] = JAPAN_SUPER_CUP_R
       season: String(year),
       host: '日本',
       quantity: 2,
+      ...(year === 1984 ? { includeInStats: true } : {}),
       standingMode: CompetitionEditionStandingMode.FINAL_ONLY,
       championGroupKey: null,
       championShare: null,
       externalUrl:
-        year === 2025
-          ? 'https://www.jleague.jp/supercup/2025/'
-          : sourceFiles[year]
-            ? `https://www.rsssf.org/tablesj/${sourceFiles[year]}.html`
-            : HISTORY_URL,
+        year === 1984
+          ? JSL_HISTORY_URL
+          : year === 2025
+            ? 'https://www.jleague.jp/supercup/2025/'
+            : sourceFiles[year]
+              ? `https://www.rsssf.org/tablesj/${sourceFiles[year]}.html`
+              : HISTORY_URL,
       remark: [
         `冠军${champion}，亚军${runnerUp}。`,
+        year === 1984
+          ? 'JSL时期超级杯，1984-03-25读卖2-0日产；读卖归东京绿茵1196，日产归横滨水手1198。与1994起现代阶段分别注明，不与1984联赛或天皇杯混同。'
+          : null,
         missing.length ? `库外名次留空：${missing.join('、')}；不新增球队。` : null,
         year === 1994 ? '横滨飞翼独立队史，亚军不归横滨水手。' : null,
         year === 1995 ? '来源时名Bellmare Hiratsuka映射湘南比马。' : null,
@@ -180,4 +193,11 @@ export const JAPAN_SUPER_CUP_PATCHES: SeedCompetitionPatch[] = JAPAN_SUPER_CUP_R
       )
     };
   }
+);
+
+export const JAPAN_SUPER_CUP_EARLY_EDITIONS = JAPAN_SUPER_CUP_PATCHES.filter(
+  (edition) => edition.year === 1984
+);
+export const JAPAN_SUPER_CUP_MODERN_EDITIONS = JAPAN_SUPER_CUP_PATCHES.filter(
+  (edition) => edition.year! >= 1994
 );

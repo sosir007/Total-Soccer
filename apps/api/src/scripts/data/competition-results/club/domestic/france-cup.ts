@@ -44,6 +44,7 @@ export const FRANCE_CUP_METADATA: CompetitionDataMetadata = {
 };
 
 export const FRANCE_CUP_CLUBS: SeedClub[] = [
+  { uid: '855', name: '沙托鲁' },
   { uid: '840', name: '甘冈' },
   { uid: '868', name: '巴黎圣日耳曼' },
   { uid: '866', name: '马赛' },
@@ -219,6 +220,7 @@ const FINAL_ROWS: Array<[year: number, champion: string, runnerUp: string]> = [
 ];
 
 const existingAliases: Record<string, string> = {
+  'LB Châteauroux': '沙托鲁',
   Guingamp: '甘冈',
   'Paris Saint-Germain': '巴黎圣日耳曼',
   Marseille: '马赛',

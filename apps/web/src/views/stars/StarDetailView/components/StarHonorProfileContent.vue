@@ -8,7 +8,7 @@ import type {
   PlayerHonor,
   PlayerTeamHonor
 } from '@/services/types/catalog';
-import type { AwardRecipientRecord, AwardScopeType } from '@/services/types/awards';
+import type { AwardRecipientRecord } from '@/services/types/awards';
 import { formatAwardRecipientPlacementDisplay, isLineupAward } from '@/utils/award-display';
 import { formatEntityName } from '@/utils/entity-name';
 import { formatHonorEditionLabel } from '@/utils/honor';
@@ -24,7 +24,9 @@ import {
   findPlayerMediaAwardCareer,
   getPlayerAwardProfileScope,
   isPlayerMediaExtraAward,
-  isPlayerMediaLeagueLineup
+  isPlayerMediaLeagueLineup,
+  isPlayerUruguayDomesticAward,
+  type PlayerAwardProfileScope
 } from '@/utils/player-award-profile';
 import { getConfederationVariant, getPlacementTextColor } from '@/utils/tag-theme';
 
@@ -48,7 +50,7 @@ type HonorLine = {
   subjectChampionScore?: number | null;
   placement: string;
   rank?: number | null;
-  awardScopeType?: AwardScopeType | null;
+  awardScopeType?: PlayerAwardProfileScope | null;
   isMediaExtra?: boolean;
   isScoring?: boolean;
   tone: PlacementTone;
@@ -65,7 +67,7 @@ type HonorSubjectGroup = {
   subjectFormat?: string | null;
   subjectSortOrder?: number | null;
   subjectChampionScore?: number | null;
-  awardScopeType?: AwardScopeType | null;
+  awardScopeType?: PlayerAwardProfileScope | null;
   isMediaExtra?: boolean;
   placements: HonorLine[];
   sortYear: number;
@@ -339,6 +341,8 @@ function resolvePersonalHonorGroup(
   player: PlayerDetail,
   honor: AwardRecipientRecord
 ) {
+  if (isPlayerUruguayDomesticAward(honor.edition.award)) return null;
+
   const competition =
     honor.edition.competitionEdition?.competition ?? honor.edition.award.competition;
 
@@ -628,6 +632,7 @@ function getAwardScopeGroupLabel(scopeType: string) {
     WORLD: '国际',
     CONFEDERATION: '洲际',
     COUNTRY: '国家',
+    DOMESTIC: '国内',
     LEAGUE: '联赛',
     CLUB: '俱乐部',
     MEDIA: '媒体'
@@ -641,6 +646,7 @@ function awardScopeGroupSortValue(scopeType: string) {
     WORLD: 1,
     CONFEDERATION: 2,
     COUNTRY: 3,
+    DOMESTIC: 3.5,
     LEAGUE: 4,
     CLUB: 5,
     MEDIA: 6,

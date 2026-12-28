@@ -1135,6 +1135,69 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     scope: 'domestic'
   },
   {
+    key: 'greece-cup',
+    label: '希腊杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-greece-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/greece-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'greece-super-cup',
+    label: '希腊超级杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-greece-super-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/greece-super-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'greece-second-division',
+    label: '希腊足球甲级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-greece-second-division.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/greece-second-division.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'libya-premier-league',
+    label: '利比亚足球超级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-libya-premier-league.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/libya-premier-league.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'libya-cup',
+    label: '利比亚杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-libya-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/libya-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'libya-super-cup',
+    label: '利比亚超级杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-libya-super-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/libya-super-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'greece-super-league',
+    label: '希腊足球超级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-greece-super-league.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/greece-super-league.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
     key: 'serbian-superliga',
     label: '塞尔维亚超级联赛',
     file: 'src/scripts/seeds/competitions/club/domestic/seed-serbian-superliga.ts',

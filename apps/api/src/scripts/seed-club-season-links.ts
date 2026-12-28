@@ -109,6 +109,138 @@ const FENERBAHCE_UID = '1870';
 const ISTANBUL_BASAKSEHIR_UID = '130343';
 const VENEZIA_UID = '1179';
 const PANIONIOS_UID = '984';
+const PARIS_SAINT_GERMAIN_UID = '868';
+const GAMBA_OSAKA_UID = '1186';
+const TOKYO_VERDY_UID = '1196';
+const VISSEL_KOBE_UID = '106844';
+const CAGLIARI_UID = '1114';
+const PARMA_UID = '1156';
+
+const PARIS_SAINT_GERMAIN_SEASON_LINKS = [
+  {
+    year: 1991,
+    season: '1990-91',
+    externalUrl: 'https://en.wikipedia.org/wiki/1990%E2%80%9391_French_Division_1',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1992,
+    season: '1991-92',
+    externalUrl: 'https://en.wikipedia.org/wiki/1991%E2%80%9392_French_Division_1',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1995,
+    season: '1994-95',
+    externalUrl: 'https://en.wikipedia.org/wiki/1994%E2%80%9395_French_Division_1',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1997,
+    season: '1996-97',
+    externalUrl: 'https://en.wikipedia.org/wiki/1996%E2%80%9397_French_Division_1',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 2012,
+    season: '2011-12',
+    externalUrl: 'https://en.wikipedia.org/wiki/2011%E2%80%9312_Paris_Saint-Germain_F.C._season',
+    remark: '球队赛季页'
+  },
+  {
+    year: 2013,
+    season: '2012-13',
+    externalUrl: 'https://en.wikipedia.org/wiki/2012%E2%80%9313_Paris_Saint-Germain_F.C._season',
+    remark: '球队赛季页'
+  }
+] as const;
+
+const GAMBA_OSAKA_SEASON_LINKS = [
+  {
+    year: 1997,
+    season: '1997',
+    externalUrl: 'https://en.wikipedia.org/wiki/1997_Gamba_Osaka_season',
+    remark: '球队赛季页'
+  },
+  {
+    year: 1998,
+    season: '1998',
+    externalUrl: 'https://en.wikipedia.org/wiki/1998_Gamba_Osaka_season',
+    remark: '球队赛季页'
+  },
+  {
+    year: 1999,
+    season: '1999',
+    externalUrl: 'https://en.wikipedia.org/wiki/1999_Gamba_Osaka_season',
+    remark: '球队赛季页'
+  },
+  {
+    year: 2000,
+    season: '2000',
+    externalUrl: 'https://en.wikipedia.org/wiki/2000_Gamba_Osaka_season',
+    remark: '球队赛季页'
+  },
+  {
+    year: 2001,
+    season: '2001',
+    externalUrl: 'https://en.wikipedia.org/wiki/2001_Gamba_Osaka_season',
+    remark: '球队赛季页'
+  }
+] as const;
+
+const TOKYO_VERDY_SEASON_LINKS = [
+  {
+    year: 2003,
+    season: '2003',
+    externalUrl: 'https://en.wikipedia.org/wiki/2003_Tokyo_Verdy_1969_season',
+    remark: '球队赛季页'
+  },
+  {
+    year: 2004,
+    season: '2004',
+    externalUrl: 'https://en.wikipedia.org/wiki/2004_Tokyo_Verdy_1969_season',
+    remark: '球队赛季页'
+  }
+] as const;
+
+const VISSEL_KOBE_SEASON_LINKS = [
+  {
+    year: 2004,
+    season: '2004',
+    externalUrl: 'https://en.wikipedia.org/wiki/2004_Vissel_Kobe_season',
+    remark: '球队赛季页'
+  }
+] as const;
+
+const CAGLIARI_SEASON_LINKS = [
+  {
+    year: 1999,
+    season: '1998-99',
+    externalUrl: 'https://en.wikipedia.org/wiki/1998%E2%80%9399_Serie_A',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 2000,
+    season: '1999-00',
+    externalUrl: 'https://en.wikipedia.org/wiki/1999%E2%80%932000_Serie_A',
+    remark: '赛事赛季页'
+  }
+] as const;
+
+const PARMA_SEASON_LINKS = [
+  {
+    year: 2001,
+    season: '2000-01',
+    externalUrl: 'https://en.wikipedia.org/wiki/2000%E2%80%9301_Parma_AC_season',
+    remark: '球队赛季页'
+  },
+  {
+    year: 2002,
+    season: '2001-02',
+    externalUrl: 'https://en.wikipedia.org/wiki/2001%E2%80%9302_Serie_A',
+    remark: '赛事赛季页'
+  }
+] as const;
 
 const FENERBAHCE_SEASON_LINKS = [
   {
@@ -4235,6 +4367,12 @@ const KASHIWA_REYSOL_SEASON_LINKS = [
 ] as const;
 
 const CLUB_SEASON_LINK_SEEDS = [
+  { uid: PARIS_SAINT_GERMAIN_UID, links: PARIS_SAINT_GERMAIN_SEASON_LINKS },
+  { uid: GAMBA_OSAKA_UID, links: GAMBA_OSAKA_SEASON_LINKS },
+  { uid: TOKYO_VERDY_UID, links: TOKYO_VERDY_SEASON_LINKS },
+  { uid: VISSEL_KOBE_UID, links: VISSEL_KOBE_SEASON_LINKS },
+  { uid: CAGLIARI_UID, links: CAGLIARI_SEASON_LINKS },
+  { uid: PARMA_UID, links: PARMA_SEASON_LINKS },
   { uid: FENERBAHCE_UID, links: FENERBAHCE_SEASON_LINKS },
   { uid: ISTANBUL_BASAKSEHIR_UID, links: ISTANBUL_BASAKSEHIR_SEASON_LINKS },
   { uid: VENEZIA_UID, links: VENEZIA_SEASON_LINKS },

@@ -23,7 +23,7 @@ export const BALKANS_CUP_METADATA: CompetitionDataMetadata = {
   notes: [
     '1960-61至1993-94共28届，已停办；1962-63、1989-90未赛，不创建空届次。与国家队巴尔干杯BALKAN_CUP独立，不改其数据。',
     '阿尔巴尼亚、保加利亚、希腊、罗马尼亚、土耳其和南斯拉夫俱乐部参加的区域跨国赛事；CUSTOM/其他/二级/杯赛是项目计分口径，不表示欧足联官方赛事等级。',
-    '只关联当前库内16队10冠13亚共23条、16.5分；33个库外名次留空并保留原球队名和来源，不创建球队，不自动关联球员。',
+    '关联当前库内17队10冠14亚共24条、17分；32个库外名次留空并保留来源。雅典AEK补1966-67亚军，来源名AEK Athinai，不自动关联球员。',
     '复用CLUB_OTHER_LEVEL_2_CUP，冠军1分、亚军0.5分，质量系数1，不作频率、规模或冠军分摊；只录明确最终冠亚军，不推定季殿军。',
     '1960-61、1983-84采用小组最终前两名，RSSSF明确将小组第二计作亚军；1969和1970按退赛判罚后的最终授杯归属。',
     '届次沿用来源赛季，year为标签结束年；1964-66、1981-83保留多年跨度，两回合及附加赛不拆为多届。各届总参赛队数未逐一核实，quantity留空。',
@@ -50,10 +50,11 @@ export const BALKANS_CUP_CLUBS: SeedClub[] = [
   ['1102443', '波德戈里察未来', '黑山'],
   ['57152989', '加拉茨钢铁', '罗马尼亚'],
   ['1301257', '埃斯基谢希尔体育', '土耳其'],
-  ['1878', '萨姆松体育', '土耳其']
+  ['1878', '萨姆松体育', '土耳其'],
+  ['967', '雅典AEK', '希腊']
 ].map(([uid, name, countryName]) => ({ uid, name, countryName }));
 
-export const BALKANS_CUP_EXPECTED = { editions: 28, standings: 23 };
+export const BALKANS_CUP_EXPECTED = { editions: 28, standings: 24 };
 export const BALKANS_CUP_EXPECTED_COUNTS: Record<string, [number, number]> = {
   索菲亚列夫斯基: [0, 2],
   奥林匹亚科斯: [1, 0],
@@ -70,7 +71,8 @@ export const BALKANS_CUP_EXPECTED_COUNTS: Record<string, [number, number]> = {
   波德戈里察未来: [0, 1],
   加拉茨钢铁: [0, 1],
   埃斯基谢希尔体育: [0, 1],
-  萨姆松体育: [1, 0]
+  萨姆松体育: [1, 0],
+  雅典AEK: [0, 1]
 };
 export const BALKANS_CUP_EXPECTED_SCORES: Record<string, number> = Object.fromEntries(
   Object.entries(BALKANS_CUP_EXPECTED_COUNTS).map(([name, [champions, runners]]) => [
@@ -127,7 +129,8 @@ const SOURCE_CLUBS: Record<string, string> = {
   'Buducnost Titograd': '波德戈里察未来',
   'Otelul Galati': '加拉茨钢铁',
   Eskisehirspor: '埃斯基谢希尔体育',
-  Samsunspor: '萨姆松体育'
+  Samsunspor: '萨姆松体育',
+  'AEK Athinai': '雅典AEK'
 };
 
 const SPECIAL_NOTES: Record<string, string> = {

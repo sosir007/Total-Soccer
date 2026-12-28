@@ -4,6 +4,7 @@ import type { PlayerCareer } from '../src/services/types/catalog.ts';
 import {
   findPlayerMediaAwardCareer,
   getPlayerAwardProfileScope,
+  isPlayerUruguayDomesticAward,
   isPlayerMediaExtraAward,
   GUERIN_SERIE_A_LINEUP_CODE,
   CORRIERE_SERIE_A_LINEUP_CODE
@@ -15,6 +16,36 @@ function career(id: string, startYear: number, endYear: number | null) {
 }
 
 const guerin = { code: GUERIN_SERIE_A_LINEUP_CODE, scopeType: 'MEDIA' as const };
+
+test('仅国内年度最佳独立展示，联赛杯赛奖项仍关联球队', () => {
+  const domestic = {
+    code: 'EL_PAIS_URUGUAY_DOMESTIC_PLAYER_OF_THE_YEAR',
+    scopeType: 'LEAGUE' as const
+  };
+  assert.equal(isPlayerUruguayDomesticAward(domestic), true);
+  assert.equal(getPlayerAwardProfileScope(domestic), 'DOMESTIC');
+  assert.equal(domestic.scopeType, 'LEAGUE');
+  for (const code of [
+    'EL_OBSERVADOR_URUGUAY_PLAYER_OF_THE_SEASON',
+    'EL_OBSERVADOR_URUGUAY_ATTACKING_MIDFIELDER_OF_THE_SEASON',
+    'EL_OBSERVADOR_URUGUAY_TEAM_OF_THE_SEASON',
+    'URUGUAY_LIGUILLA_TOP_SCORER'
+  ]) {
+    const award = {
+      code,
+      scopeType: code === 'URUGUAY_LIGUILLA_TOP_SCORER' ? ('CLUB' as const) : ('LEAGUE' as const)
+    };
+    const originalScope = award.scopeType;
+    assert.equal(isPlayerUruguayDomesticAward(award), false);
+    assert.equal(getPlayerAwardProfileScope(award), originalScope);
+    assert.equal(award.scopeType, originalScope);
+  }
+  assert.equal(isPlayerUruguayDomesticAward(guerin), false);
+  assert.equal(
+    getPlayerAwardProfileScope({ code: 'OTHER_LEAGUE_AWARD', scopeType: 'LEAGUE' }),
+    'LEAGUE'
+  );
+});
 
 test('媒体标签只标记球员媒体附加奖，不误标常规媒体主办奖或团队奖', () => {
   assert.equal(

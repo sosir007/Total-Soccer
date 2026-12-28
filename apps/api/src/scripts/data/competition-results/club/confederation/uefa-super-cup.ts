@@ -9,6 +9,9 @@ type UefaSuperCupResult = FinalOnlyCompetitionResult & {
 
 type RawUefaSuperCupResult = [number, string, string, string, string?];
 
+export const UEFA_SUPER_CUP_2026_SOURCE_URL =
+  'https://www.uefa.com/uefasupercup/news/02a8-215538a51719-2eeabf96b5c7-1000--paris-2-1-aston-villa-european-champions-win-back-to-back/';
+
 export const UEFA_SUPER_CUP_METADATA: CompetitionDataMetadata = {
   competitionCode: 'UEFA_SUPER_CUP',
   name: '欧洲超级杯',
@@ -25,13 +28,23 @@ export const UEFA_SUPER_CUP_METADATA: CompetitionDataMetadata = {
       label: 'List of UEFA Super Cup matches - Wikipedia',
       url: 'https://en.wikipedia.org/wiki/List_of_UEFA_Super_Cup_matches',
       remark: '用于核对历届决赛比分、点球和举办口径。'
+    },
+    {
+      label: 'UEFA：2026决赛巴黎2-1阿斯顿维拉',
+      url: UEFA_SUPER_CUP_2026_SOURCE_URL,
+      remark: '2026-08-12在奥地利萨尔茨堡举行，巴黎卫冕；已与RSSSF总表核对。'
+    },
+    {
+      label: 'RSSSF：欧洲超级杯历届赛果',
+      url: 'https://www.rsssf.org/tabless/sup.html'
     }
   ],
-  lastVerifiedAt: '2026-08-03',
+  lastVerifiedAt: '2026-12-28',
   notes: [
-    '本文件录入 1973 至 2025 欧洲超级杯决赛冠亚军。',
+    '本文件录入 1973 至 2026 共51届欧洲超级杯决赛冠亚军、102条名次；1974、1981、1985未举行。',
     '1972 年 Ajax 对 Rangers 的非 UEFA 官方版本不纳入本赛事。',
-    '只录最终冠军和亚军，不录三四名。'
+    '只录最终冠军和亚军，不录三四名。',
+    '2026巴黎圣日耳曼2-1阿斯顿维拉；沿用洲际四级杯赛及欧足联系数1，冠亚军2/1分，不自动关联球员。'
   ]
 };
 
@@ -159,7 +172,8 @@ const RAW_RESULTS: RawUefaSuperCupResult[] = [
   [2022, '皇家马德里', '法兰克福', '2-0'],
   [2023, '曼城', '塞维利亚', '1-1', '点球 5-4。'],
   [2024, '皇家马德里', '亚特兰大', '2-0'],
-  [2025, '巴黎圣日耳曼', '托特纳姆热刺', '2-2', '点球 4-3。']
+  [2025, '巴黎圣日耳曼', '托特纳姆热刺', '2-2', '点球 4-3。'],
+  [2026, '巴黎圣日耳曼', '阿斯顿维拉', '2-1', '2026-08-12于奥地利萨尔茨堡举行，巴黎卫冕']
 ];
 
 function isSingleLegYear(year: number) {
@@ -171,11 +185,17 @@ export const UEFA_SUPER_CUP_RESULTS: UefaSuperCupResult[] = RAW_RESULTS.map(
     year,
     champion,
     runnerUp,
-    host: isSingleLegYear(year) ? '单场决赛' : '主客场两回合',
+    host:
+      year === 2026
+        ? '奥地利萨尔茨堡，Stadion Salzburg；单场决赛'
+        : isSingleLegYear(year)
+          ? '单场决赛'
+          : '主客场两回合',
     quantity: 2,
     mode: CompetitionEditionStandingMode.FINAL_ONLY,
     score,
     name: `${year}年`,
+    ...(year === 2026 ? { externalUrl: UEFA_SUPER_CUP_2026_SOURCE_URL } : {}),
     remark: `${year} 届决赛${champion} ${score} ${runnerUp}${note ? `，${note}` : ''}。`
   })
 );

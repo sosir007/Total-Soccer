@@ -15,6 +15,7 @@ import {
   FRANCE_LEAGUE_CUP_CLUBS,
   FRANCE_LEAGUE_CUP_CODE,
   FRANCE_LEAGUE_CUP_EXPECTED_COUNTS,
+  FRANCE_LEAGUE_CUP_EXPECTED,
   FRANCE_LEAGUE_CUP_METADATA,
   FRANCE_LEAGUE_CUP_MISSING_CLUBS,
   FRANCE_LEAGUE_CUP_PATCHES,
@@ -22,13 +23,13 @@ import {
 } from '../../../../data/competition-results/club/domestic/france-league-cup.js';
 
 const prisma = new PrismaClient();
-const expected = { editions: 26, standings: 47 };
+const expected = FRANCE_LEAGUE_CUP_EXPECTED;
 const placements = ['CHAMPION', 'RUNNER_UP'];
 
 function validateCounts(rows: Array<{ placement: string; clubName?: string }>) {
   assert.deepEqual(
     placements.map((placement) => rows.filter((row) => row.placement === placement).length),
-    [24, 23]
+    [30, 27]
   );
   assert.deepEqual(
     Object.fromEntries(
@@ -103,7 +104,7 @@ async function verify() {
   assert.equal(competition.editions.length, expected.editions);
   const rows = competition.editions.flatMap((edition) => edition.standings);
   assert.equal(rows.length, expected.standings);
-  assert.equal(new Set(rows.map((row) => row.clubId)).size, 17);
+  assert.equal(new Set(rows.map((row) => row.clubId)).size, 20);
   validateCounts(rows.map((row) => ({ placement: row.placement, clubName: row.club?.name })));
   const clubs = new Map(FRANCE_LEAGUE_CUP_CLUBS.map((club) => [club.name, club.uid]));
   for (const source of FRANCE_LEAGUE_CUP_PATCHES) {
@@ -134,7 +135,7 @@ async function verify() {
     }
   }
   await verifyRule();
-  console.log('回读通过：法国联赛杯26届，库内17队24冠23亚共47条，赛季外链一致，实际分值1.7/0.85。');
+  console.log('回读通过：法国联赛杯34届，库内20队30冠27亚共57条，赛季外链一致，实际分值1.7/0.85。');
 }
 
 async function preflight() {
@@ -191,19 +192,29 @@ async function preflight() {
     });
   }
   await verifyRule();
-  console.log('数据库预检通过：17家俱乐部UID/名称/国家一致，沿用现有国内二级杯赛及法国0.85系数。');
+  console.log('数据库预检通过：20家俱乐部UID/名称/国家一致，沿用现有国内二级杯赛及法国0.85系数。');
 }
 
 async function main() {
   assert.deepEqual(
     FRANCE_LEAGUE_CUP_PATCHES.map((edition) => edition.year),
-    Array.from({ length: 26 }, (_, index) => 1995 + index),
-    '仅录现代赛事1994-95至2019-20'
+    [
+      1964,
+      1965,
+      1982,
+      1984,
+      1986,
+      1991,
+      1992,
+      1994,
+      ...Array.from({ length: 26 }, (_, index) => 1995 + index)
+    ],
+    '包含早期8届和现代26届'
   );
   assert.equal(
     FRANCE_LEAGUE_CUP_PATCHES.reduce((count, edition) => count + 2 - edition.standings.length, 0),
-    5,
-    '仅五个库外名次留空'
+    11,
+    '十一个库外名次留空'
   );
   validateCounts(FRANCE_LEAGUE_CUP_PATCHES.flatMap((edition) => edition.standings));
   if (process.argv.includes('--verify-only')) return verify();
@@ -221,7 +232,7 @@ async function main() {
     format: '杯赛',
     lifecycleStatus: LifecycleStatus.DISCONTINUED,
     description:
-      '法国职业足球联盟（LFP）主办、主要面向职业俱乐部的全国淘汰制杯赛，现代赛事举办于1994-95至2019-20，2020年末届后停办。与法国杯、法国超级杯独立，不并入德拉戈杯及1994年前夏季杯、同名赛事。',
+      '法国联赛杯历史荣誉统一统计：1963-65早期联赛杯两届、1982-1994夏季杯/旧联赛杯六届与LFP主办1994-95至2019-20现代26届，共34届。阶段性质逐届注明，不表示组织制度连续。2020末届后停办，与法国杯、法国超级杯及德拉戈杯独立。',
     dataComplete: false,
     dataUpdatedAt: new Date(`${FRANCE_LEAGUE_CUP_METADATA.lastVerifiedAt}T00:00:00.000Z`),
     dataRemark: FRANCE_LEAGUE_CUP_METADATA.notes!.join(' '),
@@ -271,7 +282,7 @@ async function main() {
     prisma,
     patches: FRANCE_LEAGUE_CUP_PATCHES,
     expected,
-    completedMessage: '法国联赛杯26届 / 库内17队47条冠亚军荣誉录入完成。'
+    completedMessage: '法国联赛杯34届 / 库内20队57条冠亚军荣誉录入完成。'
   });
   await verify();
   assert.equal(await prisma.club.count(), before!.clubs, '不得新增俱乐部');

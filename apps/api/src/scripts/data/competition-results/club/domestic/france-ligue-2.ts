@@ -38,6 +38,7 @@ export const FRANCE_LIGUE_2_METADATA: CompetitionDataMetadata = {
 };
 
 export const FRANCE_LIGUE_2_CLUBS: SeedClub[] = [
+  { uid: '855', name: '沙托鲁' },
   { uid: '868', name: '巴黎圣日耳曼' },
   { uid: '840', name: '甘冈' },
   { uid: '844', name: '梅斯' },

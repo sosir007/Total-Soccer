@@ -1,6 +1,7 @@
 import { QATAR_BALKAN_CLUB_SEEDS } from './qatar-balkan-club-seeds.js';
 import { ROMANIAN_CLUB_SEEDS } from './romanian-club-seeds.js';
 import { TURKISH_ADDITIONAL_CLUB_SEEDS } from './turkish-club-seeds.js';
+import { GREEK_ADDITIONAL_CLUB_SEEDS } from './greek-club-seeds.js';
 import type { SeedClub } from '../helpers/competition-seed.js';
 
 export type ManualClubSeed = Omit<SeedClub, 'uid'> & {
@@ -11,6 +12,26 @@ export type ManualClubSeed = Omit<SeedClub, 'uid'> & {
 };
 
 export const MANUAL_CLUB_SEEDS: ManualClubSeed[] = [
+  ...GREEK_ADDITIONAL_CLUB_SEEDS,
+  {
+    uid: '855',
+    name: '沙托鲁',
+    englishName: 'LB Châteauroux',
+    countryName: '法国',
+    confederationCode: 'UEFA',
+    visibleInCatalog: true,
+    externalUrl: 'https://en.wikipedia.org/wiki/LB_Ch%C3%A2teauroux'
+  },
+  {
+    uid: '5341592',
+    name: '的黎波里联合',
+    englishName: 'Al-Ittihad Tripoli',
+    alias: '的黎波里伊蒂哈德',
+    countryName: '利比亚',
+    confederationCode: 'CAF',
+    visibleInCatalog: true,
+    externalUrl: 'https://en.wikipedia.org/wiki/Al-Ittihad_Club_(Tripoli)'
+  },
   ...TURKISH_ADDITIONAL_CLUB_SEEDS,
   ...QATAR_BALKAN_CLUB_SEEDS,
   ...ROMANIAN_CLUB_SEEDS,

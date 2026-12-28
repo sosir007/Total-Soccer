@@ -2,22 +2,24 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   JAPAN_SUPER_CUP_CLUBS as clubs,
+  JAPAN_SUPER_CUP_EARLY_EDITIONS as early,
   JAPAN_SUPER_CUP_EXPECTED_COUNTS as counts,
+  JAPAN_SUPER_CUP_MODERN_EDITIONS as modern,
   JAPAN_SUPER_CUP_PATCHES as editions
 } from '../src/scripts/data/competition-results/club/domestic/japan-super-cup.js';
 
 const season = (year: number) => editions.find((row) => row.year === year)!;
 
-test('日本超级杯32届，18队32冠32亚，无季殿军或冠军分摊', () => {
+test('日本超级杯33届，18队33冠33亚，无季殿军或冠军分摊', () => {
   assert.deepEqual(
     editions.map((e) => e.year),
-    Array.from({ length: 32 }, (_, i) => 1994 + i)
+    [1984, ...Array.from({ length: 32 }, (_, i) => 1994 + i)]
   );
   const rows = editions.flatMap((e) => e.standings);
-  assert.equal(rows.length, 64);
+  assert.equal(rows.length, 66);
   assert.equal(new Set(rows.map((r) => r.clubName)).size, 18);
-  assert.equal(rows.filter((r) => r.placement === 'CHAMPION').length, 32);
-  assert.equal(rows.filter((r) => r.placement === 'RUNNER_UP').length, 32);
+  assert.equal(rows.filter((r) => r.placement === 'CHAMPION').length, 33);
+  assert.equal(rows.filter((r) => r.placement === 'RUNNER_UP').length, 33);
   for (const club of clubs)
     assert.deepEqual(
       ['CHAMPION', 'RUNNER_UP'].map(
@@ -35,6 +37,23 @@ test('日本超级杯32届，18队32冠32亚，无季殿军或冠军分摊', () 
     assert.ok(edition.externalUrl?.startsWith('https://'));
     for (const row of edition.standings) assert.ok(clubs.some((c) => c.name === row.clubName));
   }
+});
+
+test('只补1984已核实旧超级杯，现代32届名次保持，三和银行杯不混入', () => {
+  assert.equal(early.length, 1);
+  assert.equal(modern.length, 32);
+  assert.equal(modern.flatMap((e) => e.standings).length, 64);
+  assert.deepEqual(
+    season(1984).standings.map((r) => [r.placement, r.clubName]),
+    [
+      ['CHAMPION', '东京绿茵'],
+      ['RUNNER_UP', '横滨水手']
+    ]
+  );
+  assert.ok(season(1984).externalUrl?.endsWith('#Super_Cup_in_JSL_era'));
+  assert.ok(season(1984).remark?.includes('1984-03-25读卖2-0日产'));
+  assert.equal(season(1978), undefined);
+  assert.equal(new Set(editions.map((e) => e.competitionCode)).size, 1);
 });
 
 test('三条新增亚军正确关联，历史球队不误并入', () => {
