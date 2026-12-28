@@ -1,3 +1,7 @@
+import {
+  TURKISH_ADDITIONAL_CLUB_SEEDS,
+  resolveTurkishClubName
+} from '../../../turkish-club-seeds.js';
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
@@ -13,7 +17,7 @@ export const TURKEY_PRIME_MINISTERS_CUP_METADATA: CompetitionDataMetadata = {
   dataKind: 'competition-patches',
   target: 'club',
   scope: 'domestic',
-  lastVerifiedAt: '2026-12-07',
+  lastVerifiedAt: '2026-12-18',
   sources: [
     { label: '总理杯沿革、三阶段资格、历届决赛及逐队次数', url: TURKEY_PRIME_MINISTERS_CUP_URL },
     { label: 'RSSSF：总理杯历届决赛，与阿塔图尔克杯分别列出', url: HISTORY_URL }
@@ -21,7 +25,7 @@ export const TURKEY_PRIME_MINISTERS_CUP_METADATA: CompetitionDataMetadata = {
   notes: [
     '1944创办、1998停办，共35届：1944-1947、1950、1966-1981、1985-1998；1948、1949、1951-1965及1982-1984未举办，不建荣誉。总理杯与总统杯/超级杯、土耳其杯及1998、2000阿塔图尔克杯分别建档，不合并。',
     '1944-1950主要由土耳其足球锦标赛与全国联赛Millî Küme冠军对阵；1966-1970由第二级别联赛与全国业余锦标赛冠军对阵；1971起主要由顶级联赛和杯赛亚军对阵，存在递补及资格例外，不能由参赛反推其他赛事名次。三阶段沿用同一赛事。',
-    '只关联库内四队24冠17亚共41条：费内巴切8/7、贝西克塔斯6/2、特拉布宗体育5/6、加拉塔萨雷5/2。巴萨克赛尔无冠亚军；库外名次留空并保留原始结果，不新建球队、不自动关联球员。',
+    '本批关联库内球队34冠28亚0季共62条；保留原有球队记录，补录用户指定球队，库外名次留空，不自动关联球员。',
     '按用户确认的项目权重归国内三级杯赛CLUB_DOMESTIC_LEVEL_3_CUP，并非足协官方等级。FINAL_ONLY仅冠亚军，基础1/0.5乘土耳其默认国家系数0.5后为0.5/0.25分；无频率、规模或冠军分摊，不推定季殿军。',
     '1976、1987、1995点球比分在维基与RSSSF之间冲突，但冠亚军一致；只保留常规/加时后比分及点球获胜事实，不写死点球具体比分，不据冲突转移冠军。1969按弃赛判胜保留正式冠亚军。',
     '特拉布宗伊德曼奥贾（Trabzon İdman Ocağı）不自动映射特拉布宗体育；阿达纳德米尔体育与阿达纳体育不同，安卡拉德米尔体育也不与阿达纳德米尔体育混同。',
@@ -33,7 +37,8 @@ export const TURKEY_PRIME_MINISTERS_CUP_CLUBS: SeedClub[] = [
   { uid: '1870', name: '费内巴切' },
   { uid: '1866', name: '贝西克塔斯' },
   { uid: '1879', name: '特拉布宗体育' },
-  { uid: '1871', name: '加拉塔萨雷' }
+  { uid: '1871', name: '加拉塔萨雷' },
+  ...TURKISH_ADDITIONAL_CLUB_SEEDS.map(({ uid, name }) => ({ uid, name }))
 ];
 
 const FINALS: Array<[year: number, champion: string, runnerUp: string, result: string]> = [
@@ -79,8 +84,16 @@ const existingNames = new Set(TURKEY_PRIME_MINISTERS_CUP_CLUBS.map((club) => clu
 export const TURKEY_PRIME_MINISTERS_CUP_PATCHES: SeedCompetitionPatch[] = FINALS.map(
   ([year, champion, runnerUp, result]) => {
     const podium = [
-      { placement: CompetitionStandingPlacement.CHAMPION, label: '冠军', name: champion },
-      { placement: CompetitionStandingPlacement.RUNNER_UP, label: '亚军', name: runnerUp }
+      {
+        placement: CompetitionStandingPlacement.CHAMPION,
+        label: '冠军',
+        name: resolveTurkishClubName(champion, year)
+      },
+      {
+        placement: CompetitionStandingPlacement.RUNNER_UP,
+        label: '亚军',
+        name: resolveTurkishClubName(runnerUp, year)
+      }
     ];
     const missing = podium.filter((row) => !existingNames.has(row.name));
     return {
@@ -118,7 +131,19 @@ export const TURKEY_PRIME_MINISTERS_CUP_PATCHES: SeedCompetitionPatch[] = FINALS
         .filter(Boolean)
         .join(' '),
       standings: podium.flatMap((row) =>
-        existingNames.has(row.name) ? [{ placement: row.placement, clubName: row.name }] : []
+        existingNames.has(row.name)
+          ? [
+              {
+                placement: row.placement,
+                clubName: row.name,
+                ...(row.name !== champion && row.name !== runnerUp
+                  ? {
+                      remark: `来源队名：${row.placement === CompetitionStandingPlacement.CHAMPION ? champion : runnerUp}。`
+                    }
+                  : {})
+              }
+            ]
+          : []
       )
     };
   }

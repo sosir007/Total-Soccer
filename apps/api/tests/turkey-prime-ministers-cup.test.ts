@@ -13,15 +13,15 @@ const names = (year: number) =>
       byYear(year).standings.find((row) => row.placement === placement)?.clubName ?? null
   );
 
-test('总理杯35届四队24冠17亚共41条，逐队统计及来源完整', () => {
+test('总理杯35届库内34冠28亚共62条，逐队统计及来源完整', () => {
   assert.equal(editions.length, 35);
   assert.equal(new Set(editions.map((edition) => edition.name)).size, 35);
-  assert.equal(clubs.length, 4);
+  assert.equal(clubs.length, 27);
   const rows = editions.flatMap((edition) => edition.standings);
-  assert.equal(rows.length, 41);
+  assert.equal(rows.length, 62);
   assert.deepEqual(
     placements.map((placement) => rows.filter((row) => row.placement === placement).length),
-    [24, 17]
+    [34, 28]
   );
   for (const [name, counts] of [
     ['费内巴切', [8, 7]],
@@ -79,15 +79,15 @@ test('三阶段统一，停办届次和独立阿塔图尔克杯不混入', () =>
 });
 
 test('库外球队不错误映射，争议点球比分不影响最终冠亚军', () => {
-  assert.deepEqual(byYear(1966).standings, []);
+  assert.deepEqual(names(1966), ['埃斯基谢希尔体育', null]);
   assert.ok(byYear(1966).remark?.includes('Trabzon İdman Ocağı'));
   assert.ok(byYear(1966).remark?.includes('不自动映射'));
-  assert.deepEqual(byYear(1969).standings, []);
+  assert.deepEqual(names(1969), ['MKE安卡拉力量', null]);
   assert.ok(byYear(1969).remark?.includes('3-0（弃赛判胜）'));
   assert.ok(byYear(1978).remark?.includes('亚军阿达纳德米尔体育'));
   assert.ok(byYear(1981).remark?.includes('亚军阿达纳体育'));
   assert.deepEqual(names(1976), ['特拉布宗体育', '费内巴切']);
-  assert.deepEqual(names(1987), [null, '贝西克塔斯']);
+  assert.deepEqual(names(1987), ['埃斯基谢希尔体育', '贝西克塔斯']);
   assert.deepEqual(names(1995), ['加拉塔萨雷', '费内巴切']);
   for (const year of [1976, 1987, 1995]) {
     assert.ok(byYear(year).remark?.includes('点球获胜'));

@@ -13,13 +13,14 @@ import {
 import { CONFEDERATION_SEEDS, pickSeedCountries } from '../../../../helpers/seed-data.js';
 import {
   TURKEY_SUPER_CUP_CLUBS,
+  TURKEY_SUPER_CUP_METADATA,
   TURKEY_SUPER_CUP_CODE,
   TURKEY_SUPER_CUP_PATCHES,
   TURKEY_SUPER_CUP_URL
 } from '../../../../data/competition-results/club/domestic/turkey-super-cup.js';
 
 const prisma = new PrismaClient();
-const expected = { editions: 52, standings: 84 };
+const expected = { editions: 52, standings: 103 };
 
 async function verify() {
   const competition = await prisma.competition.findUniqueOrThrow({
@@ -79,7 +80,7 @@ async function verify() {
       assert.equal(standing.club.uid, clubs.get(standing.club.name));
     }
   }
-  console.log('回读通过：土耳其超级杯52届、库内五队47冠37亚共84条，每届外链及名次一致。');
+  console.log('回读通过：52届、103条名次，逐届核对一致。');
 }
 
 async function main() {
@@ -110,10 +111,9 @@ async function main() {
     lifecycleStatus: LifecycleStatus.CURRENT,
     description:
       '土耳其足协主办的超级杯，1966创办。1966-1998总统杯（含1981、1982国家元首杯）与2006起超级杯统一建档。此前通常由联赛、杯赛冠军或依当届规则递补的球队对阵；2025届起采用四队淘汰制。2000阿塔图尔克杯、总理杯不并入。',
-    dataComplete: false,
-    dataUpdatedAt: new Date('2026-12-07T00:00:00.000Z'),
-    dataRemark:
-      '1966-1998及2006-2025已授冠届次共52届，2011取消；库内五队47冠37亚共84条，库外名次留空并备注，不新增球队、不自动关联球员。1968费内巴切直接获颁冠军，无比赛、无亚军。排除2000阿塔图尔克杯，贝西克塔斯10冠、加拉塔萨雷11亚。延期保留官方届次：2020届于2021年1月27日、2021届于2022年1月5日、2023届于2024年4月7日、2025届于2026年1月10日完赛。2023退赛后判加拉塔萨雷3-0胜；2025四队制决赛费内巴切2-0加拉塔萨雷，不推定季殿军。2026届尚未完赛不录。国内三级杯赛仅冠亚军，基础1/0.5乘土耳其默认国家系数0.5后为0.5/0.25分，无频率、规模或冠军分摊，每届附足协来源外链。',
+    dataComplete: true,
+    dataUpdatedAt: new Date(`${TURKEY_SUPER_CUP_METADATA.lastVerifiedAt}T00:00:00.000Z`),
+    dataRemark: TURKEY_SUPER_CUP_METADATA.notes!.join(' '),
     enabled: true,
     includeInStats: true,
     sortOrder: 7990
@@ -143,7 +143,7 @@ async function main() {
     prisma,
     patches: TURKEY_SUPER_CUP_PATCHES,
     expected,
-    completedMessage: '土耳其超级杯52届 / 库内五队84条冠亚军荣誉录入完成。'
+    completedMessage: '52届 / 103条名次录入完成。'
   });
   await verify();
 }

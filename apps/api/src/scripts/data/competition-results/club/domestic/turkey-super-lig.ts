@@ -1,3 +1,7 @@
+import {
+  TURKISH_ADDITIONAL_CLUB_SEEDS,
+  resolveTurkishClubName
+} from '../../../turkish-club-seeds.js';
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
@@ -11,7 +15,7 @@ export const TURKEY_SUPER_LIG_METADATA: CompetitionDataMetadata = {
   dataKind: 'competition-patches',
   target: 'club',
   scope: 'domestic',
-  lastVerifiedAt: '2026-12-07',
+  lastVerifiedAt: '2026-12-18',
   sources: [
     { label: '土超沿革、参赛规模与历史名称', url: TURKEY_SUPER_LIG_URL },
     {
@@ -41,7 +45,7 @@ export const TURKEY_SUPER_LIG_METADATA: CompetitionDataMetadata = {
   ],
   notes: [
     '1959至2025-26共68届，Millî Lig、Türkiye 1. Futbol Ligi及Süper Lig历史更名、冠名统一建档；不与当前第二级别TFF 1. Lig混同，2026-27进行中不预录荣誉。',
-    '只关联库内五队67冠63亚49季共179条：加拉塔萨雷26/11/16、费内巴切19/27/8、贝西克塔斯14/14/14、特拉布宗体育7/9/10、伊斯坦布尔巴萨克赛尔1/2/1。仅新增用户指定贝西克塔斯UID1866，其他缺失球队名次留空，不自动关联球员。',
+    '本批关联库内球队68冠68亚67季共203条；保留原有球队记录，补录用户指定球队，库外名次留空，不自动关联球员。',
     '首届按自然年1959，16队分两组后两回合决赛，费内巴切合计4-1加拉塔萨雷；仅冠亚军，不从小组第二推定全国季军。1959-60起通常采用跨年赛季，1962-63及2011-12按最终争冠阶段名次，不重复录阶段荣誉。',
     '1956-57、1957-58联合会杯独立于本赛事，足协虽将贝西克塔斯两冠计入官方冠军累计与星级，本批土超仍只录1959起14冠。加拉塔萨雷亦不并入这两届亚军，土超自身11亚而非含联合会杯13亚。1924-1951锦标赛和1937-1950全国联赛不混入。',
     '2010-11采用足协确认的费内巴切冠军、特拉布宗体育亚军，不因争议另记并列冠军或转移冠军。2011-12争冠组积分折半不折减荣誉分；加拉塔萨雷、费内巴切、特拉布宗体育为最终前三。',
@@ -56,7 +60,8 @@ export const TURKEY_SUPER_LIG_CLUBS: SeedClub[] = [
   { uid: '1870', name: '费内巴切' },
   { uid: '1866', name: '贝西克塔斯' },
   { uid: '1879', name: '特拉布宗体育' },
-  { uid: '130343', name: '伊斯坦布尔巴萨克赛尔' }
+  { uid: '130343', name: '伊斯坦布尔巴萨克赛尔' },
+  ...TURKISH_ADDITIONAL_CLUB_SEEDS.map(({ uid, name }) => ({ uid, name }))
 ];
 
 const FINAL_ROWS: Array<
@@ -144,7 +149,10 @@ function editionUrl(season: string) {
 
 export const TURKEY_SUPER_LIG_PATCHES: SeedCompetitionPatch[] = FINAL_ROWS.map(
   ([season, quantity, champion, runnerUp, thirdPlace]) => {
-    const names = [champion, runnerUp, thirdPlace];
+    const year = season === '1959' ? 1959 : Number(season.slice(0, 4)) + 1;
+    const names = [champion, runnerUp, thirdPlace].map((name) =>
+      resolveTurkishClubName(name, year)
+    );
     const labels = ['冠军', '亚军', '季军'];
     const placements = [
       CompetitionStandingPlacement.CHAMPION,

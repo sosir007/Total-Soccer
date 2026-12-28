@@ -25,12 +25,9 @@ const emit = defineEmits<{
       :aria-label="ariaLabel"
       class="app-tabs-nav"
       @update:model-value="emit('update:modelValue', $event)"
+      @change="emit('tabChange', $event)"
     />
-    <ElTabs
-      :model-value="modelValue"
-      class="app-tabs-panels"
-      @tab-change="emit('tabChange', $event)"
-    >
+    <ElTabs :model-value="modelValue" class="app-tabs-panels">
       <slot />
     </ElTabs>
   </div>

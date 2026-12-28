@@ -13,13 +13,14 @@ import {
 import { CONFEDERATION_SEEDS, pickSeedCountries } from '../../../../helpers/seed-data.js';
 import {
   TURKEY_CUP_CLUBS,
+  TURKEY_CUP_METADATA,
   TURKEY_CUP_CODE,
   TURKEY_CUP_PATCHES,
   TURKEY_CUP_URL
 } from '../../../../data/competition-results/club/domestic/turkey-cup.js';
 
 const prisma = new PrismaClient();
-const expected = { editions: 64, standings: 80 };
+const expected = { editions: 64, standings: 128 };
 
 async function verify() {
   const competition = await prisma.competition.findUniqueOrThrow({
@@ -79,7 +80,7 @@ async function verify() {
       assert.equal(standing.club.uid, clubs.get(standing.club.name));
     }
   }
-  console.log('回读通过：土耳其杯64届、库内五队47冠33亚共80条，每届外链及名次一致。');
+  console.log('回读通过：64届、128条名次，逐届核对一致。');
 }
 
 async function main() {
@@ -109,10 +110,9 @@ async function main() {
     lifecycleStatus: LifecycleStatus.CURRENT,
     description:
       '土耳其足协主办的全国主要杯赛，1962创办，首届1962-63。历史上采用过淘汰赛、小组赛、单场及两回合决赛，历次名称及冠名沿用同一赛事；1980-81至1991-92称Federasyon Kupası，不与1956-57、1957-58独立的联合会杯混同，与土超和土耳其超级杯分别建档。',
-    dataComplete: false,
-    dataUpdatedAt: new Date('2026-12-07T00:00:00.000Z'),
-    dataRemark:
-      '1962-63至2025-26共64届，关联库内五队47冠33亚共80条；库外名次留空并保留原始结果，不新增俱乐部、不自动关联球员。2010-11亚军İstanbul BB SK对应现有巴萨克赛尔UID130343并备注时名。1965-66加拉塔萨雷1-0贝西克塔斯，1966-67阿尔泰与哥兹泰佩2-2后掷硬币夺冠，按RSSSF纠正维基说明错位。2025-26特拉布宗体育2-1科尼亚体育；2026-27未完赛不录。国内一级杯赛仅冠亚军，基础3/1.5乘默认国家系数0.5后为1.5/0.75分，无频率、规模或冠军分摊，不推定季殿军。参赛队数未逐届核实留空，每届有RSSSF逐届外链。',
+    dataComplete: true,
+    dataUpdatedAt: new Date(`${TURKEY_CUP_METADATA.lastVerifiedAt}T00:00:00.000Z`),
+    dataRemark: TURKEY_CUP_METADATA.notes!.join(' '),
     enabled: true,
     includeInStats: true,
     sortOrder: 7990
@@ -142,7 +142,7 @@ async function main() {
     prisma,
     patches: TURKEY_CUP_PATCHES,
     expected,
-    completedMessage: '土耳其杯64届 / 库内五队80条冠亚军荣誉录入完成。'
+    completedMessage: '64届 / 128条名次录入完成。'
   });
   await verify();
 }

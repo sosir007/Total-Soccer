@@ -13,21 +13,28 @@ test('特拉布宗1973-74输掉组间比赛仍为足协红组冠军，与库外�
   const red = edition(old, '1973-74 红组');
   const white = edition(old, '1973-74 白组');
   assert.deepEqual(
-    red.standings.map((r) => [r.clubName, r.placement]),
+    red.standings
+      .filter((r) => r.clubName === '特拉布宗体育')
+      .map((r) => [r.clubName, r.placement]),
     [['特拉布宗体育', 'CHAMPION']]
   );
   assert.equal(red.championShare, 2);
   assert.equal(white.championShare, 2);
   assert.equal(red.championGroupKey, white.championGroupKey);
-  assert.equal(white.standings.length, 0);
+  assert.equal(white.standings[0].clubName, '宗古尔达克体育');
   assert.match(white.remark!, /Zonguldakspor/);
   for (const season of ['1971-72', '1972-73']) {
     const runner = edition(old, `${season} 红组`);
     assert.deepEqual(
-      runner.standings.map((r) => [r.clubName, r.placement]),
+      runner.standings
+        .filter((r) => r.clubName === '特拉布宗体育')
+        .map((r) => [r.clubName, r.placement]),
       [['特拉布宗体育', 'RUNNER_UP']]
     );
-    assert.match(runner.standings[0].remark!, /非全国统一亚军/);
+    assert.match(
+      runner.standings.find((r) => r.clubName === '特拉布宗体育')!.remark!,
+      /非全国统一亚季军/
+    );
   }
 });
 
@@ -38,14 +45,16 @@ test('伊斯坦布尔BB历史时名关联巴萨克赛尔，阶段名次及三级
   ]) {
     const row = edition(current, season);
     assert.deepEqual(
-      row.standings.map((r) => [r.clubName, r.placement]),
+      row.standings
+        .filter((r) => r.clubName === '伊斯坦布尔巴萨克赛尔')
+        .map((r) => [r.clubName, r.placement]),
       [['伊斯坦布尔巴萨克赛尔', placement]]
     );
-    assert.match(row.standings[0].remark!, /İstanbul BB/);
+    assert.ok(row.standings.some((r) => r.remark?.includes('İstanbul BB')));
     assert.equal(row.championShare, null);
   }
   for (const season of ['1992-93', '1996-97', '1997-98']) {
-    assert.equal(edition(old, season).standings.length, 0);
+    assert.ok(!edition(old, season).standings.some((r) => r.clubName === '伊斯坦布尔巴萨克赛尔'));
   }
   assert.match(edition(old, '1997-98').remark!, /不记全国前三/);
   assert.ok(
@@ -64,18 +73,18 @@ test('旧38季分组后78届、现行25届，分母及边界保持完整，无�
   }
   assert.equal(edition(old, '1981-82 D组').championShare, 4);
   assert.equal(edition(old, '1988-89 B组').standings.length, 0);
-  assert.match(edition(old, '1965-66').remark!, /口径差异/);
+  assert.match(edition(old, '1965-66').remark!, /同列冠军/);
   assert.ok(!old.some((r) => r.year! > 2001));
   assert.ok(!current.some((r) => r.year! < 2002 || r.year! > 2026));
   assert.equal(edition(old, '1999-2000').year, 2000);
   const rows = [...old, ...current];
   const standings = rows.flatMap((r) => r.standings);
-  assert.equal(standings.length, 5);
+  assert.equal(standings.length, 147);
   assert.deepEqual(
     ['CHAMPION', 'RUNNER_UP', 'THIRD_PLACE', 'FOURTH_PLACE'].map(
       (p) => standings.filter((r) => r.placement === p).length
     ),
-    [2, 3, 0, 0]
+    [61, 44, 42, 0]
   );
   for (const row of rows) {
     assert.equal(row.standingMode, 'LEAGUE_TOP_THREE');

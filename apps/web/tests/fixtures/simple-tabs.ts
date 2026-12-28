@@ -9,6 +9,8 @@ const Fixture = defineComponent({
   setup() {
     const selected = ref('short');
     const panel = ref('form');
+    const panelChanges = ref(0);
+    const lastChangedPanel = ref('');
     const changes = ref(0);
     const field = ref('');
     const options = ref([
@@ -71,6 +73,10 @@ const Fixture = defineComponent({
             ],
             'onUpdate:modelValue': (value: string) => {
               panel.value = value;
+            },
+            onTabChange: () => {
+              panelChanges.value++;
+              lastChangedPanel.value = panel.value;
             }
           },
           {
@@ -96,6 +102,11 @@ const Fixture = defineComponent({
               )
             ]
           }
+        ),
+        h(
+          'output',
+          { 'data-testid': 'panel-events' },
+          `${panelChanges.value}:${lastChangedPanel.value}`
         )
       ]);
   }

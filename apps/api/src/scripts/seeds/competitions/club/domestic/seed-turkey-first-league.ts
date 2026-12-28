@@ -14,12 +14,13 @@ import { CONFEDERATION_SEEDS, pickSeedCountries } from '../../../../helpers/seed
 import {
   TURKEY_FIRST_LEAGUE_CLUBS as clubs,
   TURKEY_FIRST_LEAGUE_CODE as code,
+  TURKEY_FIRST_LEAGUE_METADATA as metadata,
   TURKEY_FIRST_LEAGUE_PATCHES as patches,
   TURKEY_FIRST_LEAGUE_URL as url
 } from '../../../../data/competition-results/club/domestic/turkey-first-league.js';
 
 const prisma = new PrismaClient();
-const expected = { editions: 25, standings: 2 };
+const expected = { editions: 25, standings: 40 };
 const profile = {
   name: '土耳其足球甲级联赛',
   englishName: 'TFF 1. Lig',
@@ -36,9 +37,8 @@ const profile = {
   description:
     '2001-02联赛改制后建立的土耳其全国第二级别联赛，最初称第二联赛A类别或Lig A，2007-08起称TFF 1. Lig，历史冠名统一建档。与旧二级联赛、现代第三级别TFF 2. Lig及土耳其顶级联赛独立。',
   dataComplete: false,
-  dataUpdatedAt: new Date('2026-12-07T00:00:00.000Z'),
-  dataRemark:
-    '2001-02至2025-26共25届，仅关联库内伊斯坦布尔巴萨克赛尔2006-07亚军、2013-14冠军，共1冠1亚2条、1.4分。İstanbul BB及İstanbul BBSK沿用UID130343并保留历史时名。采用最终联赛积分榜前三，升级附加赛不改变名次，1461 Trabzon及二队不转母队；库外冠军保留备注，其他名次留空。国内二级联赛实际冠亚季1/0.4/0.25分，单冠不分摊，不新增球队、不自动关联球员。参赛数未逐季核完留空，每届有足协外链，2026-27未完赛不录。',
+  dataUpdatedAt: new Date(`${metadata.lastVerifiedAt}T00:00:00.000Z`),
+  dataRemark: metadata.notes!.join(' '),
   enabled: true,
   includeInStats: true,
   sortOrder: 7990
@@ -87,7 +87,7 @@ async function verify() {
     ['CHAMPION', 'RUNNER_UP', 'THIRD_PLACE'].map(
       (p) => standings.filter((r) => r.placement === p).length
     ),
-    [1, 1, 0]
+    [17, 9, 14]
   );
   const clubUids = new Map(clubs.map((c) => [c.name, c.uid]));
   for (const source of patches) {
@@ -113,7 +113,7 @@ async function verify() {
       assert.equal(standing.club.uid, clubUids.get(standing.club.name));
     }
   }
-  console.log('回读通过：土耳其足球甲级联赛25届、2条库内荣誉，来源、名次、球队UID及分摊字段一致。');
+  console.log('回读通过：25届、40条名次，逐届核对一致。');
 }
 
 async function main() {
@@ -154,7 +154,7 @@ async function main() {
     prisma,
     patches,
     expected,
-    completedMessage: '土耳其足球甲级联赛25届 / 2条库内球队荣誉录入完成。'
+    completedMessage: '25届 / 40条名次录入完成。'
   });
   await verify();
 }

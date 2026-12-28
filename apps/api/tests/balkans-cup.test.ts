@@ -77,17 +77,17 @@ test('近名及历史归属不误关联，库外名次保留原名', () => {
   );
 });
 
-test('14队9冠12亚21条15分，仅已有俱乐部，另外35个名次留空', () => {
+test('16队10冠13亚23条16.5分，仅已有俱乐部，另外33个名次留空', () => {
   const rows = editions.flatMap((row) => row.standings);
-  assert.equal(clubs.length, 14);
-  assert.equal(new Set(clubs.map((row) => row.uid)).size, 14);
-  assert.equal(new Set(rows.map((row) => row.clubName)).size, 14);
-  assert.equal(rows.length, 21);
-  assert.equal(rows.filter((row) => row.placement === 'CHAMPION').length, 9);
-  assert.equal(rows.filter((row) => row.placement === 'RUNNER_UP').length, 12);
+  assert.equal(clubs.length, 16);
+  assert.equal(new Set(clubs.map((row) => row.uid)).size, 16);
+  assert.equal(new Set(rows.map((row) => row.clubName)).size, 16);
+  assert.equal(rows.length, 23);
+  assert.equal(rows.filter((row) => row.placement === 'CHAMPION').length, 10);
+  assert.equal(rows.filter((row) => row.placement === 'RUNNER_UP').length, 13);
   assert.equal(
     rows.reduce((sum, row) => sum + (row.placement === 'CHAMPION' ? 1 : 0.5), 0),
-    15
+    16.5
   );
-  assert.equal(finals.length * 2 - rows.length, 35);
+  assert.equal(finals.length * 2 - rows.length, 33);
 });

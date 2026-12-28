@@ -14,13 +14,14 @@ import { CONFEDERATION_SEEDS, pickSeedCountries } from '../../../../helpers/seed
 import { MANUAL_CLUB_SEEDS } from '../../../../data/manual-club-seeds.js';
 import {
   TURKEY_SUPER_LIG_CLUBS,
+  TURKEY_SUPER_LIG_METADATA,
   TURKEY_SUPER_LIG_CODE,
   TURKEY_SUPER_LIG_PATCHES,
   TURKEY_SUPER_LIG_URL
 } from '../../../../data/competition-results/club/domestic/turkey-super-lig.js';
 
 const prisma = new PrismaClient();
-const expected = { editions: 68, standings: 179 };
+const expected = { editions: 68, standings: 203 };
 
 async function verify() {
   const competition = await prisma.competition.findUniqueOrThrow({
@@ -86,9 +87,7 @@ async function verify() {
   });
   assert.equal(besiktas.englishName, 'Beşiktaş JK');
   assert.equal(besiktas.countryRef?.name, '土耳其');
-  console.log(
-    '回读通过：土超68届、库内五队67冠63亚49季共179条，每届外链及名次一致；贝西克塔斯UID1866。'
-  );
+  console.log('回读通过：68届、203条名次，逐届核对一致。');
 }
 
 async function main() {
@@ -125,10 +124,9 @@ async function main() {
     lifecycleStatus: LifecycleStatus.CURRENT,
     description:
       '土耳其全国最高级别职业联赛，1959创办。Millî Lig、Türkiye 1. Futbol Ligi及Süper Lig历史名称统一建档，不与当前第二级别TFF 1. Lig混同。按最终全国名次，不重复记录小组、常规赛或争冠附加赛阶段头衔。',
-    dataComplete: false,
-    dataUpdatedAt: new Date('2026-12-07T00:00:00.000Z'),
-    dataRemark:
-      '1959至2025-26共68届，库内五队67冠63亚49季共179条；仅新增贝西克塔斯UID1866，库外名次留空并备注，不自动关联球员。1959分组后决赛仅冠亚军，无全国季军。1962-63、2011-12采用最终争冠阶段排名；2010-11采用足协认定的费内巴切冠军。1956-57、1957-58联合会杯及更早全国赛事独立，不混入，故贝西克塔斯土超14冠而非含联合会杯16冠，加拉塔萨雷11亚而非13亚。2026-27未完赛不录。国内一级联赛基础8/3.2/2乘土耳其默认系数0.5后为4/1.6/1分，无频率、规模或冠军分摊，每届有来源外链。',
+    dataComplete: true,
+    dataUpdatedAt: new Date(`${TURKEY_SUPER_LIG_METADATA.lastVerifiedAt}T00:00:00.000Z`),
+    dataRemark: TURKEY_SUPER_LIG_METADATA.notes!.join(' '),
     enabled: true,
     includeInStats: true,
     sortOrder: 7990
@@ -160,7 +158,7 @@ async function main() {
     prisma,
     patches: TURKEY_SUPER_LIG_PATCHES,
     expected,
-    completedMessage: '土超68届 / 库内五队179条冠亚季军荣誉录入完成。'
+    completedMessage: '68届 / 203条名次录入完成。'
   });
   await verify();
 }

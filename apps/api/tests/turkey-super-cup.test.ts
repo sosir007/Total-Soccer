@@ -13,15 +13,15 @@ const names = (year: number) =>
       byYear(year).standings.find((row) => row.placement === placement)?.clubName ?? null
   );
 
-test('土超杯52届五队47冠37亚共84条，逐队次数与来源完整', () => {
+test('土超杯52届库内52冠51亚共103条，逐队次数与来源完整', () => {
   assert.equal(editions.length, 52);
   assert.equal(new Set(editions.map((edition) => edition.name)).size, 52);
-  assert.equal(clubs.length, 5);
+  assert.equal(clubs.length, 28);
   const rows = editions.flatMap((edition) => edition.standings);
-  assert.equal(rows.length, 84);
+  assert.equal(rows.length, 103);
   assert.deepEqual(
     placements.map((placement) => rows.filter((row) => row.placement === placement).length),
-    [47, 37]
+    [52, 51]
   );
   for (const [name, counts] of [
     ['加拉塔萨雷', [17, 11]],
@@ -68,8 +68,8 @@ test('直接授冠只有冠军，停办及独立阿塔图尔克杯不生成荣�
   assert.ok(byYear(1981).remark?.includes('国家元首杯'));
   assert.ok(byYear(1982).remark?.includes('国家元首杯'));
   assert.ok(byYear(1998).remark?.includes('总统杯'));
-  assert.deepEqual(names(1970), [null, '费内巴切']);
-  assert.ok(byYear(1970).remark?.includes('冠军哥兹泰佩'));
+  assert.deepEqual(names(1970), ['哥兹塔比', '费内巴切']);
+  assert.ok(byYear(1970).remark?.includes('冠军哥兹塔比'));
 });
 
 test('延期仍按官方届次归档，退赛判罚及四队制不推定季殿军', () => {

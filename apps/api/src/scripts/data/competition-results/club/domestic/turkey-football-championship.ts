@@ -1,3 +1,7 @@
+import {
+  TURKISH_ADDITIONAL_CLUB_SEEDS,
+  resolveTurkishClubName
+} from '../../../turkish-club-seeds.js';
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
@@ -32,7 +36,7 @@ export const TURKEY_FOOTBALL_CHAMPIONSHIP_METADATA: CompetitionDataMetadata = {
     '只录1924-1951作为顶级全国锦标赛的16届，已停办；1952起业余锦标赛阶段独立，未举办年份不创建空届次。与Millî Küme全国联赛、土超、现代土耳其杯、1956-1958联合会杯及总理杯分别建档。',
     '历史赛制为早期淘汰赛、1942起决赛小组；参照德国及瑞典全国锦标赛使用国内一级联赛计分档位。1924、1927季军赛明确；1942、1944-1947、1949-1951取最终小组前三。',
     '1932-1935、1940、1941只录明确冠亚军，季军留空，不由唯一或两位半决赛负者推定第三名。全国总参赛数未逐届核实留空，不把决赛小组规模当作赛事参赛总数。',
-    '全部可确认16冠16亚10季42条；仅关联库内三队5冠5亚3季共13条、31分：费内巴切3/2/0、贝西克塔斯2/2/3、加拉塔萨雷0/1/0。29条库外名次留空并保留中文、原文和来源，不新增球队、不自动关联球员。',
+    '本批关联库内球队9冠9亚7季共25条；保留原有球队记录，补录用户指定球队，库外名次留空，不自动关联球员。',
     '1924冠军Harbiye及1942、1945冠军Harp Okulu为同一陆军军官学校历史实体；1924季军Anadolu Turan Sanatkarangücü归安卡拉古库并保留时名。1927Balıkesir历史队不自动映射现代同城队；Eskişehir Demirspor不与Eskişehirspor混同。',
     '1933决赛中止后重赛费内巴切8-0获胜，只计一届；1951Adana Demirspor与Gençlerbirliği同4分，采用终榜前者第三，不造并列季军。',
     '国内一级联赛规则基础8/3.2/2乘土耳其默认质量系数0.5后为4/1.6/1分；明确季军赛使用THIRD_PLACE_MATCH，决赛小组使用LEAGUE_TOP_THREE，其余FINAL_ONLY，无频率、规模或冠军分摊。'
@@ -42,7 +46,17 @@ export const TURKEY_FOOTBALL_CHAMPIONSHIP_METADATA: CompetitionDataMetadata = {
 export const TURKEY_FOOTBALL_CHAMPIONSHIP_CLUBS: SeedClub[] = [
   { uid: '1870', name: '费内巴切' },
   { uid: '1866', name: '贝西克塔斯' },
-  { uid: '1871', name: '加拉塔萨雷' }
+  { uid: '1871', name: '加拉塔萨雷' },
+  ...TURKISH_ADDITIONAL_CLUB_SEEDS.filter((club) =>
+    [
+      '阿尔泰',
+      '哥兹塔比',
+      '青年联合',
+      'MKE安卡拉力量',
+      '阿达纳代米尔体育',
+      '梅尔辛伊德曼尤尔杜'
+    ].includes(club.name)
+  ).map(({ uid, name }) => ({ uid, name }))
 ];
 
 export const TURKEY_FOOTBALL_CHAMPIONSHIP_EXPECTED_COUNTS: Record<
@@ -51,7 +65,13 @@ export const TURKEY_FOOTBALL_CHAMPIONSHIP_EXPECTED_COUNTS: Record<
 > = {
   费内巴切: [3, 2, 0],
   贝西克塔斯: [2, 2, 3],
-  加拉塔萨雷: [0, 1, 0]
+  加拉塔萨雷: [0, 1, 0],
+  阿尔泰: [0, 2, 0],
+  哥兹塔比: [1, 1, 0],
+  青年联合: [2, 1, 0],
+  MKE安卡拉力量: [1, 0, 1],
+  阿达纳代米尔体育: [0, 0, 2],
+  梅尔辛伊德曼尤尔杜: [0, 0, 1]
 };
 
 const SOURCE_NAMES: Record<string, string> = {
@@ -116,8 +136,11 @@ export const TURKEY_FOOTBALL_CHAMPIONSHIP_PATCHES: SeedCompetitionPatch[] = FINA
     const results = names.flatMap((name, index) =>
       name ? [`${labels[index]}${name}（来源名${sourceNames[index]}）`] : []
     );
+    const clubNames = names.map((name) => resolveTurkishClubName(name, year));
     const missing = names.flatMap((name, index) =>
-      name && !existingNames.has(name) ? [`${labels[index]}${name}（${sourceNames[index]}）`] : []
+      name && !existingNames.has(resolveTurkishClubName(name, year))
+        ? [`${labels[index]}${name}（${sourceNames[index]}）`]
+        : []
     );
     return {
       competitionCode: TURKEY_FOOTBALL_CHAMPIONSHIP_CODE,
@@ -155,11 +178,11 @@ export const TURKEY_FOOTBALL_CHAMPIONSHIP_PATCHES: SeedCompetitionPatch[] = FINA
         .filter(Boolean)
         .join(' '),
       standings: names.flatMap((name, index) =>
-        existingNames.has(name)
+        existingNames.has(resolveTurkishClubName(name, year))
           ? [
               {
                 placement: placements[index],
-                clubName: name,
+                clubName: clubNames[index],
                 remark: `全国锦标赛最终${labels[index]}；来源名${sourceNames[index]}。`
               }
             ]

@@ -1,3 +1,7 @@
+import {
+  TURKISH_ADDITIONAL_CLUB_SEEDS,
+  resolveTurkishClubName
+} from '../../../turkish-club-seeds.js';
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
@@ -11,7 +15,7 @@ export const TURKEY_CUP_METADATA: CompetitionDataMetadata = {
   dataKind: 'competition-patches',
   target: 'club',
   scope: 'domestic',
-  lastVerifiedAt: '2026-12-07',
+  lastVerifiedAt: '2026-12-18',
   sources: [
     { label: '土耳其杯沿革、历届决赛及球队汇总', url: TURKEY_CUP_URL },
     {
@@ -25,7 +29,7 @@ export const TURKEY_CUP_METADATA: CompetitionDataMetadata = {
   ],
   notes: [
     '1962-63至2025-26共64届，历史名称Federasyon Kupası（1980-81至1991-92）、Fortis Türkiye Kupası、Ziraat Türkiye Kupası及其他冠名统一建档，与1956-57、1957-58独立的Federation Cup不混同；超级杯与联赛亦独立。2026-27未完赛不预录。',
-    '仅关联库内五队47冠33亚共80条：加拉塔萨雷19/5、贝西克塔斯11/6、特拉布宗体育10/8、费内巴切7/11、伊斯坦布尔巴萨克赛尔0/3；库外名次留空、备注保留原始结果。不新增球队，不自动关联球员。',
+    '本批关联库内球队64冠64亚0季共128条；保留原有球队记录，补录用户指定球队，库外名次留空，不自动关联球员。',
     '国内一级杯赛CLUB_DOMESTIC_LEVEL_1_CUP、FINAL_ONLY仅冠亚军；基础3/1.5乘土耳其默认国家系数0.5后为1.5/0.75分。不推定季殿军，不把两名半决赛负者记作季军，无频率、规模或冠军分摊。两回合、加时、点球、弃赛判胜及掷硬币决胜各只算一届。',
     '2010-11亚军来源时名İstanbul BB SK对应现有伊斯坦布尔巴萨克赛尔UID130343，不另建实体；2016-17、2022-23亚军同队。',
     '维基早期表格存在说明错位：1965-66实际为加拉塔萨雷1-0贝西克塔斯；阿尔泰掷硬币击败哥兹泰佩属于1966-67，按RSSSF交叉核对，不照抄错位说明。',
@@ -39,7 +43,8 @@ export const TURKEY_CUP_CLUBS: SeedClub[] = [
   { uid: '1866', name: '贝西克塔斯' },
   { uid: '1879', name: '特拉布宗体育' },
   { uid: '1870', name: '费内巴切' },
-  { uid: '130343', name: '伊斯坦布尔巴萨克赛尔' }
+  { uid: '130343', name: '伊斯坦布尔巴萨克赛尔' },
+  ...TURKISH_ADDITIONAL_CLUB_SEEDS.map(({ uid, name }) => ({ uid, name }))
 ];
 
 const FINAL_ROWS: Array<[season: string, champion: string, runnerUp: string]> = [
@@ -123,7 +128,9 @@ function seasonUrl(year: number) {
 export const TURKEY_CUP_PATCHES: SeedCompetitionPatch[] = FINAL_ROWS.map(
   ([season, champion, runnerUp]) => {
     const names = [champion, runnerUp];
-    const clubNames = names.map((name) => historicalNames[name] ?? name);
+    const clubNames = names.map((name) =>
+      resolveTurkishClubName(historicalNames[name] ?? name, Number(season.slice(0, 4)) + 1)
+    );
     const labels = ['冠军', '亚军'];
     const placements = [
       CompetitionStandingPlacement.CHAMPION,
@@ -175,7 +182,9 @@ export const TURKEY_CUP_PATCHES: SeedCompetitionPatch[] = FINAL_ROWS.map(
                 clubName,
                 remark:
                   names[index] !== clubName
-                    ? `来源时名：${names[index]}，对应现有俱乐部UID130343。`
+                    ? names[index] === 'İstanbul BB SK'
+                      ? `来源时名：${names[index]}，对应现有俱乐部UID130343。`
+                      : `来源队名：${names[index]}。`
                     : null
               }
             ]

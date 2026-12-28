@@ -62,13 +62,15 @@ test('库内三队精确年份及15冠15亚10季40条符合确认清单，两项
       placements.map((placement) => years([...rows], name, placement)),
       expected
     );
-  const rows = [...national, ...championship].flatMap((row) => row.standings);
+  const rows = [...national, ...championship]
+    .flatMap((row) => row.standings)
+    .filter((row) => ['费内巴切', '贝西克塔斯', '加拉塔萨雷'].includes(row.clubName!));
   assert.deepEqual(
     placements.map((p) => rows.filter((row) => row.placement === p).length),
     [15, 15, 10]
   );
-  assert.equal(national.flatMap((row) => row.standings).length, 27);
-  assert.equal(championship.flatMap((row) => row.standings).length, 13);
+  assert.equal(national.flatMap((row) => row.standings).length, 29);
+  assert.equal(championship.flatMap((row) => row.standings).length, 25);
   assert.equal(15 * 4 + 15 * 1.6 + 10, 94);
 });
 

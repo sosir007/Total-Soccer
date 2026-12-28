@@ -1,3 +1,7 @@
+import {
+  TURKISH_ADDITIONAL_CLUB_SEEDS,
+  resolveTurkishClubName
+} from '../../../turkish-club-seeds.js';
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
@@ -12,7 +16,7 @@ export const TURKEY_SUPER_CUP_METADATA: CompetitionDataMetadata = {
   dataKind: 'competition-patches',
   target: 'club',
   scope: 'domestic',
-  lastVerifiedAt: '2026-12-07',
+  lastVerifiedAt: '2026-12-18',
   sources: [
     { label: '足协官方历史：总统杯、国家元首杯和现代超级杯沿革及决赛', url: TFF_HISTORY_URL },
     { label: '历届结果、官方届次及不含阿塔图尔克杯的球队次数', url: TURKEY_SUPER_CUP_URL },
@@ -39,7 +43,7 @@ export const TURKEY_SUPER_CUP_METADATA: CompetitionDataMetadata = {
   ],
   notes: [
     '1966-1998总统杯（含1981、1982国家元首杯）与2006起超级杯统一建档，共52个正式授冠届次；1999-2005停办、2011取消不建荣誉，2026届尚未完赛不预录。2000阿塔图尔克杯及总理杯独立，不并入。',
-    '仅关联库内五队47冠37亚共84条：加拉塔萨雷17/11、贝西克塔斯10/12、费内巴切10/10、特拉布宗体育10/3、伊斯坦布尔巴萨克赛尔0/1；其他库外名次留空并保留原始结果，不新增球队、不自动关联球员。',
+    '本批关联库内球队52冠51亚0季共103条；保留原有球队记录，补录用户指定球队，库外名次留空，不自动关联球员。',
     'RSSSF合计53冠含2000阿塔图尔克杯，须减去贝西克塔斯一冠、加拉塔萨雷一亚，不能照抄11冠或12亚到本赛事。',
     '1968费内巴切包揽联赛及杯赛，按当时规则直接授杯，冠军正常计分，无比赛、无亚军，不虚构参赛数。其他两队届次quantity=2，2025四队制quantity=4。',
     '按官方届次名称归档，year与season保留届次年，实际比赛日期记备注及来源；2020届2021年1月27日、2021届2022年1月5日、2023届2024年4月7日、2025届2026年1月10日完赛，不更名、不重复建立同届。',
@@ -55,7 +59,8 @@ export const TURKEY_SUPER_CUP_CLUBS: SeedClub[] = [
   { uid: '1866', name: '贝西克塔斯' },
   { uid: '1870', name: '费内巴切' },
   { uid: '1879', name: '特拉布宗体育' },
-  { uid: '130343', name: '伊斯坦布尔巴萨克赛尔' }
+  { uid: '130343', name: '伊斯坦布尔巴萨克赛尔' },
+  ...TURKISH_ADDITIONAL_CLUB_SEEDS.map(({ uid, name }) => ({ uid, name }))
 ];
 
 const FINALS: Array<[year: number, champion: string, runnerUp: string | null]> = [
@@ -145,9 +150,19 @@ const existingNames = new Set(TURKEY_SUPER_CUP_CLUBS.map((club) => club.name));
 export const TURKEY_SUPER_CUP_PATCHES: SeedCompetitionPatch[] = FINALS.map(
   ([year, champion, runnerUp]) => {
     const podium = [
-      { placement: CompetitionStandingPlacement.CHAMPION, label: '冠军', name: champion },
+      {
+        placement: CompetitionStandingPlacement.CHAMPION,
+        label: '冠军',
+        name: resolveTurkishClubName(champion, year)
+      },
       ...(runnerUp
-        ? [{ placement: CompetitionStandingPlacement.RUNNER_UP, label: '亚军', name: runnerUp }]
+        ? [
+            {
+              placement: CompetitionStandingPlacement.RUNNER_UP,
+              label: '亚军',
+              name: resolveTurkishClubName(runnerUp, year)
+            }
+          ]
         : [])
     ];
     const missing = podium.filter((row) => !existingNames.has(row.name));

@@ -232,7 +232,7 @@ export async function runTurkeyHistoricalCompetitionSeed(seed: TurkeyHistoricalS
       );
     }
     console.log(
-      `回读通过：${seed.metadata.name}${seed.expected.editions}届、${seed.expected.standings}条，逐年名次、外链、模式及库内三队累计一致。`
+      `回读通过：${seed.metadata.name}${seed.expected.editions}届、${seed.expected.standings}条，逐年名次、外链、模式及库内球队累计一致。`
     );
   }
 

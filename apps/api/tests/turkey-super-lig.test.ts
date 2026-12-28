@@ -14,15 +14,15 @@ const names = (season: string) =>
       bySeason(season).standings.find((row) => row.placement === placement)?.clubName ?? null
   );
 
-test('土超68届，五队67冠63亚49季共179条，逐队统计及外链完整', () => {
+test('土超68届，库内68冠68亚67季共203条，逐队统计及外链完整', () => {
   assert.equal(editions.length, 68);
   assert.equal(new Set(editions.map((edition) => edition.name)).size, 68);
-  assert.equal(clubs.length, 5);
+  assert.equal(clubs.length, 28);
   const rows = editions.flatMap((edition) => edition.standings);
-  assert.equal(rows.length, 179);
+  assert.equal(rows.length, 203);
   assert.deepEqual(
     placements.map((placement) => rows.filter((row) => row.placement === placement).length),
-    [67, 63, 49]
+    [68, 68, 67]
   );
   for (const [name, counts] of [
     ['加拉塔萨雷', [26, 11, 16]],
@@ -71,9 +71,9 @@ test('首届无全国季军，早期联合会杯不混入；各阶段名称对�
 });
 
 test('最终名次不重复阶段荣誉，库外名次留空并保留原名', () => {
-  assert.deepEqual(names('2009-10'), [null, '费内巴切', '加拉塔萨雷']);
+  assert.deepEqual(names('2009-10'), ['布尔萨体育', '费内巴切', '加拉塔萨雷']);
   assert.ok(bySeason('2009-10').remark?.includes('冠军布尔萨体育'));
-  assert.deepEqual(names('2010-11'), ['费内巴切', '特拉布宗体育', null]);
+  assert.deepEqual(names('2010-11'), ['费内巴切', '特拉布宗体育', '布尔萨体育']);
   assert.deepEqual(names('2011-12'), ['加拉塔萨雷', '费内巴切', '特拉布宗体育']);
   assert.deepEqual(names('2025-26'), ['加拉塔萨雷', '费内巴切', '特拉布宗体育']);
   assert.ok(bySeason('2025-26').remark?.includes('77'));

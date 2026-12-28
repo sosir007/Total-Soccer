@@ -1,6 +1,7 @@
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
+import { resolveTurkishClubName } from '../../../turkish-club-seeds.js';
 import { TURKEY_SUPER_LIG_CLUBS } from './turkey-super-lig.js';
 
 export const TURKEY_FIRST_LEAGUE_CODE = 'TURKEY_FIRST_LEAGUE';
@@ -12,95 +13,102 @@ export const TURKEY_FIRST_LEAGUE_METADATA: CompetitionDataMetadata = {
   dataKind: 'competition-patches',
   target: 'club',
   scope: 'domestic',
-  lastVerifiedAt: '2026-12-07',
+  lastVerifiedAt: '2026-12-18',
   sources: [
-    { label: '现行第二级别沿革及冠名', url: TURKEY_FIRST_LEAGUE_URL },
-    { label: '土耳其足协冠军及各赛季档案入口', url: 'https://www.tff.org/default.aspx?pageID=563' },
     {
-      label: '2006-07足协最终榜：伊斯坦布尔BB亚军',
-      url: 'https://www.tff.org/default.aspx?pageID=564'
+      label: '第二级别历届冠军；2005年后第三栏为升级附加赛胜者',
+      url: 'https://www.rsssf.org/tablest/turk2champ.html'
     },
-    {
-      label: '2013-14足协档案：İstanbul BBSK冠军',
-      url: 'https://www.tff.org/default.aspx?pageId=1275'
-    }
+    { label: '逐季最终积分榜及分组沿革', url: TURKEY_FIRST_LEAGUE_URL },
+    { label: '开塞利两队2004年交换名称', url: 'https://en.wikipedia.org/wiki/Kayseri_Erciyesspor' }
   ],
   notes: [
-    '2001-02至2025-26共25届；Türkiye 2. Futbol Ligi A Kategorisi、Lig A及2007起TFF 1. Lig与Bank Asya、PTT、Spor Toto、Trendyol冠名统一建档。现代TFF 2. Lig是三级，不混入。2026-27进行中不录。',
-    '仅关联库内伊斯坦布尔巴萨克赛尔2006-07亚军、2013-14冠军，共1冠1亚2条，历史时名İstanbul BB及İstanbul BBSK对应UID130343。库外冠军保留原文备注，其他库外名次留空，不新增球队、不自动关联球员。',
-    '使用完整联赛最终积分榜前三；升级附加赛胜者不自动改记季军或冠军，1461 Trabzon及二队成绩不归母队。沿用国内二级联赛实际1/0.4/0.25分，每届单冠不分摊，本批1.4分。参赛数未逐季核实，留空。'
+    '2001-02至2025-26共25届，按最终常规联赛积分榜前三；升级附加赛胜者不改记季军，2026-27未完赛不录。',
+    '只关联库内球队，不新增赛事、不自动关联球员；保留来源队名，库外名次留空。青年联合Oftaş、Bursaspor B等二队或独立球队成绩不转母队。',
+    '按用户确认的实体沿革，2004年前Kayserispor成绩归阿辛耶斯堡UID8481880，2004年前Erciyesspor成绩归现开塞利体育UID1875；保留历史队名。',
+    '国内二级联赛实际冠亚季1/0.4/0.25分；每届单冠，无频率、规模或冠军分摊。',
+    'RSSSF第二级别冠军汇总表自2005年起第三栏是附加赛胜者，不能据此认定季军；2006-07马拉蒂亚、2007-08萨卡里亚、2012-13的1461 Trabzon等按完整终榜。1461 Trabzon不归特拉布宗，Yeni Malatyaspor不归旧马拉蒂亚，Gaziantep BB不归Gaziantepspor。',
+    '2003-04来源名Erciyesspor的亚军归现开塞利体育；2004-05季军及2012-13冠军归阿辛耶斯堡。'
   ]
 };
 
-const WINNERS = [
-  'Altay',
-  'Konyaspor',
-  'Sakaryaspor',
-  'Sivasspor',
-  'Bursaspor',
-  'Gençlerbirliği Oftaşspor',
-  'Kocaelispor',
-  'Manisaspor',
-  'Kardemir D.Ç. Karabükspor',
-  'Mersin İdman Yurdu',
-  'Akhisar Belediye Gençlik ve Spor',
-  'Kayseri Erciyesspor',
-  'İstanbul BBSK',
-  'Kayserispor',
-  'Adanaspor',
-  'Sivasspor',
-  'Çaykur Rizespor',
-  'Denizlispor',
-  'Hatayspor',
-  'Adana Demirspor',
-  'MKE Ankaragücü',
-  'Samsunspor',
-  'Eyüpspor',
-  'Kocaelispor',
-  'Erzurumspor FK'
+const FINAL_ROWS: Array<[season: string, champion: string, runnerUp: string, third: string]> = [
+  ['2001-02', 'Altay', 'Elazığspor', 'Adanaspor'],
+  ['2002-03', 'Konyaspor', 'Çaykur Rizespor', 'Akçaabat Sebatspor'],
+  ['2003-04', 'Sakaryaspor', 'Erciyesspor', 'Ankaraspor'],
+  ['2004-05', 'Sivasspor', 'Manisaspor', 'Kayseri Erciyesspor'],
+  ['2005-06', 'Bursaspor', 'Antalyaspor', 'Altay'],
+  ['2006-07', 'Gençlerbirliği Oftaşspor', 'İstanbul BB', 'Malatyaspor'],
+  ['2007-08', 'Kocaelispor', 'Antalyaspor', 'Sakaryaspor'],
+  ['2008-09', 'Manisaspor', 'Diyarbakırspor', 'Boluspor'],
+  ['2009-10', 'Kardemir Karabükspor', 'Bucaspor', 'Adanaspor'],
+  ['2010-11', 'Mersin İdman Yurdu', 'Samsunspor', 'Gaziantep BB'],
+  ['2011-12', 'Akhisar Belediye Gençlik ve Spor', 'Elazığspor', 'Çaykur Rizespor'],
+  ['2012-13', 'Kayseri Erciyesspor', 'Çaykur Rizespor', '1461 Trabzon'],
+  ['2013-14', 'İstanbul BB', 'Balıkesirspor', 'Orduspor'],
+  ['2014-15', 'Kayserispor', 'Osmanlıspor', 'Alanyaspor'],
+  ['2015-16', 'Adanaspor', 'Kardemir Karabükspor', 'Alanyaspor'],
+  ['2016-17', 'Sivasspor', 'Yeni Malatyaspor', 'Eskişehirspor'],
+  ['2017-18', 'Çaykur Rizespor', 'MKE Ankaragücü', 'Boluspor'],
+  ['2018-19', 'Denizlispor', 'Gençlerbirliği', 'Hatayspor'],
+  ['2019-20', 'Hatayspor', 'BB Erzurumspor', 'Adana Demirspor'],
+  ['2020-21', 'Adana Demirspor', 'Giresunspor', 'Samsunspor'],
+  ['2021-22', 'MKE Ankaragücü', 'Ümraniyespor', 'Bandırmaspor'],
+  ['2022-23', 'Samsunspor', 'Çaykur Rizespor', 'Pendikspor'],
+  ['2023-24', 'Eyüpspor', 'Göztepe', 'Sakaryaspor'],
+  ['2024-25', 'Kocaelispor', 'Gençlerbirliği', 'Fatih Karagümrük'],
+  ['2025-26', 'BB Erzurumspor', 'Amed Sportif', 'Esenler Erokspor']
 ];
-const ARCHIVE_PAGE_IDS = [
-  570, 569, 568, 566, 565, 564, 754, 897, 983, 1060, 1156, 1237, 1275, 1319, 1385, 1414, 1441, 1469,
-  1502, 1530, 1580, 1629, 1649, 1731, 1772
-];
-
-export const TURKEY_FIRST_LEAGUE_PATCHES: SeedCompetitionPatch[] = WINNERS.map((champion, i) => {
-  const start = 2001 + i;
-  const season = `${start}-${String(start + 1).slice(-2)}`;
-  const championPlacement = start === 2013;
-  const basaksehir = championPlacement || start === 2006;
-  return {
-    competitionCode: TURKEY_FIRST_LEAGUE_CODE,
-    name: season,
-    season,
-    year: start + 1,
-    quantity: null,
-    standingMode: CompetitionEditionStandingMode.LEAGUE_TOP_THREE,
-    championShare: null,
-    championGroupKey: null,
-    externalUrl: `https://www.tff.org/default.aspx?pageID=${ARCHIVE_PAGE_IDS[i]}`,
-    remark: [
-      `足协档案冠军：${champion}。`,
-      championPlacement
-        ? '时名İstanbul BBSK，对应现有伊斯坦布尔巴萨克赛尔UID130343，冠军78分。'
-        : '冠军球队未入库，对应名次留空。',
-      start === 2006
-        ? '最终前三为Gençlerbirliği Oftaşspor66分、İstanbul BB65分、Malatyaspor61分；İstanbul BB亚军关联巴萨克赛尔UID130343。'
-        : null,
-      '采用最终联赛榜，升级附加赛不改前三名次；其余库外名次留空。'
-    ]
-      .filter(Boolean)
-      .join(' '),
-    standings: basaksehir
-      ? [
-          {
-            clubName: '伊斯坦布尔巴萨克赛尔',
-            placement: championPlacement
-              ? CompetitionStandingPlacement.CHAMPION
-              : CompetitionStandingPlacement.RUNNER_UP,
-            remark: `来源时名：${championPlacement ? 'İstanbul BBSK' : 'İstanbul BB / Büyükşehir Bld.Spor'}，对应现有球队UID130343。`
-          }
-        ]
-      : []
-  };
-});
+export const TURKEY_FIRST_LEAGUE_PATCHES: SeedCompetitionPatch[] = FINAL_ROWS.map(
+  ([season, ...sources]) => {
+    const year = Number(season.slice(0, 4)) + 1;
+    const names = sources.map((source) =>
+      source === 'İstanbul BB' ? '伊斯坦布尔巴萨克赛尔' : resolveTurkishClubName(source, year)
+    );
+    const known = new Set(TURKEY_FIRST_LEAGUE_CLUBS.map((club) => club.name));
+    const placements = [
+      CompetitionStandingPlacement.CHAMPION,
+      CompetitionStandingPlacement.RUNNER_UP,
+      CompetitionStandingPlacement.THIRD_PLACE
+    ];
+    return {
+      competitionCode: TURKEY_FIRST_LEAGUE_CODE,
+      name: season,
+      season,
+      year,
+      quantity: null,
+      standingMode: CompetitionEditionStandingMode.LEAGUE_TOP_THREE,
+      championShare: null,
+      championGroupKey: null,
+      externalUrl: `https://www.rsssf.org/tablest/tur${year < 2010 ? String(year).slice(-2) : year}.html`,
+      remark: [
+        `最终常规联赛前三：${sources.join('、')}。`,
+        '升级附加赛胜者不改写联赛前三；库外名次留空，不自动关联球员。',
+        year === 2004
+          ? '亚军来源名Erciyesspor，按2004年交换名称前实体归现开塞利体育UID1875。'
+          : null,
+        year === 2007
+          ? 'Gençlerbirliği Oftaşspor是独立球队，不归青年联合；马拉蒂亚为联赛季军，升级附加赛冠军Kasımpaşa不改记第三。'
+          : null,
+        year === 2013
+          ? '1461 Trabzon为联赛第三，不归特拉布宗；科尼亚为附加赛胜者、联赛第六，不记季军。'
+          : null,
+        year === 2017 ? 'Yeni Malatyaspor独立于旧Malatyaspor，亚军不归本批马拉蒂亚体育。' : null,
+        year === 2011 ? 'Gaziantep BB独立于Gaziantepspor，季军不归本批加济安泰普体育。' : null
+      ]
+        .filter(Boolean)
+        .join(' '),
+      standings: names.flatMap((clubName, index) =>
+        known.has(clubName)
+          ? [
+              {
+                placement: placements[index],
+                clubName,
+                remark: `最终联赛${['冠军', '亚军', '季军'][index]}；来源名${sources[index]}。`
+              }
+            ]
+          : []
+      )
+    };
+  }
+);

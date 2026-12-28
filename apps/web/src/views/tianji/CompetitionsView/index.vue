@@ -238,6 +238,10 @@ function openCreateCompetitionDialog() {
 }
 
 function changeCompetitionTargetTab() {
+  const rule = honorRuleOptions.value.find((item) => item.value === filters.honorRuleId);
+  if (rule && rule.targetType !== filters.targetType) {
+    filters.honorRuleId = '';
+  }
   filters.page = 1;
   void loadCompetitions();
 }

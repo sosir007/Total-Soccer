@@ -13,13 +13,14 @@ import {
 import { CONFEDERATION_SEEDS, pickSeedCountries } from '../../../../helpers/seed-data.js';
 import {
   TURKEY_PRIME_MINISTERS_CUP_CLUBS,
+  TURKEY_PRIME_MINISTERS_CUP_METADATA,
   TURKEY_PRIME_MINISTERS_CUP_CODE,
   TURKEY_PRIME_MINISTERS_CUP_PATCHES,
   TURKEY_PRIME_MINISTERS_CUP_URL
 } from '../../../../data/competition-results/club/domestic/turkey-prime-ministers-cup.js';
 
 const prisma = new PrismaClient();
-const expected = { editions: 35, standings: 41 };
+const expected = { editions: 35, standings: 62 };
 
 async function verify() {
   const competition = await prisma.competition.findUniqueOrThrow({
@@ -79,7 +80,7 @@ async function verify() {
       assert.equal(standing.club.uid, clubs.get(standing.club.name));
     }
   }
-  console.log('回读通过：土耳其总理杯35届、库内四队24冠17亚共41条，每届来源外链及名次一致。');
+  console.log('回读通过：35届、62条名次，逐届核对一致。');
 }
 
 async function main() {
@@ -110,9 +111,8 @@ async function main() {
     description:
       '土耳其足协组织的历史杯赛，1944创办、1998停办。1944-1950主要由足球锦标赛与全国联赛冠军对阵，1966-1970由第二级别联赛与全国业余锦标赛冠军对阵，1971起主要由顶级联赛和杯赛亚军参加，存在资格递补例外。三阶段统一建档，与总统杯/超级杯、土耳其杯、阿塔图尔克杯独立。',
     dataComplete: false,
-    dataUpdatedAt: new Date('2026-12-07T00:00:00.000Z'),
-    dataRemark:
-      '1944-1947、1950、1966-1981及1985-1998共35届，仅关联库内四队24冠17亚共41条：费内巴切8/7、贝西克塔斯6/2、特拉布宗体育5/6、加拉塔萨雷5/2；库外名次留空并保留结果，不新增俱乐部、不自动关联球员。停办届次不建荣誉，不并入1998或2000阿塔图尔克杯。特拉布宗伊德曼奥贾不映射特拉布宗体育；阿达纳德米尔与阿达纳体育分别记录。1976、1987、1995点球比分来源冲突但冠亚军一致，暂不写死具体点球比分。按确认的项目权重归国内三级杯赛，仅冠亚军，基础1/0.5乘默认国家系数0.5后为0.5/0.25分，无频率、规模或冠军分摊，无季殿军。自然年归档，每届两队，附RSSSF来源外链。',
+    dataUpdatedAt: new Date(`${TURKEY_PRIME_MINISTERS_CUP_METADATA.lastVerifiedAt}T00:00:00.000Z`),
+    dataRemark: TURKEY_PRIME_MINISTERS_CUP_METADATA.notes!.join(' '),
     enabled: true,
     includeInStats: true,
     sortOrder: 7990
@@ -142,7 +142,7 @@ async function main() {
     prisma,
     patches: TURKEY_PRIME_MINISTERS_CUP_PATCHES,
     expected,
-    completedMessage: '土耳其总理杯35届 / 库内四队41条冠亚军荣誉录入完成。'
+    completedMessage: '35届 / 62条名次录入完成。'
   });
   await verify();
 }

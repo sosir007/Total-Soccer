@@ -21,5 +21,5 @@ void runTurkeyHistoricalCompetitionSeed({
   clubs,
   patches,
   counts,
-  expected: { editions: 16, standings: 13 }
+  expected: { editions: 16, standings: 25 }
 });

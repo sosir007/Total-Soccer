@@ -55,7 +55,7 @@ const seeds = [
     isLoan: false
   },
   {
-    uid: '9000000005',
+    uid: '552241',
     name: '拉姆康德拉',
     startYear: 1939,
     endYear: 1939,
@@ -83,7 +83,7 @@ async function main() {
         await tx.club.count({
           where: {
             OR: [
-              { uid: '9000000005' },
+              { uid: '552241' },
               { englishName: 'Drumcondra FC' },
               { name: { in: ['拉姆康德拉', '德拉姆康德拉'] } }
             ]
@@ -93,13 +93,13 @@ async function main() {
       );
       const ireland = await tx.country.findFirstOrThrow({ where: { name: '爱尔兰' } });
       if (!apply) {
-        console.log('预检：需创建拉姆康德拉，临时UID 9000000005');
+        console.log('预检：需创建拉姆康德拉，UID 552241');
         return;
       }
       drum = await tx.club.create({
         data: {
           importKey: 'manual:drumcondra',
-          uid: '9000000005',
+          uid: '552241',
           name: '拉姆康德拉',
           englishName: 'Drumcondra FC',
           alias: '德拉姆康德拉',
@@ -111,7 +111,7 @@ async function main() {
           federation: ireland.federation,
           federationId: ireland.federationId,
           externalUrl: 'https://en.wikipedia.org/wiki/Drumcondra_F.C.',
-          remark: '用户指定站内临时UID，后续确认正式UID后替换。历史球队，暂不展示。'
+          remark: '历史球队，暂不展示。'
         }
       });
     }
@@ -132,16 +132,15 @@ async function main() {
       return {
         ...common,
         ...data,
-        showInProfile: uid !== '9000000005',
-        showInClubProfile: uid !== '9000000005',
+        showInProfile: true,
+        showInClubProfile: uid !== '552241',
         careerType: PlayerCareerType.CLUB,
         clubId: matches[0].id,
         countryId: null,
         isLegend: ['1592', '700', '602'].includes(uid),
         isRepresentative: uid === '602',
         sortOrder: index + 1,
-        remark:
-          '按用户确认录入。拉茨98/27为联赛数据；普雷斯顿157/55、阿森纳261/27为全赛事；拉姆康德拉1939年9月两场杯赛，进球与助攻未知留空，隐藏此段展示。赛季按1922-23至1924-25、1925-26至1928-29、1929-30至1936-37；1939年9月对应1939-40。来源：https://en.wikipedia.org/wiki/Alex_James_(footballer)'
+        remark: `按用户确认录入。拉茨98/27为联赛数据；普雷斯顿157/55、阿森纳261/27为全赛事；拉姆康德拉1939年9月两场杯赛，进球与助攻未知留空，${uid === '552241' ? '仅在球员详情展示，不在俱乐部详情展示' : '隐藏此段展示'}。赛季按1922-23至1924-25、1925-26至1928-29、1929-30至1936-37；1939年9月对应1939-40。来源：https://en.wikipedia.org/wiki/Alex_James_(footballer)`
       };
     });
     const data = [
@@ -199,7 +198,7 @@ async function main() {
   if (!apply && !verifyOnly) return;
   const detail = await new PlayersService(prisma).findOne(playerId);
   assert.equal(detail.careers.length, 5);
-  assert.equal(detail.profileClubCareers.length, 3);
+  assert.equal(detail.profileClubCareers.length, 4);
   assert.equal(detail.representativeClubCareer?.club?.uid, '602');
   assert.deepEqual(
     [...new Set(detail.careers.filter((c) => c.isLegend).map((c) => c.club?.uid))].sort(),

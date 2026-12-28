@@ -1,5 +1,6 @@
 import { QATAR_BALKAN_CLUB_SEEDS } from './qatar-balkan-club-seeds.js';
 import { ROMANIAN_CLUB_SEEDS } from './romanian-club-seeds.js';
+import { TURKISH_ADDITIONAL_CLUB_SEEDS } from './turkish-club-seeds.js';
 import type { SeedClub } from '../helpers/competition-seed.js';
 
 export type ManualClubSeed = Omit<SeedClub, 'uid'> & {
@@ -10,6 +11,7 @@ export type ManualClubSeed = Omit<SeedClub, 'uid'> & {
 };
 
 export const MANUAL_CLUB_SEEDS: ManualClubSeed[] = [
+  ...TURKISH_ADDITIONAL_CLUB_SEEDS,
   ...QATAR_BALKAN_CLUB_SEEDS,
   ...ROMANIAN_CLUB_SEEDS,
   {

@@ -14,12 +14,13 @@ import { CONFEDERATION_SEEDS, pickSeedCountries } from '../../../../helpers/seed
 import {
   TURKEY_SECOND_DIVISION_CLUBS as clubs,
   TURKEY_SECOND_DIVISION_CODE as code,
+  TURKEY_SECOND_DIVISION_METADATA as metadata,
   TURKEY_SECOND_DIVISION_PATCHES as patches,
   TURKEY_SECOND_DIVISION_URL as url
 } from '../../../../data/competition-results/club/domestic/turkey-second-division.js';
 
 const prisma = new PrismaClient();
-const expected = { editions: 78, standings: 3 };
+const expected = { editions: 78, standings: 107 };
 const profile = {
   name: '土耳其足球乙级联赛（旧）',
   englishName: 'Turkish Second Football League',
@@ -35,9 +36,8 @@ const profile = {
   description:
     '1963-64创办的土耳其旧全国第二级别联赛，历史红白组及A/B/C/D组分别建档。2001年改制后旧赛事终止，二级由Category A承接并发展为TFF 1. Lig；现代同名TFF 2. Lig为三级，不能继续按二级录入。',
   dataComplete: false,
-  dataUpdatedAt: new Date('2026-12-07T00:00:00.000Z'),
-  dataRemark:
-    '1963-64至2000-01共38个赛季，历史分组分别建档后78届；仅关联库内特拉布宗体育1971-72、1972-73红组亚军及1973-74红组冠军，共1冠2亚3条、1.3分。1973-74足协列两个冠军，红组冠军按1/2计0.5分，两亚各0.4分。库外冠军保留备注，其他名次留空，不新增球队、不自动关联球员。1992起只认最终升级组，不录首阶段及分类组前三；伊斯坦布尔BB1997-98阶段第三不记季军，其1992-93、1996-97冠军为三级。1965-66官方列两冠但最终组冠亚口径有冲突，无库内对应球队暂留空。参赛数未逐季核完留空，每届有来源。',
+  dataUpdatedAt: new Date(`${metadata.lastVerifiedAt}T00:00:00.000Z`),
+  dataRemark: metadata.notes!.join(' '),
   enabled: true,
   includeInStats: true,
   sortOrder: 7990
@@ -86,7 +86,7 @@ async function verify() {
     ['CHAMPION', 'RUNNER_UP', 'THIRD_PLACE'].map(
       (p) => standings.filter((r) => r.placement === p).length
     ),
-    [1, 2, 0]
+    [44, 35, 28]
   );
   const clubUids = new Map(clubs.map((c) => [c.name, c.uid]));
   for (const source of patches) {
@@ -112,9 +112,7 @@ async function verify() {
       assert.equal(standing.club.uid, clubUids.get(standing.club.name));
     }
   }
-  console.log(
-    '回读通过：土耳其足球乙级联赛（旧）78届、3条库内荣誉，来源、名次、球队UID及分摊字段一致。'
-  );
+  console.log('回读通过：78届、107条名次，逐届核对一致。');
 }
 
 async function main() {
@@ -155,7 +153,7 @@ async function main() {
     prisma,
     patches,
     expected,
-    completedMessage: '土耳其足球乙级联赛（旧）78届 / 3条库内球队荣誉录入完成。'
+    completedMessage: '78届 / 107条名次录入完成。'
   });
   await verify();
 }

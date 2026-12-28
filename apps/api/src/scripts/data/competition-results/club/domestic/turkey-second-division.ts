@@ -1,6 +1,7 @@
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
+import { resolveTurkishClubName } from '../../../turkish-club-seeds.js';
 import { TURKEY_SUPER_LIG_CLUBS } from './turkey-super-lig.js';
 
 export const TURKEY_SECOND_DIVISION_CODE = 'TURKEY_SECOND_DIVISION';
@@ -12,154 +13,171 @@ export const TURKEY_SECOND_DIVISION_METADATA: CompetitionDataMetadata = {
   dataKind: 'competition-patches',
   target: 'club',
   scope: 'domestic',
-  lastVerifiedAt: '2026-12-07',
+  lastVerifiedAt: '2026-12-18',
   sources: [
-    { label: '旧二级联赛沿革及历季分组，2001年后第三级别不纳入', url: TURKEY_SECOND_DIVISION_URL },
-    { label: '土耳其足协历届冠军档案', url: 'https://www.tff.org/default.aspx?pageID=563' },
     {
-      label: '特拉布宗各赛季级别及排名',
-      url: 'https://en.wikipedia.org/wiki/List_of_Trabzonspor_seasons'
+      label: '第二级别历届冠军；2005年后第三栏为升级附加赛胜者',
+      url: 'https://www.rsssf.org/tablest/turk2champ.html'
     },
-    {
-      label: '1971-72红组最终积分榜',
-      url: 'https://tr.wikipedia.org/wiki/1971-72_T%C3%BCrkiye_2._Futbol_Ligi'
-    },
-    {
-      label: '1972-73红组最终积分榜',
-      url: 'https://tr.wikipedia.org/wiki/1972-73_T%C3%BCrkiye_2._Futbol_Ligi'
-    },
-    {
-      label: '1973-74两组冠军及组间比赛用途',
-      url: 'https://tr.wikipedia.org/wiki/1973-74_T%C3%BCrkiye_2._Futbol_Ligi'
-    },
-    {
-      label: '1997-98首阶段、分类组与最终升级组分别列出',
-      url: 'https://tr.wikipedia.org/wiki/1997-98_T%C3%BCrkiye_2._Futbol_Ligi'
-    }
+    { label: '逐季最终积分榜及分组沿革', url: TURKEY_SECOND_DIVISION_URL },
+    { label: '开塞利两队2004年交换名称', url: 'https://en.wikipedia.org/wiki/Kayseri_Erciyesspor' }
   ],
   notes: [
-    '仅1963-64至2000-01第二级别阶段，共38个赛季，1966-67至1991-92分组分别建档后78届；2001-02起另建TFF 1. Lig，现代TFF 2. Lig为第三级别，不纳入。',
-    '只关联库内特拉布宗体育1971-72、1972-73红组亚军及1973-74红组冠军，共1冠2亚3条；库外冠军保留原文备注，其余名次留空，不新增球队、不自动关联球员。参赛数本批未逐季核完，留空。',
-    '1966-79红白组、1979-80 A/B组、1980-81及1983-92 A/B/C组、1981-83 A/B/C/D组分别建档；同季championShare包含全部官方组冠军，次数及亚季军分不折减。',
-    '1973-74组间0-0、点球宗古尔达克4-3胜，用于确定青年及体育部杯参赛队；足协仍列宗古尔达克与特拉布宗两队冠军，特拉布宗红组冠军按1/2计0.5分，不能改记总亚军。',
-    '1965-66足协冠军档案列Eskişehirspor及Altınordu，逐季资料又分最终组冠亚；无库内对应球队，本批仅保留冲突说明，不推定两组冠军或录入争议名次。',
-    '1992-93起采用最终升级组排名，不录首阶段及分类组前三；伊斯坦布尔BB1997-98首阶段第三、分类组第一均非全国季军，1992-93及1996-97冠军属于当时第三级别，不录。1461 Trabzon及二队成绩不转母队。',
-    '沿用国内二级联赛实际冠亚季1/0.4/0.25分；特拉布宗一冠0.5分、两亚各0.4分，共1.3分，不新增计分规则。'
+    '1963-64至2000-01共38季、历史独立分组后78届；1965-66及1992-93起只取最终升级组，不录首阶段、分类组或升级附加赛名次。',
+    '只关联库内球队，不新增赛事、不自动关联球员；保留来源队名，库外名次留空。青年联合Oftaş、Bursaspor B等二队或独立球队成绩不转母队。',
+    '按用户确认的实体沿革，2004年前Kayserispor成绩归阿辛耶斯堡UID8481880，2004年前Erciyesspor成绩归现开塞利体育UID1875；保留历史队名。',
+    '国内二级联赛实际冠亚季1/0.4/0.25分。独立赛区的冠军按该季全部官方组冠军数分摊，包含库外冠军，亚季军及次数不折减。',
+    '1965-66按最终升级组Eskişehirspor、Altınordu、Bursaspor排序：埃斯基谢希尔冠军、布尔萨季军；来源概述将两支升级队同列冠军，保留分歧说明，不重复录首阶段或另造并列冠军。',
+    '1973-74特拉布宗红组冠军与宗古尔达克白组冠军分别保留；组间点球赛负者不降为总亚军。'
   ]
 };
 
-// 分组依当届资料标注；首阶段和分类保级组不作为独立荣誉届次。
-const GROUP_WINNERS: Array<[start: number, groups: string[], winners: string[]]> = [
-  [1966, ['红', '白'], ['Mersin İdman Yurdu', 'Bursaspor']],
-  [1967, ['红', '白'], ['İstanbulspor', 'İzmirspor']],
-  [1968, ['红', '白'], ['MKE Ankaragücü', 'Samsunspor']],
-  [1969, ['红', '白'], ['Karşıyaka', 'Boluspor']],
-  [1970, ['红', '白'], ['Adanaspor', 'Giresunspor']],
-  [1971, ['红', '白'], ['PTT', 'Şekerspor']],
-  [1972, ['红', '白'], ['Kayserispor', 'Adana Demirspor']],
-  [1973, ['红', '白'], ['Trabzonspor', 'Zonguldakspor']],
-  [1974, ['红', '白'], ['Orduspor', 'Balıkesirspor']],
-  [1975, ['红', '白'], ['Mersin İdman Yurdu', 'Samsunspor']],
-  [1976, ['红', '白'], ['Diyarbakırspor', 'MKE Ankaragücü']],
-  [1977, ['红', '白'], ['MKE Kırıkkalespor', 'Göztepe']],
-  [1978, ['红', '白'], ['Gaziantepspor', 'Çaykur Rizespor']],
-  [1979, ['A', 'B'], ['Mersin İdman Yurdu', 'Kocaelispor']],
-  [1980, ['A', 'B', 'C'], ['Göztepe', 'Sakaryaspor', 'Diyarbakırspor']],
-  [1981, ['A', 'B', 'C', 'D'], ['Sarıyer', 'Antalyaspor', 'Mersin İdman Yurdu', 'Samsunspor']],
-  [1982, ['A', 'B', 'C', 'D'], ['Karagümrük', 'Denizlispor', 'Gençlerbirliği', 'Orduspor']],
-  [1983, ['A', 'B', 'C'], ['Eskişehirspor', 'Altay', 'Malatyaspor']],
-  [1984, ['A', 'B', 'C'], ['Çaykur Rizespor', 'Kayserispor', 'Samsunspor']],
-  [1985, ['A', 'B', 'C'], ['Diyarbakırspor', 'Boluspor', 'Antalyaspor']],
-  [1986, ['A', 'B', 'C'], ['Adana Demirspor', 'Karşıyaka', 'Sakaryaspor']],
-  [1987, ['A', 'B', 'C'], ['Adanaspor', 'Kahramanmaraşspor', 'Konyaspor']],
-  [1988, ['A', 'B', 'C'], ['Gençlerbirliği', 'Bursaspor Amatör', 'Zeytinburnuspor']],
-  [1989, ['A', 'B', 'C'], ['Bakırköyspor', 'Aydınspor', 'Gaziantepspor']],
-  [1990, ['A', 'B', 'C'], ['Samsunspor', 'Altay', 'Adana Demirspor']],
-  [1991, ['A', 'B', 'C'], ['Kocaelispor', 'Karşıyaka', 'Kayserispor']]
+const FINAL_ROWS: Array<
+  [
+    season: string,
+    group: string | null,
+    share: number | null,
+    champion: string,
+    runnerUp: string,
+    third: string
+  ]
+> = [
+  ['1963-64', null, null, 'Şekerspor', 'Adana Demirspor', 'Beylerbeyi'],
+  ['1964-65', null, null, 'Vefa', 'Bursaspor', 'Çukurova İdman Yurdu'],
+  ['1965-66', null, null, 'Eskişehirspor', 'Altınordu', 'Bursaspor'],
+  ['1966-67', '红', 2, 'Mersin İdman Yurdu', 'Beykoz', 'Sarıyer'],
+  ['1966-67', '白', 2, 'Bursaspor', 'Samsunspor', 'Kütahyaspor'],
+  ['1967-68', '红', 2, 'İstanbulspor', 'Denizlispor', 'Zonguldakspor'],
+  ['1967-68', '白', 2, 'İzmirspor', 'Samsunspor', 'Balıkesirspor'],
+  ['1968-69', '红', 2, 'MKE Ankaragücü', 'Denizlispor', 'Orduspor'],
+  ['1968-69', '白', 2, 'Samsunspor', 'Boluspor', 'Kütahyaspor'],
+  ['1969-70', '红', 2, 'Karşıyaka', 'Adanaspor', 'Denizlispor'],
+  ['1969-70', '白', 2, 'Boluspor', 'Balıkesirspor', 'Kütahyaspor'],
+  ['1970-71', '红', 2, 'Adanaspor', 'İzmirspor', 'Orduspor'],
+  ['1970-71', '白', 2, 'Giresunspor', 'Balıkesirspor', 'Şekerspor'],
+  ['1971-72', '红', 2, 'PTT', 'Trabzonspor', 'Orduspor'],
+  ['1971-72', '白', 2, 'Şekerspor', 'Sivasspor', 'Adana Demirspor'],
+  ['1972-73', '红', 2, 'Kayserispor', 'Trabzonspor', 'Gaziantepspor'],
+  ['1972-73', '白', 2, 'Adana Demirspor', 'Sivasspor', 'Zonguldakspor'],
+  ['1973-74', '红', 2, 'Trabzonspor', 'Sakaryaspor', 'Gaziantepspor'],
+  ['1973-74', '白', 2, 'Zonguldakspor', 'Şekerspor', 'Tirespor'],
+  ['1974-75', '红', 2, 'Orduspor', 'Gaziantepspor', 'Mersin İdman Yurdu'],
+  ['1974-75', '白', 2, 'Balıkesirspor', 'Şekerspor', 'Ankara Demirspor'],
+  ['1975-76', '红', 2, 'Mersin İdman Yurdu', 'Kayserispor', 'MKE Kırıkkalespor'],
+  ['1975-76', '白', 2, 'Samsunspor', 'Aydınspor', 'İskenderunspor'],
+  ['1976-77', '红', 2, 'Diyarbakırspor', 'Kayserispor', 'Sarıyer'],
+  ['1976-77', '白', 2, 'MKE Ankaragücü', 'Aydınspor', 'Altınordu'],
+  ['1977-78', '红', 2, 'MKE Kırıkkalespor', 'Gaziantepspor', 'Düzcespor'],
+  ['1977-78', '白', 2, 'Göztepe', 'Rizespor', 'Şekerspor'],
+  ['1978-79', '红', 2, 'Gaziantepspor', 'Kayserispor', 'Antalyaspor'],
+  ['1978-79', '白', 2, 'Rizespor', 'MKE Ankaragücü', 'Şekerspor'],
+  ['1979-80', 'A', 2, 'Mersin İdman Yurdu', 'Boluspor', 'Samsunspor'],
+  ['1979-80', 'B', 2, 'Kocaelispor', 'Düzcespor', 'Antalyaspor'],
+  ['1980-81', 'A', 3, 'Göztepe', 'Karşıyaka', 'Altınordu'],
+  ['1980-81', 'B', 3, 'Sakaryaspor', 'MKE Ankaragücü', 'Sarıyer'],
+  ['1980-81', 'C', 3, 'Diyarbakırspor', 'Samsunspor', 'Erzurumspor'],
+  ['1981-82', 'A', 4, 'Sarıyer', 'Düzcespor', 'Üsküdar Anadolu'],
+  ['1981-82', 'B', 4, 'Antalyaspor', 'Karşıyaka', 'İzmirspor'],
+  ['1981-82', 'C', 4, 'Mersin İdman Yurdu', 'Kayserispor', 'Gençlerbirliği'],
+  ['1981-82', 'D', 4, 'Samsunspor', 'Rizespor', 'Erzurumspor'],
+  ['1982-83', 'A', 4, 'Karagümrük', 'Üsküdar Anadolu', 'Edirnespor'],
+  ['1982-83', 'B', 4, 'Denizlispor', 'Karşıyaka', 'Altınordu'],
+  ['1982-83', 'C', 4, 'Gençlerbirliği', 'Eskişehirspor', 'Kayserispor'],
+  ['1982-83', 'D', 4, 'Orduspor', 'İskenderunspor', 'Malatyaspor'],
+  ['1983-84', 'A', 3, 'Eskişehirspor', 'Karşıyaka', 'Samsunspor'],
+  ['1983-84', 'B', 3, 'Altay', 'Mersin İdman Yurdu', 'Altınordu'],
+  ['1983-84', 'C', 3, 'Malatyaspor', 'İskenderunspor', 'Diyarbakırspor'],
+  ['1984-85', 'A', 3, 'Rizespor', 'Diyarbakırspor', 'Gaziantepspor'],
+  ['1984-85', 'B', 3, 'Kayserispor', 'Konyaspor', 'Göztepe'],
+  ['1984-85', 'C', 3, 'Samsunspor', 'Karşıyaka', 'PTT'],
+  ['1985-86', 'A', 3, 'Diyarbakırspor', 'Adana Demirspor', 'İskenderunspor'],
+  ['1985-86', 'B', 3, 'Boluspor', 'Tarsus İdman Yurdu Erkutspor', 'Yeni Afyonspor'],
+  ['1985-86', 'C', 3, 'Antalyaspor', 'Adanaspor', 'PTT'],
+  ['1986-87', 'A', 3, 'Adana Demirspor', 'Kahramanmaraşspor', 'Kayserispor'],
+  ['1986-87', 'B', 3, 'Karşıyaka', 'İzmirspor', 'PTT'],
+  ['1986-87', 'C', 3, 'Sakaryaspor', 'Konyaspor', 'Bakırköyspor'],
+  ['1987-88', 'A', 3, 'Adanaspor', 'Petrol Ofisi', 'Çarşambaspor'],
+  ['1987-88', 'B', 3, 'Kahramanmaraşspor', 'Antalyaspor', 'Sönmez Filamentspor'],
+  ['1987-88', 'C', 3, 'Konyaspor', 'Zeytinburnuspor', 'Bakırköyspor'],
+  ['1988-89', 'A', 3, 'Gençlerbirliği', 'Orduspor', 'Gaziantepspor'],
+  ['1988-89', 'B', 3, 'Bursaspor B', 'Bakırköyspor', 'İnegölspor'],
+  ['1988-89', 'C', 3, 'Zeytinburnuspor', 'Denizlispor', 'Kuşadasıspor'],
+  ['1989-90', 'A', 3, 'Bakırköyspor', 'Eyüpspor', 'Rizespor'],
+  ['1989-90', 'B', 3, 'Aydınspor', 'Göztepe', 'Antalyaspor'],
+  ['1989-90', 'C', 3, 'Gaziantepspor', 'Petrol Ofisi', 'Mersin İdman Yurdu'],
+  ['1990-91', 'A', 3, 'Samsunspor', 'Kocaelispor', 'Eskişehirspor'],
+  ['1990-91', 'B', 3, 'Altay', 'Göztepe', 'Denizlispor'],
+  ['1990-91', 'C', 3, 'Adana Demirspor', 'Malatyaspor', 'Mersin İdman Yurdu'],
+  ['1991-92', 'A', 3, 'Kocaelispor', 'Zeytinburnuspor', 'Düzce Doğsanspor'],
+  ['1991-92', 'B', 3, 'Karşıyaka', 'Antalyaspor', 'Denizlispor'],
+  ['1991-92', 'C', 3, 'Kayserispor', 'Petrol Ofisi', 'Adanaspor'],
+  ['1992-93', null, null, 'Samsunspor', 'Zeytinburnuspor', 'DÇ Karabükspor'],
+  ['1993-94', null, null, 'Petrol Ofisi', 'Denizlispor', 'Vanspor'],
+  ['1994-95', null, null, 'Karşıyaka', 'İstanbulspor', 'Eskişehirspor'],
+  ['1995-96', null, null, 'Çanakkale Dardanelspor', 'Sarıyer', 'KDÇ Karabükspor'],
+  ['1996-97', null, null, 'KDÇ Karabükspor', 'Kayserispor', 'Zonguldakspor'],
+  ['1997-98', null, null, 'Erzurumspor', 'Adanaspor', 'Denizlispor'],
+  ['1998-99', null, null, 'Vanspor', 'Denizlispor', 'Göztepe'],
+  ['1999-2000', null, null, 'Yimpaş Yozgatspor', 'Siirt Jetpaspor', 'Çaykur Rizespor'],
+  ['2000-01', null, null, 'Göztepe', 'Diyarbakırspor', 'Konyaspor']
 ];
-const SINGLE_WINNERS: Array<[start: number, champion: string]> = [
-  [1963, 'Şekerspor'],
-  [1964, 'Vefa'],
-  [1965, 'Eskişehirspor / Altınordu（足协档案列两队，最终组冠亚口径待核）'],
-  [1992, 'Samsunspor'],
-  [1993, 'Petrol Ofisi'],
-  [1994, 'Karşıyaka'],
-  [1995, 'Çanakkale Dardanelspor'],
-  [1996, 'Kardemir D.Ç. Karabükspor'],
-  [1997, 'Erzurumspor'],
-  [1998, 'Vanspor'],
-  [1999, 'Yimpaş Yozgatspor'],
-  [2000, 'Göztepe']
-];
-
-function buildEdition(
-  start: number,
-  champion: string,
-  group?: string,
-  share?: number
-): SeedCompetitionPatch {
-  const season = `${start}-${start === 1999 ? '2000' : String(start + 1).slice(-2)}`;
-  const trabzon = group === '红' && start >= 1971 && start <= 1973;
-  const championPlacement = start === 1973;
-  return {
-    competitionCode: TURKEY_SECOND_DIVISION_CODE,
-    name: `${season}${group ? ` ${group}组` : ''}`,
-    season,
-    year: start + 1,
-    quantity: null,
-    standingMode: CompetitionEditionStandingMode.LEAGUE_TOP_THREE,
-    championShare: share ?? null,
-    championGroupKey: share ? `${TURKEY_SECOND_DIVISION_CODE}:${season}` : null,
-    externalUrl:
-      trabzon || start === 1997
-        ? `https://tr.wikipedia.org/wiki/${start}-${String(start + 1).slice(-2)}_T%C3%BCrkiye_2._Futbol_Ligi`
-        : 'https://www.tff.org/default.aspx?pageID=563',
-    remark: [
-      `${group ? `${group}组` : '足协档案'}冠军：${champion}。`,
-      champion === 'Trabzonspor'
-        ? '关联库内特拉布宗体育UID1879。'
-        : '冠军球队未入库，名次留空；其余未关联名次亦留空。',
-      group
-        ? `该季${share}个组冠军按1/${share}分摊冠军分，分母包含库外球队；次数及亚季军分不折减。`
-        : null,
-      trabzon && !championPlacement
-        ? `特拉布宗体育为红组亚军，并非全国统一亚军；${start === 1971 ? 'PTT39分、特拉布宗37分、Orduspor33分' : 'Kayserispor与特拉布宗同为39分，按净胜差分列前二'}。`
-        : null,
-      trabzon && championPlacement
-        ? '足协同时列Zonguldakspor与Trabzonspor冠军；组间点球4-3负于宗古尔达克不取消红组冠军，不能改记全国亚军。'
-        : null,
-      start >= 1992 ? '只采用最终升级组排名，首阶段分组及分类组名次、升级附加赛不另记荣誉。' : null,
-      start === 1997
-        ? '最终升级组前三Erzurumspor、Adanaspor、Denizlispor；伊斯坦布尔BB首阶段第三、分类组第一均不记全国前三。'
-        : null,
-      start === 1965
-        ? '足协档案与最终组冠亚说明存在口径差异；无库内对应球队，暂不录争议名次或推定分组。'
-        : null,
-      start === 1988 && group === 'B'
-        ? 'Bursaspor Amatör为二队，因资格不能升级；冠军不因升级资格取消，也不转给布尔萨一线队。'
-        : null
-    ]
-      .filter(Boolean)
-      .join(' '),
-    standings: trabzon
-      ? [
-          {
-            clubName: '特拉布宗体育',
-            placement: championPlacement
-              ? CompetitionStandingPlacement.CHAMPION
-              : CompetitionStandingPlacement.RUNNER_UP,
-            remark: championPlacement
-              ? '红组冠军，足协与宗古尔达克同列冠军，按1/2计0.5分。'
-              : '红组亚军，按0.4分计，非全国统一亚军。'
-          }
-        ]
-      : []
-  };
-}
-
-export const TURKEY_SECOND_DIVISION_PATCHES: SeedCompetitionPatch[] = [
-  ...SINGLE_WINNERS.map(([start, champion]) => buildEdition(start, champion)),
-  ...GROUP_WINNERS.flatMap(([start, groups, winners]) =>
-    groups.map((group, i) => buildEdition(start, winners[i], group, groups.length))
-  )
-].sort((a, b) => a.year! - b.year!);
+export const TURKEY_SECOND_DIVISION_PATCHES: SeedCompetitionPatch[] = FINAL_ROWS.map(
+  ([season, group, share, ...sources]) => {
+    const start = Number(season.slice(0, 4));
+    const year = start + 1;
+    const names = sources.map((source) =>
+      resolveTurkishClubName(
+        source === 'Çukurova İdman Yurdu' ? 'Mersin İdman Yurdu' : source,
+        year
+      )
+    );
+    const known = new Set(TURKEY_SECOND_DIVISION_CLUBS.map((club) => club.name));
+    const placements = [
+      CompetitionStandingPlacement.CHAMPION,
+      CompetitionStandingPlacement.RUNNER_UP,
+      CompetitionStandingPlacement.THIRD_PLACE
+    ];
+    return {
+      competitionCode: TURKEY_SECOND_DIVISION_CODE,
+      name: `${season}${group ? ` ${group}组` : ''}`,
+      season,
+      year,
+      quantity: null,
+      standingMode: CompetitionEditionStandingMode.LEAGUE_TOP_THREE,
+      championShare: share,
+      championGroupKey: share ? `${TURKEY_SECOND_DIVISION_CODE}:${season}` : null,
+      externalUrl: `https://tr.wikipedia.org/wiki/${start}-${start === 1999 ? '2000' : String(year).slice(-2)}_T%C3%BCrkiye_2._Futbol_Ligi`,
+      remark: [
+        `${group ? `${group}组` : '最终升级组'}最终前三：${sources.join('、')}。`,
+        group
+          ? `该季${share}个组冠军按1/${share}分摊冠军分；次数及亚季军不折减。`
+          : '按最终完整积分榜，首阶段、分类组和升级附加赛不另记荣誉。',
+        start === 1965
+          ? '1965-66来源概述将两支升级队同列冠军；按最终升级组Eskişehirspor第一、Altınordu第二、Bursaspor第三，不另造并列冠军。'
+          : null,
+        start === 1973
+          ? '特拉布宗与宗古尔达克均为组冠军，组间点球赛不取消红组冠军或改记总亚军。'
+          : null,
+        start === 1988 && group === 'B' ? 'Bursaspor B为二队，冠军不转布尔萨一线队。' : null,
+        start === 1997 ? '伊斯坦布尔BB首阶段第三、分类组第一均不记全国前三。' : null,
+        sources.some((source) => source === 'Kayserispor')
+          ? '来源时名Kayserispor，按2004年前实体沿革归阿辛耶斯堡UID8481880。'
+          : null,
+        '库外名次留空，不自动关联球员。'
+      ]
+        .filter(Boolean)
+        .join(' '),
+      standings: names.flatMap((clubName, index) =>
+        known.has(clubName)
+          ? [
+              {
+                placement: placements[index],
+                clubName,
+                remark: `${group ? `${group}组` : '最终升级组'}最终${['冠军', '亚军', '季军'][index]}；来源名${sources[index]}。${group && index > 0 ? '非全国统一亚季军。' : ''}`
+              }
+            ]
+          : []
+      )
+    };
+  }
+);

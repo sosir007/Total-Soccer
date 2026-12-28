@@ -59,7 +59,7 @@ async function preflight(db: Prisma.TransactionClient) {
   assert.equal(standings.length, expected.standings);
   assert.deepEqual(
     placements.map((p) => standings.filter((row) => row.placement === p).length),
-    [9, 12]
+    [10, 13]
   );
   for (const [name, expectedCounts] of Object.entries(counts)) {
     assert.deepEqual(
@@ -140,7 +140,7 @@ async function preflight(db: Prisma.TransactionClient) {
   return { mapped, existing };
 }
 
-// 除本赛事和14队的荣誉分数/计数缓存外，保留已有实体和名次；包含国家队BALKAN_CUP。
+// 除本赛事和16队的荣誉分数/计数缓存外，保留已有实体和名次；包含国家队BALKAN_CUP。
 async function protectedData(db: Prisma.TransactionClient, affectedIds: string[]) {
   const clubRows = (await db.club.findMany(ordered)).map((row) =>
     Object.fromEntries(
@@ -238,8 +238,8 @@ async function verifyCaches(db: Prisma.TransactionClient) {
   const summaries = await service['getClubHonorSummaryStats'](ids);
   const stats = await catalog.getClubStandingStats(ids);
   const summary = await service.findHonorSummary({ competitionId: existing.id, pageSize: '100' });
-  assert.equal(summary.total, 14);
-  assert.equal(round(summary.items.reduce((sum, row) => sum + row.honorScore, 0)), 15);
+  assert.equal(summary.total, 16);
+  assert.equal(round(summary.items.reduce((sum, row) => sum + row.honorScore, 0)), 16.5);
   for (const row of summary.items) {
     assert.deepEqual([row.championCount, row.runnerUpCount], counts[row.name], row.name);
     assert.equal(row.thirdPlaceCount, 0);
@@ -278,7 +278,7 @@ async function main() {
     // 已完整录入时只回读，不改ID、时间戳或重复创建荣誉。
     await verify(prisma);
     await verifyCaches(prisma);
-    console.log('回读通过：28届、14队9冠12亚21条、15分；无重复写入。');
+    console.log('回读通过：28届、16队10冠13亚23条、16.5分；无重复写入。');
     return;
   }
   assert.ok(!args.includes('--verify-only'), '赛事尚未录入，不能仅回读');
@@ -287,10 +287,10 @@ async function main() {
       mode: apply ? 'apply' : 'validate-only',
       ...expected,
       clubs: 14,
-      champions: 9,
-      runnersUp: 12,
-      missingPlacements: 35,
-      score: 15,
+      champions: 10,
+      runnersUp: 13,
+      missingPlacements: 33,
+      score: 16.5,
       newClubs: 0
     })
   );
@@ -313,7 +313,7 @@ async function main() {
         patches,
         expected,
         validateOnly: false,
-        completedMessage: '巴尔干俱乐部杯28届21条录入完成。'
+        completedMessage: '巴尔干俱乐部杯28届23条录入完成。'
       });
       const afterScores = await service['getClubHonorSummaryStats'](ids);
       const afterCounts = await catalog.getClubStandingStats(ids);
