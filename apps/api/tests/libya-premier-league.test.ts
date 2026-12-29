@@ -11,7 +11,9 @@ import { COMPETITION_SEEDS } from '../src/scripts/seed-registry.js';
 const edition = (name: string) => editions.find((row) => row.name === name)!;
 const seasons = (placement: string) =>
   editions
-    .filter((row) => row.standings.some((r) => r.placement === placement))
+    .filter((row) =>
+      row.standings.some((r) => r.placement === placement && r.clubName === '的黎波里联合')
+    )
     .map((row) => row.name);
 
 test('51届明确全国冠军，跨年跨度及自然年保留，争议/中断/停办季不混入', () => {
@@ -74,11 +76,14 @@ test('18个冠军年份和六个已核亚军逐条准确，附加赛及地区名
     '2013-14'
   ]);
   assert.deepEqual(seasons('THIRD_PLACE'), ['1972-73', '1974-75', '1987']);
-  assert.equal(edition('1966-68').standings[0].placement, 'RUNNER_UP');
+  assert.equal(
+    edition('1966-68').standings.find((r) => r.clubName === '的黎波里联合')?.placement,
+    'RUNNER_UP'
+  );
   assert.match(edition('1966-68').remark!, /Al-Tahaddi 2-0 Al-Ittihad/);
-  assert.equal(edition('2000').standings.length, 0);
+  assert.ok(!edition('2000').standings.some((r) => r.clubName === '的黎波里联合'));
   assert.match(edition('2000').remark!, /仅为第一阶段榜首/);
-  assert.equal(edition('2017-18').standings.length, 0);
+  assert.ok(!edition('2017-18').standings.some((r) => r.clubName === '的黎波里联合'));
   assert.match(edition('2017-18').remark!, /Al-Ittihad最终第四/);
 });
 
@@ -90,7 +95,10 @@ test('缺失及冲突名次不推定，2025-26未进行季军赛不授并列第�
     assert.equal(row.includeInStats, true);
     assert.equal(new Set(row.standings.map((r) => r.placement)).size, row.standings.length);
   }
-  assert.equal(edition('1997-98').standings.length, 0);
+  assert.equal(
+    edition('1997-98').standings.find((r) => r.placement === 'CHAMPION')?.clubName,
+    '的黎波里马哈拉'
+  );
   assert.match(edition('1997-98').remark!, /存在明显冲突/);
   assert.equal(podiums.find(([season]) => season === '1997-98')?.[1], 'Al-Mahalla');
   assert.equal(edition('2025-26').standingMode, 'FINAL_ONLY');
@@ -99,8 +107,11 @@ test('缺失及冲突名次不推定，2025-26未进行季军赛不授并列第�
   assert.equal(edition('2020-21').standingMode, 'FINAL_ONLY');
 });
 
-test('仅关联现有的黎波里联合27条、18冠6亚3季、84.6分，11家全国冠军不混同名队', () => {
-  const rows = editions.flatMap((row) => row.standings);
+test('扩展117条，联合原18冠6亚3季84.6分保留，同名球队不混淆', () => {
+  assert.equal(editions.flatMap((row) => row.standings).length, 117);
+  const rows = editions
+    .flatMap((row) => row.standings)
+    .filter((r) => r.clubName === '的黎波里联合');
   const placements = ['CHAMPION', 'RUNNER_UP', 'THIRD_PLACE'];
   assert.equal(rows.length, 27);
   assert.deepEqual([...new Set(rows.map((row) => row.clubName))], ['的黎波里联合']);

@@ -22,6 +22,7 @@ import {
 } from '@/utils/player-detail-careers';
 import {
   findPlayerMediaAwardCareer,
+  findPlayerJapanLeagueAwardCareer,
   getPlayerAwardProfileScope,
   isPlayerMediaExtraAward,
   isPlayerMediaLeagueLineup,
@@ -357,6 +358,14 @@ function resolvePersonalHonorGroup(
   }
 
   const year = honor.edition.year ?? honor.edition.competitionEdition?.year ?? null;
+  if (competition.code === 'JAPAN_J1_LEAGUE') {
+    const career = findPlayerJapanLeagueAwardCareer(
+      year,
+      player.profileClubCareers ?? [],
+      honor.edition.award.countryId
+    );
+    return career ? ensureCareerGroup(groupMap, career) : null;
+  }
   const careers =
     competition.targetType === 'CLUB'
       ? (player.profileClubCareers ?? [])

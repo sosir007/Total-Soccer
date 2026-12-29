@@ -32,6 +32,7 @@ export function isPlayerMediaExtraAward(
 export function getPlayerAwardProfileScope(award: ProfileAward): PlayerAwardProfileScope {
   if (isPlayerUruguayDomesticAward(award)) return 'DOMESTIC';
   if (award.scopeType === 'MEDIA') {
+    if (award.code === 'BBC_AFRICAN_FOOTBALLER_OF_THE_YEAR') return 'CONFEDERATION';
     if (award.code === 'GUERIN_SPORTIVO_WORLD_TEAM_OF_THE_YEAR') return 'WORLD';
     if (['ONZE_TEAM_OF_THE_YEAR', 'ESM_TEAM_OF_THE_SEASON'].includes(award.code))
       return 'CONFEDERATION';
@@ -39,6 +40,22 @@ export function getPlayerAwardProfileScope(award: ProfileAward): PlayerAwardProf
   }
 
   return award.scopeType;
+}
+
+export function findPlayerJapanLeagueAwardCareer(
+  year: number | null | undefined,
+  careers: PlayerCareer[],
+  countryId?: string | null
+) {
+  if (!year || !countryId) return null;
+  const matches = careers.filter(
+    (career) =>
+      career.careerType === 'CLUB' &&
+      career.club?.countryRef?.id === countryId &&
+      year >= (career.startYear ?? Number.MAX_SAFE_INTEGER) &&
+      year <= (career.endYear ?? Number.MAX_SAFE_INTEGER)
+  );
+  return matches.length === 1 ? matches[0] : null;
 }
 
 export function findPlayerMediaAwardCareer(

@@ -1,3 +1,7 @@
+import {
+  LIBYA_EXPANSION_CLUB_SEEDS,
+  LIBYA_EXPANSION_SOURCE_CLUBS
+} from '../../../greece-libya-club-seeds.js';
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
@@ -10,7 +14,7 @@ export const LIBYA_PREMIER_LEAGUE_METADATA: CompetitionDataMetadata = {
   dataKind: 'competition-patches',
   target: 'club',
   scope: 'domestic',
-  lastVerifiedAt: '2026-12-18',
+  lastVerifiedAt: '2026-12-29',
   sources: [
     { label: '全国联赛沿革及历届冠军，1978-79与RSSSF有分歧', url: LIBYA_PREMIER_LEAGUE_URL },
     {
@@ -45,8 +49,8 @@ export const LIBYA_PREMIER_LEAGUE_METADATA: CompetitionDataMetadata = {
     }
   ],
   notes: [
+    '2026-12-29按用户UID补入球队并关联已核名次；当前13队51冠41亚25季共117条、294.6分，本批新增90条。已有名次ID及全部球员关联保留，仍不自动关联球员。',
     '1963-64至2025-26共51个明确授冠届次。1963年前地区冠军独立；1978-79争议赛季暂不授冠、不建正式冠军届次，停办、2010-11及2018-19中断、2026-27未完赛均不录最终名次。',
-    '仅关联库内的黎波里联合UID5341592，18冠6亚3季共27条、84.6分；不新增推荐球队、不自动关联球员奖杯。其他已核全国名次只保留来源和原队名；资料不完整，dataComplete=false。',
     '采用全国争冠阶段或决赛后的最终名次，不重复计地区、预赛、分区和保级组。1966-68先循环赛再争冠附加赛，Al-Tahaddi 2-0 Al-Ittihad，不能按附加赛前行序倒置冠亚军。1972-73及1992-93同分附加赛采用最终胜者。',
     '1966-68仅一届，不拆两个赛季；1987及2000按来源自然年保存。2015-16与RSSSF的2016为同届，2020-21与RSSSF的2021为同届。未逐届核准的全国参赛总数留空。',
     '1978-79：当前英文维基列达尔内斯经足协投票授冠，RSSSF仍列未完成，缺足协原始裁定，本批暂不计该冠。1997-98维基单季表列Al-Tahaddi冠军、Al-Ittihad第三，与RSSSF及维基总表Al-Mahalla冠军冲突，本批只取一致的Al-Mahalla冠军，亚季留空。',
@@ -57,14 +61,39 @@ export const LIBYA_PREMIER_LEAGUE_METADATA: CompetitionDataMetadata = {
 };
 
 export const LIBYA_PREMIER_LEAGUE_CLUBS: SeedClub[] = [
-  { uid: '5341592', name: '的黎波里联合', countryName: '利比亚' }
+  { uid: '5341592', name: '的黎波里联合', countryName: '利比亚' },
+  ...LIBYA_EXPANSION_CLUB_SEEDS
 ];
-export const LIBYA_PREMIER_LEAGUE_EXPECTED = { editions: 51, standings: 27 };
+export const LIBYA_PREMIER_LEAGUE_EXPECTED = { editions: 51, standings: 117 };
 export const LIBYA_PREMIER_LEAGUE_EXPECTED_COUNTS: Record<string, [number, number, number]> = {
-  的黎波里联合: [18, 6, 3]
+  的黎波里联合: [18, 6, 3],
+  的黎波里阿赫利: [14, 11, 5],
+  班加西阿赫利: [4, 11, 4],
+  班加西胜利: [3, 5, 3],
+  阿尔塔哈迪: [3, 1, 0],
+  玛迪纳: [3, 1, 2],
+  阿斯威利: [1, 1, 0],
+  阿尔希拉: [0, 3, 5],
+  阿克达: [0, 0, 2],
+  的黎波里马哈拉: [2, 1, 0],
+  奥林匹克阿扎维亚: [1, 0, 1],
+  的黎波里达赫拉: [1, 0, 0],
+  的黎波里沙特: [1, 1, 0]
 };
 export const LIBYA_PREMIER_LEAGUE_EXPECTED_SCORES: Record<string, number> = {
-  的黎波里联合: 84.6
+  的黎波里联合: 84.6,
+  的黎波里阿赫利: 78.6,
+  班加西阿赫利: 37.6,
+  班加西胜利: 23,
+  阿尔塔哈迪: 13.6,
+  玛迪纳: 15.6,
+  阿斯威利: 5.6,
+  阿尔希拉: 9.8,
+  阿克达: 2,
+  的黎波里马哈拉: 9.6,
+  奥林匹克阿扎维亚: 5,
+  的黎波里达赫拉: 4,
+  的黎波里沙特: 5.6
 };
 
 // 只保存已核全国最终名次；未知名次不由地区榜、半决赛或汇总次数推定。
@@ -134,8 +163,10 @@ const SOURCE_NAMES: Record<string, string> = {
   'Al-Olympique Azzaweya': '扎维耶奥林匹克',
   'Al-Shat': '的黎波里沙特',
   'Al-Swihli': '米苏拉塔苏维赫利',
-  'Al-Hilal Benghazi': '班加西新月'
+  'Al-Hilal Benghazi': '班加西新月',
+  ...LIBYA_EXPANSION_SOURCE_CLUBS
 };
+const knownNames = new Set(LIBYA_PREMIER_LEAGUE_CLUBS.map((club) => club.name));
 const SPECIAL_NOTES: Record<string, string> = {
   '1965-66': '循环赛同分后争冠附加赛Al-Ittihad 2-0 Darnes，采用附加赛后冠亚军。',
   '1966-68':
@@ -178,7 +209,7 @@ export const LIBYA_PREMIER_LEAGUE_PATCHES: SeedCompetitionPatch[] =
     const year =
       season.length === 4 ? Number(season) : Number(season.slice(0, 2) + season.slice(-2));
     const missing = names.flatMap((name, index) =>
-      name && name !== 'Al-Ittihad Tripoli'
+      name && !knownNames.has(SOURCE_NAMES[name])
         ? [`${labels[index]}${SOURCE_NAMES[name] ?? name}（${name}）`]
         : []
     );
@@ -211,12 +242,15 @@ export const LIBYA_PREMIER_LEAGUE_PATCHES: SeedCompetitionPatch[] =
         .filter(Boolean)
         .join(' '),
       standings: names.flatMap((name, index) =>
-        name === 'Al-Ittihad Tripoli'
+        name && knownNames.has(SOURCE_NAMES[name])
           ? [
               {
                 placement: placements[index],
-                clubName: '的黎波里联合',
-                remark: `全国最终${labels[index]}；来源球队Al-Ittihad (Tripoli)，非同名军队、米苏拉塔或其他俱乐部。`
+                clubName: SOURCE_NAMES[name],
+                remark:
+                  name === 'Al-Ittihad Tripoli'
+                    ? `全国最终${labels[index]}；来源球队Al-Ittihad (Tripoli)，非同名军队、米苏拉塔或其他俱乐部。`
+                    : `来源队名${name}；全国最终${labels[index]}，不与其他城市同名队混同。`
               }
             ]
           : []

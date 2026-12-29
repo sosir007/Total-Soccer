@@ -39,7 +39,11 @@ test('已核全国名次逐条对应，升级资格不代替最终排名', () =>
     ['2025-26 南区', 'RUNNER_UP', '帕尼奥尼奥斯']
   ];
   assert.deepEqual(
-    editions.flatMap((row) => row.standings.map((r) => [row.name, r.placement, r.clubName])),
+    editions.flatMap((row) =>
+      row.standings
+        .filter((r) => ['帕尼奥尼奥斯', '塞萨洛尼基阿瑞斯', '雅典AEK'].includes(r.clubName!))
+        .map((r) => [row.name, r.placement, r.clubName])
+    ),
     fixtures
   );
   assert.equal(clubFor('2005-06', 'RUNNER_UP'), undefined);
@@ -63,17 +67,20 @@ test('历史分区各自建档且冠军分母包含库外球队，近期二级Su
     assert.match(edition(`${season} 南区`).remark!, /Super Cup为独立比赛/);
     assert.match(edition(`${season} 南区`).standings[0].remark!, /南区最终/);
   }
-  assert.equal(edition('1983-84').standings.length, 0);
+  assert.deepEqual(
+    edition('1983-84').standings.map((row) => [row.placement, row.clubName]),
+    [['RUNNER_UP', '佩亚列科斯']]
+  );
   assert.match(edition('1983-84').remark!, /共享冠军/);
 });
 
-test('仅库内三队9条、3冠2亚4季、4.8分，B队不归母队', () => {
+test('扩展后76条、33冠21亚22季、37.29分，分区冠军按每条折算', () => {
   const rows = editions.flatMap((row) => row.standings);
   const placements = ['CHAMPION', 'RUNNER_UP', 'THIRD_PLACE'];
-  assert.equal(rows.length, 9);
+  assert.equal(rows.length, 76);
   assert.deepEqual(
     placements.map((p) => rows.filter((r) => r.placement === p).length),
-    [3, 2, 4]
+    [33, 21, 22]
   );
   for (const [name, expected] of Object.entries(counts)) {
     const actual = placements.map(
@@ -81,7 +88,28 @@ test('仅库内三队9条、3冠2亚4季、4.8分，B队不归母队', () => {
     );
     assert.deepEqual(actual, expected);
     assert.equal(
-      Number(actual.reduce((sum, n, i) => sum + n * [1, 0.4, 0.25][i], 0).toFixed(2)),
+      Number(
+        editions
+          .reduce(
+            (sum, e) =>
+              sum +
+              e.standings
+                .filter((r) => r.clubName === name)
+                .reduce(
+                  (n, r) =>
+                    n +
+                    Math.round(
+                      ([1, 0.4, 0.25][placements.indexOf(r.placement)] /
+                        (r.placement === 'CHAMPION' ? (e.championShare ?? 1) : 1)) *
+                        100
+                    ) /
+                      100,
+                  0
+                ),
+            0
+          )
+          .toFixed(2)
+      ),
       scores[name]
     );
   }
@@ -92,6 +120,6 @@ test('仅库内三队9条、3冠2亚4季、4.8分，B队不归母队', () => {
         .reduce((sum, n) => sum + n, 0)
         .toFixed(2)
     ),
-    4.8
+    37.29
   );
 });

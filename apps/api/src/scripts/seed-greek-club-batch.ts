@@ -25,7 +25,7 @@ const batches = [
     patches: league.GREECE_SUPER_LEAGUE_PATCHES,
     expected: league.GREECE_SUPER_LEAGUE_EXPECTED,
     counts: league.GREECE_SUPER_LEAGUE_EXPECTED_COUNTS,
-    score: 560.6
+    score: 591
   },
   {
     code: cup.GREECE_CUP_CODE,
@@ -33,7 +33,7 @@ const batches = [
     patches: cup.GREECE_CUP_PATCHES,
     expected: cup.GREECE_CUP_EXPECTED,
     counts: cup.GREECE_CUP_EXPECTED_COUNTS,
-    score: 161.25
+    score: 186
   },
   {
     code: superCup.GREECE_SUPER_CUP_CODE,
@@ -41,7 +41,7 @@ const batches = [
     patches: superCup.GREECE_SUPER_CUP_PATCHES,
     expected: superCup.GREECE_SUPER_CUP_EXPECTED,
     counts: superCup.GREECE_SUPER_CUP_EXPECTED_COUNTS,
-    score: 6.5
+    score: 8.25
   },
   {
     code: balkans.BALKANS_CUP_CODE,
@@ -49,7 +49,7 @@ const batches = [
     patches: balkans.BALKANS_CUP_PATCHES,
     expected: balkans.BALKANS_CUP_EXPECTED,
     counts: balkans.BALKANS_CUP_EXPECTED_COUNTS,
-    score: 17
+    score: 19
   }
 ];
 const codes = batches.map((batch) => batch.code);
@@ -237,7 +237,11 @@ async function verify(db: Prisma.TransactionClient) {
     assert.equal(club.federationId, plan.federation.id);
     const detail = await service.findOne(club.id);
     const expected = expectedTargets[club.name];
-    const actual = detail.honorGroups
+    // Later batches may add honors in other competitions, such as the second division.
+    const batchGroups = detail.honorGroups.filter((group) =>
+      codes.includes(group.competition.code)
+    );
+    const actual = batchGroups
       .flatMap((group) =>
         Object.entries(group.placements).flatMap(([p, rows]) =>
           rows.map((e) => `${group.competition.code}:${e.label}:${p}`)
@@ -255,19 +259,35 @@ async function verify(db: Prisma.TransactionClient) {
       .sort();
     assert.deepEqual(actual, wanted, `${club.name}荣誉逐季比对`);
     assert.equal(actual.length, expected.medals);
-    assert.equal(detail.championCount, expected.champions);
+    assert.equal(actual.filter((key) => key.endsWith(':CHAMPION')).length, expected.champions);
     assert.equal(actual.filter((key) => key.endsWith(':RUNNER_UP')).length, expected.runners);
     assert.equal(actual.filter((key) => key.endsWith(':THIRD_PLACE')).length, expected.thirds);
-    assert.equal(detail.honorScore, expected.score);
+    const scopedSummaries = await Promise.all(
+      plan.competitions.map((competition) =>
+        service.findHonorSummary({
+          clubId: club.id,
+          competitionId: competition.id,
+          pageSize: '100'
+        })
+      )
+    );
+    const scopedScore = round(
+      scopedSummaries.reduce(
+        (sum, summary) =>
+          sum + summary.items.reduce((subtotal, row) => subtotal + row.honorScore, 0),
+        0
+      )
+    );
+    assert.equal(scopedScore, expected.score);
     for (const key of ['trophyCount', 'championCount', 'baseHonorScore', 'honorScore'] as const)
       assert.equal(club[key], detail[key], `${club.name}缓存${key}`);
-    assert.equal(detail.honorGroups.length, club.name === '雅典AEK' ? 4 : 2);
+    assert.equal(batchGroups.length, club.name === '雅典AEK' ? 4 : 2);
     report.push({
       name: club.name,
       uid: club.uid,
       honors: actual.length,
-      championCount: detail.championCount,
-      score: detail.honorScore
+      championCount: expected.champions,
+      score: scopedScore
     });
   }
   console.log(JSON.stringify(report, null, 2));

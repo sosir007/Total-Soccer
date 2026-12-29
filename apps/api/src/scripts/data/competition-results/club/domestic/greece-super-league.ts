@@ -1,3 +1,7 @@
+import {
+  GREECE_EXPANSION_CLUB_SEEDS,
+  GREECE_EXPANSION_SOURCE_CLUBS
+} from '../../../greece-libya-club-seeds.js';
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
@@ -10,7 +14,7 @@ export const GREECE_SUPER_LEAGUE_METADATA: CompetitionDataMetadata = {
   dataKind: 'competition-patches',
   target: 'club',
   scope: 'domestic',
-  lastVerifiedAt: '2026-12-18',
+  lastVerifiedAt: '2026-12-29',
   sources: [
     { label: '希超沿革、1927年起全国冠军及1959年起最终前三统计', url: GREECE_SUPER_LEAGUE_URL },
     { label: 'RSSSF全国冠军完整索引', url: 'https://www.rsssf.org/tablesg/grkchamp.html' },
@@ -27,8 +31,8 @@ export const GREECE_SUPER_LEAGUE_METADATA: CompetitionDataMetadata = {
     { label: '2025-26已完赛季最终争冠组', url: 'https://www.rsssf.org/tablesg/grk2026.html' }
   ],
   notes: [
+    '2026-12-29按用户UID补入球队并关联已核名次；当前13队90冠90亚87季共267条、591分，本批新增22条。已有名次ID及全部球员关联保留，仍不自动关联球员。',
     '1927-28起泛希腊锦标赛、1959-60起Alpha Ethniki及2006-07起Super League统一建档，2019年起名称Super League 1；共90个正式授冠完赛季。1927年前非正式前身、地区冠军、战时及未授冠赛季不混入，2026-27未完赛不录。',
-    '关联库内六队245条：奥林匹亚科斯48冠18亚13季、帕纳辛奈科斯20冠27亚17季、阿瑞斯3冠3亚10季、帕尼奥尼奥斯2亚3季、雅典AEK14冠20亚20季、塞萨洛尼基PAOK4冠11亚12季，合计89冠81亚75季560.6分。七家库外球队22条已核名次留空并保留来源。',
     '只计全国最终前三；2007-08至2016-17采用欧战资格附加赛后的最终名次，2019-20起采用最终争冠组，不重复计常规赛和地区、阶段荣誉。2010-11第三是PAOK，2012-13第三是Atromitos，2014-15第三是Asteras Tripolis。',
     '1933-34、1938-39、1939-40只确认全国决赛冠亚军，季军留空，不从南北区排名拼接。Ethnikos网页1938-39所谓全国第三实际为南区第三，不录全国季军。1955-56亚军按附加赛判定为Ethnikos，帕纳辛奈科斯第三。',
     '关联既有希腊772及欧足联，国内一级联赛、现行。基础8/3.2/2乘默认国家系数0.5为实际4/1.6/1分，无规模、频率或冠军分摊；未逐届核准参赛总数留空，不自动关联球员奖杯。'
@@ -41,16 +45,26 @@ export const GREECE_SUPER_LEAGUE_CLUBS: SeedClub[] = [
   { uid: '969', name: '塞萨洛尼基阿瑞斯', countryName: '希腊' },
   { uid: '984', name: '帕尼奥尼奥斯', countryName: '希腊' },
   { uid: '967', name: '雅典AEK', countryName: '希腊' },
-  { uid: '982', name: '塞萨洛尼基', countryName: '希腊' }
+  { uid: '982', name: '塞萨洛尼基', countryName: '希腊' },
+  ...GREECE_EXPANSION_CLUB_SEEDS.filter((club) =>
+    ['978', '980', '968', '976', '129692', '694366', '973'].includes(club.uid)
+  )
 ];
-export const GREECE_SUPER_LEAGUE_EXPECTED = { editions: 90, standings: 245 };
+export const GREECE_SUPER_LEAGUE_EXPECTED = { editions: 90, standings: 267 };
 export const GREECE_SUPER_LEAGUE_EXPECTED_COUNTS: Record<string, [number, number, number]> = {
   奥林匹亚科斯: [48, 18, 13],
   帕纳辛奈科斯: [20, 27, 17],
   塞萨洛尼基阿瑞斯: [3, 3, 10],
   帕尼奥尼奥斯: [0, 2, 3],
   雅典AEK: [14, 20, 20],
-  塞萨洛尼基: [4, 11, 12]
+  塞萨洛尼基: [4, 11, 12],
+  拉里萨: [1, 1, 0],
+  OFI克里特: [0, 1, 2],
+  斯米尔尼阿波罗: [0, 2, 5],
+  伊拉克里斯: [0, 3, 2],
+  阿特罗米托斯: [0, 0, 2],
+  阿斯特拉斯特里波利斯: [0, 0, 1],
+  比雷埃夫斯: [0, 2, 0]
 };
 export const GREECE_SUPER_LEAGUE_EXPECTED_SCORES: Record<string, number> = {
   奥林匹亚科斯: 233.8,
@@ -58,7 +72,14 @@ export const GREECE_SUPER_LEAGUE_EXPECTED_SCORES: Record<string, number> = {
   塞萨洛尼基阿瑞斯: 26.8,
   帕尼奥尼奥斯: 6.2,
   雅典AEK: 108,
-  塞萨洛尼基: 45.6
+  塞萨洛尼基: 45.6,
+  拉里萨: 5.6,
+  OFI克里特: 3.6,
+  斯米尔尼阿波罗: 8.2,
+  伊拉克里斯: 6.8,
+  阿特罗米托斯: 2,
+  阿斯特拉斯特里波利斯: 1,
+  比雷埃夫斯: 3.2
 };
 
 // The first 23 editions are national finals, not the regional qualifying leagues.
@@ -160,7 +181,8 @@ const SOURCE_CLUBS: Record<string, string> = {
   Aris: '塞萨洛尼基阿瑞斯',
   Panionios: '帕尼奥尼奥斯',
   AEK: '雅典AEK',
-  PAOK: '塞萨洛尼基'
+  PAOK: '塞萨洛尼基',
+  ...GREECE_EXPANSION_SOURCE_CLUBS
 };
 const SOURCE_NAMES: Record<string, string> = {
   ...SOURCE_CLUBS,
@@ -172,7 +194,8 @@ const SOURCE_NAMES: Record<string, string> = {
   Iraklis: '伊拉克利斯',
   Atromitos: '阿特罗米托斯',
   'Asteras Tripolis': '特里波利斯之星',
-  'Ethnikos Piraeus': '比雷埃夫斯民族'
+  'Ethnikos Piraeus': '比雷埃夫斯民族',
+  ...GREECE_EXPANSION_SOURCE_CLUBS
 };
 const placements = [
   CompetitionStandingPlacement.CHAMPION,

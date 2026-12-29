@@ -2,6 +2,11 @@ import { QATAR_BALKAN_CLUB_SEEDS } from './qatar-balkan-club-seeds.js';
 import { ROMANIAN_CLUB_SEEDS } from './romanian-club-seeds.js';
 import { TURKISH_ADDITIONAL_CLUB_SEEDS } from './turkish-club-seeds.js';
 import { GREEK_ADDITIONAL_CLUB_SEEDS } from './greek-club-seeds.js';
+import { PAN_PACIFIC_ADDITIONAL_CLUB_SEEDS } from './pan-pacific-club-seeds.js';
+import {
+  GREECE_EXPANSION_CLUB_SEEDS,
+  LIBYA_EXPANSION_CLUB_SEEDS
+} from './greece-libya-club-seeds.js';
 import type { SeedClub } from '../helpers/competition-seed.js';
 
 export type ManualClubSeed = Omit<SeedClub, 'uid'> & {
@@ -12,6 +17,9 @@ export type ManualClubSeed = Omit<SeedClub, 'uid'> & {
 };
 
 export const MANUAL_CLUB_SEEDS: ManualClubSeed[] = [
+  ...GREECE_EXPANSION_CLUB_SEEDS,
+  ...LIBYA_EXPANSION_CLUB_SEEDS,
+  ...PAN_PACIFIC_ADDITIONAL_CLUB_SEEDS,
   ...GREEK_ADDITIONAL_CLUB_SEEDS,
   {
     uid: '855',

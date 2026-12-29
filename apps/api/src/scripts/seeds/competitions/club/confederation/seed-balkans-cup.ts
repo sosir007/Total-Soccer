@@ -59,7 +59,7 @@ async function preflight(db: Prisma.TransactionClient) {
   assert.equal(standings.length, expected.standings);
   assert.deepEqual(
     placements.map((p) => standings.filter((row) => row.placement === p).length),
-    [10, 14]
+    [12, 14]
   );
   for (const [name, expectedCounts] of Object.entries(counts)) {
     assert.deepEqual(
@@ -72,7 +72,7 @@ async function preflight(db: Prisma.TransactionClient) {
   }
   assert.equal(
     Object.values(scores).reduce((sum, score) => sum + score, 0),
-    17
+    19
   );
   const mapped = [];
   for (const definition of clubs) {
@@ -238,8 +238,8 @@ async function verifyCaches(db: Prisma.TransactionClient) {
   const summaries = await service['getClubHonorSummaryStats'](ids);
   const stats = await catalog.getClubStandingStats(ids);
   const summary = await service.findHonorSummary({ competitionId: existing.id, pageSize: '100' });
-  assert.equal(summary.total, 17);
-  assert.equal(round(summary.items.reduce((sum, row) => sum + row.honorScore, 0)), 17);
+  assert.equal(summary.total, 19);
+  assert.equal(round(summary.items.reduce((sum, row) => sum + row.honorScore, 0)), 19);
   for (const row of summary.items) {
     assert.deepEqual([row.championCount, row.runnerUpCount], counts[row.name], row.name);
     assert.equal(row.thirdPlaceCount, 0);
@@ -278,7 +278,7 @@ async function main() {
     // 已完整录入时只回读，不改ID、时间戳或重复创建荣誉。
     await verify(prisma);
     await verifyCaches(prisma);
-    console.log('回读通过：28届、17队10冠14亚24条、17分；无重复写入。');
+    console.log('回读通过：28届、19队12冠14亚26条、19分；无重复写入。');
     return;
   }
   assert.ok(!args.includes('--verify-only'), '赛事尚未录入，不能仅回读');
@@ -286,11 +286,11 @@ async function main() {
     JSON.stringify({
       mode: apply ? 'apply' : 'validate-only',
       ...expected,
-      clubs: 17,
-      champions: 10,
+      clubs: 19,
+      champions: 12,
       runnersUp: 14,
-      missingPlacements: 32,
-      score: 17,
+      missingPlacements: 30,
+      score: 19,
       newClubs: 0
     })
   );
@@ -313,7 +313,7 @@ async function main() {
         patches,
         expected,
         validateOnly: false,
-        completedMessage: '巴尔干俱乐部杯28届24条录入完成。'
+        completedMessage: '巴尔干俱乐部杯28届26条录入完成。'
       });
       const afterScores = await service['getClubHonorSummaryStats'](ids);
       const afterCounts = await catalog.getClubStandingStats(ids);

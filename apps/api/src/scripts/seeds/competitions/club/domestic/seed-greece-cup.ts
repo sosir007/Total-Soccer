@@ -38,7 +38,7 @@ const profile = {
   lifecycleStatus: 'CURRENT' as const,
   description:
     '希腊足协1931年创办的全国主要足球杯赛，首届为1931-32。统一维护历史名称和商业冠名，按所属赛季最终冠军、亚军统计，直接授冠、未授杯及两回合决赛逐届说明，不重复计重赛和阶段成绩。',
-  dataComplete: false,
+  dataComplete: true,
   dataUpdatedAt: new Date(`${metadata.lastVerifiedAt}T00:00:00.000Z`),
   dataRemark: metadata.notes!.join(' '),
   enabled: true,
@@ -52,7 +52,7 @@ function validateCounts(rows: Array<{ placement: string; clubName?: string }>) {
   assert.equal(rows.length, expected.standings);
   assert.deepEqual(
     placements.map((placement) => rows.filter((row) => row.placement === placement).length),
-    [76, 63]
+    [83, 82]
   );
   for (const club of clubs) {
     const actual = placements.map(
@@ -255,7 +255,7 @@ async function verify(db: Prisma.TransactionClient) {
   ]);
   assert.equal(detail.editions.length, expected.editions);
   assert.equal(summary.total, clubs.length);
-  assert.equal(round(summary.items.reduce((sum, r) => sum + r.honorScore, 0)), 161.25);
+  assert.equal(round(summary.items.reduce((sum, r) => sum + r.honorScore, 0)), 186);
   for (const row of summary.items) {
     assert.deepEqual([row.championCount, row.runnerUpCount], counts[row.name]);
     assert.equal(row.thirdPlaceCount, 0);
@@ -281,9 +281,7 @@ async function verify(db: Prisma.TransactionClient) {
       counts[club.name]
     );
   }
-  console.log(
-    '回读通过：希腊杯83届、六队76冠63亚共139条、161.25分；赛事详情、球队荣誉汇总及六队缓存一致。'
-  );
+  console.log('回读通过：GREECE_CUP，83届、165条、186分；逐届名次及球队缓存一致。');
 }
 
 async function verifyList() {
@@ -316,7 +314,7 @@ async function main() {
             completedMessage: ''
           });
         console.log(
-          `预检通过：希腊杯83届139条、161.25分，六队关联及规则一致，既有同义赛事${plan.existing ? 1 : 0}项。`
+          `预检通过：希腊杯83届165条、186分，19队关联及规则一致，既有同义赛事${plan.existing ? 1 : 0}项。`
         );
         return;
       }
@@ -354,7 +352,7 @@ async function main() {
         patches,
         expected,
         validateOnly: false,
-        completedMessage: '希腊杯83届139条荣誉录入完成。'
+        completedMessage: '希腊杯83届165条荣誉录入完成。'
       });
       const client = tx as PrismaService;
       const catalog = new CatalogStatsService(client);

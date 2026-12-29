@@ -54,7 +54,7 @@ function validateCounts(rows: Array<{ placement: string; clubName?: string }>) {
   assert.equal(rows.length, expected.standings);
   assert.deepEqual(
     placements.map((placement) => rows.filter((row) => row.placement === placement).length),
-    [3, 2, 4]
+    [33, 21, 22]
   );
   for (const club of clubs) {
     const actual = placements.map(
@@ -63,7 +63,24 @@ function validateCounts(rows: Array<{ placement: string; clubName?: string }>) {
     );
     assert.deepEqual(actual, counts[club.name], club.name);
     assert.equal(
-      round(actual.reduce((sum, n, i) => sum + n * [1, 0.4, 0.25][i], 0)),
+      round(
+        patches.reduce(
+          (sum, edition) =>
+            sum +
+            edition.standings
+              .filter((row) => row.clubName === club.name)
+              .reduce(
+                (score, row) =>
+                  score +
+                  round(
+                    [1, 0.4, 0.25][placements.indexOf(row.placement)] /
+                      (row.placement === 'CHAMPION' ? (edition.championShare ?? 1) : 1)
+                  ),
+                0
+              ),
+          0
+        )
+      ),
       scores[club.name]
     );
   }
@@ -255,7 +272,7 @@ async function verify(db: Prisma.TransactionClient) {
   ]);
   assert.equal(detail.editions.length, expected.editions);
   assert.equal(summary.total, clubs.length);
-  assert.equal(round(summary.items.reduce((sum, r) => sum + r.honorScore, 0)), 4.8);
+  assert.equal(round(summary.items.reduce((sum, r) => sum + r.honorScore, 0)), 37.29);
   for (const row of summary.items) {
     assert.deepEqual([row.championCount, row.runnerUpCount, row.thirdPlaceCount], counts[row.name]);
     assert.equal(row.honorScore, scores[row.name]);
@@ -280,9 +297,7 @@ async function verify(db: Prisma.TransactionClient) {
       counts[club.name]
     );
   }
-  console.log(
-    '回读通过：希甲64季103届、三队3冠2亚4季共9条、4.8分；赛事详情、球队荣誉汇总及三队缓存一致。'
-  );
+  console.log('回读通过：GREECE_SECOND_DIVISION，103届、76条、37.29分；逐届名次及球队缓存一致。');
 }
 
 async function verifyList() {
@@ -315,7 +330,7 @@ async function main() {
             completedMessage: ''
           });
         console.log(
-          `预检通过：希甲64季103届9条、4.8分，三队关联及规则一致，既有同义赛事${plan.existing ? 1 : 0}项。`
+          `预检通过：希甲64季103届76条、37.29分，16队关联及规则一致，既有同义赛事${plan.existing ? 1 : 0}项。`
         );
         return;
       }
@@ -354,7 +369,7 @@ async function main() {
         patches,
         expected,
         validateOnly: false,
-        completedMessage: '希甲64季103届9条荣誉录入完成。'
+        completedMessage: '希甲64季103届76条荣誉录入完成。'
       });
       const client = tx as PrismaService;
       const catalog = new CatalogStatsService(client);

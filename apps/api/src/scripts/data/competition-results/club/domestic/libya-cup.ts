@@ -1,3 +1,7 @@
+import {
+  LIBYA_EXPANSION_CLUB_SEEDS,
+  LIBYA_EXPANSION_SOURCE_CLUBS
+} from '../../../greece-libya-club-seeds.js';
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
@@ -11,7 +15,7 @@ export const LIBYA_CUP_METADATA: CompetitionDataMetadata = {
   dataKind: 'competition-patches',
   target: 'club',
   scope: 'domestic',
-  lastVerifiedAt: '2026-12-18',
+  lastVerifiedAt: '2026-12-29',
   sources: [
     { label: '利比亚杯赛事页面；本轮连接超时，未作为逐届结果依据', url: LIBYA_CUP_URL },
     {
@@ -34,8 +38,8 @@ export const LIBYA_CUP_METADATA: CompetitionDataMetadata = {
     }
   ],
   notes: [
+    '2026-12-29按用户UID补入球队并关联已核名次；当前11队25冠21亚共46条、53.25分，本批新增35条。已有名次ID及全部球员关联保留，仍不自动关联球员。',
     '1976创办的利比亚全国主要淘汰制杯赛，1976至2026共26个已核授冠届次，52个明确冠亚军。关联利比亚28及非足联CAF，国内一级杯赛、现行，FINAL_ONLY只记冠亚军，无季殿军。',
-    '只关联库内的黎波里联合5341592：7冠4亚11条、13.5分。其余15家库外俱乐部41条明确名次保留原队名、决赛及来源，不新增俱乐部、不自动关联球员奖杯，dataComplete=false。',
     '1987与1987-88的班加西国民冠军为同一届，沿用RSSSF总表1987-88；延期决赛实际2023-05-02，沿用总表2022-23建档，不与逐年2022页面重复。其他届次保留来源自然年，2025和2026为两届独立决赛。',
     '1994原2-2后判的黎波里国民2-0联合；2000苏维赫利未出赛，判国民2-0获杯，保留明确授予的冠亚军。点球、加时及判罚只决定同届名次，不重复建档。',
     '停办及2014中止不补造荣誉；1989苏库尔被描述为因联赛亚军身份获授杯，但无完整赛事和足协裁定证据，暂不录。麦地那俱乐部页面所写1990冠军与RSSSF逐届表当年未办冲突，本批仅记1977冠军，保留缺口，不据地区赛或非洲优胜者杯参赛资格推定杯赛冠军。',
@@ -44,14 +48,35 @@ export const LIBYA_CUP_METADATA: CompetitionDataMetadata = {
 };
 
 export const LIBYA_CUP_CLUBS: SeedClub[] = [
-  { uid: '5341592', name: '的黎波里联合', countryName: '利比亚' }
+  { uid: '5341592', name: '的黎波里联合', countryName: '利比亚' },
+  ...LIBYA_EXPANSION_CLUB_SEEDS.filter((club) => !['5340976', '5341600'].includes(club.uid))
 ];
-export const LIBYA_CUP_EXPECTED = { editions: 26, standings: 11 };
+export const LIBYA_CUP_EXPECTED = { editions: 26, standings: 46 };
 export const LIBYA_CUP_EXPECTED_COUNTS: Record<string, [number, number]> = {
-  的黎波里联合: [7, 4]
+  的黎波里联合: [7, 4],
+  的黎波里阿赫利: [9, 0],
+  班加西阿赫利: [3, 2],
+  班加西胜利: [3, 0],
+  阿尔塔哈迪: [0, 1],
+  玛迪纳: [1, 3],
+  阿斯威利: [0, 1],
+  阿尔希拉: [1, 5],
+  阿克达: [0, 4],
+  奥林匹克阿扎维亚: [0, 1],
+  的黎波里沙特: [1, 0]
 };
 export const LIBYA_CUP_EXPECTED_SCORES: Record<string, number> = {
-  的黎波里联合: 13.5
+  的黎波里联合: 13.5,
+  的黎波里阿赫利: 13.5,
+  班加西阿赫利: 6,
+  班加西胜利: 4.5,
+  阿尔塔哈迪: 0.75,
+  玛迪纳: 3.75,
+  阿斯威利: 0.75,
+  阿尔希拉: 5.25,
+  阿克达: 3,
+  奥林匹克阿扎维亚: 0.75,
+  的黎波里沙特: 1.5
 };
 
 // Preserve every known final even when both finalists are outside the club catalog.
@@ -100,8 +125,10 @@ const SOURCE_NAMES: Record<string, string> = {
   'Al-Olympique Azzaweya': '扎维耶奥林匹克',
   'Al-Ittihad Al-Asskary': '军队联合',
   'Al-Jamarek': '海关',
-  'Al-Yarmouk Janzur': '詹祖尔雅尔穆克'
+  'Al-Yarmouk Janzur': '詹祖尔雅尔穆克',
+  ...LIBYA_EXPANSION_SOURCE_CLUBS
 };
+const knownNames = new Set(LIBYA_CUP_CLUBS.map((club) => club.name));
 const SPECIAL_NOTES: Record<string, string> = {
   '1987-88': '部分来源写1987，按RSSSF总表保留1987-88，同一届点球决赛不另建1987或1988自然年荣誉。',
   '1994': '原赛果2-2，最终判的黎波里国民2-0获胜，联合仍记亚军，不把原比分当未决或并列冠军。',
@@ -119,7 +146,9 @@ export const LIBYA_CUP_PATCHES: SeedCompetitionPatch[] = LIBYA_CUP_FINALS.map(
     const names = [champion, runnerUp];
     const year = season.length === 4 ? Number(season) : Number(season.slice(0, 4)) + 1;
     const missing = names.flatMap((name, index) =>
-      name !== 'Al-Ittihad Tripoli' ? [`${labels[index]}${SOURCE_NAMES[name]}（${name}）`] : []
+      !knownNames.has(SOURCE_NAMES[name])
+        ? [`${labels[index]}${SOURCE_NAMES[name]}（${name}）`]
+        : []
     );
     return {
       competitionCode: LIBYA_CUP_CODE,
@@ -147,12 +176,15 @@ export const LIBYA_CUP_PATCHES: SeedCompetitionPatch[] = LIBYA_CUP_FINALS.map(
         .filter(Boolean)
         .join(' '),
       standings: names.flatMap((name, index) =>
-        name === 'Al-Ittihad Tripoli'
+        name && knownNames.has(SOURCE_NAMES[name])
           ? [
               {
                 placement: placements[index],
-                clubName: '的黎波里联合',
-                remark: `全国杯赛最终${labels[index]}；来源球队Al-Ittihad (Tripoli)，非军队联合或其他同名俱乐部。`
+                clubName: SOURCE_NAMES[name],
+                remark:
+                  name === 'Al-Ittihad Tripoli'
+                    ? `全国杯赛最终${labels[index]}；来源球队Al-Ittihad (Tripoli)，非军队联合或其他同名俱乐部。`
+                    : `来源队名${name}；全国最终${labels[index]}，不与其他城市同名队混同。`
               }
             ]
           : []

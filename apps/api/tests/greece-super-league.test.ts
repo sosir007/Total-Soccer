@@ -53,7 +53,7 @@ test('早期全国决赛不拼凑季军，冠军与亚军采用附加赛后的�
     assert.match(edition(season).remark!, /不从地区排名推定/);
   }
   assert.match(edition('1938-39').remark!, /比雷埃夫斯民族仅南区第三/);
-  assert.equal(clubFor('1955-56', 'RUNNER_UP'), undefined);
+  assert.equal(clubFor('1955-56', 'RUNNER_UP'), '比雷埃夫斯');
   assert.equal(clubFor('1955-56', 'THIRD_PLACE'), '帕纳辛奈科斯');
   assert.equal(clubFor('1956-57', 'CHAMPION'), '奥林匹亚科斯');
   assert.equal(clubFor('1959-60', 'CHAMPION'), '帕纳辛奈科斯');
@@ -67,21 +67,21 @@ test('欧战附加赛改变最终名次，不采用常规赛前三', () => {
   assert.equal(clubFor('2010-11', 'THIRD_PLACE'), '塞萨洛尼基');
   assert.match(edition('2010-11').remark!, /季军塞萨洛尼基（PAOK）/);
   assert.match(edition('2012-13').remark!, /季军阿特罗米托斯/);
-  assert.match(edition('2014-15').remark!, /季军特里波利斯之星/);
+  assert.match(edition('2014-15').remark!, /季军阿斯特拉斯特里波利斯/);
   assert.equal(clubFor('2015-16', 'THIRD_PLACE'), '帕纳辛奈科斯');
   assert.equal(clubFor('2016-17', 'THIRD_PLACE'), '帕纳辛奈科斯');
   assert.equal(clubFor('2020-21', 'THIRD_PLACE'), '塞萨洛尼基阿瑞斯');
   assert.equal(clubFor('2025-26', 'RUNNER_UP'), '奥林匹亚科斯');
 });
 
-test('六队245条，七家库外22条保留来源，合计560.6分', () => {
+test('13队267条覆盖全部已核名次，合计591分', () => {
   const rows = editions.flatMap((r) => r.standings);
   const placements = ['CHAMPION', 'RUNNER_UP', 'THIRD_PLACE'];
-  assert.equal(rows.length, 245);
-  assert.equal(90 * 3 - 3 - rows.length, 22);
+  assert.equal(rows.length, 267);
+  assert.equal(90 * 3 - 3 - rows.length, 0);
   assert.deepEqual(
     placements.map((p) => rows.filter((r) => r.placement === p).length),
-    [89, 81, 75]
+    [90, 90, 87]
   );
   for (const [club, expected] of Object.entries(counts)) {
     const actual = placements.map(
@@ -100,8 +100,8 @@ test('六队245条，七家库外22条保留来源，合计560.6分', () => {
         .reduce((a, b) => a + b, 0)
         .toFixed(2)
     ),
-    560.6
+    591
   );
-  assert.equal(edition('1938-39').standings.length, 1);
-  assert.match(edition('1938-39').remark!, /冠军雅典AEK.*亚军伊拉克利斯/);
+  assert.equal(edition('1938-39').standings.length, 2);
+  assert.match(edition('1938-39').remark!, /冠军雅典AEK.*亚军伊拉克里斯/);
 });

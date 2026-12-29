@@ -3,6 +3,7 @@ import test from 'node:test';
 import type { PlayerCareer } from '../src/services/types/catalog.ts';
 import {
   findPlayerMediaAwardCareer,
+  findPlayerJapanLeagueAwardCareer,
   getPlayerAwardProfileScope,
   isPlayerUruguayDomesticAward,
   isPlayerMediaExtraAward,
@@ -16,6 +17,32 @@ function career(id: string, startYear: number, endYear: number | null) {
 }
 
 const guerin = { code: GUERIN_SERIE_A_LINEUP_CODE, scopeType: 'MEDIA' as const };
+
+test('日本联赛奖项按国家及年份匹配大阪钢巴，不匹配同年巴黎', () => {
+  const paris = {
+    ...career('paris', 1996, 1997),
+    club: { id: 'paris', countryRef: { id: 'france' } }
+  } as PlayerCareer;
+  const gamba = {
+    ...career('gamba', 1997, 1998),
+    club: { id: 'gamba', countryRef: { id: 'japan' } }
+  } as PlayerCareer;
+  assert.equal(findPlayerJapanLeagueAwardCareer(1997, [paris, gamba], 'japan')?.id, 'gamba');
+  assert.equal(findPlayerJapanLeagueAwardCareer(1997, [paris], 'japan'), null);
+  assert.equal(findPlayerJapanLeagueAwardCareer(1997, [paris, gamba], null), null);
+});
+
+test('BBC非洲年度奖展示在洲际，保留媒体标签及原始计分范围', () => {
+  const award = {
+    code: 'BBC_AFRICAN_FOOTBALLER_OF_THE_YEAR',
+    scopeType: 'MEDIA' as const,
+    targetType: 'PLAYER' as const,
+    category: '附加分'
+  };
+  assert.equal(getPlayerAwardProfileScope(award), 'CONFEDERATION');
+  assert.equal(isPlayerMediaExtraAward(award), true);
+  assert.equal(award.scopeType, 'MEDIA');
+});
 
 test('仅国内年度最佳独立展示，联赛杯赛奖项仍关联球队', () => {
   const domestic = {

@@ -53,7 +53,7 @@ function validateCounts(rows: Array<{ placement: string; clubName?: string }>) {
   assert.equal(rows.length, expected.standings);
   assert.deepEqual(
     placements.map((placement) => rows.filter((row) => row.placement === placement).length),
-    [11, 1]
+    [18, 16]
   );
   for (const club of clubs) {
     const actual = placements.map(
@@ -248,7 +248,7 @@ async function verify(db: Prisma.TransactionClient) {
   ]);
   assert.equal(detail.editions.length, expected.editions);
   assert.equal(summary.total, clubs.length);
-  assert.equal(round(summary.items.reduce((sum, r) => sum + r.honorScore, 0)), 5.75);
+  assert.equal(round(summary.items.reduce((sum, r) => sum + r.honorScore, 0)), 13);
   for (const row of summary.items) {
     assert.deepEqual([row.championCount, row.runnerUpCount], counts[row.name]);
     assert.equal(row.honorScore, scores[row.name]);
@@ -273,9 +273,7 @@ async function verify(db: Prisma.TransactionClient) {
       counts[club.name]
     );
   }
-  console.log(
-    '回读通过：利比亚超级杯18届、的黎波里联合11冠1亚共12条、5.75分；赛事详情、球队荣誉汇总及球队缓存一致。'
-  );
+  console.log('回读通过：LIBYA_SUPER_CUP，18届、34条、13分；逐届名次及球队缓存一致。');
 }
 
 async function verifyList() {
@@ -308,7 +306,7 @@ async function main() {
             completedMessage: ''
           });
         console.log(
-          `预检通过：利比亚超级杯18届12条、5.75分，现有俱乐部关联及规则一致，既有同义赛事${plan.existing ? 1 : 0}项。`
+          `预检通过：利比亚超级杯18届34条、13分，现有俱乐部关联及规则一致，既有同义赛事${plan.existing ? 1 : 0}项。`
         );
         return;
       }
@@ -347,7 +345,7 @@ async function main() {
         patches,
         expected,
         validateOnly: false,
-        completedMessage: '利比亚超级杯18届12条荣誉录入完成。'
+        completedMessage: '利比亚超级杯18届34条荣誉录入完成。'
       });
       const client = tx as PrismaService;
       const catalog = new CatalogStatsService(client);

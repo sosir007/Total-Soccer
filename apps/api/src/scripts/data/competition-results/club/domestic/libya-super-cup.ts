@@ -1,3 +1,7 @@
+import {
+  LIBYA_EXPANSION_CLUB_SEEDS,
+  LIBYA_EXPANSION_SOURCE_CLUBS
+} from '../../../greece-libya-club-seeds.js';
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
@@ -11,7 +15,7 @@ export const LIBYA_SUPER_CUP_METADATA: CompetitionDataMetadata = {
   dataKind: 'competition-patches',
   target: 'club',
   scope: 'domestic',
-  lastVerifiedAt: '2026-12-18',
+  lastVerifiedAt: '2026-12-29',
   sources: [
     { label: '赛事名称链接；本轮未以维基页面作为逐届赛果依据', url: LIBYA_SUPER_CUP_URL },
     {
@@ -40,8 +44,8 @@ export const LIBYA_SUPER_CUP_METADATA: CompetitionDataMetadata = {
     }
   ],
   notes: [
+    '2026-12-29按用户UID补入球队并关联已核名次；当前12队18冠16亚共34条、13分，本批新增22条。已有名次ID及全部球员关联保留，仍不自动关联球员。',
     '1997年首届，联赛与杯赛冠军之间的全国超级杯，与利比亚超和利比亚杯分别维护。1997至2025已核18届36个冠亚军，当前现行；停办及未核授杯年份不补造，2026无已核赛果不预录。',
-    '仅关联库内的黎波里联合5341592：11冠1亚12条、5.75分。13家库外俱乐部24个明确名次保留来源、比分和实际日期，不新增俱乐部、不自动关联球员奖杯，dataComplete=false。',
     '1997两回合1-0、0-0合计班加西挑战夺冠，只计一届。1999届实际2000-01-16、2006届实际2007-01-17、2007届实际2008-02-09、2016届实际2017-08-23、2018届实际2021-05-31，name/season/year仍保留原届次，实际日期写备注，不在举办年重复建档。',
     '2000苏维赫利未出赛，判国民2-0获杯；2016新月退场后判国民3-0获杯，保留明确冠亚军，不虚构实际比赛或重复授杯。每届两队、FINAL_ONLY无季殿军。',
     '2025采用RSSSF更新较晚的逐年赛果：2025-12-08开罗，的黎波里国民0-0班加西国民，点球4-3。当地媒体转述足协赛前公告也明确这两家对阵，原定12月7日。RSSSF超级杯总表却写6月8日对联合，保留分歧；不据其错位行给联合加2025亚军，不拆成同年两届。',
@@ -51,14 +55,37 @@ export const LIBYA_SUPER_CUP_METADATA: CompetitionDataMetadata = {
 };
 
 export const LIBYA_SUPER_CUP_CLUBS: SeedClub[] = [
-  { uid: '5341592', name: '的黎波里联合', countryName: '利比亚' }
+  { uid: '5341592', name: '的黎波里联合', countryName: '利比亚' },
+  ...LIBYA_EXPANSION_CLUB_SEEDS.filter((club) => club.uid !== '5341600')
 ];
-export const LIBYA_SUPER_CUP_EXPECTED = { editions: 18, standings: 12 };
+export const LIBYA_SUPER_CUP_EXPECTED = { editions: 18, standings: 34 };
 export const LIBYA_SUPER_CUP_EXPECTED_COUNTS: Record<string, [number, number]> = {
-  的黎波里联合: [11, 1]
+  的黎波里联合: [11, 1],
+  的黎波里阿赫利: [3, 3],
+  班加西阿赫利: [0, 1],
+  班加西胜利: [1, 3],
+  阿尔塔哈迪: [1, 0],
+  玛迪纳: [1, 0],
+  阿斯威利: [0, 1],
+  阿尔希拉: [0, 2],
+  阿克达: [0, 2],
+  的黎波里马哈拉: [1, 1],
+  奥林匹克阿扎维亚: [0, 1],
+  的黎波里沙特: [0, 1]
 };
 export const LIBYA_SUPER_CUP_EXPECTED_SCORES: Record<string, number> = {
-  的黎波里联合: 5.75
+  的黎波里联合: 5.75,
+  的黎波里阿赫利: 2.25,
+  班加西阿赫利: 0.25,
+  班加西胜利: 1.25,
+  阿尔塔哈迪: 0.5,
+  玛迪纳: 0.5,
+  阿斯威利: 0.25,
+  阿尔希拉: 0.5,
+  阿克达: 0.5,
+  的黎波里马哈拉: 0.75,
+  奥林匹克阿扎维亚: 0.25,
+  的黎波里沙特: 0.25
 };
 
 // 届次、冠军、亚军、赛果、实际比赛日期；延期日期不改写所属届次。
@@ -96,8 +123,10 @@ const SOURCE_NAMES: Record<string, string> = {
   'Khaleej Sirte': '苏尔特海湾',
   'Al-Tirsana': '的黎波里兵工厂',
   'Al-Shat': '的黎波里沙特',
-  'Al-Swihli': '米苏拉塔苏维赫利'
+  'Al-Swihli': '米苏拉塔苏维赫利',
+  ...LIBYA_EXPANSION_SOURCE_CLUBS
 };
+const knownNames = new Set(LIBYA_SUPER_CUP_CLUBS.map((club) => club.name));
 const SPECIAL_NOTES: Record<string, string> = {
   '1997': '首届采用两回合，挑战1-0、0-0胜班加西胜利，只建一个届次、各一条冠亚军。',
   '2000': '苏维赫利未参加比赛，明确判国民2-0获杯，保留冠亚军；同年利比亚杯为独立荣誉。',
@@ -115,7 +144,9 @@ export const LIBYA_SUPER_CUP_PATCHES: SeedCompetitionPatch[] = LIBYA_SUPER_CUP_F
   ([season, champion, runnerUp, result, playedAt]) => {
     const names = [champion, runnerUp];
     const missing = names.flatMap((name, index) =>
-      name !== 'Al-Ittihad Tripoli' ? [`${labels[index]}${SOURCE_NAMES[name]}（${name}）`] : []
+      !knownNames.has(SOURCE_NAMES[name])
+        ? [`${labels[index]}${SOURCE_NAMES[name]}（${name}）`]
+        : []
     );
     return {
       competitionCode: LIBYA_SUPER_CUP_CODE,
@@ -150,12 +181,15 @@ export const LIBYA_SUPER_CUP_PATCHES: SeedCompetitionPatch[] = LIBYA_SUPER_CUP_F
         .filter(Boolean)
         .join(' '),
       standings: names.flatMap((name, index) =>
-        name === 'Al-Ittihad Tripoli'
+        name && knownNames.has(SOURCE_NAMES[name])
           ? [
               {
                 placement: placements[index],
-                clubName: '的黎波里联合',
-                remark: `超级杯最终${labels[index]}；来源Al-Ittihad (Tripoli)，非米苏拉塔、军队或其他同名俱乐部。`
+                clubName: SOURCE_NAMES[name],
+                remark:
+                  name === 'Al-Ittihad Tripoli'
+                    ? `超级杯最终${labels[index]}；来源Al-Ittihad (Tripoli)，非米苏拉塔、军队或其他同名俱乐部。`
+                    : `来源队名${name}；全国最终${labels[index]}，不与其他城市同名队混同。`
               }
             ]
           : []

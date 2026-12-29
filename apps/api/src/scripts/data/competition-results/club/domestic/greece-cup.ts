@@ -1,3 +1,7 @@
+import {
+  GREECE_EXPANSION_CLUB_SEEDS,
+  GREECE_EXPANSION_SOURCE_CLUBS
+} from '../../../greece-libya-club-seeds.js';
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
@@ -11,7 +15,7 @@ export const GREECE_CUP_METADATA: CompetitionDataMetadata = {
   dataKind: 'competition-patches',
   target: 'club',
   scope: 'domestic',
-  lastVerifiedAt: '2026-12-18',
+  lastVerifiedAt: '2026-12-29',
   sources: [
     { label: '希腊足协全国杯赛沿革与历届冠亚军汇总', url: GREECE_CUP_URL },
     { label: 'RSSSF历届决赛、重赛、两回合及83次授冠记录', url: GREECE_CUP_RSSSF_URL },
@@ -33,8 +37,8 @@ export const GREECE_CUP_METADATA: CompetitionDataMetadata = {
     }
   ],
   notes: [
+    '2026-12-29按用户UID补入球队并关联已核名次；当前19队83冠82亚共165条、186分，本批新增26条。已有名次ID及全部球员关联保留，仍不自动关联球员。',
     '希腊足协1931年创办的全国主要杯赛，首届1931-32，截至2025-26共83次授冠。停办的1933-38、1941-46和1940-41中止赛季不录；1961-62决赛中止未授杯，不将两家决赛球队记为亚军；2026-27未完赛不录。',
-    '关联库内六队76冠63亚139条、161.25分：奥林匹亚科斯29冠13亚、帕纳辛奈科斯20冠10亚、阿瑞斯1冠9亚、帕尼奥尼奥斯2冠4亚、雅典AEK16冠11亚、塞萨洛尼基PAOK8冠16亚。13家库外俱乐部7冠19亚共26个明确名次保留来源，不自动关联球员奖杯。',
     '1963-64雅典AEK直接授冠，无亚军；1965-66奥林匹亚科斯未参加决赛，AEK获授冠军、奥林匹亚科斯仍按历届统计记亚军。1968-69决赛1-1后以抽签决定帕纳辛奈科斯夺冠，不误写为点球。',
     '1932-33、1948-49、1951-52、1959-60的重赛只计一届；1990-91、1991-92两回合决赛各只计一届，比赛比分、加时和点球保留来源。2025-26 OFI加时3-2 PAOK；新赛制的联赛阶段不另记联赛冠军。',
     '关联希腊772及欧足联，国内一级杯赛、现行、FINAL_ONLY，仅最终冠亚军，无季殿军。基础3/1.5乘默认质量系数0.5为实际1.5/0.75分，无频率、规模或冠军分摊，未逐届核准参赛总数留空。'
@@ -47,16 +51,46 @@ export const GREECE_CUP_CLUBS: SeedClub[] = [
   { uid: '969', name: '塞萨洛尼基阿瑞斯', countryName: '希腊' },
   { uid: '984', name: '帕尼奥尼奥斯', countryName: '希腊' },
   { uid: '967', name: '雅典AEK', countryName: '希腊' },
-  { uid: '982', name: '塞萨洛尼基', countryName: '希腊' }
+  { uid: '982', name: '塞萨洛尼基', countryName: '希腊' },
+  ...GREECE_EXPANSION_CLUB_SEEDS.filter((club) =>
+    [
+      '978',
+      '980',
+      '968',
+      '976',
+      '129692',
+      '694366',
+      '973',
+      '2000126219',
+      '129682',
+      '129668',
+      '970',
+      '975',
+      '985'
+    ].includes(club.uid)
+  )
 ];
-export const GREECE_CUP_EXPECTED = { editions: 83, standings: 139 };
+export const GREECE_CUP_EXPECTED = { editions: 83, standings: 165 };
 export const GREECE_CUP_EXPECTED_COUNTS: Record<string, [number, number]> = {
   奥林匹亚科斯: [29, 13],
   帕纳辛奈科斯: [20, 10],
   塞萨洛尼基阿瑞斯: [1, 9],
   帕尼奥尼奥斯: [2, 4],
   雅典AEK: [16, 11],
-  塞萨洛尼基: [8, 16]
+  塞萨洛尼基: [8, 16],
+  拉里萨: [2, 2],
+  OFI克里特: [2, 2],
+  斯米尔尼阿波罗: [0, 1],
+  伊拉克里斯: [1, 4],
+  阿特罗米托斯: [0, 2],
+  阿斯特拉斯特里波利斯: [0, 1],
+  比雷埃夫斯: [1, 0],
+  卡斯托里亚: [1, 0],
+  多克萨德拉马斯: [0, 3],
+  佩亚列科斯: [0, 1],
+  雅典科斯: [0, 1],
+  伊奥尼科斯: [0, 1],
+  克桑西: [0, 1]
 };
 export const GREECE_CUP_EXPECTED_SCORES: Record<string, number> = {
   奥林匹亚科斯: 53.25,
@@ -64,7 +98,20 @@ export const GREECE_CUP_EXPECTED_SCORES: Record<string, number> = {
   塞萨洛尼基阿瑞斯: 8.25,
   帕尼奥尼奥斯: 6,
   雅典AEK: 32.25,
-  塞萨洛尼基: 24
+  塞萨洛尼基: 24,
+  拉里萨: 4.5,
+  OFI克里特: 4.5,
+  斯米尔尼阿波罗: 0.75,
+  伊拉克里斯: 4.5,
+  阿特罗米托斯: 1.5,
+  阿斯特拉斯特里波利斯: 0.75,
+  比雷埃夫斯: 1.5,
+  卡斯托里亚: 1.5,
+  多克萨德拉马斯: 2.25,
+  佩亚列科斯: 0.75,
+  雅典科斯: 0.75,
+  伊奥尼科斯: 0.75,
+  克桑西: 0.75
 };
 
 // Keep the complete national result even when a finalist is not in the club catalog.
@@ -174,7 +221,8 @@ const SOURCE_CLUBS: Record<string, string> = {
   Aris: '塞萨洛尼基阿瑞斯',
   Panionios: '帕尼奥尼奥斯',
   AEK: '雅典AEK',
-  PAOK: '塞萨洛尼基'
+  PAOK: '塞萨洛尼基',
+  ...GREECE_EXPANSION_SOURCE_CLUBS
 };
 const SOURCE_NAMES: Record<string, string> = {
   ...SOURCE_CLUBS,
@@ -192,7 +240,8 @@ const SOURCE_NAMES: Record<string, string> = {
   Pierikos: '皮埃里科斯',
   Athinaikos: '雅典竞技',
   Ionikos: '伊奥尼科斯',
-  Xanthi: '克桑西'
+  Xanthi: '克桑西',
+  ...GREECE_EXPANSION_SOURCE_CLUBS
 };
 const SEASON_NOTES: Record<string, string> = {
   '1963-64':

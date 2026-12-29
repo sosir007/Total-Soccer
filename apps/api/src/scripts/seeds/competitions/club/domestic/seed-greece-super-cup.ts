@@ -38,7 +38,7 @@ const profile = {
   lifecycleStatus: 'CURRENT' as const,
   description:
     '希腊顶级联赛冠军与全国杯赛冠军之间的超级杯，恢复后双冠由杯赛亚军递补。纳入1980年首届，统一维护友谊与团结杯及现代超级杯；仅记录实际举办的最终冠亚军，2025延期届次与2026届分别归档。',
-  dataComplete: false,
+  dataComplete: true,
   dataUpdatedAt: new Date(`${metadata.lastVerifiedAt}T00:00:00.000Z`),
   dataRemark: metadata.notes!.join(' '),
   enabled: true,
@@ -52,7 +52,7 @@ function validateCounts(rows: Array<{ placement: string; clubName?: string }>) {
   assert.equal(rows.length, expected.standings);
   assert.deepEqual(
     placements.map((placement) => rows.filter((row) => row.placement === placement).length),
-    [10, 6]
+    [11, 11]
   );
   for (const club of clubs) {
     const actual = placements.map(
@@ -255,7 +255,7 @@ async function verify(db: Prisma.TransactionClient) {
   ]);
   assert.equal(detail.editions.length, expected.editions);
   assert.equal(summary.total, clubs.length);
-  assert.equal(round(summary.items.reduce((sum, r) => sum + r.honorScore, 0)), 6.5);
+  assert.equal(round(summary.items.reduce((sum, r) => sum + r.honorScore, 0)), 8.25);
   for (const row of summary.items) {
     assert.deepEqual([row.championCount, row.runnerUpCount], counts[row.name]);
     assert.equal(row.thirdPlaceCount, 0);
@@ -281,9 +281,7 @@ async function verify(db: Prisma.TransactionClient) {
       counts[club.name]
     );
   }
-  console.log(
-    '回读通过：希腊超级杯11届、三队10冠6亚共16条、6.5分；赛事详情、球队荣誉汇总及三队缓存一致。'
-  );
+  console.log('回读通过：GREECE_SUPER_CUP，11届、22条、8.25分；逐届名次及球队缓存一致。');
 }
 
 async function verifyList() {
@@ -316,7 +314,7 @@ async function main() {
             completedMessage: ''
           });
         console.log(
-          `预检通过：希腊超级杯11届16条、6.5分，三队关联及规则一致，既有同义赛事${plan.existing ? 1 : 0}项。`
+          `预检通过：希腊超级杯11届22条、8.25分，6队关联及规则一致，既有同义赛事${plan.existing ? 1 : 0}项。`
         );
         return;
       }
@@ -354,7 +352,7 @@ async function main() {
         patches,
         expected,
         validateOnly: false,
-        completedMessage: '希腊超级杯11届16条荣誉录入完成。'
+        completedMessage: '希腊超级杯11届22条荣誉录入完成。'
       });
       const client = tx as PrismaService;
       const catalog = new CatalogStatsService(client);

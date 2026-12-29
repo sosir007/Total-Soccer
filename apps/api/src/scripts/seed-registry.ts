@@ -350,6 +350,15 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     scope: 'global'
   },
   {
+    key: 'pan-pacific-championship',
+    label: '泛太平洋锦标赛',
+    file: 'src/scripts/seeds/competitions/club/global/seed-pan-pacific-championship.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/global/pan-pacific-championship.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'global'
+  },
+  {
     key: 'uefa-champions-league',
     label: '欧洲冠军联赛',
     file: 'src/scripts/seeds/competitions/club/confederation/seed-uefa-champions-league.ts',
@@ -1157,6 +1166,42 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     label: '希腊足球甲级联赛',
     file: 'src/scripts/seeds/competitions/club/domestic/seed-greece-second-division.ts',
     dataFiles: ['src/scripts/data/competition-results/club/domestic/greece-second-division.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'chile-second-division',
+    label: '智利足球乙级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-chile-second-division.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/chile-second-division.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'chile-super-cup',
+    label: '智利超级杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-chile-super-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/chile-super-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'chile-cup',
+    label: '智利杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-chile-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/chile-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'chile-primera-division',
+    label: '智利足球甲级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-chile-primera-division.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/chile-primera-division.ts'],
     dataKind: 'competition-patches',
     target: 'club',
     scope: 'domestic'

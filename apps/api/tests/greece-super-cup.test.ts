@@ -41,12 +41,15 @@ test('2025延期至2026年1月仍归2025，2026年8月是另一届且冠军OFI',
   assert.match(edition(2025).remark!, /希腊杯亚军OFI递补/);
   assert.deepEqual(
     edition(2025).standings.map((r) => [r.placement, r.clubName]),
-    [['CHAMPION', '奥林匹亚科斯']]
+    [
+      ['CHAMPION', '奥林匹亚科斯'],
+      ['RUNNER_UP', 'OFI克里特']
+    ]
   );
   assert.equal(edition(2026).year, 2026);
-  assert.equal(edition(2026).standings.length, 1);
-  assert.equal(edition(2026).standings[0].clubName, '雅典AEK');
-  assert.equal(edition(2026).standings[0].placement, 'RUNNER_UP');
+  assert.equal(edition(2026).standings.length, 2);
+  assert.equal(edition(2026).standings[0].clubName, 'OFI克里特');
+  assert.equal(edition(2026).standings[0].placement, 'CHAMPION');
   assert.match(edition(2026).remark!, /冠军OFI克里特.*亚军雅典AEK/);
   assert.match(edition(2026).remark!, /2026-08-12.*常规时间2-2，OFI点球5-4胜/);
   assert.match(edition(2026).remark!, /无加时/);
@@ -61,13 +64,13 @@ test('两队冠军亚军年份准确，来源列中的联赛冠军不自动等�
   assert.match(edition(1992).remark!, /冠军奥林匹亚科斯.*亚军雅典AEK/);
 });
 
-test('库内三队10冠6亚16条计6.5分，三家库外6条明确名次保留来源', () => {
+test('六队11冠11亚22条计8.25分，明确决赛名次全部关联', () => {
   const rows = editions.flatMap((row) => row.standings);
-  assert.equal(rows.length, 16);
-  assert.equal(11 * 2 - rows.length, 6);
+  assert.equal(rows.length, 22);
+  assert.equal(11 * 2 - rows.length, 0);
   assert.deepEqual(
     ['CHAMPION', 'RUNNER_UP'].map((p) => rows.filter((r) => r.placement === p).length),
-    [10, 6]
+    [11, 11]
   );
   for (const [club, expected] of Object.entries(counts)) {
     const actual = ['CHAMPION', 'RUNNER_UP'].map(
@@ -78,7 +81,7 @@ test('库内三队10冠6亚16条计6.5分，三家库外6条明确名次保留�
   }
   assert.equal(
     Object.values(scores).reduce((a, b) => a + b, 0),
-    6.5
+    8.25
   );
   assert.deepEqual([...new Set(rows.map((r) => r.clubName))].sort(), Object.keys(counts).sort());
   assert.match(edition(1980).remark!, /亚军卡斯托里亚/);

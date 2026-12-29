@@ -72,20 +72,20 @@ test('重赛、两回合与点球只计一届；最新OFI第二冠不倒置冠�
   assert.match(edition('1990-91').remark!, /两回合.*总比分5-1/);
   assert.match(edition('1991-92').remark!, /两回合.*总比分3-1/);
   assert.match(edition('2008-09').remark!, /点球15-14/);
-  assert.equal(edition('2025-26').standings.length, 1);
-  assert.equal(edition('2025-26').standings[0].clubName, '塞萨洛尼基');
+  assert.equal(edition('2025-26').standings.length, 2);
+  assert.equal(edition('2025-26').standings[0].clubName, 'OFI克里特');
   assert.match(edition('2025-26').remark!, /冠军OFI克里特.*亚军塞萨洛尼基（PAOK）/);
   assert.match(edition('2025-26').remark!, /2026-04-25.*加时3-2/);
 });
 
-test('库内六队76冠63亚共139条161.25分，13家库外26条保留来源', () => {
+test('19队83冠82亚共165条186分，所有明确决赛名次已关联', () => {
   const rows = editions.flatMap((r) => r.standings);
   const placements = ['CHAMPION', 'RUNNER_UP'];
-  assert.equal(rows.length, 139);
-  assert.equal(83 * 2 - 1 - rows.length, 26);
+  assert.equal(rows.length, 165);
+  assert.equal(83 * 2 - 1 - rows.length, 0);
   assert.deepEqual(
     placements.map((p) => rows.filter((r) => r.placement === p).length),
-    [76, 63]
+    [83, 82]
   );
   for (const [club, expected] of Object.entries(counts)) {
     const actual = placements.map(
@@ -96,7 +96,7 @@ test('库内六队76冠63亚共139条161.25分，13家库外26条保留来源', 
   }
   assert.equal(
     Object.values(scores).reduce((a, b) => a + b, 0),
-    161.25
+    186
   );
   assert.deepEqual(seasons('帕尼奥尼奥斯', 'CHAMPION'), ['1978-79', '1997-98']);
   assert.deepEqual(seasons('塞萨洛尼基阿瑞斯', 'RUNNER_UP'), [

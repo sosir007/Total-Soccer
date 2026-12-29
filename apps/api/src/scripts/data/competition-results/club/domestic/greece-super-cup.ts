@@ -1,3 +1,7 @@
+import {
+  GREECE_EXPANSION_CLUB_SEEDS,
+  GREECE_EXPANSION_SOURCE_CLUBS
+} from '../../../greece-libya-club-seeds.js';
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
@@ -11,7 +15,7 @@ export const GREECE_SUPER_CUP_METADATA: CompetitionDataMetadata = {
   dataKind: 'competition-patches',
   target: 'club',
   scope: 'domestic',
-  lastVerifiedAt: '2026-12-18',
+  lastVerifiedAt: '2026-12-29',
   sources: [
     { label: '历届比赛及友谊与团结杯沿革', url: GREECE_SUPER_CUP_URL },
     { label: 'RSSSF超级杯历届赛果，与1990联赛杯区分', url: GREECE_SUPER_CUP_FINALS_URL },
@@ -30,29 +34,36 @@ export const GREECE_SUPER_CUP_METADATA: CompetitionDataMetadata = {
     { label: '2025届命名与延期说明', url: 'https://en.wikipedia.org/wiki/2025_Greek_Super_Cup' }
   ],
   notes: [
+    '2026-12-29按用户UID补入球队并关联已核名次；当前6队11冠11亚共22条、8.25分，本批新增6条。已有名次ID及全部球员关联保留，仍不自动关联球员。',
     '按用户确认纳入1980年体育记者协会PSAT首届，希腊足协历史介绍将其计入冠军累计；1987年起足协主办的友谊与团结杯及现代超级杯统一，共11个已举办届次。1948、1963、1970、1971、1976非正式前身和1990联赛杯不并入，停办、取消及双冠未赛不授杯。',
-    '关联库内三队10冠6亚共16条、6.5分：奥林匹亚科斯5冠2.5分，帕纳辛奈科斯3冠2亚2分，雅典AEK1989及1996两冠、1992及1993及1994及2026四亚2分。OFI、AEL、Kastoria三家库外球队1冠5亚6条留空保留来源，不自动关联球员奖杯。',
     '2025届实际于2026-01-03举行，name/season/year仍为2025，奥林匹亚科斯加时3-0 OFI；2026届于2026-08-12举行，OFI常规时间2-2后点球5-4胜AEK。两届分别记录，不因在同一自然年举办而合并、重复或折半。',
     '恢复后双冠由希腊杯亚军递补，2025 OFI以杯赛亚军资格参赛；不能据此反推OFI是当届希腊杯冠军。1989及1996加时后点球只计一届，2026按足协战报为常规时间平局后直接点球。',
-    '希腊772、欧足联、国内三级杯赛、现行，FINAL_ONLY只计冠亚军。每届两队，基础1/0.5乘默认质量系数0.5为实际0.5/0.25分，无额外频率、规模或冠军分摊。2027未举办不预录，dataComplete=false。'
+    '希腊772、欧足联、国内三级杯赛、现行，FINAL_ONLY只计冠亚军。每届两队，基础1/0.5乘默认质量系数0.5为实际0.5/0.25分，无额外频率、规模或冠军分摊。2027未举办不预录，dataComplete=true。'
   ]
 };
 
 export const GREECE_SUPER_CUP_CLUBS: SeedClub[] = [
   { uid: '981', name: '奥林匹亚科斯', countryName: '希腊' },
   { uid: '983', name: '帕纳辛奈科斯', countryName: '希腊' },
-  { uid: '967', name: '雅典AEK', countryName: '希腊' }
+  { uid: '967', name: '雅典AEK', countryName: '希腊' },
+  ...GREECE_EXPANSION_CLUB_SEEDS.filter((club) => ['978', '980', '2000126219'].includes(club.uid))
 ];
-export const GREECE_SUPER_CUP_EXPECTED = { editions: 11, standings: 16 };
+export const GREECE_SUPER_CUP_EXPECTED = { editions: 11, standings: 22 };
 export const GREECE_SUPER_CUP_EXPECTED_COUNTS: Record<string, [number, number]> = {
   奥林匹亚科斯: [5, 0],
   帕纳辛奈科斯: [3, 2],
-  雅典AEK: [2, 4]
+  雅典AEK: [2, 4],
+  拉里萨: [0, 2],
+  OFI克里特: [1, 2],
+  卡斯托里亚: [0, 1]
 };
 export const GREECE_SUPER_CUP_EXPECTED_SCORES: Record<string, number> = {
   奥林匹亚科斯: 2.5,
   帕纳辛奈科斯: 2,
-  雅典AEK: 2
+  雅典AEK: 2,
+  拉里萨: 0.5,
+  OFI克里特: 1,
+  卡斯托里亚: 0.25
 };
 
 // Edition year is independent of the match date: the 2025 final was postponed to January 2026.
@@ -100,14 +111,16 @@ const FINALS: Array<[number, string, string, string, string, string]> = [
 const SOURCE_CLUBS: Record<string, string> = {
   Olympiacos: '奥林匹亚科斯',
   Panathinaikos: '帕纳辛奈科斯',
-  'AEK Athens': '雅典AEK'
+  'AEK Athens': '雅典AEK',
+  ...GREECE_EXPANSION_SOURCE_CLUBS
 };
 const SOURCE_NAMES: Record<string, string> = {
   ...SOURCE_CLUBS,
   'AEK Athens': '雅典AEK',
   OFI: 'OFI克里特',
   AEL: '拉里萨',
-  Kastoria: '卡斯托里亚'
+  Kastoria: '卡斯托里亚',
+  ...GREECE_EXPANSION_SOURCE_CLUBS
 };
 const placements = [CompetitionStandingPlacement.CHAMPION, CompetitionStandingPlacement.RUNNER_UP];
 const labels = ['冠军', '亚军'];
