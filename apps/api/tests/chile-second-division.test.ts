@@ -50,7 +50,7 @@ test('1952起统一职业二级沿革，1997双冠，2013及2017过渡赛独立'
 });
 
 test('修正汇总表错误，不把阶段榜、升级附加赛或旧版未完赛榜当最终名次', () => {
-  assert.equal(at('1974', 'CHAMPION'), undefined);
+  assert.equal(at('1974', 'CHAMPION'), '圣地亚哥早晨');
   assert.equal(podiums.find((r) => r[0] === '1974')?.[1], 'Santiago Morning');
   assert.equal(at('1974', 'RUNNER_UP'), '比尼亚德尔马埃弗顿');
   assert.equal(at('1956', 'CHAMPION'), '天主教大学');
@@ -77,17 +77,17 @@ test('修正汇总表错误，不把阶段榜、升级附加赛或旧版未完�
   assert.equal(podiums.find((r) => r[0] === '2002')?.[1], 'Deportes Puerto Montt');
 });
 
-test('仅10家库内球队37条明确荣誉，未知名次留空，科洛科洛及二队不补造', () => {
+test('仅11家库内球队47条明确荣誉，未知名次留空，科洛科洛及二队不补造', () => {
   const rows = editions.flatMap((e) => e.standings);
-  assert.equal(clubs.length, 10);
-  assert.equal(rows.length, 37);
+  assert.equal(clubs.length, 11);
+  assert.equal(rows.length, 47);
   assert.deepEqual(
     ['CHAMPION', 'RUNNER_UP', 'THIRD_PLACE'].map(
       (p) => rows.filter((r) => r.placement === p).length
     ),
-    [14, 15, 8]
+    [17, 18, 12]
   );
-  assert.equal(podiums.length * 2 - 14 - 15, 125);
+  assert.equal(podiums.length * 2 - 17 - 18, 119);
   assert.ok(rows.every((r) => clubs.some((c) => c.name === r.clubName)));
   assert.equal(
     rows.some((r) => r.clubName === '科洛科洛'),
@@ -124,5 +124,5 @@ test('仅10家库内球队37条明确荣誉，未知名次留空，科洛科洛�
     sum += scores[club.name];
   }
   assert.equal(Math.round(sum * 100) / 100, totalScore);
-  assert.equal(totalScore, 22);
+  assert.equal(totalScore, 27.2);
 });

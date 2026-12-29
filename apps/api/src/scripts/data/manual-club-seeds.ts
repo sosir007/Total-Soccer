@@ -3,6 +3,7 @@ import { ROMANIAN_CLUB_SEEDS } from './romanian-club-seeds.js';
 import { TURKISH_ADDITIONAL_CLUB_SEEDS } from './turkish-club-seeds.js';
 import { GREEK_ADDITIONAL_CLUB_SEEDS } from './greek-club-seeds.js';
 import { PAN_PACIFIC_ADDITIONAL_CLUB_SEEDS } from './pan-pacific-club-seeds.js';
+import { SANTIAGO_MORNING_CLUB_SEED } from './chile-morning-club-seed.js';
 import {
   GREECE_EXPANSION_CLUB_SEEDS,
   LIBYA_EXPANSION_CLUB_SEEDS
@@ -17,6 +18,7 @@ export type ManualClubSeed = Omit<SeedClub, 'uid'> & {
 };
 
 export const MANUAL_CLUB_SEEDS: ManualClubSeed[] = [
+  SANTIAGO_MORNING_CLUB_SEED,
   ...GREECE_EXPANSION_CLUB_SEEDS,
   ...LIBYA_EXPANSION_CLUB_SEEDS,
   ...PAN_PACIFIC_ADDITIONAL_CLUB_SEEDS,

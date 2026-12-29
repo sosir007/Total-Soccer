@@ -18,7 +18,7 @@ const previousAssessment = {
   evaluationReason:
     '本轮建议生涯综合PA维持166，保存为已评定，等待用户确认；正式及初始166保持不变，不新增调整记录。原始来源转世185、超钻石166、网站156、豆包165、DP170-180、元宝165-170、千问150-165、Gemini172、历史Codex166原样保留，来源版本及评价口径未统一。已确认荣誉均录入；1997年Apertura最佳射手、2021年IFFHS乌拉圭历史阵容B队及2012-13角球直接破门记录未完成原文核实，不录入、不因此扣减能力。国民两段统计及部分助攻沿用用户确认口径，不声称所有生涯数据均已独立核实；临时清单继续保留。'
 };
-const assessment = {
+const previousConfirmedAssessment = {
   ...previousAssessment,
   evidenceStatus: 'VERIFIED' as const,
   evaluationReason: previousAssessment.evaluationReason.replace(
@@ -26,6 +26,20 @@ const assessment = {
     '用户确认生涯综合PA维持166，状态已确认；'
   )
 };
+const assessment = {
+  ...previousConfirmedAssessment,
+  honorAssessment: previousConfirmedAssessment.honorAssessment.replace(
+    '21项团队荣誉60.70分、6条个人奖项6.50分、2条展示成就0分，总分67.20。',
+    '21项团队荣誉60.70分、7条个人奖项7.50分、4条展示成就0分，总分68.20。'
+  ),
+  evaluationReason: previousConfirmedAssessment.evaluationReason
+    .replace(
+      '已确认荣誉均录入；1997年Apertura最佳射手、2021年IFFHS乌拉圭历史阵容B队及2012-13角球直接破门记录未完成原文核实，不录入、不因此扣减能力。',
+      '已确认荣誉均录入；1997年Apertura最佳射手（9球）按阶段奖项补录；IFFHS乌拉圭历史最佳阵容替补名单与2012-13赛季Apertura至少两次角球直接破门按0分成就展示。IFFHS最初评选年存在2021/2022差异，年份留空并保留来源说明；不称首发一阵或首位、唯一角球纪录。'
+    )
+    .replace('临时清单继续保留。', '本次确认范围已完成，临时清单已清理。')
+};
+
 const include = {
   careers: { orderBy: { id: 'asc' as const } },
   teamHonors: { orderBy: { id: 'asc' as const } },
@@ -41,11 +55,11 @@ async function main() {
       const before = await tx.player.findUniqueOrThrow({ where: { id: playerId }, include });
       assert.equal(before.uid, '707710');
       assert.equal(before.pa, 166);
-      assert.equal(before.honorScore, 67.2);
+      assert.equal(before.honorScore, 68.2);
       assert.equal(before.careers.length, 9);
       assert.equal(before.teamHonors.length, 21);
-      assert.equal(before.awardRecipients.length, 6);
-      assert.equal(before.honors.length, 2);
+      assert.equal(before.awardRecipients.length, 7);
+      assert.equal(before.honors.length, 4);
       assert.ok(before.paEvaluation);
       assert.equal(before.paEvaluation.initialPa, 166);
       for (const [key, value] of Object.entries(assessment)) {
@@ -54,6 +68,8 @@ async function main() {
           current === null ||
             current === value ||
             current === previousAssessment[key as keyof typeof previousAssessment] ||
+            current ===
+              previousConfirmedAssessment[key as keyof typeof previousConfirmedAssessment] ||
             (key === 'evidenceStatus' && current === 'UNREVIEWED'),
           `不覆盖其他评定：${key}`
         );

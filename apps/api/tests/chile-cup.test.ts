@@ -88,16 +88,16 @@ test('1958进球率授冠、1977来源分歧、1982/1983小组前二及O’Higgi
   assert.match(edition('2026').remark!, /点球3-2/);
 });
 
-test('37冠34亚71条81分覆盖11家既有球队，21个库外名次不自动建队', () => {
+test('37冠35亚72条81.75分覆盖12家既有球队，20个库外名次不自动建队', () => {
   const rows = editions.flatMap((e) => e.standings);
-  assert.equal(rows.length, 71);
+  assert.equal(rows.length, 72);
   assert.deepEqual(
     ['CHAMPION', 'RUNNER_UP'].map((p) => rows.filter((r) => r.placement === p).length),
-    [37, 34]
+    [37, 35]
   );
-  assert.equal(clubs.length, 11);
-  assert.equal(new Set(rows.map((r) => r.clubName)).size, 11);
-  assert.equal(finals.length * 2 - rows.length, 21);
+  assert.equal(clubs.length, 12);
+  assert.equal(new Set(rows.map((r) => r.clubName)).size, 12);
+  assert.equal(finals.length * 2 - rows.length, 20);
   assert.equal(edition('2008-09').standings.length, 0);
   assert.match(
     edition('2008-09').remark!,
@@ -112,7 +112,7 @@ test('37冠34亚71条81分覆盖11家既有球队，21个库外名次不自动�
   }
   assert.equal(
     Object.values(scores).reduce((a, b) => a + b, 0),
-    81
+    81.75
   );
   assert.deepEqual(seasons('科洛科洛', 'CHAMPION'), [
     '1958',

@@ -3151,7 +3151,10 @@ export class PlayersService {
     const countryCareers = player.careers
       .filter(
         (career) =>
-          career.careerType === PlayerCareerType.COUNTRY && career.country && career.showInProfile
+          career.careerType === PlayerCareerType.COUNTRY &&
+          (career.nationalTeamLevel ?? 'SENIOR') === 'SENIOR' &&
+          career.country &&
+          career.showInProfile
       )
       .map((career) => ({
         id: career.country?.id ?? null,

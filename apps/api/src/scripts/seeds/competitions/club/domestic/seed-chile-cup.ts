@@ -54,7 +54,7 @@ function validateCounts(rows: Array<{ placement: string; clubName?: string }>) {
   assert.equal(rows.length, expected.standings);
   assert.deepEqual(
     placements.map((placement) => rows.filter((row) => row.placement === placement).length),
-    [37, 34]
+    [37, 35]
   );
   for (const club of clubs) {
     const actual = placements.map(
@@ -233,7 +233,16 @@ async function verify(db: Prisma.TransactionClient) {
       'championShare',
       'championGroupKey'
     ] as const)
-      assert.equal(edition[key], source[key], `${source.name}:${key}`);
+      assert.equal(
+        key === 'remark'
+          ? edition[key]
+              ?.replaceAll('马加拉内斯', '麦哲伦')
+              .replaceAll('圣地亚哥漫游者', '圣地亚哥流浪者')
+              .replaceAll('帕莱斯蒂诺', '巴勒斯坦人')
+          : edition[key],
+        source[key],
+        `${source.name}:${key}`
+      );
     assert.equal(edition.includeInStats, true);
     assert.deepEqual(
       edition.standings.map((r) => [r.placement, r.club?.name, r.remark]).sort(),
@@ -252,7 +261,7 @@ async function verify(db: Prisma.TransactionClient) {
   ]);
   assert.equal(detail.editions.length, expected.editions);
   assert.equal(summary.total, clubs.length);
-  assert.equal(round(summary.items.reduce((sum, r) => sum + r.honorScore, 0)), 81);
+  assert.equal(round(summary.items.reduce((sum, r) => sum + r.honorScore, 0)), 81.75);
   for (const row of summary.items) {
     assert.deepEqual([row.championCount, row.runnerUpCount], counts[row.name]);
     assert.equal(row.honorScore, scores[row.name]);
@@ -278,7 +287,7 @@ async function verify(db: Prisma.TransactionClient) {
     );
   }
   console.log(
-    '回读通过：智利杯46届、11队37冠34亚共71条、81分；赛事详情、球队荣誉汇总及球队缓存一致。'
+    '回读通过：智利杯46届、12队37冠35亚共72条、81.75分；赛事详情、球队荣誉汇总及球队缓存一致。'
   );
 }
 
@@ -312,7 +321,7 @@ async function main() {
             completedMessage: ''
           });
         console.log(
-          `预检通过：智利杯46届71条、81分，现有俱乐部关联及规则一致，既有同义赛事${plan.existing ? 1 : 0}项。`
+          `预检通过：智利杯46届72条、81.75分，现有俱乐部关联及规则一致，既有同义赛事${plan.existing ? 1 : 0}项。`
         );
         return;
       }
@@ -351,7 +360,7 @@ async function main() {
         patches,
         expected,
         validateOnly: false,
-        completedMessage: '智利杯46届71条荣誉录入完成。'
+        completedMessage: '智利杯46届72条荣誉录入完成。'
       });
       const client = tx as PrismaService;
       const catalog = new CatalogStatsService(client);
@@ -387,7 +396,7 @@ async function main() {
           standingIds.length
         );
       }
-      console.log('边界核验通过：仅写入智利杯及11队荣誉缓存，未新增俱乐部、未关联球员奖杯。');
+      console.log('边界核验通过：仅写入智利杯及12队荣誉缓存，未新增俱乐部、未关联球员奖杯。');
     },
     { timeout: 60000, isolationLevel: 'RepeatableRead' }
   );

@@ -1180,6 +1180,24 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     scope: 'domestic'
   },
   {
+    key: 'chile-champions-cup',
+    label: '智利冠军杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-chile-champions-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/chile-champions-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'chile-republic-cup',
+    label: '智利共和国杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-chile-republic-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/chile-republic-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
     key: 'chile-super-cup',
     label: '智利超级杯',
     file: 'src/scripts/seeds/competitions/club/domestic/seed-chile-super-cup.ts',
@@ -1207,10 +1225,58 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     scope: 'domestic'
   },
   {
+    key: 'bosnia-second-leagues',
+    label: '波黑联邦甲级联赛及塞族共和国甲级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-bosnia-second-leagues.ts',
+    dataFiles: [
+      'src/scripts/data/competition-results/club/domestic/bosnia-federation-first-league.ts',
+      'src/scripts/data/competition-results/club/domestic/bosnia-republika-srpska-first-league.ts'
+    ],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'bosnia-super-cup',
+    label: '波斯尼亚和黑塞哥维那超级杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-bosnia-super-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/bosnia-super-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'bosnia-cup',
+    label: '波斯尼亚和黑塞哥维那杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-bosnia-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/bosnia-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'bosnia-premier-league',
+    label: '波斯尼亚和黑塞哥维那超级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-bosnia-premier-league.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/bosnia-premier-league.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
     key: 'libya-premier-league',
     label: '利比亚足球超级联赛',
     file: 'src/scripts/seeds/competitions/club/domestic/seed-libya-premier-league.ts',
     dataFiles: ['src/scripts/data/competition-results/club/domestic/libya-premier-league.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'libya-second-division',
+    label: '利比亚足球乙级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-libya-second-division.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/libya-second-division.ts'],
     dataKind: 'competition-patches',
     target: 'club',
     scope: 'domestic'

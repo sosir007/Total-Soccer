@@ -1,6 +1,7 @@
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
+import { SANTIAGO_MORNING_CLUB_SEED } from '../../../chile-morning-club-seed.js';
 
 export const CHILE_PRIMERA_DIVISION_CODE = 'CHILE_PRIMERA_DIVISION';
 export const CHILE_PRIMERA_DIVISION_URL = 'https://en.wikipedia.org/wiki/Liga_de_Primera';
@@ -10,7 +11,7 @@ export const CHILE_PRIMERA_DIVISION_METADATA: CompetitionDataMetadata = {
   dataKind: 'competition-patches',
   target: 'club',
   scope: 'domestic',
-  lastVerifiedAt: '2026-12-18',
+  lastVerifiedAt: '2026-12-29',
   sources: [
     { label: '联赛沿革、历届冠军及亚军', url: CHILE_PRIMERA_DIVISION_URL },
     {
@@ -19,6 +20,10 @@ export const CHILE_PRIMERA_DIVISION_METADATA: CompetitionDataMetadata = {
     },
     { label: '2026最终积分榜', url: 'https://en.wikipedia.org/wiki/2026_Liga_de_Primera' },
     { label: '1933争冠附加赛，旧开幕杯独立', url: 'https://www.rsssf.org/tablesc/chile33.html' },
+    ...[39, 41, 42, 44].map((year) => ({
+      label: `19${year}圣地亚哥早晨全国最终名次`,
+      url: `https://www.rsssf.org/tablesc/chile${year}.html`
+    })),
     { label: '1946最终累计榜，不取第一阶段', url: 'https://www.rsssf.org/tablesc/chile46.html' },
     { label: '1951最终累计及争冠附加赛', url: 'https://www.rsssf.org/tablesc/chile51.html' },
     { label: '1954争冠组累计榜', url: 'https://www.rsssf.org/tablesc/chile54.html' },
@@ -36,11 +41,12 @@ export const CHILE_PRIMERA_DIVISION_METADATA: CompetitionDataMetadata = {
   ],
   notes: [
     '1933至2026共110个授冠届次，17家历史冠军。Liga de Primera、Primera División及Campeonato Nacional统一，不混入早期Campeonato de Apertura杯赛、地区联赛或欧战资格附加赛。',
-    '仅关联库内11队及已核最终名次，库外球队不自动新增；19个淘汰赛短赛缺乏明确最终第三名依据，季军留空，不将常规赛第三或半决赛负者自动授季军，dataComplete=false。',
+    '仅关联库内12队及已核最终名次，库外球队不自动新增；19个淘汰赛短赛缺乏明确最终第三名依据，季军留空，不将常规赛第三或半决赛负者自动授季军，dataComplete=false。',
     '1997、2002-2009、2011-2012及2013-14至2016-17每周期两冠，各冠军2分；2013 Transición和2017 Transición为独立过渡周期，各4分，不与相邻跨年周期拼接，不按自然年三冠分摊。次数和亚季分不折减。',
     '2007开幕赛没有争冠淘汰赛，按最终积分榜录前三；其余2002-2009及2011-2012短赛取决赛冠亚军。1984取最终争冠组，1997闭幕赛第三Audax，不取全年累计第三。',
     '2019虽提前结束但正式授冠，保留天主教大学、科洛科洛、巴勒斯坦人最终前三；2020延至2021完赛仍归2020。1970冠军附加赛于1971举行，仍归1970；2013-14开幕赛附加赛O’Higgins胜天主教大学。',
     '国内一级联赛8/3.2/2乘默认质量系数0.5，普通冠亚季4/1.6/1分；仅多冠军周期分摊冠军，无其他频率或规模换算。参赛总数未逐届核准留空，不自动关联球员奖杯。',
+    '2026-12-29新增圣地亚哥早晨临时UID9000000011：1942冠军、1939和1941亚军，共3条7.2分；1944全国最终第四，不采用部分球队简介的并列第三说法。现有12队105冠96亚72季共273条589.6分。',
     '新增六家使用当时空闲临时UID9000000005至9000000010；五家既有球队资料及其他赛事保持，球队详情各短赛合并到同一智利甲赛事。六队在当前已建其他赛事中未查到需要补录的最终获奖名次，智利杯、超级杯、二级联赛不在本批新建。'
   ]
 };
@@ -166,7 +172,8 @@ export const CHILE_PRIMERA_DIVISION_CLUBS: Array<SeedClub & { uid: string }> = [
     confederationCode: 'CONMEBOL',
     exists: true,
     visibleInCatalog: false
-  }
+  },
+  SANTIAGO_MORNING_CLUB_SEED
 ];
 export const CHILE_ADDITIONAL_CLUBS = CHILE_PRIMERA_DIVISION_CLUBS.slice(5);
 export const CHILE_PRIMERA_DIVISION_EXPECTED_COUNTS: Record<string, [number, number, number]> = {
@@ -180,7 +187,8 @@ export const CHILE_PRIMERA_DIVISION_EXPECTED_COUNTS: Record<string, [number, num
   比尼亚德尔马埃弗顿: [4, 2, 0],
   圣地亚哥流浪者: [3, 4, 3],
   瓦奇巴托: [3, 0, 3],
-  巴勒斯坦人: [2, 4, 3]
+  巴勒斯坦人: [2, 4, 3],
+  圣地亚哥早晨: [1, 2, 0]
 };
 export const CHILE_PRIMERA_DIVISION_EXPECTED_SCORES: Record<string, number> = {
   科洛科洛: 172.2,
@@ -193,10 +201,11 @@ export const CHILE_PRIMERA_DIVISION_EXPECTED_SCORES: Record<string, number> = {
   比尼亚德尔马埃弗顿: 17.2,
   圣地亚哥流浪者: 21.4,
   瓦奇巴托: 13.0,
-  巴勒斯坦人: 17.4
+  巴勒斯坦人: 17.4,
+  圣地亚哥早晨: 7.2
 };
-export const CHILE_PRIMERA_DIVISION_EXPECTED = { editions: 110, standings: 270 };
-export const CHILE_PRIMERA_DIVISION_TOTAL_SCORE = 582.4;
+export const CHILE_PRIMERA_DIVISION_EXPECTED = { editions: 110, standings: 273 };
+export const CHILE_PRIMERA_DIVISION_TOTAL_SCORE = 589.6;
 
 // 冠亚军取总表与决赛结果，季军逐季取最终全国榜；null不推定名次。
 export const CHILE_PRIMERA_DIVISION_PODIUMS: Array<[string, string, string, string | null]> = [
@@ -323,7 +332,8 @@ const sourceNames: Record<string, string> = {
   Everton: '比尼亚德尔马埃弗顿',
   'Santiago Wanderers': '圣地亚哥流浪者',
   Huachipato: '瓦奇巴托',
-  Palestino: '巴勒斯坦人'
+  Palestino: '巴勒斯坦人',
+  'Santiago Morning': '圣地亚哥早晨'
 };
 const specialNotes: Record<string, string> = {
   '1933': 'Magallanes争冠附加赛2-1 Colo Colo；开幕杯冠军不混入联赛。',

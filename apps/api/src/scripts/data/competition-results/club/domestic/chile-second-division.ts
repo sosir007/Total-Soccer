@@ -1,6 +1,7 @@
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
+import { SANTIAGO_MORNING_CLUB_SEED } from '../../../chile-morning-club-seed.js';
 
 export const CHILE_SECOND_DIVISION_CODE = 'CHILE_SECOND_DIVISION';
 export const CHILE_SECOND_DIVISION_URL =
@@ -11,7 +12,7 @@ export const CHILE_SECOND_DIVISION_METADATA: CompetitionDataMetadata = {
   dataKind: 'competition-patches',
   target: 'club',
   scope: 'domestic',
-  lastVerifiedAt: '2026-12-18',
+  lastVerifiedAt: '2026-12-29',
   sources: [
     { label: '1952-2026赛事沿革及逐届冠亚军', url: CHILE_SECOND_DIVISION_URL },
     {
@@ -22,6 +23,10 @@ export const CHILE_SECOND_DIVISION_METADATA: CompetitionDataMetadata = {
       label: 'RSSSF旧冠军索引，1974冠军存在错误，不直接照抄',
       url: 'https://www.rsssf.org/tablesc/chile2champ.html'
     },
+    ...[57, 58, 59, 80, 81, 98, '05', '07', 2021].map((year) => ({
+      label: `${['05', '07'].includes(String(year)) ? '20' : String(year).length === 2 ? '19' : ''}${year}圣地亚哥早晨最终全国名次`,
+      url: `https://www.rsssf.org/tablesc/chile${year}.html`
+    })),
     { label: '1971巴勒斯坦人全国第三', url: 'https://www.rsssf.org/tablesc/chile71.html' },
     { label: '1973埃弗顿全国第三', url: 'https://www.rsssf.org/tablesc/chile73.html' },
     {
@@ -46,13 +51,15 @@ export const CHILE_SECOND_DIVISION_METADATA: CompetitionDataMetadata = {
     { label: '2026最终榜及争冠附加赛', url: 'https://en.wikipedia.org/wiki/2026_Liga_de_Ascenso' }
   ],
   notes: [
+    '历史赛事不录入约定：按用户确认，1935-1941年智利历史Serie B整项赛事今后均不纳入本项目，不新建赛事或届次、不录入任何球队或球员的该赛事荣誉、不计分，也不并入1952年创办的现行智利乙级联赛。此约定适用于所有球队，不仅限于天主教大学；以后核对球队荣誉如出现早期乙级名次差异，先查阅本备注并核对是否属于历史Serie B，属于该赛事的仅解释差异，不补录。例：天主教大学1937、1938年季军属于历史Serie B，均不录入。来源：https://www.rsssf.org/tablesc/chile37.html 、https://www.rsssf.org/tablesc/chile38.html 。',
     '1952至2026共76个赛季周期、77个授冠届次；1952-1995 Segunda División、1996起Primera B、2025起Liga de Ascenso为同一第二级别赛事。现行Segunda División Profesional自2012起为第三级，1935-1941 Serie B及DIVHA前身不并入。',
-    '仅补库内10队14冠15亚8季共37条、22分；库外125条已核冠亚军仅保留来源，不新增推荐球队，不自动关联球员奖杯。其他历史全国第三未全量核准留空，分区第三不直接作为全国第三，dataComplete=false。',
+    '仅补库内11队17冠18亚12季共47条、27.2分；库外119条已核冠亚军仅保留来源，不新增推荐球队，不自动关联球员奖杯。其他历史全国第三未全量核准留空，分区第三不直接作为全国第三，dataComplete=false。',
     '国内二级联赛CLUB_DOMESTIC_LEVEL_2_LEAGUE，基础冠亚季2/0.8/0.5乘默认质量系数0.5，通常1/0.4/0.25分。1997开幕、闭幕两个官方冠军各计0.5分，分母含库外冠军，次数及亚季分不折减；无额外规模或频率换算。',
     '2013 Transición、2013-14以及2016-17、2017 Transición为独立完整周期，不因同年结束而合并或折半。1997累计榜不是额外冠军；1982开幕杯、2011闭幕阶段第一、升级附加赛胜者不重复作为全国联赛冠军。',
     '1974采用逐季全国争冠组Santiago Morning冠军、Everton亚军；RSSSF旧冠军索引及部分俱乐部叙述错误列Everton。1998 Cobresal冠军，维基主表误写为第二个1999；2002 Puerto Montt冠军，主表俱乐部汇总误写2016-17。',
     '2015-16西语完整30轮最终榜Temuco62分冠军、Curicó57分亚军、Cobreloa47分季军；Everton44分第六，升级附加赛晋级不改变该榜。英文维基及RSSSF仅26/27场旧榜列Everton第三，不采用。',
     '2018 Cobreloa联赛亚军不因未升级而取消；2024 Magallanes亚军不改给升级附加赛胜者。2019中止但正式授予Wanderers冠军，后续附加赛不另计2020荣誉；2026 Cobreloa与San Luis同57分后点球5-4夺冠。',
+    '2026-12-29补圣地亚哥早晨：1959、1974、2005冠军，1957、1958、1981亚军，1980、1998、2007、2021季军，共10条5.2分。1954/55保级组第一、1983降级组第一、2013北区第三及2013-14开幕阶段第二不当全国最终冠亚季。',
     '采用已核全国最终名次；未逐届核准参赛总数留空。历史分区、阶段及升级附加赛不额建全国荣誉；球队详情按同赛事合并展示。'
   ]
 };
@@ -67,9 +74,10 @@ export const CHILE_SECOND_DIVISION_CLUBS: SeedClub[] = [
   { uid: '9000000008', name: '圣地亚哥流浪者', countryName: '智利' },
   { uid: '9000000009', name: '瓦奇巴托', countryName: '智利' },
   { uid: '9000000010', name: '巴勒斯坦人', countryName: '智利' },
-  { uid: '9000000005', name: '奥达克斯意大利人', countryName: '智利' }
+  { uid: '9000000005', name: '奥达克斯意大利人', countryName: '智利' },
+  SANTIAGO_MORNING_CLUB_SEED
 ];
-export const CHILE_SECOND_DIVISION_EXPECTED = { editions: 77, standings: 37 };
+export const CHILE_SECOND_DIVISION_EXPECTED = { editions: 77, standings: 47 };
 export const CHILE_SECOND_DIVISION_EXPECTED_COUNTS: Record<string, [number, number, number]> = {
   天主教大学: [2, 0, 0],
   智利大学: [1, 0, 0],
@@ -80,7 +88,8 @@ export const CHILE_SECOND_DIVISION_EXPECTED_COUNTS: Record<string, [number, numb
   圣地亚哥流浪者: [3, 2, 1],
   瓦奇巴托: [1, 3, 0],
   巴勒斯坦人: [2, 1, 1],
-  奥达克斯意大利人: [0, 1, 0]
+  奥达克斯意大利人: [0, 1, 0],
+  圣地亚哥早晨: [3, 3, 4]
 };
 export const CHILE_SECOND_DIVISION_EXPECTED_SCORES: Record<string, number> = {
   天主教大学: 2,
@@ -92,9 +101,10 @@ export const CHILE_SECOND_DIVISION_EXPECTED_SCORES: Record<string, number> = {
   圣地亚哥流浪者: 4.05,
   瓦奇巴托: 2.2,
   巴勒斯坦人: 2.65,
-  奥达克斯意大利人: 0.4
+  奥达克斯意大利人: 0.4,
+  圣地亚哥早晨: 5.2
 };
-export const CHILE_SECOND_DIVISION_TOTAL_SCORE = 22;
+export const CHILE_SECOND_DIVISION_TOTAL_SCORE = 27.2;
 
 // 逐届冠亚军保留来源；第三名仅列本批已核准的库内全国名次，其余不推定。
 export const CHILE_SECOND_DIVISION_PODIUMS: Array<[string, string, string, string | null]> = [
@@ -126,7 +136,7 @@ export const CHILE_SECOND_DIVISION_PODIUMS: Array<[string, string, string, strin
   ['1977', 'Coquimbo Unido', 'Rangers', null],
   ['1978', 'Santiago Wanderers', 'Naval', null],
   ['1979', 'Deportes Iquique', 'Magallanes', null],
-  ['1980', 'San Luis', 'Ñublense', null],
+  ['1980', 'San Luis', 'Ñublense', 'Santiago Morning'],
   ['1981', 'San Marcos de Arica', 'Santiago Morning', null],
   ['1982', 'Fernández Vial', 'Everton', null],
   ['1983', 'Cobresal', 'San Luis', null],
@@ -145,7 +155,7 @@ export const CHILE_SECOND_DIVISION_PODIUMS: Array<[string, string, string, strin
   ['1996', 'Deportes La Serena', 'Deportes Puerto Montt', null],
   ['1997 Apertura', 'Rangers', 'Everton', null],
   ['1997 Clausura', 'Deportes Iquique', 'Everton', null],
-  ['1998', 'Cobresal', "O'Higgins", null],
+  ['1998', 'Cobresal', "O'Higgins", 'Santiago Morning'],
   ['1999', 'Unión Española', 'Santiago Wanderers', 'Everton'],
   ['2000', 'Unión San Felipe', 'Rangers', null],
   ['2001', 'Deportes Temuco', 'Cobresal', null],
@@ -154,7 +164,7 @@ export const CHILE_SECOND_DIVISION_PODIUMS: Array<[string, string, string, strin
   ['2004', 'Deportes Melipilla', 'Deportes Concepción', null],
   ['2005', 'Santiago Morning', 'Deportes Antofagasta', null],
   ['2006', 'Deportes Melipilla', 'Ñublense', null],
-  ['2007', 'Provincial Osorno', 'Rangers', null],
+  ['2007', 'Provincial Osorno', 'Rangers', 'Santiago Morning'],
   ['2008', 'Curicó Unido', 'Municipal Iquique', null],
   ['2009', 'Unión San Felipe', 'Santiago Wanderers', null],
   ['2010', 'Municipal Iquique', 'Unión La Calera', null],
@@ -169,7 +179,7 @@ export const CHILE_SECOND_DIVISION_PODIUMS: Array<[string, string, string, strin
   ['2018', 'Coquimbo Unido', 'Cobreloa', null],
   ['2019', 'Santiago Wanderers', 'Deportes La Serena', null],
   ['2020', 'Ñublense', 'Unión San Felipe', null],
-  ['2021', 'Coquimbo Unido', 'Deportes Copiapó', null],
+  ['2021', 'Coquimbo Unido', 'Deportes Copiapó', 'Santiago Morning'],
   ['2022', 'Magallanes', 'Cobreloa', null],
   ['2023', 'Cobreloa', 'Deportes Iquique', 'Santiago Wanderers'],
   ['2024', 'Deportes La Serena', 'Magallanes', null],
@@ -187,10 +197,16 @@ const sourceNames: Record<string, string> = {
   'Santiago Wanderers': '圣地亚哥流浪者',
   Huachipato: '瓦奇巴托',
   Palestino: '巴勒斯坦人',
-  'Audax Italiano': '奥达克斯意大利人'
+  'Audax Italiano': '奥达克斯意大利人',
+  'Santiago Morning': '圣地亚哥早晨'
 };
 const specialNotes: Record<string, string> = {
   '1952': '职业第二级联赛首届；不并入早期Serie B及DIVHA。',
+  '1957': 'La Serena为最终冠军、Santiago Morning亚军；RSSSF表两队同36分，不能按行序倒置冠军。',
+  '1980': '42场全国最终榜Santiago Morning51分第三，录全国季军。',
+  '2007':
+    '40场全国最终榜Santiago Morning63分第三；之后升级附加赛小组第一仅获升级资格，不改记全国冠军。',
+  '2021': '30场全国最终榜Santiago Morning51分第三；不以升级附加赛结果替代全国名次。',
   '1956': 'La Serena与天主教大学同分，附加赛天主教大学3-2夺冠，不按附加赛前榜倒置。',
   '1974':
     '全国最终争冠组Morning与Everton同14分，Morning以净胜球夺冠；RSSSF旧冠军索引写Everton不采用。',
@@ -203,7 +219,8 @@ const specialNotes: Record<string, string> = {
   '1997 Apertura':
     'Rangers与Everton同38分，争冠附加赛Rangers4-2 Everton；Everton亚军，不按净胜球或全年累计榜改记冠军。',
   '1997 Clausura': '独立闭幕赛Iquique冠军、Everton亚军，不另记全年累计第一Everton冠军。',
-  '1998': 'Cobresal冠军、O’Higgins亚军；维基逐届表该行误写第二个1999，按实际赛季1998修正。',
+  '1998':
+    'Cobresal冠军、O’Higgins亚军；维基逐届表该行误写第二个1999，按实际赛季1998修正。Santiago Morning为30场全国最终榜58分第三，后续升级附加赛不改全国名次。',
   '2002': 'Puerto Montt冠军、Universidad de Concepción亚军；维基俱乐部汇总误列2016-17，不采用。',
   '2011': 'Everton闭幕阶段第一，但全年第四；升级资格附加赛负Rangers，不另记全国冠亚季荣誉。',
   '2012': 'Everton全年第四，随后升级不改全国名次；地区及阶段第三不记全国第三。',

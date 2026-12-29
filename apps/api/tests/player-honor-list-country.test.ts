@@ -98,3 +98,80 @@ test('未关联具体经历时保留原判断，不凭不同国家名称推定�
   assert.match(row.cells.worldCupTrophy.text, /1990 西德/);
   assert.doesNotMatch(row.cells.worldCupTrophy.text, /2014 德国/);
 });
+
+test('国籍列只取成年国家队，国奥经历及奥运荣誉保持完整', () => {
+  const cameroon = { id: 'cameroon', name: '喀麦隆' };
+  const senior = {
+    ...career(cameroon),
+    nationalTeamLevel: 'SENIOR',
+    showInProfile: true,
+    startYear: 1995,
+    endYear: 2004
+  };
+  const olympic = {
+    ...career(cameroon),
+    nationalTeamLevel: 'OLYMPIC',
+    showInProfile: true,
+    startYear: 2000,
+    endYear: 2000
+  };
+  const honor = trophy(cameroon, 2000, 'CHAMPION', olympic);
+  Object.assign(honor.standing.edition.competition, {
+    id: 'olympics',
+    code: 'OLYMPIC_GAMES',
+    name: '奥运会',
+    category: '其他'
+  });
+  const careers = [senior, olympic];
+  const honors = [honor];
+  const before = structuredClone({ careers, honors });
+  const row = list(careers, honors);
+
+  assert.deepEqual(
+    row.countryTeams.map(({ id, name, period }) => ({ id, name, period })),
+    [{ id: 'cameroon', name: '喀麦隆', period: '1995-2004' }]
+  );
+  assert.match(row.cells.otherCountryTrophy.text, /2000.*奥运会/);
+  assert.deepEqual({ careers, honors }, before);
+});
+
+test('成年国家队多国经历及旧记录默认层级继续展示，隐藏经历仍排除', () => {
+  const row = list(
+    [
+      { ...career(argentina), showInProfile: true, startYear: 1947, endYear: 1947 },
+      {
+        ...career(spain),
+        nationalTeamLevel: 'SENIOR',
+        showInProfile: true,
+        startYear: 1957,
+        endYear: 1961
+      },
+      { ...career(germany), nationalTeamLevel: 'SENIOR', showInProfile: false }
+    ],
+    []
+  );
+  assert.deepEqual(
+    row.countryTeams.map(({ id }) => id),
+    ['argentina', 'spain']
+  );
+});
+
+test('只有国奥经历时回退基础国籍，不把国奥年份作为成年队经历', () => {
+  const service = new PlayersService({} as PrismaService);
+  const row = service['buildPlayerHonorListCountryTeams']({
+    country: argentina,
+    careers: [
+      {
+        ...career(argentina),
+        nationalTeamLevel: 'OLYMPIC',
+        showInProfile: true,
+        startYear: 2008,
+        endYear: 2008
+      }
+    ]
+  } as never);
+  assert.deepEqual(
+    row.map(({ id, period }) => ({ id, period })),
+    [{ id: 'argentina', period: null }]
+  );
+});

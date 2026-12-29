@@ -12,6 +12,8 @@ const pais =
 const observador =
   'https://www.elobservador.com.uy/futbol/repaso-historico-todos-los-ganadores-la-encuesta-futbolx100-1996-2024-recoba-leo-fernandez-n5976115';
 const scorer = 'https://www.rsssf.org/tablesu/urutops.html';
+const apertura =
+  'https://web.archive.org/web/20141129133554/http://www.republica.com.uy/el-chino-jugo-5-torneos-con-nacional-y-fue-campeon-en-4';
 const definitions = [
   {
     code: 'EL_PAIS_URUGUAY_DOMESTIC_PLAYER_OF_THE_YEAR',
@@ -57,8 +59,18 @@ const definitions = [
     source: scorer,
     periods: ['1996'],
     expected: 0.5
+  },
+  {
+    code: 'URUGUAY_PRIMERA_APERTURA_TOP_SCORER',
+    name: '乌拉圭甲级联赛Apertura最佳射手',
+    category: '国联二级专项奖',
+    scopeType: 'LEAGUE' as const,
+    source: apertura,
+    periods: ['1997 Apertura'],
+    stage: true,
+    expected: 1
   }
-];
+].map((definition) => ({ stage: false, ...definition }));
 const include = {
   careers: { orderBy: { id: 'asc' as const } },
   teamHonors: { orderBy: { id: 'asc' as const } },
@@ -84,15 +96,29 @@ async function main() {
             code: def.scopeType === 'CLUB' ? 'URUGUAY_LIGUILLA' : 'URUGUAY_PRIMERA_DIVISION'
           }
         });
+        if (def.stage) {
+          const aliases = await tx.award.findMany({
+            where: {
+              code: { not: def.code },
+              OR: [{ name: def.name }, { name: { contains: 'Apertura' } }]
+            }
+          });
+          assert.equal(aliases.length, 0, '发现Apertura同义奖项，停止重复建奖');
+          const rule = rules.find((row) => row.code === 'LEAGUE_TOP_LEVEL_2_SPECIALTY_RANK_1');
+          assert.ok(rule?.enabled && rule.scopeType === 'LEAGUE' && rule.category === def.category);
+          assert.equal(rule.baseScore * rule.coefficient, 2);
+        }
         const data = {
           name: def.name,
+          ...(def.stage ? { level: '二级' } : {}),
           scopeType: def.scopeType,
           category: def.category,
           countryId: country.id,
           competitionId: competition.id,
           externalUrl: def.source,
-          description:
-            def.scopeType === 'CLUB'
+          description: def.stage
+            ? '乌拉圭甲级联赛Apertura阶段最佳射手，独立于全年乌甲最佳射手。1997年雷科巴9球，La República 2011-12-08原文存档明确称其为该阶段最佳射手。按国联二级专项奖基础2分乘联赛系数0.5，计1分；不新增阶段冠军或更改年度联赛名次。'
+            : def.scopeType === 'CLUB'
               ? 'Liguilla Pre-Libertadores最佳射手；1996年雷科巴6球。'
               : '乌拉圭国内联赛球员评选；《观察家报》原评选名Fútbolx100，非足协奖；《国家报》为独立媒体自然年度评选。',
           dataComplete: false,
@@ -109,9 +135,15 @@ async function main() {
           assert.deepEqual(award[key as keyof typeof award], value, key);
         for (const period of def.periods) {
           const crossYear = period.includes('-');
-          const year = crossYear ? Number(period.slice(0, 4)) + 1 : Number(period);
+          const year = Number(period.slice(0, 4)) + (crossYear ? 1 : 0);
+          if (def.stage) {
+            const matchingEditions = await tx.competitionEdition.findMany({
+              where: { competitionId: competition.id, year }
+            });
+            assert.equal(matchingEditions.length, 1, '1997乌甲年度届次必须唯一');
+          }
           const compEdition =
-            crossYear || def.scopeType === 'CLUB' || period === '1996'
+            def.stage || crossYear || def.scopeType === 'CLUB' || period === '1996'
               ? await tx.competitionEdition.findFirstOrThrow({
                   where: {
                     competitionId: competition.id,
@@ -121,11 +153,12 @@ async function main() {
               : null;
           const editionData = {
             year,
-            season: crossYear ? period : null,
+            season: def.stage || crossYear ? period : null,
             competitionEditionId: compEdition?.id ?? null,
             externalUrl: def.source,
-            remark:
-              '用户确认：国内联赛奖乘0.5；同赛季专项奖与最佳阵容并存折半；2012自然年度独立于2011-12赛季。'
+            remark: def.stage
+              ? '用户确认录入1997 Apertura阶段最佳射手，9球。关联1997年度联赛仅定位赛事，获奖范围由1997 Apertura明确标识；不是全年金靴，不改变年度冠军或重复录阶段冠军。基础2分乘0.5，计1分。'
+              : '用户确认：国内联赛奖乘0.5；同赛季专项奖与最佳阵容并存折半；2012自然年度独立于2011-12赛季。'
           };
           let edition: AwardEdition | null = await tx.awardEdition.findUnique({
             where: { awardId_name: { awardId: award.id, name: period } }
@@ -145,10 +178,11 @@ async function main() {
             rank: def.category.includes('阵容') ? null : 1,
             placement: def.category.includes('阵容') ? '入选' : '第一名',
             externalUrl: def.source,
-            remark:
-              def.scopeType === 'CLUB'
+            remark: def.stage
+              ? 'La República（2011-12-08，Gerardo Bassorelli）明确称本人为1997 Apertura最佳射手，逐场列H. Buceo 1、Cerro 3、Wanderers 2、Defensor 2、Liverpool 1，共9球。仅阶段最佳射手，不是全年乌甲金靴，也不宣称独享；存档日期2014-11-29不是文章日期。'
+              : def.scopeType === 'CLUB'
                 ? '1996年6球，RSSSF及国民历史统计委员会记录确认。'
-                : '主办方原文确认；Fútbolx100是《观察家报》记者评选，不是赛事。仅录已核实结果，未录1997阶段金靴或队内射手排名。'
+                : '主办方原文确认；Fútbolx100是《观察家报》记者评选，不是赛事。仅录已核实结果，不录队内射手排名。'
           };
           const existing = await tx.awardRecipient.findUnique({
             where: {
@@ -164,8 +198,25 @@ async function main() {
             const row = await tx.awardRecipient.create({ data: recipientData });
             savedIds.push(row.id);
           } else {
-            for (const [key, value] of Object.entries(recipientData))
-              assert.deepEqual(existing[key as keyof typeof existing], value, key);
+            for (const [key, value] of Object.entries(recipientData)) {
+              const legacyRemark =
+                typeof value === 'string'
+                  ? value.replace(
+                      '仅录已核实结果，不录队内射手排名。',
+                      '仅录已核实结果，未录1997阶段金靴或队内射手排名。'
+                    )
+                  : value;
+              if (key === 'remark')
+                assert.ok(
+                  existing.remark === value || (!verifyOnly && existing.remark === legacyRemark)
+                );
+              else assert.deepEqual(existing[key as keyof typeof existing], value, key);
+            }
+            if (!verifyOnly && existing.remark !== recipientData.remark)
+              await tx.awardRecipient.update({
+                where: { id: existing.id },
+                data: { remark: recipientData.remark }
+              });
             savedIds.push(existing.id);
           }
         }
@@ -175,14 +226,24 @@ async function main() {
         (r) => r.id === playerId
       )!;
       assert.ok(summary);
-      assert.equal(summary.awardCount, 6);
-      assert.equal(summary.personalAwardScore, 6.5);
+      assert.equal(summary.awardCount, 7);
+      assert.equal(summary.personalAwardScore, 7.5);
       assert.equal(summary.teamHonorScore, 60.7);
-      assert.equal(summary.totalScore, 67.2);
-      const cache = { awardCount: 6, topAwardCount: 0, honorScore: summary.totalScore };
+      assert.equal(summary.totalScore, 68.2);
+      for (const def of definitions) {
+        const detail = summary.scoreDetails[
+          def.scopeType === 'CLUB' ? 'domesticCupAward' : 'domesticLeagueAward'
+        ].filter((row) => row.competitionName === def.name);
+        assert.equal(detail.length, def.periods.length, `${def.name}获奖数量`);
+        assert.ok(
+          detail.every((row) => row.score === def.expected),
+          `${def.name}计分`
+        );
+      }
+      const cache = { awardCount: 7, topAwardCount: 0, honorScore: summary.totalScore };
       if (!verifyOnly) await tx.player.update({ where: { id: playerId }, data: cache });
       const after = await tx.player.findUniqueOrThrow({ where: { id: playerId }, include });
-      assert.equal(after.awardRecipients.length, 6);
+      assert.equal(after.awardRecipients.length, 7);
       assert.ok(after.awardRecipients.every((r) => savedIds.includes(r.id)));
       assert.deepEqual(
         { ...after, awardRecipients: before.awardRecipients, updatedAt: before.updatedAt },
@@ -207,9 +268,9 @@ async function main() {
     { timeout: 30000 }
   );
   const detail = await new PlayersService(prisma).findOne(playerId);
-  assert.equal(detail.personalHonors.length, 6);
+  assert.equal(detail.personalHonors.length, 7);
   assert.equal(detail.teamHonors.length, 21);
   assert.equal(detail.pa, 166);
-  assert.equal(detail.honorScore, 67.2);
+  assert.equal(detail.honorScore, 68.2);
 }
 void runSeed(prisma, main);

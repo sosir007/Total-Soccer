@@ -96,22 +96,30 @@ test('19个淘汰赛不臆造季军，2007开幕循环赛第三有效；库外�
   assert.match(edition('2014-15 Clausura').remark!, /库外已核名次留空.*Cobresal/);
   assert.equal(clubAt('2025', 'CHAMPION'), undefined);
   assert.equal(clubAt('2025', 'RUNNER_UP'), '天主教大学');
-  assert.equal(additions.length, 6);
+  assert.equal(additions.length, 7);
   assert.deepEqual(
     additions.map((c) => c.uid),
-    ['9000000005', '9000000006', '9000000007', '9000000008', '9000000009', '9000000010']
+    [
+      '9000000005',
+      '9000000006',
+      '9000000007',
+      '9000000008',
+      '9000000009',
+      '9000000010',
+      '9000000011'
+    ]
   );
-  assert.equal(new Set(clubs.map((c) => c.name)).size, 11);
+  assert.equal(new Set(clubs.map((c) => c.name)).size, 12);
 });
 
-test('11队104冠94亚72季共270条582.4分，冠军数量与阶段分摊分别核算', () => {
+test('12队105冠96亚72季共273条589.6分，冠军数量与阶段分摊分别核算', () => {
   const rows = editions.flatMap((row) => row.standings);
-  assert.equal(rows.length, 270);
+  assert.equal(rows.length, 273);
   assert.deepEqual(
     ['CHAMPION', 'RUNNER_UP', 'THIRD_PLACE'].map(
       (p) => rows.filter((r) => r.placement === p).length
     ),
-    [104, 94, 72]
+    [105, 96, 72]
   );
   for (const club of clubs) {
     assert.deepEqual(
@@ -122,7 +130,7 @@ test('11队104冠94亚72季共270条582.4分，冠军数量与阶段分摊分别
     );
     assert.equal(score(club.name), scores[club.name]);
   }
-  assert.equal(Number(clubs.reduce((sum, club) => sum + score(club.name), 0).toFixed(2)), 582.4);
+  assert.equal(Number(clubs.reduce((sum, club) => sum + score(club.name), 0).toFixed(2)), 589.6);
   assert.deepEqual(counts['科洛科洛'], [35, 22, 17]);
   assert.deepEqual(counts['西班牙联'], [7, 10, 7]);
   assert.equal(score('科布雷罗阿'), 44.8);

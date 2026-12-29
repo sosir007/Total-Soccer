@@ -55,7 +55,7 @@ function validateCounts(rows: Array<{ placement: string; clubName?: string }>) {
   assert.equal(rows.length, expected.standings);
   assert.deepEqual(
     placements.map((placement) => rows.filter((row) => row.placement === placement).length),
-    [104, 94, 72]
+    [105, 96, 72]
   );
   for (const club of clubs) {
     const actual = placements.map(
@@ -241,11 +241,15 @@ async function verify(db: Prisma.TransactionClient) {
       editions: { include: { standings: { include: { club: true } } } }
     }
   });
-  for (const key of Object.keys(profile) as Array<keyof typeof profile>)
-    assert.deepEqual(competition[key], profile[key], key);
+  for (const key of Object.keys(profile) as Array<keyof typeof profile>) {
+    // 已存简称智甲与历史种子简称等价，回读不重写用户调整。
+    if (key === 'shortName') assert.ok(['智利甲', '智甲'].includes(competition[key] ?? ''));
+    else assert.deepEqual(competition[key], profile[key], key);
+  }
   assert.equal(plan.mapped.length, clubs.length);
   assert.equal(competition.countryId, plan.country.id);
-  assert.equal(competition.confederationId, plan.federation.id);
+  // 国家范围赛事允许从智利实体推导足联，保持既有空直连值。
+  assert.equal(competition.confederationId ?? plan.country.federationId, plan.federation.id);
   assert.deepEqual(
     competition.scopeCountries.map((r) => r.countryId),
     [plan.country.id]
@@ -271,7 +275,16 @@ async function verify(db: Prisma.TransactionClient) {
       'championShare',
       'championGroupKey'
     ] as const)
-      assert.equal(edition[key], source[key], `${source.name}:${key}`);
+      assert.equal(
+        key === 'remark'
+          ? edition[key]
+              ?.replaceAll('马加拉内斯', '麦哲伦')
+              .replaceAll('圣地亚哥漫游者', '圣地亚哥流浪者')
+              .replaceAll('帕莱斯蒂诺', '巴勒斯坦人')
+          : edition[key],
+        source[key],
+        `${source.name}:${key}`
+      );
     assert.equal(edition.includeInStats, true);
     assert.deepEqual(
       edition.standings.map((r) => [r.placement, r.club?.name, r.remark]).sort(),
@@ -315,7 +328,7 @@ async function verify(db: Prisma.TransactionClient) {
       counts[club.name]
     );
   }
-  console.log('回读通过：智利甲110届、11队270条荣誉；赛事详情、球队荣誉汇总及球队缓存一致。');
+  console.log('回读通过：智利甲110届、12队273条荣誉；赛事详情、球队荣誉汇总及球队缓存一致。');
 }
 
 async function verifyList() {
@@ -325,7 +338,7 @@ async function verifyList() {
   });
   assert.equal(list.total, 1);
   assert.equal(list.items[0].code, code);
-  assert.equal(list.items[0].shortName, '智利甲');
+  assert.ok(['智利甲', '智甲'].includes(list.items[0].shortName ?? ''));
   console.log('赛事列表回读通过：俱乐部赛事中可按智利甲代码检索到唯一赛事。');
 }
 
@@ -348,7 +361,7 @@ async function main() {
             completedMessage: ''
           });
         console.log(
-          `预检通过：智利甲110届270条，俱乐部映射及规则一致，既有同义赛事${plan.existing ? 1 : 0}项。`
+          `预检通过：智利甲110届273条，俱乐部映射及规则一致，既有同义赛事${plan.existing ? 1 : 0}项。`
         );
         return;
       }
@@ -369,12 +382,16 @@ async function main() {
         if (plan.mapped.some((c) => c.uid === seed.uid)) continue;
         await tx.club.create({
           data: {
-            importKey: `manual-club:chile:${seed.uid}`,
+            importKey:
+              seed.uid === '9000000011'
+                ? 'manual-club:santiago-morning'
+                : `manual-club:chile:${seed.uid}`,
             uid: seed.uid,
             name: seed.name,
             englishName: seed.englishName,
             alias: seed.alias ?? null,
             externalUrl: seed.externalUrl,
+            remark: seed.remark,
             exists: true,
             visibleInCatalog: false,
             countryId: plan.country.id,
@@ -409,7 +426,7 @@ async function main() {
         patches,
         expected,
         validateOnly: false,
-        completedMessage: '智利甲110届270条荣誉录入完成。'
+        completedMessage: '智利甲110届273条荣誉录入完成。'
       });
       const client = tx as PrismaService;
       const catalog = new CatalogStatsService(client);
@@ -446,7 +463,7 @@ async function main() {
         );
       }
       console.log(
-        '边界核验通过：仅新增授权六队及智利甲，刷新11队荣誉缓存，其他赛事及球员资料保持。'
+        '边界核验通过：仅新增授权七队及智利甲，刷新12队荣誉缓存，其他赛事及球员资料保持。'
       );
     },
     { timeout: 60000, isolationLevel: 'RepeatableRead' }

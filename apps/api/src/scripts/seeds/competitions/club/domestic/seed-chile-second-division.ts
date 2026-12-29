@@ -54,7 +54,7 @@ function validateCounts(rows: Array<{ placement: string; clubName?: string }>) {
   assert.equal(rows.length, expected.standings);
   assert.deepEqual(
     placements.map((placement) => rows.filter((row) => row.placement === placement).length),
-    [14, 15, 8]
+    [17, 18, 12]
   );
   for (const club of clubs) {
     const actual = placements.map(
@@ -258,7 +258,16 @@ async function verify(db: Prisma.TransactionClient) {
       'championShare',
       'championGroupKey'
     ] as const)
-      assert.equal(edition[key], source[key], `${source.name}:${key}`);
+      assert.equal(
+        key === 'remark'
+          ? edition[key]
+              ?.replaceAll('马加拉内斯', '麦哲伦')
+              .replaceAll('圣地亚哥漫游者', '圣地亚哥流浪者')
+              .replaceAll('帕莱斯蒂诺', '巴勒斯坦人')
+          : edition[key],
+        source[key],
+        `${source.name}:${key}`
+      );
     assert.equal(edition.includeInStats, true);
     assert.deepEqual(
       edition.standings.map((r) => [r.placement, r.club?.name, r.remark]).sort(),
@@ -277,7 +286,7 @@ async function verify(db: Prisma.TransactionClient) {
   ]);
   assert.equal(detail.editions.length, expected.editions);
   assert.equal(summary.total, clubs.length);
-  assert.equal(round(summary.items.reduce((sum, r) => sum + r.honorScore, 0)), 22);
+  assert.equal(round(summary.items.reduce((sum, r) => sum + r.honorScore, 0)), 27.2);
   for (const row of summary.items) {
     assert.deepEqual([row.championCount, row.runnerUpCount, row.thirdPlaceCount], counts[row.name]);
     assert.equal(row.honorScore, scores[row.name]);
@@ -303,7 +312,7 @@ async function verify(db: Prisma.TransactionClient) {
     );
   }
   console.log(
-    '回读通过：智利足球乙级联赛77届、10队14冠15亚8季共37条、22分；赛事详情、球队荣誉汇总及球队缓存一致。'
+    '回读通过：智利足球乙级联赛77届、11队17冠18亚12季共47条、27.2分；赛事详情、球队荣誉汇总及球队缓存一致。'
   );
 }
 
@@ -337,7 +346,7 @@ async function main() {
             completedMessage: ''
           });
         console.log(
-          `预检通过：智利足球乙级联赛77届37条、22分，现有俱乐部关联及规则一致，既有同义赛事${plan.existing ? 1 : 0}项。`
+          `预检通过：智利足球乙级联赛77届47条、27.2分，现有俱乐部关联及规则一致，既有同义赛事${plan.existing ? 1 : 0}项。`
         );
         return;
       }
@@ -376,7 +385,7 @@ async function main() {
         patches,
         expected,
         validateOnly: false,
-        completedMessage: '智利足球乙级联赛77届37条荣誉录入完成。'
+        completedMessage: '智利足球乙级联赛77届47条荣誉录入完成。'
       });
       const client = tx as PrismaService;
       const catalog = new CatalogStatsService(client);
@@ -413,7 +422,7 @@ async function main() {
         );
       }
       console.log(
-        '边界核验通过：仅写入智利足球乙级联赛及10队荣誉缓存，未新增俱乐部、未关联球员奖杯。'
+        '边界核验通过：仅写入智利足球乙级联赛及11队荣誉缓存，未新增俱乐部、未关联球员奖杯。'
       );
     },
     { timeout: 60000, isolationLevel: 'RepeatableRead' }

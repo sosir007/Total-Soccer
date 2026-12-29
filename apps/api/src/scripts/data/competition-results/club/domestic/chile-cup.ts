@@ -1,6 +1,7 @@
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
+import { SANTIAGO_MORNING_CLUB_SEED } from '../../../chile-morning-club-seed.js';
 
 export const CHILE_CUP_CODE = 'CHILE_CUP';
 export const CHILE_CUP_URL = 'https://en.wikipedia.org/wiki/Copa_Chile';
@@ -10,7 +11,7 @@ export const CHILE_CUP_METADATA: CompetitionDataMetadata = {
   dataKind: 'competition-patches',
   target: 'club',
   scope: 'domestic',
-  lastVerifiedAt: '2026-12-18',
+  lastVerifiedAt: '2026-12-29',
   sources: [
     { label: '智利杯历届冠亚军及历史名称', url: CHILE_CUP_URL },
     {
@@ -21,6 +22,10 @@ export const CHILE_CUP_METADATA: CompetitionDataMetadata = {
     {
       label: '1977届Palestino加时4-3夺冠，采用维基主表及单届年份',
       url: 'https://en.wikipedia.org/wiki/1977_Copa_Chile'
+    },
+    {
+      label: '2000决赛：智利大学胜圣地亚哥早晨',
+      url: 'https://www.rsssf.org/tablesc/chile00.html'
     },
     { label: '1982决赛小组前二', url: 'https://en.wikipedia.org/wiki/1982_Copa_Polla_Gol' },
     {
@@ -38,7 +43,7 @@ export const CHILE_CUP_METADATA: CompetitionDataMetadata = {
   ],
   notes: [
     '1958至2026共46届，统一Copa Chile及Copa Preparación、Copa Polla Gol、Copa Polla Lan Chile、Copa Lan Chile、Copa Digeder和1990/1998/2000 Copa Apertura等历史名称。1933-1950旧Campeonato de Apertura、1983共和国杯、1989冬季杯及二级联赛独立杯赛不混入。',
-    '仅关联现有11队37冠34亚71条，共81分；15家库外俱乐部的9冠12亚21条已核结果保留在届次备注，不自动新建球队，dataComplete=false。仅最终冠亚军，无季殿军，不自动关联球员奖杯。',
+    '仅关联现有12队37冠35亚72条，共81.75分；14家库外俱乐部的9冠11亚20条已核结果保留在届次备注，不自动新建球队，dataComplete=false。仅最终冠亚军，无季殿军，不自动关联球员奖杯。',
     '国内一级杯赛基础3/1.5乘默认质量系数0.5，冠军1.5分、亚军0.75分，无额外频率、规模换算或冠军分摊。2008-09与2009、2014-15与2015分别为不同完整届次，不因结束在同一年而折半。',
     '1977采用当前维基主表、单届页及Palestino荣誉表的年份与加时4-3结果；RSSSF列1978且比分不同，保留分歧但不重复记第二冠。1978不另建届次。',
     '1958决赛2-2，科洛科洛按全赛事进球率优胜，不能记点球决胜；1982与1983为决赛小组，采用前二且不授季军。1983天主教大学另一共和国杯冠军独立，不能混成智利杯两冠。',
@@ -58,9 +63,10 @@ export const CHILE_CUP_CLUBS: SeedClub[] = [
   { uid: '9000000007', name: '比尼亚德尔马埃弗顿', countryName: '智利' },
   { uid: '9000000008', name: '圣地亚哥流浪者', countryName: '智利' },
   { uid: '9000000009', name: '瓦奇巴托', countryName: '智利' },
-  { uid: '9000000010', name: '巴勒斯坦人', countryName: '智利' }
+  { uid: '9000000010', name: '巴勒斯坦人', countryName: '智利' },
+  SANTIAGO_MORNING_CLUB_SEED
 ];
-export const CHILE_CUP_EXPECTED = { editions: 46, standings: 71 };
+export const CHILE_CUP_EXPECTED = { editions: 46, standings: 72 };
 export const CHILE_CUP_EXPECTED_COUNTS: Record<string, [number, number]> = {
   科洛科洛: [14, 6],
   智利大学: [7, 2],
@@ -72,7 +78,8 @@ export const CHILE_CUP_EXPECTED_COUNTS: Record<string, [number, number]> = {
   比尼亚德尔马埃弗顿: [1, 2],
   圣地亚哥流浪者: [3, 2],
   瓦奇巴托: [1, 1],
-  巴勒斯坦人: [3, 2]
+  巴勒斯坦人: [3, 2],
+  圣地亚哥早晨: [0, 1]
 };
 export const CHILE_CUP_EXPECTED_SCORES: Record<string, number> = {
   科洛科洛: 25.5,
@@ -85,7 +92,8 @@ export const CHILE_CUP_EXPECTED_SCORES: Record<string, number> = {
   比尼亚德尔马埃弗顿: 3.0,
   圣地亚哥流浪者: 6.0,
   瓦奇巴托: 2.25,
-  巴勒斯坦人: 6.0
+  巴勒斯坦人: 6.0,
+  圣地亚哥早晨: 0.75
 };
 
 // 已核最终冠亚军；库外球队保留来源名称，不创建实体。
@@ -149,7 +157,8 @@ const SOURCE_NAMES: Record<string, string> = {
   Everton: '比尼亚德尔马埃弗顿',
   'Santiago Wanderers': '圣地亚哥流浪者',
   Huachipato: '瓦奇巴托',
-  Palestino: '巴勒斯坦人'
+  Palestino: '巴勒斯坦人',
+  'Santiago Morning': '圣地亚哥早晨'
 };
 const SEASON_URLS: Record<string, string> = {
   '1958': 'https://en.wikipedia.org/wiki/1958_Copa_Chile',
