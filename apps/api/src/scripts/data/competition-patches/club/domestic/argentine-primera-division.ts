@@ -30,8 +30,9 @@ export const ARGENTINE_PRIMERA_DIVISION_PATCH_METADATA: CompetitionDataMetadata 
         '2026-12-02核对飓风职业时代名次；1952与独立竞技并列第三，1936只取Copa de Honor亚军，不把小组名次或资格赛当最终名次。'
     }
   ],
-  lastVerifiedAt: '2026-12-02',
+  lastVerifiedAt: '2026-12-18',
   notes: [
+    '2026-12-18补齐2026开幕赛、闭幕赛和年度榜三冠军分摊周期；本批具体名次与来源见recent-competition-updates-2026.ts。',
     '2026-12-02补飓风职业时代11条前三名；1952与独立竞技并列第三，1936 Copa de Honor、1975/1976 Metropolitano、1994/2009 Clausura、2025 Apertura为亚军。',
     '本补录只写入当前数据库已存在的阿根廷俱乐部冠军 standings，库外球队对应冠军留空。',
     '原始行保留 AFA 职业时代 1931 年以来全部冠军，用于计算同届冠军数量；实际导出的 patches 只包含能映射到库内俱乐部的冠军。',
@@ -206,6 +207,8 @@ Torneo Betano Apertura 2025\tPlatense
 Liga Profesional Campeón Tabla Anual 2025\tRosario Central
 Torneo Betano Clausura 2025\tEstudiantes
 Torneo MercadoLibre Apertura 2026\tBelgrano (Córdoba)
+Liga Profesional Campeón Tabla Anual 2026\tBoca Juniors
+Torneo MercadoLibre Clausura 2026\tRiver Plate
 `;
 
 type RawChampion = {
@@ -260,7 +263,7 @@ function resolveChampionGroupKey(name: string, year: number) {
   if (year === 2013 && name.includes('Torneo Inicial')) return '2013-14';
   if (year === 2014 && name.includes('Torneo Final')) return '2013-14';
   if (year === 2014 && name.includes('Torneo Inicial')) return '2014';
-  if (year === 2025) return '2025';
+  if (year === 2025 || year === 2026) return String(year);
 
   return null;
 }

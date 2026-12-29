@@ -36,21 +36,6 @@ const representativeClub = computed(
 const representativeClubName = computed(() =>
   representativeClub.value ? formatEntityName(representativeClub.value) : props.player.primaryClub
 );
-const initialClubName = computed(() =>
-  props.player.initialClubRef
-    ? formatEntityName(props.player.initialClubRef)
-    : props.player.initialClub
-);
-const sameClub = computed(() => {
-  if (representativeClub.value?.id && props.player.initialClubRef?.id) {
-    return representativeClub.value.id === props.player.initialClubRef.id;
-  }
-
-  return Boolean(
-    representativeClubName.value && representativeClubName.value === initialClubName.value
-  );
-});
-
 const clubCareerLinks = computed(() => getPlayerClubHistoryClubs(props.player.careers));
 </script>
 
@@ -92,7 +77,7 @@ const clubCareerLinks = computed(() => getPlayerClubHistoryClubs(props.player.ca
       </dd>
     </div>
     <div>
-      <dt>代表 / 初始</dt>
+      <dt>代表</dt>
       <dd>
         <span class="related-club-links">
           <EntityLink
@@ -101,15 +86,6 @@ const clubCareerLinks = computed(() => getPlayerClubHistoryClubs(props.player.ca
             :entity="representativeClub"
             :name="representativeClubName"
           />
-          <template v-if="!sameClub">
-            <span>/</span>
-            <EntityLink
-              :id="player.initialClubRef?.id"
-              type="club"
-              :entity="player.initialClubRef"
-              :name="initialClubName"
-            />
-          </template>
         </span>
       </dd>
     </div>

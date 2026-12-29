@@ -115,6 +115,144 @@ const TOKYO_VERDY_UID = '1196';
 const VISSEL_KOBE_UID = '106844';
 const CAGLIARI_UID = '1114';
 const PARMA_UID = '1156';
+const SAINT_ETIENNE_UID = '828';
+const PARTIZAN_BELGRADE_UID = '1952';
+const VELEZ_MOSTAR_UID = '1300163';
+
+const SAINT_ETIENNE_SEASON_LINKS = [
+  {
+    year: 1973,
+    season: '1972-73',
+    externalUrl: 'https://en.wikipedia.org/wiki/1972%E2%80%9373_French_Division_1',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1974,
+    season: '1973-74',
+    externalUrl: 'https://en.wikipedia.org/wiki/1973%E2%80%9374_French_Division_1',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1975,
+    season: '1974-75',
+    externalUrl: 'https://en.wikipedia.org/wiki/1974%E2%80%9375_French_Division_1',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1976,
+    season: '1975-76',
+    externalUrl: 'https://en.wikipedia.org/wiki/1975%E2%80%9376_French_Division_1',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1977,
+    season: '1976-77',
+    externalUrl: 'https://en.wikipedia.org/wiki/1976%E2%80%9377_French_Division_1',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1978,
+    season: '1977-78',
+    externalUrl: 'https://en.wikipedia.org/wiki/1977%E2%80%9378_French_Division_1',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1979,
+    season: '1978-79',
+    externalUrl: 'https://en.wikipedia.org/wiki/1978%E2%80%9379_French_Division_1',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1980,
+    season: '1979-80',
+    externalUrl: 'https://en.wikipedia.org/wiki/1979%E2%80%9380_French_Division_1',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1981,
+    season: '1980-81',
+    externalUrl: 'https://en.wikipedia.org/wiki/1980%E2%80%9381_French_Division_1',
+    remark: '赛事赛季页'
+  }
+] as const;
+
+const PARTIZAN_BELGRADE_SEASON_LINKS = [
+  {
+    year: 1965,
+    season: '1964-65',
+    externalUrl: 'https://en.wikipedia.org/wiki/1964%E2%80%9365_Yugoslav_First_League',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1966,
+    season: '1965-66',
+    externalUrl: 'https://en.wikipedia.org/wiki/1965%E2%80%9366_Yugoslav_First_League',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1967,
+    season: '1966-67',
+    externalUrl: 'https://en.wikipedia.org/wiki/1966%E2%80%9367_Yugoslav_First_League',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1968,
+    season: '1967-68',
+    externalUrl: 'https://en.wikipedia.org/wiki/1967%E2%80%9368_Yugoslav_First_League',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1969,
+    season: '1968-69',
+    externalUrl: 'https://en.wikipedia.org/wiki/1968%E2%80%9369_Yugoslav_First_League',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1970,
+    season: '1969-70',
+    externalUrl: 'https://en.wikipedia.org/wiki/1969%E2%80%9370_Yugoslav_First_League',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1971,
+    season: '1970-71',
+    externalUrl: 'https://en.wikipedia.org/wiki/1970%E2%80%9371_Yugoslav_First_League',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1972,
+    season: '1971-72',
+    externalUrl: 'https://en.wikipedia.org/wiki/1971%E2%80%9372_Yugoslav_First_League',
+    remark: '赛事赛季页'
+  }
+] as const;
+
+const VELEZ_MOSTAR_SEASON_LINKS = [
+  {
+    year: 1961,
+    season: '1960-61',
+    externalUrl: 'https://en.wikipedia.org/wiki/1960%E2%80%9361_Yugoslav_First_League',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1962,
+    season: '1961-62',
+    externalUrl: 'https://en.wikipedia.org/wiki/1961%E2%80%9362_Yugoslav_First_League',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1963,
+    season: '1962-63',
+    externalUrl: 'https://en.wikipedia.org/wiki/1962%E2%80%9363_Yugoslav_First_League',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1964,
+    season: '1963-64',
+    externalUrl: 'https://en.wikipedia.org/wiki/1963%E2%80%9364_Yugoslav_First_League',
+    remark: '赛事赛季页'
+  }
+] as const;
 
 const PARIS_SAINT_GERMAIN_SEASON_LINKS = [
   {
@@ -4367,6 +4505,9 @@ const KASHIWA_REYSOL_SEASON_LINKS = [
 ] as const;
 
 const CLUB_SEASON_LINK_SEEDS = [
+  { uid: SAINT_ETIENNE_UID, links: SAINT_ETIENNE_SEASON_LINKS },
+  { uid: PARTIZAN_BELGRADE_UID, links: PARTIZAN_BELGRADE_SEASON_LINKS },
+  { uid: VELEZ_MOSTAR_UID, links: VELEZ_MOSTAR_SEASON_LINKS },
   { uid: PARIS_SAINT_GERMAIN_UID, links: PARIS_SAINT_GERMAIN_SEASON_LINKS },
   { uid: GAMBA_OSAKA_UID, links: GAMBA_OSAKA_SEASON_LINKS },
   { uid: TOKYO_VERDY_UID, links: TOKYO_VERDY_SEASON_LINKS },

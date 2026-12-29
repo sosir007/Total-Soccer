@@ -21,6 +21,7 @@ import {
   getCareerStatusLabel,
   getCareerStatusVariant,
   getConfederationVariant,
+  getCountryVariant,
   getLifeStatusLabel,
   getLifeStatusVariant,
   getPlayerStatusLabel,
@@ -201,12 +202,19 @@ function openExternalLink(row: PlayerListItem) {
           fixed
         >
           <template #default="{ row }">
-            <EntityNameCell
-              :id="row.id"
-              type="player"
-              :title="row.chineseName"
-              :subtitle="row.englishName || row.uid"
-            />
+            <EntityLink :id="row.id" type="player" :name="row.chineseName" class="player-name-link">
+              <SemanticTag
+                :variant="
+                  getCountryVariant(
+                    row.country ?? { name: row.representedCountry },
+                    row.confederationRef?.name ?? row.confederationRef?.code
+                  )
+                "
+                size="small"
+              >
+                <span class="player-name-label">{{ row.chineseName || '-' }}</span>
+              </SemanticTag>
+            </EntityLink>
           </template>
         </el-table-column>
         <el-table-column prop="pa" label="PA" width="80" align="center" sortable>
@@ -266,7 +274,7 @@ function openExternalLink(row: PlayerListItem) {
             <EthnicityTag :ethnicity="row.ethnicityRef" :name="row.ethnicity" />
           </template>
         </el-table-column>
-        <el-table-column label="惯用脚" width="100" align="center">
+        <el-table-column label="惯用脚" width="100">
           <template #default="{ row }">
             <PreferredFootTag :foot="row.preferredFootRef" />
           </template>
@@ -445,6 +453,23 @@ function openExternalLink(row: PlayerListItem) {
 </template>
 
 <style scoped lang="scss">
+.player-name-link {
+  display: inline-flex;
+  max-width: 100%;
+  vertical-align: middle;
+
+  &:hover {
+    text-decoration: none;
+  }
+}
+
+.player-name-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .life-date-cell {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;

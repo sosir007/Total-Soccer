@@ -58,9 +58,6 @@ function formatAge() {
     <div>
       <dt>生涯</dt>
       <dd class="career-status">
-        <span v-if="hasPlayerRetirementTime(player)">
-          {{ formatPlayerRetirementTime(player) }}
-        </span>
         <SemanticTag
           v-if="hasPlayerRetirementTime(player) || player.retired != null"
           :variant="getCareerStatusVariant(hasPlayerRetirementTime(player) || player.retired)"
@@ -69,6 +66,9 @@ function formatAge() {
           {{ getCareerStatusLabel(hasPlayerRetirementTime(player) || player.retired) }}
         </SemanticTag>
         <span v-else>-</span>
+        <span v-if="hasPlayerRetirementTime(player)">
+          {{ formatPlayerRetirementTime(player) }}
+        </span>
       </dd>
     </div>
     <div>

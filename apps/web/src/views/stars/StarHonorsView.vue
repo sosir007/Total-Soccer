@@ -14,6 +14,7 @@ import type {
 import AbilityBadge from '@/components/AbilityBadge.vue';
 import EntityLink from '@/components/EntityLink.vue';
 import EntityNameCell from '@/components/EntityNameCell.vue';
+import PlayerNameTag from '@/components/PlayerNameTag.vue';
 import IconFont from '@/components/IconFont.vue';
 import NoDataView from '@/components/NoDataView.vue';
 import PositionTags from '@/components/PositionTags.vue';
@@ -483,12 +484,7 @@ onMounted(() => {
 
             <el-table-column label="球员" width="180" fixed>
               <template #default="{ row }">
-                <EntityNameCell
-                  :id="row.id"
-                  type="player"
-                  :title="row.chineseName"
-                  :subtitle="row.englishName || `UID ${row.uid}`"
-                />
+                <PlayerNameTag :id="row.id" :name="row.chineseName" :country="row.country" />
               </template>
             </el-table-column>
 
@@ -781,12 +777,7 @@ onMounted(() => {
 
             <el-table-column label="球员" width="180" fixed show-overflow-tooltip>
               <template #default="{ row }">
-                <EntityNameCell
-                  :id="row.id"
-                  type="player"
-                  :title="row.chineseName"
-                  :subtitle="row.englishName"
-                />
+                <PlayerNameTag :id="row.id" :name="row.chineseName" :country="row.country" />
               </template>
             </el-table-column>
 
