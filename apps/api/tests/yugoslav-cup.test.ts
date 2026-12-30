@@ -81,15 +81,15 @@ test('库外冠亚军留空，BSK不归游击或红星，不虚构季殿军', ()
   }
 });
 
-test('十队39冠32亚71条合计82.5分，剩余17条保持未关联', () => {
+test('十二队40冠34亚74条合计85.5分，剩余14条保持未关联', () => {
   const rows = editions.flatMap((row) => row.standings);
-  assert.equal(rows.length, 71);
-  assert.equal(44 * 2 - rows.length, 17);
-  assert.equal(new Set(rows.map((row) => row.clubName)).size, 10);
+  assert.equal(rows.length, 74);
+  assert.equal(44 * 2 - rows.length, 14);
+  assert.equal(new Set(rows.map((row) => row.clubName)).size, 12);
   const placements = ['CHAMPION', 'RUNNER_UP'];
   assert.deepEqual(
     placements.map((placement) => rows.filter((row) => row.placement === placement).length),
-    [39, 32]
+    [40, 34]
   );
   assert.deepEqual(
     Object.fromEntries(
@@ -105,6 +105,6 @@ test('十队39冠32亚71条合计82.5分，剩余17条保持未关联', () => {
   );
   assert.equal(
     rows.reduce((sum, row) => sum + (row.placement === 'CHAMPION' ? 1.5 : 0.75), 0),
-    82.5
+    85.5
   );
 });

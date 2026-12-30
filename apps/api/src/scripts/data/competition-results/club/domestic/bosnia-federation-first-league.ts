@@ -1,3 +1,7 @@
+import {
+  BOSNIA_EXPANSION_CLUB_SEEDS,
+  BOSNIA_EXPANSION_SOURCE_NAMES
+} from '../../../chile-bosnia-club-seeds.js';
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
@@ -51,6 +55,7 @@ export const BOSNIA_FEDERATION_FIRST_LEAGUE_METADATA: CompetitionDataMetadata = 
     }
   ],
   notes: [
+    '用户本批补齐指定球队后，本赛事关联21条荣誉，7冠8亚6季；球队实体使用用户正式UID，保留既有记录ID及原计分规则。此前批次范围说明为历史记录，以本条及结构化数据为准。',
     '2000-01起全国第二级别，至2025-26共26届；联邦甲与塞族甲独立建档。m:tel、WWin仅为冠名变化，不拆赛事。',
     '仅关联既有莫斯塔尔维列兹1300163，2005-06及2018-19冠军、2003-04及2004-05亚军、2017-18季军，5条2.05分。其余73个库外名次保留原文及来源，不创建俱乐部或无主名次，dataComplete=false。',
     '国内二级联赛CLUB_DOMESTIC_LEVEL_2_LEAGUE，基础冠亚季2/0.8/0.5乘默认质量系数0.5为1/0.4/0.25分。按用户确认的全国二级平行路径口径，2002-03起两项赛事共享同季分摊组，冠军分再除以2为0.5，次数不减、亚季不分摊；联邦甲2000-01与2001-02冠军不折半。',
@@ -64,17 +69,39 @@ export const BOSNIA_FEDERATION_FIRST_LEAGUE_CLUBS: SeedClub[] = [
     uid: '1300163',
     name: '莫斯塔尔维列兹',
     countryName: '波斯尼亚和黑塞哥维那'
-  }
+  },
+  ...BOSNIA_EXPANSION_CLUB_SEEDS.filter((club) =>
+    [
+      '泽尼察钢铁',
+      '布罗特尼奥',
+      '奥拉谢',
+      '波斯纳维索科',
+      '萨拉热窝奥林匹克',
+      '图兹拉自由'
+    ].includes(club.name)
+  )
 ];
-export const BOSNIA_FEDERATION_FIRST_LEAGUE_EXPECTED = { editions: 26, standings: 5 };
+export const BOSNIA_FEDERATION_FIRST_LEAGUE_EXPECTED = { editions: 26, standings: 21 };
 export const BOSNIA_FEDERATION_FIRST_LEAGUE_EXPECTED_COUNTS: Record<
   string,
   [number, number, number]
 > = {
-  莫斯塔尔维列兹: [2, 2, 1]
+  莫斯塔尔维列兹: [2, 2, 1],
+  泽尼察钢铁: [1, 0, 1],
+  布罗特尼奥: [0, 0, 1],
+  奥拉谢: [0, 1, 1],
+  波斯纳维索科: [0, 2, 1],
+  萨拉热窝奥林匹克: [2, 3, 0],
+  图兹拉自由: [2, 0, 1]
 };
 export const BOSNIA_FEDERATION_FIRST_LEAGUE_EXPECTED_SCORES: Record<string, number> = {
-  莫斯塔尔维列兹: 2.05
+  莫斯塔尔维列兹: 2.05,
+  泽尼察钢铁: 0.75,
+  布罗特尼奥: 0.25,
+  奥拉谢: 0.65,
+  波斯纳维索科: 1.05,
+  萨拉热窝奥林匹克: 2.2,
+  图兹拉自由: 1.25
 };
 // 各自联赛的最终前三，不用升级资格或常规赛榜替代。
 export const BOSNIA_FEDERATION_FIRST_LEAGUE_PODIUMS: Array<[string, string, string, string]> = [
@@ -112,6 +139,7 @@ const SPECIAL_NOTES: Record<string, string> = {
   '2001-02': '当时塞族甲仍为地区顶级赛事，本届联邦甲冠军不折半。'
 };
 const sourceClubNames: Record<string, string> = {
+  ...BOSNIA_EXPANSION_SOURCE_NAMES,
   'Velez (Mostar)': '莫斯塔尔维列兹',
   'Velež (Mostar)': '莫斯塔尔维列兹',
   'FK Velež (Mostar)': '莫斯塔尔维列兹'

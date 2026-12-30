@@ -44,13 +44,13 @@ test('1997-98只录全国超级决赛，2000三队决赛组不把Bosna再记亚�
   assert.equal(at('1996-97', 'RUNNER_UP'), '萨拉热窝铁路工人');
   assert.equal(at('1997-98', 'CHAMPION'), '萨拉热窝');
   assert.equal(finals.find((r) => r[0] === '1997-98')?.[2], 'Orašje');
-  assert.equal(at('1997-98', 'RUNNER_UP'), undefined);
-  assert.equal(edition('1997-98').standings.length, 1);
+  assert.equal(at('1997-98', 'RUNNER_UP'), '奥拉谢');
+  assert.equal(edition('1997-98').standings.length, 2);
   assert.match(edition('1997-98').remark!, /Sloboda为分区杯亚军/);
   assert.equal(at('1999-00', 'CHAMPION'), '萨拉热窝铁路工人');
   assert.equal(finals.find((r) => r[0] === '1999-00')?.[2], 'Sloboda Tuzla');
   assert.match(edition('1999-00').remark!, /Bosna1分.*不是另一个亚军/);
-  assert.equal(edition('1999-00').standings.length, 1);
+  assert.equal(edition('1999-00').standings.length, 2);
   assert.ok(
     editions
       .flatMap((e) => e.standings)
@@ -90,14 +90,14 @@ test('准确保留两回合单届、Sarajevo八冠及Velež最新两次亚军', 
   assert.match(edition('2025-26').remark!, /2026-05-06.*05-13.*总比分2-1/);
 });
 
-test('只关联三家既有俱乐部15冠10亚25条30分，37个库外名次不自动建队', () => {
+test('16队31冠31亚62条69.75分，全部决赛名次有球队对应', () => {
   const rows = editions.flatMap((e) => e.standings);
-  assert.equal(clubs.length, 3);
-  assert.equal(rows.length, 25);
-  assert.equal(finals.length * 2 - rows.length, 37);
+  assert.equal(clubs.length, 16);
+  assert.equal(rows.length, 62);
+  assert.equal(finals.length * 2 - rows.length, 0);
   assert.deepEqual(
     ['CHAMPION', 'RUNNER_UP'].map((p) => rows.filter((r) => r.placement === p).length),
-    [15, 10]
+    [31, 31]
   );
   for (const c of clubs) {
     const n = ['CHAMPION', 'RUNNER_UP'].map(
@@ -108,7 +108,7 @@ test('只关联三家既有俱乐部15冠10亚25条30分，37个库外名次不�
   }
   assert.equal(
     Object.values(scores).reduce((a, b) => a + b, 0),
-    30
+    69.75
   );
   assert.ok(rows.every((r) => clubs.some((c) => c.name === r.clubName)));
 });

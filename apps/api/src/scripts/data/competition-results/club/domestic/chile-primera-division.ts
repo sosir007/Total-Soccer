@@ -1,3 +1,7 @@
+import {
+  CHILE_EXPANSION_CLUB_SEEDS,
+  CHILE_EXPANSION_SOURCE_NAMES
+} from '../../../chile-bosnia-club-seeds.js';
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
@@ -40,6 +44,7 @@ export const CHILE_PRIMERA_DIVISION_METADATA: CompetitionDataMetadata = {
     }
   ],
   notes: [
+    '用户本批补齐指定球队后，本赛事关联302条荣誉，109冠108亚85季；球队实体使用用户正式UID，保留既有记录ID及原计分规则。此前批次范围说明为历史记录，以本条及结构化数据为准。',
     '1933至2026共110个授冠届次，17家历史冠军。Liga de Primera、Primera División及Campeonato Nacional统一，不混入早期Campeonato de Apertura杯赛、地区联赛或欧战资格附加赛。',
     '仅关联库内12队及已核最终名次，库外球队不自动新增；19个淘汰赛短赛缺乏明确最终第三名依据，季军留空，不将常规赛第三或半决赛负者自动授季军，dataComplete=false。',
     '1997、2002-2009、2011-2012及2013-14至2016-17每周期两冠，各冠军2分；2013 Transición和2017 Transición为独立过渡周期，各4分，不与相邻跨年周期拼接，不按自然年三冠分摊。次数和亚季分不折减。',
@@ -47,7 +52,7 @@ export const CHILE_PRIMERA_DIVISION_METADATA: CompetitionDataMetadata = {
     '2019虽提前结束但正式授冠，保留天主教大学、科洛科洛、巴勒斯坦人最终前三；2020延至2021完赛仍归2020。1970冠军附加赛于1971举行，仍归1970；2013-14开幕赛附加赛O’Higgins胜天主教大学。',
     '国内一级联赛8/3.2/2乘默认质量系数0.5，普通冠亚季4/1.6/1分；仅多冠军周期分摊冠军，无其他频率或规模换算。参赛总数未逐届核准留空，不自动关联球员奖杯。',
     '2026-12-29新增圣地亚哥早晨临时UID9000000011：1942冠军、1939和1941亚军，共3条7.2分；1944全国最终第四，不采用部分球队简介的并列第三说法。现有12队105冠96亚72季共273条589.6分。',
-    '新增六家使用当时空闲临时UID9000000005至9000000010；五家既有球队资料及其他赛事保持，球队详情各短赛合并到同一智利甲赛事。六队在当前已建其他赛事中未查到需要补录的最终获奖名次，智利杯、超级杯、二级联赛不在本批新建。'
+    '原批次六家曾使用临时UID，本次已按用户提供正式UID更新；五家既有球队资料及其他赛事保持，球队详情各短赛合并到同一智利甲赛事。六队在当前已建其他赛事中未查到需要补录的最终获奖名次，智利杯、超级杯、二级联赛不在本批新建。'
   ]
 };
 
@@ -108,7 +113,7 @@ export const CHILE_PRIMERA_DIVISION_CLUBS: Array<SeedClub & { uid: string }> = [
     visibleInCatalog: false
   },
   {
-    uid: '9000000005',
+    uid: '130778',
     name: '奥达克斯意大利人',
     englishName: 'Audax Italiano',
     externalUrl: 'https://en.wikipedia.org/wiki/Audax_Italiano',
@@ -119,7 +124,7 @@ export const CHILE_PRIMERA_DIVISION_CLUBS: Array<SeedClub & { uid: string }> = [
     visibleInCatalog: false
   },
   {
-    uid: '9000000006',
+    uid: '130797',
     name: '麦哲伦',
     englishName: 'Deportes Magallanes',
     externalUrl: 'https://en.wikipedia.org/wiki/Deportes_Magallanes',
@@ -130,7 +135,7 @@ export const CHILE_PRIMERA_DIVISION_CLUBS: Array<SeedClub & { uid: string }> = [
     visibleInCatalog: false
   },
   {
-    uid: '9000000007',
+    uid: '130782',
     name: '比尼亚德尔马埃弗顿',
     englishName: 'Everton de Viña del Mar',
     externalUrl: 'https://en.wikipedia.org/wiki/Everton_de_Vi%C3%B1a_del_Mar',
@@ -141,7 +146,7 @@ export const CHILE_PRIMERA_DIVISION_CLUBS: Array<SeedClub & { uid: string }> = [
     visibleInCatalog: false
   },
   {
-    uid: '9000000008',
+    uid: '120921',
     name: '圣地亚哥流浪者',
     englishName: 'Santiago Wanderers',
     externalUrl: 'https://en.wikipedia.org/wiki/Santiago_Wanderers',
@@ -152,7 +157,7 @@ export const CHILE_PRIMERA_DIVISION_CLUBS: Array<SeedClub & { uid: string }> = [
     visibleInCatalog: false
   },
   {
-    uid: '9000000009',
+    uid: '104362',
     name: '瓦奇巴托',
     englishName: 'Huachipato',
     externalUrl: 'https://en.wikipedia.org/wiki/Huachipato_FC',
@@ -163,7 +168,7 @@ export const CHILE_PRIMERA_DIVISION_CLUBS: Array<SeedClub & { uid: string }> = [
     visibleInCatalog: false
   },
   {
-    uid: '9000000010',
+    uid: '130780',
     name: '巴勒斯坦人',
     englishName: 'Palestino',
     externalUrl: 'https://en.wikipedia.org/wiki/Club_Deportivo_Palestino',
@@ -173,7 +178,21 @@ export const CHILE_PRIMERA_DIVISION_CLUBS: Array<SeedClub & { uid: string }> = [
     exists: true,
     visibleInCatalog: false
   },
-  SANTIAGO_MORNING_CLUB_SEED
+  SANTIAGO_MORNING_CLUB_SEED,
+  ...CHILE_EXPANSION_CLUB_SEEDS.filter((club) =>
+    [
+      '科布雷萨尔',
+      '奥希金斯',
+      '科金博联合',
+      '圣费利佩联合',
+      '特木科',
+      '拉塞雷纳',
+      '康塞普西翁大学',
+      '伊基克',
+      '努布伦斯',
+      '塔尔卡流浪者'
+    ].includes(club.name)
+  )
 ];
 export const CHILE_ADDITIONAL_CLUBS = CHILE_PRIMERA_DIVISION_CLUBS.slice(5);
 export const CHILE_PRIMERA_DIVISION_EXPECTED_COUNTS: Record<string, [number, number, number]> = {
@@ -188,24 +207,44 @@ export const CHILE_PRIMERA_DIVISION_EXPECTED_COUNTS: Record<string, [number, num
   圣地亚哥流浪者: [3, 4, 3],
   瓦奇巴托: [3, 0, 3],
   巴勒斯坦人: [2, 4, 3],
-  圣地亚哥早晨: [1, 2, 0]
+  圣地亚哥早晨: [1, 2, 0],
+  科布雷萨尔: [1, 3, 0],
+  奥希金斯: [1, 1, 4],
+  科金博联合: [1, 2, 0],
+  圣费利佩联合: [1, 0, 0],
+  特木科: [0, 0, 1],
+  拉塞雷纳: [0, 0, 2],
+  康塞普西翁大学: [0, 2, 2],
+  伊基克: [0, 1, 2],
+  努布伦斯: [0, 1, 0],
+  塔尔卡流浪者: [0, 2, 2]
 };
 export const CHILE_PRIMERA_DIVISION_EXPECTED_SCORES: Record<string, number> = {
   科洛科洛: 172.2,
-  智利大学: 91.0,
+  智利大学: 91,
   天主教大学: 94.2,
   科布雷罗阿: 44.8,
-  西班牙联: 49.0,
+  西班牙联: 49,
   奥达克斯意大利人: 37.8,
   麦哲伦: 24.4,
   比尼亚德尔马埃弗顿: 17.2,
   圣地亚哥流浪者: 21.4,
-  瓦奇巴托: 13.0,
+  瓦奇巴托: 13,
   巴勒斯坦人: 17.4,
-  圣地亚哥早晨: 7.2
+  圣地亚哥早晨: 7.2,
+  科布雷萨尔: 6.8,
+  奥希金斯: 7.6,
+  科金博联合: 7.2,
+  圣费利佩联合: 4,
+  特木科: 1,
+  拉塞雷纳: 2,
+  康塞普西翁大学: 5.2,
+  伊基克: 3.6,
+  努布伦斯: 1.6,
+  塔尔卡流浪者: 5.2
 };
-export const CHILE_PRIMERA_DIVISION_EXPECTED = { editions: 110, standings: 273 };
-export const CHILE_PRIMERA_DIVISION_TOTAL_SCORE = 589.6;
+export const CHILE_PRIMERA_DIVISION_EXPECTED = { editions: 110, standings: 302 };
+export const CHILE_PRIMERA_DIVISION_TOTAL_SCORE = 633.8;
 
 // 冠亚军取总表与决赛结果，季军逐季取最终全国榜；null不推定名次。
 export const CHILE_PRIMERA_DIVISION_PODIUMS: Array<[string, string, string, string | null]> = [
@@ -322,6 +361,7 @@ export const CHILE_PRIMERA_DIVISION_PODIUMS: Array<[string, string, string, stri
 ];
 
 const sourceNames: Record<string, string> = {
+  ...CHILE_EXPANSION_SOURCE_NAMES,
   'Colo Colo': '科洛科洛',
   'Universidad de Chile': '智利大学',
   'Universidad Católica': '天主教大学',

@@ -51,11 +51,11 @@ test('萨拉热窝一冠三亚和铁路工人两冠准确归属', () => {
   assert.deepEqual(seasons('萨拉热窝铁路工人', 'RUNNER_UP'), []);
 });
 
-test('只关联两家既有球队三冠三亚六条2.25分，库外六条不建队', () => {
+test('七队六冠六亚12条4.5分，所有实赛冠亚军均已关联', () => {
   const rows = editions.flatMap((e) => e.standings);
-  assert.equal(clubs.length, 2);
-  assert.equal(rows.length, 6);
-  assert.equal(finals.length * 2 - rows.length, 6);
+  assert.equal(clubs.length, 7);
+  assert.equal(rows.length, 12);
+  assert.equal(finals.length * 2 - rows.length, 0);
   for (const c of clubs) {
     const n = ['CHAMPION', 'RUNNER_UP'].map(
       (p) => rows.filter((r) => r.clubName === c.name && r.placement === p).length
@@ -65,9 +65,14 @@ test('只关联两家既有球队三冠三亚六条2.25分，库外六条不建�
   }
   assert.equal(
     Object.values(scores).reduce((a, b) => a + b, 0),
-    2.25
+    4.5
   );
   assert.ok(rows.every((r) => clubs.some((c) => c.name === r.clubName)));
-  assert.equal(edition('2024').standings.length, 0);
-  assert.match(edition('2024').remark!, /库外名次留空.*Zrinjski Mostar.*Borac Banja Luka/);
+  assert.deepEqual(
+    edition('2024').standings.map((r) => [r.placement, r.clubName]),
+    [
+      ['CHAMPION', '莫斯塔尔日林斯基'],
+      ['RUNNER_UP', '巴尼亚卢卡战士']
+    ]
+  );
 });

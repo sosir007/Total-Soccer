@@ -53,7 +53,7 @@ function validateCounts(rows: Array<{ placement: string; clubName?: string }>) {
   assert.equal(rows.length, expected.standings);
   assert.deepEqual(
     placements.map((placement) => rows.filter((row) => row.placement === placement).length),
-    [15, 10]
+    [31, 31]
   );
   for (const club of clubs) {
     const actual = placements.map(

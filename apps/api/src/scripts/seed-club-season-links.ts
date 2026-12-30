@@ -118,6 +118,110 @@ const PARMA_UID = '1156';
 const SAINT_ETIENNE_UID = '828';
 const PARTIZAN_BELGRADE_UID = '1952';
 const VELEZ_MOSTAR_UID = '1300163';
+const NOTTINGHAM_FOREST_UID = '692';
+const DERBY_COUNTY_UID = '645';
+
+const NOTTINGHAM_FOREST_SEASON_LINKS = [
+  {
+    year: 1971,
+    season: '1970-71',
+    externalUrl: 'https://en.wikipedia.org/wiki/1970%E2%80%9371_Football_League',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1972,
+    season: '1971-72',
+    externalUrl: 'https://en.wikipedia.org/wiki/1971%E2%80%9372_Football_League',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1973,
+    season: '1972-73',
+    externalUrl: 'https://en.wikipedia.org/wiki/1972%E2%80%9373_Football_League',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1974,
+    season: '1973-74',
+    externalUrl: 'https://en.wikipedia.org/wiki/1973%E2%80%9374_Football_League',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1975,
+    season: '1974-75',
+    externalUrl: 'https://en.wikipedia.org/wiki/1974%E2%80%9375_Football_League',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1976,
+    season: '1975-76',
+    externalUrl: 'https://en.wikipedia.org/wiki/1975%E2%80%9376_Football_League',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1977,
+    season: '1976-77',
+    externalUrl: 'https://en.wikipedia.org/wiki/1976%E2%80%9377_Football_League',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1978,
+    season: '1977-78',
+    externalUrl: 'https://en.wikipedia.org/wiki/1977%E2%80%9378_Football_League',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1979,
+    season: '1978-79',
+    externalUrl: 'https://en.wikipedia.org/wiki/1978%E2%80%9379_Football_League',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1980,
+    season: '1979-80',
+    externalUrl: 'https://en.wikipedia.org/wiki/1979%E2%80%9380_Football_League',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1981,
+    season: '1980-81',
+    externalUrl: 'https://en.wikipedia.org/wiki/1980%E2%80%9381_Football_League',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1982,
+    season: '1981-82',
+    externalUrl: 'https://en.wikipedia.org/wiki/1981%E2%80%9382_Football_League',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1983,
+    season: '1982-83',
+    externalUrl: 'https://en.wikipedia.org/wiki/1982%E2%80%9383_Football_League',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1986,
+    season: '1985-86',
+    externalUrl: 'https://en.wikipedia.org/wiki/1985%E2%80%9386_Football_League',
+    remark: '赛事赛季页'
+  }
+] as const;
+
+const DERBY_COUNTY_SEASON_LINKS = [
+  {
+    year: 1984,
+    season: '1983-84',
+    externalUrl: 'https://en.wikipedia.org/wiki/1983%E2%80%9384_Football_League',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 1985,
+    season: '1984-85',
+    externalUrl: 'https://en.wikipedia.org/wiki/1984%E2%80%9385_Football_League',
+    remark: '赛事赛季页'
+  }
+] as const;
 
 const SAINT_ETIENNE_SEASON_LINKS = [
   {
@@ -4505,6 +4609,8 @@ const KASHIWA_REYSOL_SEASON_LINKS = [
 ] as const;
 
 const CLUB_SEASON_LINK_SEEDS = [
+  { uid: NOTTINGHAM_FOREST_UID, links: NOTTINGHAM_FOREST_SEASON_LINKS },
+  { uid: DERBY_COUNTY_UID, links: DERBY_COUNTY_SEASON_LINKS },
   { uid: SAINT_ETIENNE_UID, links: SAINT_ETIENNE_SEASON_LINKS },
   { uid: PARTIZAN_BELGRADE_UID, links: PARTIZAN_BELGRADE_SEASON_LINKS },
   { uid: VELEZ_MOSTAR_UID, links: VELEZ_MOSTAR_SEASON_LINKS },

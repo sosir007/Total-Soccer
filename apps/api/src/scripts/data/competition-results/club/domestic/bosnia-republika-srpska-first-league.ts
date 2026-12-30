@@ -1,3 +1,7 @@
+import {
+  BOSNIA_EXPANSION_CLUB_SEEDS,
+  BOSNIA_EXPANSION_SOURCE_NAMES
+} from '../../../chile-bosnia-club-seeds.js';
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
@@ -47,6 +51,7 @@ export const BOSNIA_REPUBLIKA_SRPSKA_FIRST_LEAGUE_METADATA: CompetitionDataMetad
     }
   ],
   notes: [
+    '用户本批补齐指定球队后，本赛事关联21条荣誉，13冠4亚4季；球队实体使用用户正式UID，保留既有记录ID及原计分规则。此前批次范围说明为历史记录，以本条及结构化数据为准。',
     '1995年创办，1995-96至2001-02为地区顶级赛事，排除在本次二级范围之外；2002-03起全国第二级别，至2025-26共24届。',
     '当前库内没有本赛事前三名球队；72个已核名次全部保留原文及来源，不创建俱乐部或无主名次，dataComplete=false。',
     '国内二级联赛CLUB_DOMESTIC_LEVEL_2_LEAGUE，基础冠亚季2/0.8/0.5乘默认质量系数0.5为1/0.4/0.25分。按用户确认的全国二级平行路径口径，2002-03起两项赛事共享同季分摊组，冠军分再除以2为0.5，次数不减、亚季不分摊；联邦甲2000-01与2001-02冠军不折半。',
@@ -55,13 +60,38 @@ export const BOSNIA_REPUBLIKA_SRPSKA_FIRST_LEAGUE_METADATA: CompetitionDataMetad
     '萨拉热窝铁路工人与Željezničar ST（Banja Luka）不同，FK Sarajevo与Olimpik、Slavija不同；Velež Mostar与Velež Nevesinje不同，不按相似名称或城市误绑定。南斯拉夫二级和当前Druga liga第三级独立，不自动关联球员奖杯。未逐届核准参赛总数留空。'
   ]
 };
-export const BOSNIA_REPUBLIKA_SRPSKA_FIRST_LEAGUE_CLUBS: SeedClub[] = [];
-export const BOSNIA_REPUBLIKA_SRPSKA_FIRST_LEAGUE_EXPECTED = { editions: 24, standings: 0 };
+export const BOSNIA_REPUBLIKA_SRPSKA_FIRST_LEAGUE_CLUBS: SeedClub[] = [
+  ...BOSNIA_EXPANSION_CLUB_SEEDS.filter((club) =>
+    [
+      '巴尼亚卢卡战士',
+      '莱奥塔尔',
+      '莫德里查',
+      '东萨拉热窝斯拉维亚',
+      '比耶利纳工人',
+      '克鲁帕'
+    ].includes(club.name)
+  )
+];
+export const BOSNIA_REPUBLIKA_SRPSKA_FIRST_LEAGUE_EXPECTED = { editions: 24, standings: 21 };
 export const BOSNIA_REPUBLIKA_SRPSKA_FIRST_LEAGUE_EXPECTED_COUNTS: Record<
   string,
   [number, number, number]
-> = {};
-export const BOSNIA_REPUBLIKA_SRPSKA_FIRST_LEAGUE_EXPECTED_SCORES: Record<string, number> = {};
+> = {
+  巴尼亚卢卡战士: [4, 0, 0],
+  莱奥塔尔: [0, 1, 2],
+  莫德里查: [1, 0, 0],
+  东萨拉热窝斯拉维亚: [1, 1, 0],
+  比耶利纳工人: [3, 1, 2],
+  克鲁帕: [4, 1, 0]
+};
+export const BOSNIA_REPUBLIKA_SRPSKA_FIRST_LEAGUE_EXPECTED_SCORES: Record<string, number> = {
+  巴尼亚卢卡战士: 2,
+  莱奥塔尔: 0.9,
+  莫德里查: 0.5,
+  东萨拉热窝斯拉维亚: 0.9,
+  比耶利纳工人: 2.4,
+  克鲁帕: 2.4
+};
 // 各自联赛的最终前三，不用升级资格或常规赛榜替代。
 export const BOSNIA_REPUBLIKA_SRPSKA_FIRST_LEAGUE_PODIUMS: Array<[string, string, string, string]> =
   [
@@ -112,6 +142,7 @@ const SPECIAL_NOTES: Record<string, string> = {
   '2025-26': '取29轮最终争冠组BSK冠军、Laktaši亚军、Leotar季军，不取24轮常规赛Laktaši第一。'
 };
 const sourceClubNames: Record<string, string> = {
+  ...BOSNIA_EXPANSION_SOURCE_NAMES,
   'Velez (Mostar)': '莫斯塔尔维列兹',
   'Velež (Mostar)': '莫斯塔尔维列兹',
   'FK Velež (Mostar)': '莫斯塔尔维列兹'

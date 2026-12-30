@@ -77,17 +77,17 @@ test('修正汇总表错误，不把阶段榜、升级附加赛或旧版未完�
   assert.equal(podiums.find((r) => r[0] === '2002')?.[1], 'Deportes Puerto Montt');
 });
 
-test('仅11家库内球队47条明确荣誉，未知名次留空，科洛科洛及二队不补造', () => {
+test('21家库内球队104条明确荣誉，未知名次留空，科洛科洛及二队不补造', () => {
   const rows = editions.flatMap((e) => e.standings);
-  assert.equal(clubs.length, 11);
-  assert.equal(rows.length, 47);
+  assert.equal(clubs.length, 21);
+  assert.equal(rows.length, 104);
   assert.deepEqual(
     ['CHAMPION', 'RUNNER_UP', 'THIRD_PLACE'].map(
       (p) => rows.filter((r) => r.placement === p).length
     ),
-    [17, 18, 12]
+    [44, 48, 12]
   );
-  assert.equal(podiums.length * 2 - 17 - 18, 119);
+  assert.equal(podiums.length * 2 - 44 - 48, 62);
   assert.ok(rows.every((r) => clubs.some((c) => c.name === r.clubName)));
   assert.equal(
     rows.some((r) => r.clubName === '科洛科洛'),
@@ -124,5 +124,5 @@ test('仅11家库内球队47条明确荣誉，未知名次留空，科洛科洛�
     sum += scores[club.name];
   }
   assert.equal(Math.round(sum * 100) / 100, totalScore);
-  assert.equal(totalScore, 27.2);
+  assert.equal(totalScore, 65.2);
 });

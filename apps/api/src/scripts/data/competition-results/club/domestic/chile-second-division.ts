@@ -1,3 +1,7 @@
+import {
+  CHILE_EXPANSION_CLUB_SEEDS,
+  CHILE_EXPANSION_SOURCE_NAMES
+} from '../../../chile-bosnia-club-seeds.js';
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
@@ -51,6 +55,7 @@ export const CHILE_SECOND_DIVISION_METADATA: CompetitionDataMetadata = {
     { label: '2026最终榜及争冠附加赛', url: 'https://en.wikipedia.org/wiki/2026_Liga_de_Ascenso' }
   ],
   notes: [
+    '用户本批补齐指定球队后，本赛事关联104条荣誉，44冠48亚12季；球队实体使用用户正式UID，保留既有记录ID及原计分规则。此前批次范围说明为历史记录，以本条及结构化数据为准。',
     '历史赛事不录入约定：按用户确认，1935-1941年智利历史Serie B整项赛事今后均不纳入本项目，不新建赛事或届次、不录入任何球队或球员的该赛事荣誉、不计分，也不并入1952年创办的现行智利乙级联赛。此约定适用于所有球队，不仅限于天主教大学；以后核对球队荣誉如出现早期乙级名次差异，先查阅本备注并核对是否属于历史Serie B，属于该赛事的仅解释差异，不补录。例：天主教大学1937、1938年季军属于历史Serie B，均不录入。来源：https://www.rsssf.org/tablesc/chile37.html 、https://www.rsssf.org/tablesc/chile38.html 。',
     '1952至2026共76个赛季周期、77个授冠届次；1952-1995 Segunda División、1996起Primera B、2025起Liga de Ascenso为同一第二级别赛事。现行Segunda División Profesional自2012起为第三级，1935-1941 Serie B及DIVHA前身不并入。',
     '仅补库内11队17冠18亚12季共47条、27.2分；库外119条已核冠亚军仅保留来源，不新增推荐球队，不自动关联球员奖杯。其他历史全国第三未全量核准留空，分区第三不直接作为全国第三，dataComplete=false。',
@@ -69,15 +74,29 @@ export const CHILE_SECOND_DIVISION_CLUBS: SeedClub[] = [
   { uid: '404', name: '智利大学', countryName: '智利' },
   { uid: '104359', name: '科布雷罗阿', countryName: '智利' },
   { uid: '120064', name: '西班牙联', countryName: '智利' },
-  { uid: '9000000006', name: '麦哲伦', countryName: '智利' },
-  { uid: '9000000007', name: '比尼亚德尔马埃弗顿', countryName: '智利' },
-  { uid: '9000000008', name: '圣地亚哥流浪者', countryName: '智利' },
-  { uid: '9000000009', name: '瓦奇巴托', countryName: '智利' },
-  { uid: '9000000010', name: '巴勒斯坦人', countryName: '智利' },
-  { uid: '9000000005', name: '奥达克斯意大利人', countryName: '智利' },
-  SANTIAGO_MORNING_CLUB_SEED
+  { uid: '130797', name: '麦哲伦', countryName: '智利' },
+  { uid: '130782', name: '比尼亚德尔马埃弗顿', countryName: '智利' },
+  { uid: '120921', name: '圣地亚哥流浪者', countryName: '智利' },
+  { uid: '104362', name: '瓦奇巴托', countryName: '智利' },
+  { uid: '130780', name: '巴勒斯坦人', countryName: '智利' },
+  { uid: '130778', name: '奥达克斯意大利人', countryName: '智利' },
+  SANTIAGO_MORNING_CLUB_SEED,
+  ...CHILE_EXPANSION_CLUB_SEEDS.filter((club) =>
+    [
+      '科布雷萨尔',
+      '奥希金斯',
+      '科金博联合',
+      '圣费利佩联合',
+      '特木科',
+      '拉塞雷纳',
+      '康塞普西翁大学',
+      '伊基克',
+      '努布伦斯',
+      '塔尔卡流浪者'
+    ].includes(club.name)
+  )
 ];
-export const CHILE_SECOND_DIVISION_EXPECTED = { editions: 77, standings: 47 };
+export const CHILE_SECOND_DIVISION_EXPECTED = { editions: 77, standings: 104 };
 export const CHILE_SECOND_DIVISION_EXPECTED_COUNTS: Record<string, [number, number, number]> = {
   天主教大学: [2, 0, 0],
   智利大学: [1, 0, 0],
@@ -89,7 +108,17 @@ export const CHILE_SECOND_DIVISION_EXPECTED_COUNTS: Record<string, [number, numb
   瓦奇巴托: [1, 3, 0],
   巴勒斯坦人: [2, 1, 1],
   奥达克斯意大利人: [0, 1, 0],
-  圣地亚哥早晨: [3, 3, 4]
+  圣地亚哥早晨: [3, 3, 4],
+  科布雷萨尔: [2, 2, 0],
+  奥希金斯: [1, 3, 0],
+  科金博联合: [4, 2, 0],
+  圣费利佩联合: [3, 4, 0],
+  特木科: [3, 0, 0],
+  拉塞雷纳: [4, 4, 0],
+  康塞普西翁大学: [2, 1, 0],
+  伊基克: [3, 3, 0],
+  努布伦斯: [2, 6, 0],
+  塔尔卡流浪者: [3, 5, 0]
 };
 export const CHILE_SECOND_DIVISION_EXPECTED_SCORES: Record<string, number> = {
   天主教大学: 2,
@@ -102,9 +131,19 @@ export const CHILE_SECOND_DIVISION_EXPECTED_SCORES: Record<string, number> = {
   瓦奇巴托: 2.2,
   巴勒斯坦人: 2.65,
   奥达克斯意大利人: 0.4,
-  圣地亚哥早晨: 5.2
+  圣地亚哥早晨: 5.2,
+  科布雷萨尔: 2.8,
+  奥希金斯: 2.2,
+  科金博联合: 4.8,
+  圣费利佩联合: 4.6,
+  特木科: 3,
+  拉塞雷纳: 5.6,
+  康塞普西翁大学: 2.4,
+  伊基克: 3.7,
+  努布伦斯: 4.4,
+  塔尔卡流浪者: 4.5
 };
-export const CHILE_SECOND_DIVISION_TOTAL_SCORE = 27.2;
+export const CHILE_SECOND_DIVISION_TOTAL_SCORE = 65.2;
 
 // 逐届冠亚军保留来源；第三名仅列本批已核准的库内全国名次，其余不推定。
 export const CHILE_SECOND_DIVISION_PODIUMS: Array<[string, string, string, string | null]> = [
@@ -188,6 +227,7 @@ export const CHILE_SECOND_DIVISION_PODIUMS: Array<[string, string, string, strin
 ];
 
 const sourceNames: Record<string, string> = {
+  ...CHILE_EXPANSION_SOURCE_NAMES,
   'Universidad Católica': '天主教大学',
   'Universidad de Chile': '智利大学',
   Cobreloa: '科布雷罗阿',

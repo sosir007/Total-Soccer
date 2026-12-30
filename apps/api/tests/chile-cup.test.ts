@@ -78,7 +78,7 @@ test('1958进球率授冠、1977来源分歧、1982/1983小组前二及O’Higgi
   assert.equal(at('1982', 'CHAMPION'), '科洛科洛');
   assert.equal(at('1982', 'RUNNER_UP'), '天主教大学');
   assert.equal(at('1983', 'CHAMPION'), '天主教大学');
-  assert.equal(at('1983', 'RUNNER_UP'), undefined);
+  assert.equal(at('1983', 'RUNNER_UP'), '奥希金斯');
   assert.equal(finals.find((r) => r[0] === '1983')?.[2], "O'Higgins");
   assert.equal(finals.find((r) => r[0] === '1994')?.[2], "O'Higgins");
   assert.equal(at('1981', 'RUNNER_UP'), '奥达克斯意大利人');
@@ -88,21 +88,18 @@ test('1958进球率授冠、1977来源分歧、1982/1983小组前二及O’Higgi
   assert.match(edition('2026').remark!, /点球3-2/);
 });
 
-test('37冠35亚72条81.75分覆盖12家既有球队，20个库外名次不自动建队', () => {
+test('45冠42亚87条99分覆盖21队，五个库外名次保留来源', () => {
   const rows = editions.flatMap((e) => e.standings);
-  assert.equal(rows.length, 72);
+  assert.equal(rows.length, 87);
   assert.deepEqual(
     ['CHAMPION', 'RUNNER_UP'].map((p) => rows.filter((r) => r.placement === p).length),
-    [37, 35]
+    [45, 42]
   );
-  assert.equal(clubs.length, 12);
-  assert.equal(new Set(rows.map((r) => r.clubName)).size, 12);
-  assert.equal(finals.length * 2 - rows.length, 20);
-  assert.equal(edition('2008-09').standings.length, 0);
-  assert.match(
-    edition('2008-09').remark!,
-    /库外已核名次留空.*Universidad de Concepción.*Deportes Ovalle/
-  );
+  assert.equal(clubs.length, 21);
+  assert.equal(new Set(rows.map((r) => r.clubName)).size, 21);
+  assert.equal(finals.length * 2 - rows.length, 5);
+  assert.equal(edition('2008-09').standings.length, 1);
+  assert.match(edition('2008-09').remark!, /库外已核名次留空.*Deportes Ovalle/);
   for (const club of clubs) {
     const actual = ['CHAMPION', 'RUNNER_UP'].map(
       (p) => rows.filter((r) => r.clubName === club.name && r.placement === p).length
@@ -112,7 +109,7 @@ test('37冠35亚72条81.75分覆盖12家既有球队，20个库外名次不自�
   }
   assert.equal(
     Object.values(scores).reduce((a, b) => a + b, 0),
-    81.75
+    99
   );
   assert.deepEqual(seasons('科洛科洛', 'CHAMPION'), [
     '1958',

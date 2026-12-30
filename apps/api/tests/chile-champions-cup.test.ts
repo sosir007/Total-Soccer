@@ -59,8 +59,8 @@ test('冠军杯三届独立，1943同分后附加赛确认冠军，不因积分�
   assert.match(metadata.notes!.join(' '), /冠军1分.*亚军0.5分.*4.5分/);
 });
 
-test('早晨使用独立临时UID且来源统一，不与流浪者或前身合并', () => {
-  assert.equal(morning.uid, '9000000011');
+test('早晨使用用户正式UID且来源统一，不与流浪者或前身合并', () => {
+  assert.equal(morning.uid, '130779');
   assert.equal(morning.importKey, 'manual-club:santiago-morning');
   assert.equal(morning.visibleInCatalog, false);
   assert.equal(morning.exists, true);
@@ -121,6 +121,6 @@ test('早晨四项赛事16条6冠6亚4季15.15分，只取全国最终名次', (
       .find((edition) => edition.name === '1944')!
       .standings.some((row) => row.clubName === morning.name)
   );
-  assert.match(secondMetadata.notes![0], /1935-1941.*整项赛事.*不纳入本项目/);
+  assert.match(secondMetadata.notes!.join(' '), /1935-1941.*整项赛事.*不纳入本项目/);
   assert.ok(!second.some((edition) => Number(edition.name) < 1952));
 });

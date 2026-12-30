@@ -114,7 +114,7 @@ function validateData() {
     [26, 24]
   );
   assert.equal(patches.length, 50);
-  assert.equal(patches.flatMap((edition) => edition.standings).length, 5);
+  assert.equal(patches.flatMap((edition) => edition.standings).length, 42);
   for (const config of configs) {
     validateRows(
       config,

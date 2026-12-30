@@ -10,6 +10,51 @@ export type SeedRegistryItem = {
 
 export const COMPETITION_SEEDS: SeedRegistryItem[] = [
   {
+    key: 'morocco-elite-cup',
+    label: '摩洛哥精英杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-morocco-elite-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/morocco-elite-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'morocco-independence-cup',
+    label: '摩洛哥独立杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-morocco-independence-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/morocco-independence-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'morocco-super-cup',
+    label: '摩洛哥超级杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-morocco-super-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/morocco-super-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'morocco-throne-cup',
+    label: '摩洛哥王座杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-morocco-throne-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/morocco-throne-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'morocco-botola-pro',
+    label: '摩洛哥足球超级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-morocco-botola-pro.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/morocco-botola-pro.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
     key: 'world-cup',
     label: '国际足联世界杯',
     file: 'src/scripts/seeds/competitions/national-team/global/seed-world-cup.ts',

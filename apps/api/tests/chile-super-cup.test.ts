@@ -59,9 +59,9 @@ test('2026首次四队制，仅最终冠亚军，不授半决赛败者季军或�
   assert.ok(editions.filter((e) => e.name !== '2026').every((e) => e.quantity === 2));
   assert.equal(edition('2026').quantity, 4);
   assert.equal(finals.at(-1)?.[1], 'Coquimbo Unido');
-  assert.equal(at('2026', 'CHAMPION'), undefined);
+  assert.equal(at('2026', 'CHAMPION'), '科金博联合');
   assert.equal(at('2026', 'RUNNER_UP'), '天主教大学');
-  assert.equal(edition('2026').standings.length, 1);
+  assert.equal(edition('2026').standings.length, 2);
   assert.match(edition('2026').remark!, /0–0 \(8–7 p\)/);
   assert.match(edition('2026').remark!, /瓦奇巴托、利马切体育半决赛负方仅备注/);
   assert.ok(editions.every((e) => e.standingMode === 'FINAL_ONLY'));
@@ -73,18 +73,18 @@ test('2026首次四队制，仅最终冠亚军，不授半决赛败者季军或�
   assert.deepEqual(seasons('瓦奇巴托', 'RUNNER_UP'), ['2024']);
 });
 
-test('8家已有球队12冠11亚23条8.75分，五个库外名次留空，冠军次数不分摊', () => {
+test('13队14冠14亚28条10.5分，所有决赛名次均已关联，冠军次数不分摊', () => {
   const rows = editions.flatMap((e) => e.standings);
-  assert.equal(clubs.length, 8);
-  assert.equal(new Set(rows.map((r) => r.clubName)).size, 8);
-  assert.equal(rows.length, 23);
+  assert.equal(clubs.length, 13);
+  assert.equal(new Set(rows.map((r) => r.clubName)).size, 13);
+  assert.equal(rows.length, 28);
   assert.deepEqual(
     ['CHAMPION', 'RUNNER_UP'].map((p) => rows.filter((r) => r.placement === p).length),
-    [12, 11]
+    [14, 14]
   );
-  assert.equal(finals.length * 2 - rows.length, 5);
-  assert.equal(edition('2014').standings.length, 0);
-  assert.match(edition('2014').remark!, /库外名次留空.*奥希金斯.*伊基克体育/);
+  assert.equal(finals.length * 2 - rows.length, 0);
+  assert.equal(at('2014', 'CHAMPION'), '奥希金斯');
+  assert.equal(at('2014', 'RUNNER_UP'), '伊基克');
   for (const club of clubs) {
     const actual = ['CHAMPION', 'RUNNER_UP'].map(
       (p) => rows.filter((r) => r.clubName === club.name && r.placement === p).length
@@ -94,7 +94,7 @@ test('8家已有球队12冠11亚23条8.75分，五个库外名次留空，冠军
   }
   assert.equal(
     Object.values(scores).reduce((a, b) => a + b, 0),
-    8.75
+    10.5
   );
   assert.deepEqual(seasons('科洛科洛', 'CHAMPION'), ['2017', '2018', '2022', '2024']);
   assert.deepEqual(seasons('科洛科洛', 'RUNNER_UP'), ['2020', '2023', '2025']);

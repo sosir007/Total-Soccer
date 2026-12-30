@@ -55,7 +55,7 @@ function validateCounts(rows: Array<{ placement: string; clubName?: string }>) {
   assert.equal(rows.length, expected.standings);
   assert.deepEqual(
     placements.map((placement) => rows.filter((row) => row.placement === placement).length),
-    [105, 96, 72]
+    [109, 108, 85]
   );
   for (const club of clubs) {
     const actual = placements.map(
@@ -383,7 +383,7 @@ async function main() {
         await tx.club.create({
           data: {
             importKey:
-              seed.uid === '9000000011'
+              seed.uid === '130779'
                 ? 'manual-club:santiago-morning'
                 : `manual-club:chile:${seed.uid}`,
             uid: seed.uid,

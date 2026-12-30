@@ -1,3 +1,7 @@
+import {
+  BOSNIA_EXPANSION_CLUB_SEEDS,
+  BOSNIA_EXPANSION_SOURCE_NAMES
+} from '../../../chile-bosnia-club-seeds.js';
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
@@ -54,6 +58,7 @@ export const BOSNIA_PREMIER_LEAGUE_METADATA: CompetitionDataMetadata = {
     }
   ],
   notes: [
+    '用户本批补齐指定球队后，本赛事关联90条荣誉，32冠29亚29季；球队实体使用用户正式UID，保留既有记录ID及原计分规则。此前批次范围说明为历史记录，以本条及结构化数据为准。',
     '全国顶级联赛统一1994-95至1999-2000认可的First League前身和2000-01起Premier League，共32届。2002-03塞族共和国球队加入后完全覆盖全国；此前全国冠军按通行认可口径保留。2026-27未完赛不预录。',
     '本批只关联原有萨拉热窝1300153、萨拉热窝铁路工人1300156、莫斯塔尔维列兹1300163，共11冠14亚12季37条、78.4分。不创建推荐或其他俱乐部，不新增球员荣誉。',
     '其余57条已核库外冠亚季军只保留来源备注，dataComplete=false。1997-98、1999-2000无已核全国第三，不从预赛或地区榜推定；其余赛季按全国最终榜或争冠组。',
@@ -67,18 +72,52 @@ export const BOSNIA_PREMIER_LEAGUE_METADATA: CompetitionDataMetadata = {
 export const BOSNIA_PREMIER_LEAGUE_CLUBS: SeedClub[] = [
   { uid: '1300153', name: '萨拉热窝', countryName: '波斯尼亚和黑塞哥维那' },
   { uid: '1300156', name: '萨拉热窝铁路工人', countryName: '波斯尼亚和黑塞哥维那' },
-  { uid: '1300163', name: '莫斯塔尔维列兹', countryName: '波斯尼亚和黑塞哥维那' }
+  { uid: '1300163', name: '莫斯塔尔维列兹', countryName: '波斯尼亚和黑塞哥维那' },
+  ...BOSNIA_EXPANSION_CLUB_SEEDS.filter((club) =>
+    [
+      '莫斯塔尔日林斯基',
+      '巴尼亚卢卡战士',
+      '泽尼察钢铁',
+      '希罗基布里耶格',
+      '布罗特尼奥',
+      '莱奥塔尔',
+      '莫德里查',
+      '东萨拉热窝斯拉维亚',
+      '波斯纳维索科',
+      '图兹拉自由'
+    ].includes(club.name)
+  )
 ];
-export const BOSNIA_PREMIER_LEAGUE_EXPECTED = { editions: 32, standings: 37 };
+export const BOSNIA_PREMIER_LEAGUE_EXPECTED = { editions: 32, standings: 90 };
 export const BOSNIA_PREMIER_LEAGUE_EXPECTED_COUNTS: Record<string, [number, number, number]> = {
   萨拉热窝: [5, 7, 8],
   萨拉热窝铁路工人: [6, 7, 2],
-  莫斯塔尔维列兹: [0, 0, 2]
+  莫斯塔尔维列兹: [0, 0, 2],
+  莫斯塔尔日林斯基: [9, 4, 3],
+  巴尼亚卢卡战士: [4, 2, 4],
+  泽尼察钢铁: [3, 0, 1],
+  希罗基布里耶格: [2, 5, 3],
+  布罗特尼奥: [1, 1, 1],
+  莱奥塔尔: [1, 0, 0],
+  莫德里查: [1, 0, 0],
+  东萨拉热窝斯拉维亚: [0, 1, 1],
+  波斯纳维索科: [0, 1, 2],
+  图兹拉自由: [0, 1, 2]
 };
 export const BOSNIA_PREMIER_LEAGUE_EXPECTED_SCORES: Record<string, number> = {
   萨拉热窝: 39.2,
   萨拉热窝铁路工人: 37.2,
-  莫斯塔尔维列兹: 2
+  莫斯塔尔维列兹: 2,
+  莫斯塔尔日林斯基: 45.4,
+  巴尼亚卢卡战士: 23.2,
+  泽尼察钢铁: 13,
+  希罗基布里耶格: 19,
+  布罗特尼奥: 6.6,
+  莱奥塔尔: 4,
+  莫德里查: 4,
+  东萨拉热窝斯拉维亚: 2.6,
+  波斯纳维索科: 3.6,
+  图兹拉自由: 3.6
 };
 // 原文球队保留；1997-98和1999-2000缺全国第三，不从地区或小组成绩推定。
 export const BOSNIA_PREMIER_LEAGUE_PODIUMS: Array<[string, string, string, string | null]> = [
@@ -116,6 +155,7 @@ export const BOSNIA_PREMIER_LEAGUE_PODIUMS: Array<[string, string, string, strin
   ['2025-26', 'Borac', 'Zrinjski', 'Sarajevo']
 ];
 const sourceNames: Record<string, string> = {
+  ...BOSNIA_EXPANSION_SOURCE_NAMES,
   Sarajevo: '萨拉热窝',
   Željezničar: '萨拉热窝铁路工人',
   Velež: '莫斯塔尔维列兹'

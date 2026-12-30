@@ -77,9 +77,9 @@ test('采用最终争冠阶段和附加赛结果，不用预赛或全年累计�
   assert.equal(clubAt('1954', 'THIRD_PLACE'), '奥达克斯意大利人');
   assert.equal(clubAt('1970', 'CHAMPION'), '科洛科洛');
   assert.equal(clubAt('1984', 'THIRD_PLACE'), '西班牙联');
-  assert.equal(clubAt('1984', 'RUNNER_UP'), undefined);
+  assert.equal(clubAt('1984', 'RUNNER_UP'), '科布雷萨尔');
   assert.equal(clubAt('1997 Clausura', 'THIRD_PLACE'), '奥达克斯意大利人');
-  assert.equal(clubAt('2013-14 Apertura', 'CHAMPION'), undefined);
+  assert.equal(clubAt('2013-14 Apertura', 'CHAMPION'), '奥希金斯');
   assert.equal(clubAt('2013-14 Apertura', 'RUNNER_UP'), '天主教大学');
   assert.equal(clubAt('2013-14 Apertura', 'THIRD_PLACE'), '西班牙联');
   assert.match(edition('2013-14 Apertura').remark!, /O’Higgins 1-0/);
@@ -87,39 +87,30 @@ test('采用最终争冠阶段和附加赛结果，不用预赛或全年累计�
   assert.equal(clubAt('2019', 'THIRD_PLACE'), '巴勒斯坦人');
 });
 
-test('19个淘汰赛不臆造季军，2007开幕循环赛第三有效；库外冠军不建球队', () => {
+test('19个淘汰赛不臆造季军，2007开幕循环赛第三有效；新增球队冠军准确关联', () => {
   const finals = editions.filter((row) => row.standingMode === 'FINAL_ONLY');
   assert.equal(finals.length, 19);
   assert.ok(finals.every((row) => !row.standings.some((s) => s.placement === 'THIRD_PLACE')));
   assert.equal(clubAt('2007 Apertura', 'THIRD_PLACE'), '奥达克斯意大利人');
-  assert.equal(clubAt('2014-15 Clausura', 'CHAMPION'), undefined);
-  assert.match(edition('2014-15 Clausura').remark!, /库外已核名次留空.*Cobresal/);
-  assert.equal(clubAt('2025', 'CHAMPION'), undefined);
+  assert.equal(clubAt('2014-15 Clausura', 'CHAMPION'), '科布雷萨尔');
+  assert.equal(clubAt('2025', 'CHAMPION'), '科金博联合');
   assert.equal(clubAt('2025', 'RUNNER_UP'), '天主教大学');
-  assert.equal(additions.length, 7);
+  assert.equal(additions.length, 17);
   assert.deepEqual(
-    additions.map((c) => c.uid),
-    [
-      '9000000005',
-      '9000000006',
-      '9000000007',
-      '9000000008',
-      '9000000009',
-      '9000000010',
-      '9000000011'
-    ]
+    additions.slice(0, 7).map((c) => c.uid),
+    ['130778', '130797', '130782', '120921', '104362', '130780', '130779']
   );
-  assert.equal(new Set(clubs.map((c) => c.name)).size, 12);
+  assert.equal(new Set(clubs.map((c) => c.name)).size, 22);
 });
 
-test('12队105冠96亚72季共273条589.6分，冠军数量与阶段分摊分别核算', () => {
+test('22队109冠108亚85季共302条633.8分，冠军数量与阶段分摊分别核算', () => {
   const rows = editions.flatMap((row) => row.standings);
-  assert.equal(rows.length, 273);
+  assert.equal(rows.length, 302);
   assert.deepEqual(
     ['CHAMPION', 'RUNNER_UP', 'THIRD_PLACE'].map(
       (p) => rows.filter((r) => r.placement === p).length
     ),
-    [105, 96, 72]
+    [109, 108, 85]
   );
   for (const club of clubs) {
     assert.deepEqual(
@@ -130,7 +121,7 @@ test('12队105冠96亚72季共273条589.6分，冠军数量与阶段分摊分别
     );
     assert.equal(score(club.name), scores[club.name]);
   }
-  assert.equal(Number(clubs.reduce((sum, club) => sum + score(club.name), 0).toFixed(2)), 589.6);
+  assert.equal(Number(clubs.reduce((sum, club) => sum + score(club.name), 0).toFixed(2)), 633.8);
   assert.deepEqual(counts['科洛科洛'], [35, 22, 17]);
   assert.deepEqual(counts['西班牙联'], [7, 10, 7]);
   assert.equal(score('科布雷罗阿'), 44.8);

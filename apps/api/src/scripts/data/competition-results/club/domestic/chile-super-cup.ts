@@ -1,3 +1,7 @@
+import {
+  CHILE_EXPANSION_CLUB_SEEDS,
+  CHILE_EXPANSION_SOURCE_NAMES
+} from '../../../chile-bosnia-club-seeds.js';
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
@@ -48,6 +52,7 @@ export const CHILE_SUPER_CUP_METADATA: CompetitionDataMetadata = {
     }
   ],
   notes: [
+    '用户本批补齐指定球队后，本赛事关联28条荣誉，14冠14亚；球队实体使用用户正式UID，保留既有记录ID及原计分规则。此前批次范围说明为历史记录，以本条及结构化数据为准。',
     '2013创办，2013至2026共14届。2013-2025两队单场，2026首次四队制，由前季联赛及杯赛冠亚军参加，赛事统一不因赛制或冠名变化拆分。2027未举办，不预录。',
     '仅补现有8队12冠11亚23条、8.75分。库外奥希金斯2014冠军、伊基克体育2014亚军、康塞普西翁大学2015亚军、努布伦斯2021亚军、科金博联合2026冠军共5条已核名次保留来源，不新增俱乐部，dataComplete=false。',
     '国内三级杯赛CLUB_DOMESTIC_LEVEL_3_CUP，三级是项目计分档位，基础冠亚1/0.5乘默认质量系数0.5为0.5/0.25分。FINAL_ONLY仅最终冠亚军，不授季军、殿军或四强荣誉，无频率、规模换算或冠军分摊，不自动关联球员奖杯。',
@@ -62,12 +67,15 @@ export const CHILE_SUPER_CUP_CLUBS: SeedClub[] = [
   { uid: '403', name: '天主教大学', countryName: '智利' },
   { uid: '404', name: '智利大学', countryName: '智利' },
   { uid: '120064', name: '西班牙联', countryName: '智利' },
-  { uid: '9000000006', name: '麦哲伦', countryName: '智利' },
-  { uid: '9000000008', name: '圣地亚哥流浪者', countryName: '智利' },
-  { uid: '9000000010', name: '巴勒斯坦人', countryName: '智利' },
-  { uid: '9000000009', name: '瓦奇巴托', countryName: '智利' }
+  { uid: '130797', name: '麦哲伦', countryName: '智利' },
+  { uid: '120921', name: '圣地亚哥流浪者', countryName: '智利' },
+  { uid: '130780', name: '巴勒斯坦人', countryName: '智利' },
+  { uid: '104362', name: '瓦奇巴托', countryName: '智利' },
+  ...CHILE_EXPANSION_CLUB_SEEDS.filter((club) =>
+    ['奥希金斯', '科金博联合', '康塞普西翁大学', '伊基克', '努布伦斯'].includes(club.name)
+  )
 ];
-export const CHILE_SUPER_CUP_EXPECTED = { editions: 14, standings: 23 };
+export const CHILE_SUPER_CUP_EXPECTED = { editions: 14, standings: 28 };
 export const CHILE_SUPER_CUP_EXPECTED_COUNTS: Record<string, [number, number]> = {
   科洛科洛: [4, 3],
   天主教大学: [4, 3],
@@ -76,7 +84,12 @@ export const CHILE_SUPER_CUP_EXPECTED_COUNTS: Record<string, [number, number]> =
   麦哲伦: [1, 0],
   圣地亚哥流浪者: [0, 1],
   巴勒斯坦人: [0, 1],
-  瓦奇巴托: [0, 1]
+  瓦奇巴托: [0, 1],
+  奥希金斯: [1, 0],
+  科金博联合: [1, 0],
+  康塞普西翁大学: [0, 1],
+  伊基克: [0, 1],
+  努布伦斯: [0, 1]
 };
 export const CHILE_SUPER_CUP_EXPECTED_SCORES: Record<string, number> = {
   科洛科洛: 2.75,
@@ -86,7 +99,12 @@ export const CHILE_SUPER_CUP_EXPECTED_SCORES: Record<string, number> = {
   麦哲伦: 0.5,
   圣地亚哥流浪者: 0.25,
   巴勒斯坦人: 0.25,
-  瓦奇巴托: 0.25
+  瓦奇巴托: 0.25,
+  奥希金斯: 0.5,
+  科金博联合: 0.5,
+  康塞普西翁大学: 0.25,
+  伊基克: 0.25,
+  努布伦斯: 0.25
 };
 
 // 官方届次、冠军、亚军、赛果、实际决赛日/续赛日、举办地。
@@ -184,6 +202,7 @@ export const CHILE_SUPER_CUP_FINALS: Array<[string, string, string, string, stri
   ]
 ];
 const SOURCE_NAMES: Record<string, string> = {
+  ...CHILE_EXPANSION_SOURCE_NAMES,
   'Colo-Colo': '科洛科洛',
   'Universidad Católica': '天主教大学',
   'Universidad de Chile': '智利大学',
@@ -193,7 +212,7 @@ const SOURCE_NAMES: Record<string, string> = {
   Palestino: '巴勒斯坦人',
   Huachipato: '瓦奇巴托',
   "O'Higgins": '奥希金斯',
-  'Deportes Iquique': '伊基克体育',
+  'Deportes Iquique': '伊基克',
   'Universidad de Concepción': '康塞普西翁大学',
   Ñublense: '努布伦斯',
   'Coquimbo Unido': '科金博联合'

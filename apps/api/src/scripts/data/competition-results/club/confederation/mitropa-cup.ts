@@ -1,3 +1,7 @@
+import {
+  BOSNIA_EXPANSION_CLUB_SEEDS,
+  BOSNIA_EXPANSION_SOURCE_NAMES
+} from '../../../chile-bosnia-club-seeds.js';
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedStanding } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
@@ -36,6 +40,7 @@ export const MITROPA_CUP_METADATA: CompetitionDataMetadata = {
   ],
   lastVerifiedAt: '2026-12-18',
   notes: [
+    '用户本批补齐指定球队后，本赛事关联57条荣誉，31冠26亚；球队实体使用用户正式UID，保留既有记录ID及原计分规则。此前批次范围说明为历史记录，以本条及结构化数据为准。',
     '米特罗帕杯创办于 1927 年，是中欧俱乐部跨国杯赛；战前地位较高，战后尤其 1980 年代含金量下降。',
     '项目统一按俱乐部其他二级杯赛处理，只记录最终冠军和亚军，不按欧足联洲际赛事计分。',
     '1940 年赛事未完成、1960 年为国家汇总排名、1979 年未举办，均不创建俱乐部届次。',
@@ -92,7 +97,10 @@ export const MITROPA_CUP_REQUIRED_CLUBS: SeedClub[] = [
   { uid: '2215', name: '比萨', englishName: 'Pisa', countryName: '意大利' },
   { uid: '1110', name: '巴里', englishName: 'Bari', countryName: '意大利' },
   { uid: '1132', name: '热那亚', englishName: 'Genoa', countryName: '意大利' },
-  { uid: '1174', name: '都灵', englishName: 'Torino', countryName: '意大利' }
+  { uid: '1174', name: '都灵', englishName: 'Torino', countryName: '意大利' },
+  ...BOSNIA_EXPANSION_CLUB_SEEDS.filter((club) =>
+    ['泽尼察钢铁', '巴尼亚卢卡战士'].includes(club.name)
+  )
 ].map((club) => ({
   ...club,
   confederationCode: 'UEFA',
@@ -317,7 +325,9 @@ function buildStanding(
       ? '第一维也纳'
       : clubName === '俄斯特拉发巴尼克'
         ? '俄斯特拉发矿工'
-        : clubName;
+        : clubName
+          ? (BOSNIA_EXPANSION_SOURCE_NAMES[clubName] ?? clubName)
+          : clubName;
   if (!resolvedClubName || !SEEDED_CLUB_NAMES.has(resolvedClubName)) return null;
 
   return {

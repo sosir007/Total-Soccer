@@ -38,7 +38,7 @@ export const CHILE_CHAMPIONS_CUP_METADATA: CompetitionDataMetadata = {
 };
 export const CHILE_CHAMPIONS_CUP_CLUBS: SeedClub[] = [
   SANTIAGO_MORNING_CLUB_SEED,
-  { uid: '9000000005', name: '奥达克斯意大利人', countryName: '智利' },
+  { uid: '130778', name: '奥达克斯意大利人', countryName: '智利' },
   { uid: '120064', name: '西班牙联', countryName: '智利' },
   { uid: '399', name: '科洛科洛', countryName: '智利' }
 ];

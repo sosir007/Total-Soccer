@@ -51,14 +51,16 @@ test('平行冠军跨赛事共用同季分摊组，早期仅联邦甲不折半',
 
 test('维列兹五条荣誉各归其赛季，只折冠军分且不造库外球队', () => {
   const rows = federation.flatMap((edition) =>
-    edition.standings.map((row) => ({ ...row, edition }))
+    edition.standings
+      .filter((row) => row.clubName === '莫斯塔尔维列兹')
+      .map((row) => ({ ...row, edition }))
   );
   const seasons = (placement: string) =>
     rows.filter((r) => r.placement === placement).map((r) => r.edition.season);
   assert.deepEqual(seasons('CHAMPION'), ['2005-06', '2018-19']);
   assert.deepEqual(seasons('RUNNER_UP'), ['2003-04', '2004-05']);
   assert.deepEqual(seasons('THIRD_PLACE'), ['2017-18']);
-  assert.equal(clubs.length, 1);
+  assert.equal(clubs.length, 7);
   assert.equal(clubs[0].uid, '1300163');
   assert.ok(rows.every((r) => r.clubName === '莫斯塔尔维列兹'));
   const score = rows.reduce(
@@ -72,8 +74,12 @@ test('维列兹五条荣誉各归其赛季，只折冠军分且不造库外球�
     0
   );
   assert.equal(Math.round(score * 100) / 100, 2.05);
-  assert.equal(srpska.flatMap((e) => e.standings).length, 0);
-  assert.equal((federationPodiums.length + srpskaPodiums.length) * 3 - rows.length, 145);
+  assert.equal(srpska.flatMap((e) => e.standings).length, 21);
+  assert.equal(
+    (federationPodiums.length + srpskaPodiums.length) * 3 -
+      [...federation, ...srpska].flatMap((e) => e.standings).length,
+    108
+  );
 });
 
 test('争冠组最终排名优先于常规赛，巴尼亚卢卡铁路工人不误绑同名队', () => {
@@ -83,7 +89,10 @@ test('争冠组最终排名优先于常规赛，巴尼亚卢卡铁路工人不�
   assert.match(top('2018-19')[3], /Željezničar ST.*Banja Luka/);
   assert.match(top('2025-26')[1], /BSK/);
   assert.match(top('2025-26')[2], /Laktaši/);
-  assert.equal(srpska.find((e) => e.season === '2018-19')!.standings.length, 0);
+  assert.deepEqual(
+    srpska.find((e) => e.season === '2018-19')!.standings.map((r) => r.clubName),
+    ['巴尼亚卢卡战士']
+  );
 });
 
 test('中止后正式终榜有效，准入未升级不把冠军转给升级队', () => {

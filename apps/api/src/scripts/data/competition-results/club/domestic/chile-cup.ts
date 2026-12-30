@@ -1,3 +1,7 @@
+import {
+  CHILE_EXPANSION_CLUB_SEEDS,
+  CHILE_EXPANSION_SOURCE_NAMES
+} from '../../../chile-bosnia-club-seeds.js';
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
@@ -42,6 +46,7 @@ export const CHILE_CUP_METADATA: CompetitionDataMetadata = {
     }
   ],
   notes: [
+    '用户本批补齐指定球队后，本赛事关联87条荣誉，45冠42亚；球队实体使用用户正式UID，保留既有记录ID及原计分规则。此前批次范围说明为历史记录，以本条及结构化数据为准。',
     '1958至2026共46届，统一Copa Chile及Copa Preparación、Copa Polla Gol、Copa Polla Lan Chile、Copa Lan Chile、Copa Digeder和1990/1998/2000 Copa Apertura等历史名称。1933-1950旧Campeonato de Apertura、1983共和国杯、1989冬季杯及二级联赛独立杯赛不混入。',
     '仅关联现有12队37冠35亚72条，共81.75分；14家库外俱乐部的9冠11亚20条已核结果保留在届次备注，不自动新建球队，dataComplete=false。仅最终冠亚军，无季殿军，不自动关联球员奖杯。',
     '国内一级杯赛基础3/1.5乘默认质量系数0.5，冠军1.5分、亚军0.75分，无额外频率、规模换算或冠军分摊。2008-09与2009、2014-15与2015分别为不同完整届次，不因结束在同一年而折半。',
@@ -58,15 +63,28 @@ export const CHILE_CUP_CLUBS: SeedClub[] = [
   { uid: '403', name: '天主教大学', countryName: '智利' },
   { uid: '104359', name: '科布雷罗阿', countryName: '智利' },
   { uid: '120064', name: '西班牙联', countryName: '智利' },
-  { uid: '9000000005', name: '奥达克斯意大利人', countryName: '智利' },
-  { uid: '9000000006', name: '麦哲伦', countryName: '智利' },
-  { uid: '9000000007', name: '比尼亚德尔马埃弗顿', countryName: '智利' },
-  { uid: '9000000008', name: '圣地亚哥流浪者', countryName: '智利' },
-  { uid: '9000000009', name: '瓦奇巴托', countryName: '智利' },
-  { uid: '9000000010', name: '巴勒斯坦人', countryName: '智利' },
-  SANTIAGO_MORNING_CLUB_SEED
+  { uid: '130778', name: '奥达克斯意大利人', countryName: '智利' },
+  { uid: '130797', name: '麦哲伦', countryName: '智利' },
+  { uid: '130782', name: '比尼亚德尔马埃弗顿', countryName: '智利' },
+  { uid: '120921', name: '圣地亚哥流浪者', countryName: '智利' },
+  { uid: '104362', name: '瓦奇巴托', countryName: '智利' },
+  { uid: '130780', name: '巴勒斯坦人', countryName: '智利' },
+  SANTIAGO_MORNING_CLUB_SEED,
+  ...CHILE_EXPANSION_CLUB_SEEDS.filter((club) =>
+    [
+      '科布雷萨尔',
+      '奥希金斯',
+      '圣费利佩联合',
+      '拉塞雷纳',
+      '康塞普西翁大学',
+      '伊基克',
+      '努布伦斯',
+      '利马切',
+      '塔尔卡流浪者'
+    ].includes(club.name)
+  )
 ];
-export const CHILE_CUP_EXPECTED = { editions: 46, standings: 72 };
+export const CHILE_CUP_EXPECTED = { editions: 46, standings: 87 };
 export const CHILE_CUP_EXPECTED_COUNTS: Record<string, [number, number]> = {
   科洛科洛: [14, 6],
   智利大学: [7, 2],
@@ -79,21 +97,39 @@ export const CHILE_CUP_EXPECTED_COUNTS: Record<string, [number, number]> = {
   圣地亚哥流浪者: [3, 2],
   瓦奇巴托: [1, 1],
   巴勒斯坦人: [3, 2],
-  圣地亚哥早晨: [0, 1]
+  圣地亚哥早晨: [0, 1],
+  科布雷萨尔: [1, 0],
+  奥希金斯: [0, 2],
+  圣费利佩联合: [1, 0],
+  拉塞雷纳: [1, 1],
+  康塞普西翁大学: [2, 0],
+  伊基克: [3, 1],
+  努布伦斯: [0, 1],
+  利马切: [0, 1],
+  塔尔卡流浪者: [0, 1]
 };
 export const CHILE_CUP_EXPECTED_SCORES: Record<string, number> = {
   科洛科洛: 25.5,
-  智利大学: 12.0,
-  天主教大学: 12.0,
+  智利大学: 12,
+  天主教大学: 12,
   科布雷罗阿: 3.75,
   西班牙联: 5.25,
   奥达克斯意大利人: 2.25,
-  麦哲伦: 3.0,
-  比尼亚德尔马埃弗顿: 3.0,
-  圣地亚哥流浪者: 6.0,
+  麦哲伦: 3,
+  比尼亚德尔马埃弗顿: 3,
+  圣地亚哥流浪者: 6,
   瓦奇巴托: 2.25,
-  巴勒斯坦人: 6.0,
-  圣地亚哥早晨: 0.75
+  巴勒斯坦人: 6,
+  圣地亚哥早晨: 0.75,
+  科布雷萨尔: 1.5,
+  奥希金斯: 1.5,
+  圣费利佩联合: 1.5,
+  拉塞雷纳: 2.25,
+  康塞普西翁大学: 3,
+  伊基克: 5.25,
+  努布伦斯: 0.75,
+  利马切: 0.75,
+  塔尔卡流浪者: 0.75
 };
 
 // 已核最终冠亚军；库外球队保留来源名称，不创建实体。
@@ -147,6 +183,7 @@ export const CHILE_CUP_FINALS: Array<[string, string, string]> = [
 ];
 
 const SOURCE_NAMES: Record<string, string> = {
+  ...CHILE_EXPANSION_SOURCE_NAMES,
   'Colo-Colo': '科洛科洛',
   'Universidad de Chile': '智利大学',
   'Universidad Católica': '天主教大学',

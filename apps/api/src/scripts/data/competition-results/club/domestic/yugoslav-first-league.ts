@@ -1,6 +1,10 @@
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
+import {
+  BOSNIA_EXPANSION_CLUB_SEEDS,
+  BOSNIA_EXPANSION_SOURCE_NAMES
+} from '../../../chile-bosnia-club-seeds.js';
 
 export const YUGOSLAV_FIRST_LEAGUE_CODE = 'YUGOSLAV_FIRST_LEAGUE';
 export const YUGOSLAV_FIRST_LEAGUE_URL = 'https://en.wikipedia.org/wiki/Yugoslav_First_League';
@@ -24,6 +28,7 @@ export const YUGOSLAV_FIRST_LEAGUE_METADATA: CompetitionDataMetadata = {
     { label: '伏伊伏丁那俱乐部沿革及荣誉', url: 'https://en.wikipedia.org/wiki/FK_Vojvodina' }
   ],
   notes: [
+    '本批补入东萨拉热窝斯拉维亚1936亚军、1939-40季军和图兹拉自由1976-77季军，合计11队140条314分；保留各队历史实体及原计分规则。此前批次数量以本条及结构化数据为准。',
     '1923至1939-40战前17届、1946-47至1991-92战后46届，共63届。1934未办、战时全国联赛停办不建正常荣誉；1945共和国及军队代表队锦标赛、1945-46塞尔维亚地区冠军及1992-93起南联盟联赛独立。',
     '只关联库内9家有荣誉球队，48冠49亚40季共137条、310.4分；46条已知库外名次留空并保留来源。已补萨拉热窝2冠2亚、萨拉热窝铁路工人1冠1亚2季；SAŠK Sarajevo及Slavija Sarajevo为其他历史球队，不归FK Sarajevo。六届早期淘汰赛不推定季军，参赛数未逐届核实留空，不自动关联球员奖杯。',
     '1985-86与1986-87按最终裁定均为游击冠军；1986-87最终前三游击、维列兹、红星，瓦尔达尔撤销扣分后第五。当时欧冠参赛及临时授冠不另造荣誉。',
@@ -44,7 +49,10 @@ export const YUGOSLAV_FIRST_LEAGUE_CLUBS: SeedClub[] = [
   { uid: '1957', name: '伏伊伏丁那', countryName: '塞尔维亚' },
   { uid: '1239', name: '瓦尔达尔', countryName: '北马其顿' },
   { uid: '444', name: '萨格勒布', countryName: '克罗地亚' },
-  { uid: '24024682', name: '马尔索尼亚', countryName: '克罗地亚' }
+  { uid: '24024682', name: '马尔索尼亚', countryName: '克罗地亚' },
+  ...BOSNIA_EXPANSION_CLUB_SEEDS.filter((club) =>
+    ['东萨拉热窝斯拉维亚', '图兹拉自由'].includes(club.name)
+  )
 ];
 
 export const YUGOSLAV_FIRST_LEAGUE_EXPECTED_COUNTS: Record<string, [number, number, number]> = {
@@ -59,7 +67,9 @@ export const YUGOSLAV_FIRST_LEAGUE_EXPECTED_COUNTS: Record<string, [number, numb
   伏伊伏丁那: [2, 3, 2],
   瓦尔达尔: [0, 0, 0],
   萨格勒布: [0, 0, 0],
-  马尔索尼亚: [0, 0, 0]
+  马尔索尼亚: [0, 0, 0],
+  东萨拉热窝斯拉维亚: [0, 1, 1],
+  图兹拉自由: [0, 0, 1]
 };
 
 // 保留来源队名；战前市民、BSK等不按城市或相似名称并入库内球队。
@@ -130,6 +140,7 @@ const PODIUM_ROWS: Array<[string, string, string, string | null]> = [
 ];
 
 const SOURCE_CLUBS: Record<string, string> = {
+  ...BOSNIA_EXPANSION_SOURCE_NAMES,
   Lokomotiva: '萨格勒布火车头',
   'FK Sarajevo': '萨拉热窝',
   Željezničar: '萨拉热窝铁路工人',

@@ -1,3 +1,4 @@
+import { CHILE_BOSNIA_CLUB_SEEDS } from './chile-bosnia-club-seeds.js';
 import { QATAR_BALKAN_CLUB_SEEDS } from './qatar-balkan-club-seeds.js';
 import { ROMANIAN_CLUB_SEEDS } from './romanian-club-seeds.js';
 import { TURKISH_ADDITIONAL_CLUB_SEEDS } from './turkish-club-seeds.js';
@@ -18,6 +19,7 @@ export type ManualClubSeed = Omit<SeedClub, 'uid'> & {
 };
 
 export const MANUAL_CLUB_SEEDS: ManualClubSeed[] = [
+  ...CHILE_BOSNIA_CLUB_SEEDS.filter((club) => club.name !== '圣地亚哥早晨'),
   SANTIAGO_MORNING_CLUB_SEED,
   ...GREECE_EXPANSION_CLUB_SEEDS,
   ...LIBYA_EXPANSION_CLUB_SEEDS,

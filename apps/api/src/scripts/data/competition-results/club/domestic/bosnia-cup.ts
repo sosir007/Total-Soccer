@@ -1,3 +1,7 @@
+import {
+  BOSNIA_EXPANSION_CLUB_SEEDS,
+  BOSNIA_EXPANSION_SOURCE_NAMES
+} from '../../../chile-bosnia-club-seeds.js';
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
@@ -47,6 +51,7 @@ export const BOSNIA_CUP_METADATA: CompetitionDataMetadata = {
     }
   ],
   notes: [
+    '用户本批补齐指定球队后，本赛事关联62条荣誉，31冠31亚；球队实体使用用户正式UID，保留既有记录ID及原计分规则。此前批次范围说明为历史记录，以本条及结构化数据为准。',
     '统一1994-95起NSBiH杯前身与后续全国波黑杯。1997-98首次跨组织全国超级决赛，2000-01起全国球队共同参加；早期覆盖范围逐届注明。1994-95至2025-26共31个有冠军届次，2019-20中止不建授冠届次，2026-27未完赛不预录。',
     '仅补已有萨拉热窝1300153的8冠4亚、铁路工人1300156的6冠4亚、莫斯塔尔维列兹1300163的1冠2亚，合15冠10亚25条、30分。其余37个库外冠亚名次保留来源，不自动新建俱乐部或球员奖杯，dataComplete=false。',
     'CLUB_DOMESTIC_LEVEL_1_CUP基础冠亚3/1.5乘默认质量系数0.5，实际1.5/0.75分。FINAL_ONLY仅最终冠亚军，不计半决赛负方、决赛组第三；无额外频率、规模或冠军分摊，未逐届核准参赛总数留空。',
@@ -60,18 +65,61 @@ export const BOSNIA_CUP_METADATA: CompetitionDataMetadata = {
 export const BOSNIA_CUP_CLUBS: SeedClub[] = [
   { uid: '1300153', name: '萨拉热窝', countryName: '波斯尼亚和黑塞哥维那' },
   { uid: '1300156', name: '萨拉热窝铁路工人', countryName: '波斯尼亚和黑塞哥维那' },
-  { uid: '1300163', name: '莫斯塔尔维列兹', countryName: '波斯尼亚和黑塞哥维那' }
+  { uid: '1300163', name: '莫斯塔尔维列兹', countryName: '波斯尼亚和黑塞哥维那' },
+  ...BOSNIA_EXPANSION_CLUB_SEEDS.filter((club) =>
+    [
+      '莫斯塔尔日林斯基',
+      '巴尼亚卢卡战士',
+      '泽尼察钢铁',
+      '希罗基布里耶格',
+      '莱奥塔尔',
+      '莫德里查',
+      '东萨拉热窝斯拉维亚',
+      '奥拉谢',
+      '波斯纳维索科',
+      '比耶利纳工人',
+      '萨拉热窝奥林匹克',
+      '图兹拉自由',
+      '克鲁帕'
+    ].includes(club.name)
+  )
 ];
-export const BOSNIA_CUP_EXPECTED = { editions: 31, standings: 25 };
+export const BOSNIA_CUP_EXPECTED = { editions: 31, standings: 62 };
 export const BOSNIA_CUP_EXPECTED_COUNTS: Record<string, [number, number]> = {
   萨拉热窝: [8, 4],
   萨拉热窝铁路工人: [6, 4],
-  莫斯塔尔维列兹: [1, 2]
+  莫斯塔尔维列兹: [1, 2],
+  莫斯塔尔日林斯基: [4, 0],
+  巴尼亚卢卡战士: [1, 3],
+  泽尼察钢铁: [2, 2],
+  希罗基布里耶格: [3, 6],
+  莱奥塔尔: [0, 1],
+  莫德里查: [1, 0],
+  东萨拉热窝斯拉维亚: [1, 1],
+  奥拉谢: [1, 1],
+  波斯纳维索科: [1, 0],
+  比耶利纳工人: [1, 0],
+  萨拉热窝奥林匹克: [1, 0],
+  图兹拉自由: [0, 6],
+  克鲁帕: [0, 1]
 };
 export const BOSNIA_CUP_EXPECTED_SCORES: Record<string, number> = {
   萨拉热窝: 15,
   萨拉热窝铁路工人: 12,
-  莫斯塔尔维列兹: 3
+  莫斯塔尔维列兹: 3,
+  莫斯塔尔日林斯基: 6,
+  巴尼亚卢卡战士: 3.75,
+  泽尼察钢铁: 4.5,
+  希罗基布里耶格: 9,
+  莱奥塔尔: 0.75,
+  莫德里查: 1.5,
+  东萨拉热窝斯拉维亚: 2.25,
+  奥拉谢: 2.25,
+  波斯纳维索科: 1.5,
+  比耶利纳工人: 1.5,
+  萨拉热窝奥林匹克: 1.5,
+  图兹拉自由: 4.5,
+  克鲁帕: 0.75
 };
 export const BOSNIA_CUP_FINALS: Array<[string, string, string]> = [
   ['1994-95', 'Čelik Zenica', 'Sloboda Tuzla'],
@@ -107,6 +155,7 @@ export const BOSNIA_CUP_FINALS: Array<[string, string, string]> = [
   ['2025-26', 'Zrinjski', 'Velež']
 ];
 const SOURCE_NAMES: Record<string, string> = {
+  ...BOSNIA_EXPANSION_SOURCE_NAMES,
   Sarajevo: '萨拉热窝',
   Željezničar: '萨拉热窝铁路工人',
   Velež: '莫斯塔尔维列兹'

@@ -1,3 +1,7 @@
+import {
+  BOSNIA_EXPANSION_CLUB_SEEDS,
+  BOSNIA_EXPANSION_SOURCE_NAMES
+} from '../../../chile-bosnia-club-seeds.js';
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
@@ -30,6 +34,7 @@ export const BOSNIA_SUPER_CUP_METADATA: CompetitionDataMetadata = {
     }
   ],
   notes: [
+    '用户本批补齐指定球队后，本赛事关联12条荣誉，6冠6亚；球队实体使用用户正式UID，保留既有记录ID及原计分规则。此前批次范围说明为历史记录，以本条及结构化数据为准。',
     '只录1997、1998、1999、2000、2024、2025六届实际举办的比赛。早期由NSBiH组织，覆盖范围尚未全国统一；恢复后的全国超级杯与早期沿革统一，不并入南斯拉夫超级杯、波黑杯或塞族共和国地方超级杯。',
     '2001年维基统计铁路工人双冠后获超级杯，但尚无已核原始授杯依据；按确认口径仅保留说明，不建届次、不授冠军、不计分。2000届次回合实际2001年举行，仍为2000一届；2002-2023未举办不补造。',
     '2024年决定恢复，2024届实际2025-05-22举行，2025届实际2026-03-18举行。保留超级杯自身届次2024和2025，实际比赛日期写入备注，不另建2026重复届次。RSSSF资格赛季2023/24、2024/25分别对应2024、2025。',
@@ -40,16 +45,31 @@ export const BOSNIA_SUPER_CUP_METADATA: CompetitionDataMetadata = {
 
 export const BOSNIA_SUPER_CUP_CLUBS: SeedClub[] = [
   { uid: '1300153', name: '萨拉热窝', countryName: '波斯尼亚和黑塞哥维那' },
-  { uid: '1300156', name: '萨拉热窝铁路工人', countryName: '波斯尼亚和黑塞哥维那' }
+  { uid: '1300156', name: '萨拉热窝铁路工人', countryName: '波斯尼亚和黑塞哥维那' },
+  ...BOSNIA_EXPANSION_CLUB_SEEDS.filter((club) =>
+    ['莫斯塔尔日林斯基', '巴尼亚卢卡战士', '泽尼察钢铁', '布罗特尼奥', '波斯纳维索科'].includes(
+      club.name
+    )
+  )
 ];
-export const BOSNIA_SUPER_CUP_EXPECTED = { editions: 6, standings: 6 };
+export const BOSNIA_SUPER_CUP_EXPECTED = { editions: 6, standings: 12 };
 export const BOSNIA_SUPER_CUP_EXPECTED_COUNTS: Record<string, [number, number]> = {
   萨拉热窝: [1, 3],
-  萨拉热窝铁路工人: [2, 0]
+  萨拉热窝铁路工人: [2, 0],
+  莫斯塔尔日林斯基: [2, 0],
+  巴尼亚卢卡战士: [0, 1],
+  泽尼察钢铁: [0, 1],
+  布罗特尼奥: [0, 1],
+  波斯纳维索科: [1, 0]
 };
 export const BOSNIA_SUPER_CUP_EXPECTED_SCORES: Record<string, number> = {
   萨拉热窝: 1.25,
-  萨拉热窝铁路工人: 1
+  萨拉热窝铁路工人: 1,
+  莫斯塔尔日林斯基: 1,
+  巴尼亚卢卡战士: 0.25,
+  泽尼察钢铁: 0.25,
+  布罗特尼奥: 0.25,
+  波斯纳维索科: 0.5
 };
 
 // 超级杯自身届次、冠军、亚军、赛果和延期说明；不将资格赛季当作另一届。
@@ -77,11 +97,12 @@ export const BOSNIA_SUPER_CUP_FINALS: Array<[string, string, string, string]> = 
   ]
 ];
 const SOURCE_NAMES: Record<string, string> = {
+  ...BOSNIA_EXPANSION_SOURCE_NAMES,
   Sarajevo: '萨拉热窝',
   Željezničar: '萨拉热窝铁路工人',
   'Čelik Zenica': '泽尼察钢铁',
-  'Bosna Visoko': '维索科波斯纳',
-  'Brotnjo Čitluk': '奇特卢克布罗特尼奥',
+  'Bosna Visoko': '波斯纳维索科',
+  'Brotnjo Čitluk': '布罗特尼奥',
   'Zrinjski Mostar': '莫斯塔尔日林斯基',
   'Borac Banja Luka': '巴尼亚卢卡战士'
 };
