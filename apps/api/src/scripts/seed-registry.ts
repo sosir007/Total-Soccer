@@ -10,6 +10,33 @@ export type SeedRegistryItem = {
 
 export const COMPETITION_SEEDS: SeedRegistryItem[] = [
   {
+    key: 'arab-club-champions-cup',
+    label: '阿拉伯俱乐部冠军杯',
+    file: 'src/scripts/seeds/competitions/club/global/seed-arab-club-champions-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/global/arab-club-champions-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'custom'
+  },
+  {
+    key: 'afro-asian-club-championship',
+    label: '亚非俱乐部锦标赛',
+    file: 'src/scripts/seeds/competitions/club/global/seed-afro-asian-club-championship.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/global/afro-asian-club-championship.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'global'
+  },
+  {
+    key: 'caf-super-cup',
+    label: '非洲足联超级杯',
+    file: 'src/scripts/seeds/competitions/club/confederation/seed-caf-super-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/confederation/caf-super-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'confederation'
+  },
+  {
     key: 'caf-champions-league',
     label: '非洲足联冠军联赛',
     file: 'src/scripts/seeds/competitions/club/confederation/seed-caf-champions-league.ts',
