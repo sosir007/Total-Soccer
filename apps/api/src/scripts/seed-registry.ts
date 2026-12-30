@@ -10,6 +10,24 @@ export type SeedRegistryItem = {
 
 export const COMPETITION_SEEDS: SeedRegistryItem[] = [
   {
+    key: 'arab-super-cup',
+    label: '阿拉伯超级杯',
+    file: 'src/scripts/seeds/competitions/club/global/seed-arab-super-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/global/arab-super-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'custom'
+  },
+  {
+    key: 'arab-cup-winners-cup',
+    label: '阿拉伯杯优胜者杯',
+    file: 'src/scripts/seeds/competitions/club/global/seed-arab-cup-winners-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/global/arab-cup-winners-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'custom'
+  },
+  {
     key: 'arab-club-champions-cup',
     label: '阿拉伯俱乐部冠军杯',
     file: 'src/scripts/seeds/competitions/club/global/seed-arab-club-champions-cup.ts',

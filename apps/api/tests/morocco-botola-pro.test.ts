@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   MOROCCO_BOTOLA_PRO_PATCHES as editions,
+  MOROCCO_BOTOLA_PRO_HISTORICAL_EDITIONS as historicalEditions,
   MOROCCO_BOTOLA_PRO_PODIUMS as podiums,
   MOROCCO_BOTOLA_PRO_EXPECTED_COUNTS as counts,
   MOROCCO_BOTOLA_PRO_EXPECTED_SCORES as scores
@@ -12,17 +13,34 @@ const edition = (name: string) => editions.find((row) => row.name === name)!;
 const has = (season: string, club: string, placement: string) =>
   edition(season).standings.some((row) => row.clubName === club && row.placement === placement);
 
-test('独立后70季连续；职业化不另拆赛事，独立前及未完赛届次不混入', () => {
-  assert.equal(editions.length, 70);
-  assert.equal(new Set(editions.map((row) => row.name)).size, 70);
-  for (let i = 0; i < editions.length; i++) {
+test('独立后70季连续，另补维达德历史九季；职业化不拆分，未完赛不录', () => {
+  assert.equal(editions.length, 79);
+  assert.equal(new Set(editions.map((row) => row.name)).size, 79);
+  const modern = editions.filter((row) => row.year! >= 1957);
+  assert.equal(modern.length, 70);
+  for (let i = 0; i < modern.length; i++) {
     const start = 1956 + i;
-    assert.equal(editions[i].name, `${start}-${String(start + 1).slice(-2)}`);
-    assert.equal(editions[i].year, start + 1);
-    assert.equal(editions[i].competitionCode, 'MOROCCO_BOTOLA_PRO');
-    assert.equal(editions[i].championShare, null);
+    assert.equal(modern[i].name, `${start}-${String(start + 1).slice(-2)}`);
+    assert.equal(modern[i].year, start + 1);
+    assert.equal(modern[i].competitionCode, 'MOROCCO_BOTOLA_PRO');
+    assert.equal(modern[i].championShare, null);
   }
-  assert.equal(edition('1954-55'), undefined);
+  assert.deepEqual(
+    historicalEditions.map((row) => [row.name, row.standings[0].placement]),
+    [
+      ['1939-40', 'RUNNER_UP'],
+      ['1942-43', 'RUNNER_UP'],
+      ['1945-46', 'RUNNER_UP'],
+      ['1947-48', 'CHAMPION'],
+      ['1948-49', 'CHAMPION'],
+      ['1949-50', 'CHAMPION'],
+      ['1950-51', 'CHAMPION'],
+      ['1951-52', 'RUNNER_UP'],
+      ['1954-55', 'CHAMPION']
+    ]
+  );
+  assert.ok(historicalEditions.every((row) => row.standings.length === 1));
+  assert.match(edition('1942-43').remark!, /联赛中止/);
   assert.equal(edition('2026-27'), undefined);
   assert.equal(COMPETITION_SEEDS.filter((row) => row.key === 'morocco-botola-pro').length, 1);
 });
@@ -51,10 +69,10 @@ test('总索引错误不覆盖逐季最终榜，1986-87不把预赛第三当全�
   assert.ok(has('2017-18', '卡萨布兰卡维达德', 'RUNNER_UP'));
 });
 
-test('仅现有两队79条，库外131条保留来源；冠亚季计分及年份准确', () => {
+test('仅现有两队88条，独立后库外131条保留来源；冠亚季计分及年份准确', () => {
   const standings = editions.flatMap((row) => row.standings);
-  assert.equal(standings.length, 79);
-  assert.equal(podiums.length * 3 - standings.length, 131);
+  assert.equal(standings.length, 88);
+  assert.equal(podiums.length * 3 - (standings.length - historicalEditions.length), 131);
   assert.deepEqual([...new Set(standings.map((row) => row.clubName))].sort(), [
     '卡萨布兰卡拉贾',
     '卡萨布兰卡维达德'

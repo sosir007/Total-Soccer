@@ -14,8 +14,12 @@ export const MOROCCO_BOTOLA_PRO_METADATA: CompetitionDataMetadata = {
   sources: [
     { label: '摩洛哥顶级联赛沿革及2011-12职业化', url: MOROCCO_BOTOLA_PRO_URL },
     {
-      label: 'RSSSF独立后冠军索引；亚季军以各链接内最终排名为准',
+      label: 'RSSSF独立前后冠军索引；亚季军以逐季最终排名及球队荣誉表为准',
       url: 'https://www.rsssf.org/tablesm/marochamp.html'
+    },
+    {
+      label: '维达德完整联赛荣誉，补录独立前五冠四亚；1942-43保留战时赛事分歧',
+      url: 'https://en.wikipedia.org/wiki/Wydad_AC'
     },
     {
       label: '1959-60同分附加赛后最终排名，拉贾拒绝参赛仍列第三',
@@ -39,9 +43,9 @@ export const MOROCCO_BOTOLA_PRO_METADATA: CompetitionDataMetadata = {
     }
   ],
   notes: [
-    '按用户确认命名为摩洛哥足球超级联赛，简称摩洛超，英文Botola Pro，别名摩洛哥职业足球甲级联赛。1956-57至2025-26独立后70个赛季统一录入；2011-12职业化不拆赛事。2026-27未完赛不录。',
-    '只关联现有维达德UID1201001与拉贾UID1201011，共30冠25亚24季79条184分。维达德17冠13亚10季98.8分，拉贾13冠12亚14季85.2分；其余131个已核名次在届次保留来源，不创建俱乐部或自动关联球员。',
-    '独立前1915-1955赛事本批不录。维达德常见22冠含1947-48、1948-49、1949-50、1950-51、1954-55五次独立前冠军；本赛事仅计独立后17冠，不因此补造5条现代联赛冠军。',
+    '按用户确认命名为摩洛哥足球超级联赛，简称摩洛超，英文Botola Pro，别名摩洛哥职业足球甲级联赛。收录1956-57至2025-26独立后70个赛季，并补齐维达德独立前九个荣誉赛季，共79个赛季；2011-12职业化不拆赛事。2026-27未完赛不录。',
+    '只关联现有维达德UID1201001与拉贾UID1201011，共35冠29亚24季88条210.4分。维达德22冠17亚10季125.2分，拉贾13冠12亚14季85.2分；独立后其余131个已核名次在届次保留来源，不创建俱乐部或自动关联球员。',
+    '独立前按用户确认补入维达德1947-48、1948-49、1949-50、1950-51、1954-55五冠，以及1939-40、1942-43、1945-46、1951-52四亚；仅补已确认的维达德名次，不补造其余名次或视为独立前完整赛史。1942-43依维达德荣誉表录亚军，RSSSF记联赛中止、US Marocaine夺战时杯，保留来源分歧。历史阶段与独立后统一展示、沿用当前联赛计分。',
     '1959-60同分后拉贾拒绝争冠附加赛，采用来源明确最终排名Kénitra冠军、AS FAR亚军、拉贾第三，不使用附加赛前榜首。1986-87采用最终争冠组排名，不重复计预赛分组。',
     '1972-73和1973-74总索引都列FUS亚军，但逐季最终积分榜分别列MAS与拉贾亚军；本批以逐季完整最终表为准，并保留差异说明。2017-18同分亚季按相互战绩，维达德第二、Hassania第三。',
     '仅确认全国最终冠亚季军。未对所有历史赛季参赛队总数作专项核验，quantity留空；不以决赛或争冠组队数充当整个赛事规模。',
@@ -53,13 +57,13 @@ export const MOROCCO_BOTOLA_PRO_CLUBS: SeedClub[] = [
   { uid: '1201001', name: '卡萨布兰卡维达德', countryName: '摩洛哥' },
   { uid: '1201011', name: '卡萨布兰卡拉贾', countryName: '摩洛哥' }
 ];
-export const MOROCCO_BOTOLA_PRO_EXPECTED = { editions: 70, standings: 79 };
+export const MOROCCO_BOTOLA_PRO_EXPECTED = { editions: 79, standings: 88 };
 export const MOROCCO_BOTOLA_PRO_EXPECTED_COUNTS: Record<string, [number, number, number]> = {
-  卡萨布兰卡维达德: [17, 13, 10],
+  卡萨布兰卡维达德: [22, 17, 10],
   卡萨布兰卡拉贾: [13, 12, 14]
 };
 export const MOROCCO_BOTOLA_PRO_EXPECTED_SCORES: Record<string, number> = {
-  卡萨布兰卡维达德: 98.8,
+  卡萨布兰卡维达德: 125.2,
   卡萨布兰卡拉贾: 85.2
 };
 
@@ -171,7 +175,57 @@ function sourceUrl(season: string, year: number) {
   return `https://www.rsssf.org/tablesm/${path}`;
 }
 
-export const MOROCCO_BOTOLA_PRO_PATCHES: SeedCompetitionPatch[] = MOROCCO_BOTOLA_PRO_PODIUMS.map(
+const historicalHonors = [
+  ['1939-40', CompetitionStandingPlacement.RUNNER_UP, 'maro3944.html#40'],
+  ['1942-43', CompetitionStandingPlacement.RUNNER_UP, 'maro3944.html#43'],
+  ['1945-46', CompetitionStandingPlacement.RUNNER_UP, 'maro46.html'],
+  ['1947-48', CompetitionStandingPlacement.CHAMPION, 'maro48.html'],
+  ['1948-49', CompetitionStandingPlacement.CHAMPION, 'maro49.html'],
+  ['1949-50', CompetitionStandingPlacement.CHAMPION, 'maro50.html'],
+  ['1950-51', CompetitionStandingPlacement.CHAMPION, 'maro51.html'],
+  ['1951-52', CompetitionStandingPlacement.RUNNER_UP, 'maro52.html'],
+  ['1954-55', CompetitionStandingPlacement.CHAMPION, 'maro55.html']
+] as const;
+
+export const MOROCCO_BOTOLA_PRO_HISTORICAL_EDITIONS: SeedCompetitionPatch[] = historicalHonors.map(
+  ([season, placement, source]) => {
+    const label = placement === CompetitionStandingPlacement.CHAMPION ? '冠军' : '亚军';
+    return {
+      competitionCode: MOROCCO_BOTOLA_PRO_CODE,
+      name: season,
+      season,
+      year: Number(season.slice(0, 4)) + 1,
+      quantity: null,
+      host: '摩洛哥',
+      externalUrl:
+        season === '1942-43'
+          ? 'https://en.wikipedia.org/wiki/Wydad_AC#Honours'
+          : `https://www.rsssf.org/tablesm/${source}`,
+      standingMode: CompetitionEditionStandingMode.LEAGUE_TOP_THREE,
+      includeInStats: true,
+      championShare: null,
+      championGroupKey: null,
+      remark: [
+        `独立前历史联赛；按用户确认补录维达德${label}，与独立后联赛合并展示、沿用当前联赛计分。`,
+        '仅核对本条球队荣誉，其他名次及参赛数量未完整核实，留空不补造。',
+        season === '1942-43'
+          ? '来源分歧：维达德球队荣誉表列本季联赛亚军；RSSSF记联赛中止，US Marocaine赢得Coupe de la Guerre战时杯。本条依确认的球队荣誉表归档，不代表来源已一致。'
+          : null
+      ]
+        .filter(Boolean)
+        .join(' '),
+      standings: [
+        {
+          placement,
+          clubName: '卡萨布兰卡维达德',
+          remark: `来源Wydad AC球队荣誉表及RSSSF历史档案；${season}独立前${label}。${season === '1942-43' ? '战时赛事性质存在来源分歧，详见届次备注。' : ''}`
+        }
+      ]
+    };
+  }
+);
+
+const modernPatches: SeedCompetitionPatch[] = MOROCCO_BOTOLA_PRO_PODIUMS.map(
   ([season, ...names]) => {
     const year = Number(season.slice(0, 4)) + 1;
     const missing = names.flatMap((name, index) =>
@@ -211,3 +265,8 @@ export const MOROCCO_BOTOLA_PRO_PATCHES: SeedCompetitionPatch[] = MOROCCO_BOTOLA
     };
   }
 );
+
+export const MOROCCO_BOTOLA_PRO_PATCHES: SeedCompetitionPatch[] = [
+  ...MOROCCO_BOTOLA_PRO_HISTORICAL_EDITIONS,
+  ...modernPatches
+];

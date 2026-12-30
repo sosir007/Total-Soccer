@@ -120,6 +120,98 @@ const PARTIZAN_BELGRADE_UID = '1952';
 const VELEZ_MOSTAR_UID = '1300163';
 const NOTTINGHAM_FOREST_UID = '692';
 const DERBY_COUNTY_UID = '645';
+const BORUSSIA_DORTMUND_UID = '907';
+const SCHALKE_04_UID = '920';
+
+const BORUSSIA_DORTMUND_SEASON_LINKS = [
+  {
+    year: 2001,
+    season: '2000-01',
+    externalUrl: 'https://en.wikipedia.org/wiki/2000%E2%80%9301_Bundesliga',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 2002,
+    season: '2001-02',
+    externalUrl: 'https://en.wikipedia.org/wiki/2001%E2%80%9302_Bundesliga',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 2003,
+    season: '2002-03',
+    externalUrl: 'https://en.wikipedia.org/wiki/2002%E2%80%9303_Bundesliga',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 2004,
+    season: '2003-04',
+    externalUrl: 'https://en.wikipedia.org/wiki/2003%E2%80%9304_Bundesliga',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 2005,
+    season: '2004-05',
+    externalUrl: 'https://en.wikipedia.org/wiki/2004%E2%80%9305_Bundesliga',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 2006,
+    season: '2005-06',
+    externalUrl: 'https://en.wikipedia.org/wiki/2005%E2%80%9306_Bundesliga',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 2007,
+    season: '2006-07',
+    externalUrl: 'https://en.wikipedia.org/wiki/2006%E2%80%9307_Bundesliga',
+    remark: '赛事赛季页'
+  }
+] as const;
+
+const SCHALKE_04_SEASON_LINKS = [
+  {
+    year: 2010,
+    season: '2009-10',
+    externalUrl: 'https://en.wikipedia.org/wiki/2009%E2%80%9310_FC_Schalke_04_season',
+    remark: '球队赛季页'
+  },
+  {
+    year: 2011,
+    season: '2010-11',
+    externalUrl: 'https://en.wikipedia.org/wiki/2010%E2%80%9311_FC_Schalke_04_season',
+    remark: '球队赛季页'
+  },
+  {
+    year: 2012,
+    season: '2011-12',
+    externalUrl: 'https://en.wikipedia.org/wiki/2011%E2%80%9312_FC_Schalke_04_season',
+    remark: '球队赛季页'
+  },
+  {
+    year: 2013,
+    season: '2012-13',
+    externalUrl: 'https://en.wikipedia.org/wiki/2012%E2%80%9313_FC_Schalke_04_season',
+    remark: '球队赛季页'
+  },
+  {
+    year: 2014,
+    season: '2013-14',
+    externalUrl: 'https://en.wikipedia.org/wiki/2013%E2%80%9314_FC_Schalke_04_season',
+    remark: '球队赛季页'
+  },
+  {
+    year: 2015,
+    season: '2014-15',
+    externalUrl: 'https://en.wikipedia.org/wiki/2014%E2%80%9315_FC_Schalke_04_season',
+    remark: '球队赛季页'
+  },
+  {
+    year: 2016,
+    season: '2015-16',
+    externalUrl: 'https://en.wikipedia.org/wiki/2015%E2%80%9316_FC_Schalke_04_season',
+    remark: '球队赛季页'
+  }
+] as const;
 
 const NOTTINGHAM_FOREST_SEASON_LINKS = [
   {
@@ -4609,6 +4701,8 @@ const KASHIWA_REYSOL_SEASON_LINKS = [
 ] as const;
 
 const CLUB_SEASON_LINK_SEEDS = [
+  { uid: BORUSSIA_DORTMUND_UID, links: BORUSSIA_DORTMUND_SEASON_LINKS },
+  { uid: SCHALKE_04_UID, links: SCHALKE_04_SEASON_LINKS },
   { uid: NOTTINGHAM_FOREST_UID, links: NOTTINGHAM_FOREST_SEASON_LINKS },
   { uid: DERBY_COUNTY_UID, links: DERBY_COUNTY_SEASON_LINKS },
   { uid: SAINT_ETIENNE_UID, links: SAINT_ETIENNE_SEASON_LINKS },

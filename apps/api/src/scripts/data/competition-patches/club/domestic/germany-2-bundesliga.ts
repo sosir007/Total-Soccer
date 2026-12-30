@@ -33,6 +33,11 @@ export const GERMANY_2_BUNDESLIGA_PATCH_METADATA: CompetitionDataMetadata = {
       label: 'West Germany - List of Second Level Champions - RSSSF',
       url: SOURCE_URL,
       remark: '用于核对 1974-75 至 2025-26 历届冠军、亚军、第三名及分区赛季口径。'
+    },
+    {
+      label: '1975–76 2. Bundesliga - Wikipedia',
+      url: 'https://en.wikipedia.org/wiki/1975%E2%80%9376_2._Bundesliga',
+      remark: '北区最终积分榜：柏林网球54分第一、多特蒙德52分第二；多特随后通过升级附加赛。'
     }
   ],
   lastVerifiedAt: '2026-09-03',
@@ -158,7 +163,10 @@ const RAW_2_BUNDESLIGA_ROWS: Raw2BundesligaRow[] = [
     year: 1976,
     group: '北区',
     champion: 'Tennis Borussia Berlin',
-    remark: '北区冠军。'
+    runnerUp: 'Borussia Dortmund',
+    externalUrl: 'https://en.wikipedia.org/wiki/1975%E2%80%9376_2._Bundesliga',
+    remark:
+      '北区冠军柏林网球尚未入库；多特蒙德38场22胜8平8负积52分，列北区第二，记分区亚军。随后升级附加赛胜纽伦堡，不另计一次亚军。'
   },
   {
     season: '1975-76',
