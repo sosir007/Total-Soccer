@@ -41,6 +41,7 @@ const snapshotInclude = {
   paAdjustmentEntries: { orderBy: { id: 'asc' as const } }
 };
 const data = {
+  level: '阵容奖项',
   code,
   name: '《Guerin Sportivo》意甲年度最佳阵容',
   englishName: 'Guerin Sportivo Serie A Team of the Year',
@@ -100,7 +101,7 @@ async function main() {
       assert.equal(existing.competitionId, null);
       assert.equal(existing.countryId, null);
       assert.equal(existing.confederationId, null);
-      assert.equal(existing.level, null);
+      assert.equal(existing.level, '阵容奖项');
       if (!verifyOnly && existing.dataRemark !== data.dataRemark) {
         await tx.award.update({
           where: { id: existing.id },

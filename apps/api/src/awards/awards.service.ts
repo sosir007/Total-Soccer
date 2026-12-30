@@ -10,6 +10,7 @@ import {
 } from '@prisma/client';
 import { resolvePagination, toInteger } from '../common/pagination.js';
 import { PrismaService } from '../database/prisma.service.js';
+import { normalizeAwardType, PLAYER_AWARD_TYPES, TEAM_AWARD_TYPE } from './award-type.js';
 import {
   EVENT_TEAM_BONUS_COMPETITION_CODE_BY_AWARD_CODE,
   EVENT_TEAM_BONUS_COMPETITION_CODES
@@ -17,8 +18,7 @@ import {
 import { competitionScaleCoefficient } from '../honor-rules/competition-scale-coefficient.js';
 import {
   ENGLISH_TOP_FLIGHT_AWARDS,
-  ENGLISH_TOP_FLIGHT_COMPETITION_CODES,
-  isEnglishTopFlightAward
+  awardHistoryCompetitionCodes
 } from './award-competition-history.js';
 import type {
   AwardListQuery,
@@ -619,16 +619,23 @@ export class AwardsService {
   }
 
   private async attachCompetitionHistory<T extends { code: string }>(awards: T[]) {
-    const competitions = awards.some((award) => isEnglishTopFlightAward(award.code))
+    const codes = [...new Set(awards.flatMap((award) => awardHistoryCompetitionCodes(award.code)))];
+    const competitions = codes.length
       ? await this.prisma.competition.findMany({
-          where: { code: { in: ENGLISH_TOP_FLIGHT_COMPETITION_CODES } },
+          where: { code: { in: codes } },
           include: { editions: { orderBy: [{ year: 'asc' }, { name: 'asc' }] } },
           orderBy: { code: 'asc' }
         })
       : [];
     return awards.map((award) => ({
       ...award,
-      ...(isEnglishTopFlightAward(award.code) ? { relatedCompetitions: competitions } : {})
+      ...(awardHistoryCompetitionCodes(award.code).length
+        ? {
+            relatedCompetitions: competitions.filter((competition) =>
+              awardHistoryCompetitionCodes(award.code).includes(competition.code)
+            )
+          }
+        : {})
     }));
   }
 
@@ -1119,6 +1126,17 @@ export class AwardsService {
     const code = this.requiredString(body.code, '奖项编码');
     const name = this.requiredString(body.name, '奖项名称');
     const scopeType = this.parseScopeType(body.scopeType ?? AwardScopeType.WORLD);
+    const targetType = this.parseTargetType(body.targetType ?? AwardTargetType.PLAYER);
+    const category = this.toNullableString(body.category);
+    const requestedType = this.toNullableString(body.level);
+    if (
+      requestedType &&
+      ![...PLAYER_AWARD_TYPES, TEAM_AWARD_TYPE, '一级', '二级', '三级'].includes(requestedType)
+    ) {
+      throw new BadRequestException(
+        '奖项类型须为综合奖项、专项奖项、阵容奖项、补充奖项或团队附加分。'
+      );
+    }
 
     this.validateScope(scopeType, body);
 
@@ -1128,10 +1146,10 @@ export class AwardsService {
       englishName: this.toNullableString(body.englishName),
       shortName: this.toNullableString(body.shortName),
       externalUrl: this.toNullableString(body.externalUrl),
-      targetType: this.parseTargetType(body.targetType ?? AwardTargetType.PLAYER),
+      targetType,
       scopeType,
-      category: this.toNullableString(body.category),
-      level: this.toNullableString(body.level),
+      category,
+      level: normalizeAwardType({ name, category, targetType, level: requestedType }),
       description: this.toNullableString(body.description),
       dataComplete: body.dataComplete ?? false,
       dataUpdatedAt: this.toNullableDate(body.dataUpdatedAt, '荣誉数据更新时间'),
@@ -1317,9 +1335,9 @@ export class AwardsService {
       throw new BadRequestException('赛事届次不存在。');
     }
 
-    const matchesHistory =
-      isEnglishTopFlightAward(award.code) &&
-      ENGLISH_TOP_FLIGHT_COMPETITION_CODES.includes(competitionEdition.competition.code);
+    const matchesHistory = awardHistoryCompetitionCodes(award.code).includes(
+      competitionEdition.competition.code
+    );
     if (competitionEdition.competitionId !== award.competitionId && !matchesHistory) {
       throw new BadRequestException('奖项届次绑定的赛事届次与奖项所属赛事不一致。');
     }

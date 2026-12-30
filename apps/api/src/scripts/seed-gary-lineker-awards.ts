@@ -1,3 +1,4 @@
+import { inferAwardType } from '../awards/award-type.js';
 import assert from 'node:assert/strict';
 import {
   AwardScopeType as Scope,
@@ -166,7 +167,7 @@ const newAwards = [
     englishName: 'Football League First Division Top Scorer',
     competitionCode: 'ENGLAND_FIRST_DIVISION',
     sortOrder: 7301,
-    level: '二级'
+    level: '专项奖项'
   },
   {
     code: seeds[8].code,
@@ -174,7 +175,7 @@ const newAwards = [
     englishName: 'Football League Second Division Top Scorer',
     competitionCode: 'ENGLAND_SECOND_DIVISION',
     sortOrder: 9300,
-    level: '二级'
+    level: '专项奖项'
   }
 ];
 const fairPlay = {
@@ -240,7 +241,11 @@ async function main() {
           targetType: AwardTargetType.PLAYER,
           scopeType: Scope.LEAGUE,
           category: seed.category,
-          level: definition.level,
+          level: inferAwardType({
+            name: definition.name,
+            targetType: AwardTargetType.PLAYER,
+            category: seed.category
+          }),
           competitionId: competition.id,
           countryId: reference.countryId,
           confederationId: reference.confederationId,

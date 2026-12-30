@@ -28,6 +28,7 @@ const records = [
   url: `http://dlib.coninet.it/view_foto_inside.php?tipo=o&id=0040_${row.year}_${row.issue}_${String(row.page).padStart(4, '0')}`
 }));
 const awardData = {
+  level: '阵容奖项',
   code,
   name: '《罗马体育报》意甲年度最佳阵容',
   englishName: 'Corriere dello Sport Serie A Team of the Year',

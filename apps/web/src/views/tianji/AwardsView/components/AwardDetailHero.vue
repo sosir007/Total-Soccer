@@ -45,7 +45,7 @@ function getTargetTypeVariant(targetType: AwardTargetType): SemanticTagVariant {
         <SemanticTag v-if="isPlayerMediaExtraAward(award)" variant="source-media">媒体</SemanticTag>
         <span class="award-category-text">{{ award.category || '未分类' }}</span>
         <SemanticTag :variant="getCompetitionLevelVariant(award.level)">
-          {{ award.level || '未分级' }}
+          {{ award.level || '未设置类型' }}
         </SemanticTag>
         <SemanticTag :variant="getTargetTypeVariant(award.targetType)">
           {{ targetTypeLabels[award.targetType] }}

@@ -123,7 +123,9 @@ const emit = defineEmits<{
       <el-form-item label="奖项类型">
         <el-select v-model="form.level" clearable placeholder="选择奖项类型">
           <el-option
-            v-for="option in awardLevelOptions"
+            v-for="option in awardLevelOptions.filter((item) =>
+              form.targetType === 'PLAYER' ? item !== '团队附加分' : item === '团队附加分'
+            )"
             :key="option"
             :label="option"
             :value="option"

@@ -1,3 +1,4 @@
+import { inferAwardType } from '../awards/award-type.js';
 import assert from 'node:assert/strict';
 import { AwardScopeType, AwardTargetType } from '@prisma/client';
 import { PrismaService } from '../database/prisma.service.js';
@@ -162,7 +163,11 @@ async function main() {
                 targetType: AwardTargetType.PLAYER,
                 scopeType: seed.scope,
                 category: seed.category,
-                level: '一级',
+                level: inferAwardType({
+                  name: '法国年度最佳球员',
+                  targetType: AwardTargetType.PLAYER,
+                  category: seed.category
+                }),
                 countryId: france[0].id,
                 enabled: true,
                 dataComplete: false,

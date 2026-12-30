@@ -27,6 +27,7 @@ import { fetchPlayers } from '@/services/modules/catalog';
 import type { PlayerListItem } from '@/services/types/catalog';
 import { buildExternalUrl } from '@/utils/external-link';
 import { formatEntityName } from '@/utils/entity-name';
+import { inferAwardType, PLAYER_AWARD_TYPES, TEAM_AWARD_TYPE } from '@/utils/award-type';
 import {
   formatAwardRecipientPlacementDisplay,
   getAwardRankColumnLabel,
@@ -81,7 +82,7 @@ const targetTypeOptions: Array<{ label: string; value: AwardTargetType }> = [
 const targetTypeLabels = Object.fromEntries(
   targetTypeOptions.map((targetType) => [targetType.value, targetType.label])
 ) as Record<AwardTargetType, string>;
-const awardLevelOptions = ['综合奖项', '阵容奖项', '专项奖项', '补充奖项'];
+const awardLevelOptions = [...PLAYER_AWARD_TYPES, TEAM_AWARD_TYPE];
 const lifecycleStatusOptions: Array<{ label: string; value: LifecycleStatus }> = [
   { label: '现行', value: 'CURRENT' },
   { label: '停办', value: 'DISCONTINUED' }
@@ -262,12 +263,8 @@ function awardRuleKey(scopeType: AwardScopeType, category: string) {
 }
 
 function resolveAwardRuleLevel(category: string) {
-  if (category.includes('综合')) return '综合奖项';
-  if (category.includes('阵容')) return '阵容奖项';
-  if (category.includes('专项') || category.includes('门将')) return '专项奖项';
-  if (category.includes('补充') || category.includes('附加')) return '补充奖项';
-  if (category.includes('国杯')) return '综合奖项';
-  return '';
+  if (category === '附加分') return '';
+  return inferAwardType({ category }) ?? '';
 }
 
 function applyAwardRuleOption(
@@ -284,7 +281,9 @@ function applyAwardRuleOption(
   form.ruleCategoryKey = option.value;
   form.scopeType = option.scopeType;
   form.category = option.category;
-  form.level = option.level;
+  form.level =
+    inferAwardType({ name: form.name, category: option.category, targetType: form.targetType }) ??
+    '';
 
   if (resetScopeRefs) {
     if (option.scopeType !== 'CONFEDERATION') {
@@ -294,6 +293,22 @@ function applyAwardRuleOption(
     if (option.scopeType !== 'COUNTRY') {
       form.countryId = '';
     }
+  }
+}
+
+function updateInferredType(
+  form: ReturnType<typeof createEmptyAwardForm>,
+  previousName: string,
+  previousCategory: string,
+  previousTargetType: AwardTargetType
+) {
+  const previousType = inferAwardType({
+    name: previousName,
+    category: previousCategory,
+    targetType: previousTargetType
+  });
+  if (!form.level || form.level === previousType || form.targetType !== previousTargetType) {
+    form.level = inferAwardType(form) ?? '';
   }
 }
 
@@ -885,6 +900,18 @@ watch(routeAwardId, (id) => {
     void loadAwards();
   }
 });
+
+watch(
+  () => [awardForm.name, awardForm.category, awardForm.targetType] as const,
+  (_value, [name, category, targetType]) =>
+    updateInferredType(awardForm, name, category, targetType)
+);
+
+watch(
+  () => [detailForm.name, detailForm.category, detailForm.targetType] as const,
+  (_value, [name, category, targetType]) =>
+    updateInferredType(detailForm, name, category, targetType)
+);
 
 watch(
   () => awardForm.scopeType,

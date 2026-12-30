@@ -1,3 +1,4 @@
+import { inferAwardType } from '../awards/award-type.js';
 import assert from 'node:assert/strict';
 import { AwardScopeType } from '@prisma/client';
 import { PrismaService } from '../database/prisma.service.js';
@@ -45,7 +46,7 @@ const seeds: AwardSeed[] = [
     shortName: '比利时金鞋奖',
     scopeType: AwardScopeType.LEAGUE,
     category: '国联一级综合奖',
-    level: '一级',
+    level: '综合奖项',
     competitionCode: 'BELGIUM_PRO_LEAGUE',
     sortOrder: 7145,
     url: goldenShoe,
@@ -80,7 +81,7 @@ const seeds: AwardSeed[] = [
     shortName: '踢球者年度最佳门将',
     scopeType: AwardScopeType.LEAGUE,
     category: '国联二级专项奖',
-    level: '二级',
+    level: '专项奖项',
     competitionCode: 'GERMANY_BUNDESLIGA',
     sortOrder: 7410,
     url: kicker,
@@ -106,7 +107,7 @@ const seeds: AwardSeed[] = [
     shortName: '世界杯最佳阵容',
     scopeType: AwardScopeType.WORLD,
     category: '世界杯二级阵容奖',
-    level: '二级',
+    level: '阵容奖项',
     competitionCode: 'FIFA_WORLD_CUP',
     existingOnly: true,
     sortOrder: 2200,
@@ -132,7 +133,7 @@ const seeds: AwardSeed[] = [
     shortName: 'IFFHS世界最佳门将',
     scopeType: AwardScopeType.WORLD,
     category: '国际二级门将专项奖',
-    level: '二级',
+    level: '专项奖项',
     existingOnly: true,
     sortOrder: 1420,
     url: 'https://www.rsssf.org/miscellaneous/iffhs-gkoy87.html',
@@ -193,7 +194,11 @@ async function main() {
                 targetType: 'PLAYER',
                 scopeType: seed.scopeType,
                 category: seed.category,
-                level: seed.level,
+                level: inferAwardType({
+                  name: seed.name,
+                  targetType: 'PLAYER',
+                  category: seed.category
+                }),
                 competitionId: competition?.id,
                 countryId: competition?.countryId,
                 confederationId: confederation?.id,

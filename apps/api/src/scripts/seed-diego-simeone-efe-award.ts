@@ -72,6 +72,7 @@ async function main() {
       assert.equal(careers.length, 1, '须唯一匹配马竞第一段经历');
 
       const data: Prisma.AwardUncheckedCreateInput = {
+        level: '综合奖项',
         code,
         name: 'EFE西甲最佳伊比利亚美洲球员',
         englishName: 'Trofeo EFE',

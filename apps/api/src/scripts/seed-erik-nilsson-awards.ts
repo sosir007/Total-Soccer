@@ -1,3 +1,4 @@
+import { inferAwardType } from '../awards/award-type.js';
 import assert from 'node:assert/strict';
 import { AwardScopeType as Scope, AwardTargetType, LifecycleStatus } from '@prisma/client';
 import { PrismaService } from '../database/prisma.service.js';
@@ -110,7 +111,11 @@ async function main() {
                 targetType: AwardTargetType.PLAYER,
                 scopeType: seed.scope,
                 category: seed.category,
-                level: '一级',
+                level: inferAwardType({
+                  name: seed.name,
+                  targetType: AwardTargetType.PLAYER,
+                  category: seed.category
+                }),
                 countryId: country.id,
                 competitionId: null,
                 confederationId: null,

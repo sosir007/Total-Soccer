@@ -90,7 +90,7 @@ async function main() {
             englishName: 'Romanian Footballer of the Year (Gazeta Sporturilor)',
             scopeType: 'COUNTRY',
             category: '国家一级综合奖',
-            level: '一级',
+            level: '综合奖项',
             countryId: before.countryId,
             externalUrl: romanianSource,
             dataComplete: false,

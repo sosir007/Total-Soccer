@@ -90,6 +90,7 @@ async function main() {
       await tx.award.update({
         where: { id: award.id },
         data: {
+          level: '阵容奖项',
           scopeType: 'MEDIA',
           category: '附加分',
           description:

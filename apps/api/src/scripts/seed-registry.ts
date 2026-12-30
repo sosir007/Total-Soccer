@@ -10,6 +10,42 @@ export type SeedRegistryItem = {
 
 export const COMPETITION_SEEDS: SeedRegistryItem[] = [
   {
+    key: 'caf-champions-league',
+    label: '非洲足联冠军联赛',
+    file: 'src/scripts/seeds/competitions/club/confederation/seed-caf-champions-league.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/confederation/caf-champions-league.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'confederation'
+  },
+  {
+    key: 'watney-cup',
+    label: '沃特尼杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-watney-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/watney-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'texaco-cup',
+    label: '德士古杯',
+    file: 'src/scripts/seeds/competitions/club/confederation/seed-texaco-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/confederation/texaco-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'custom'
+  },
+  {
+    key: 'yugoslav-second-league',
+    label: '南斯拉夫足球乙级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-yugoslav-second-league.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/yugoslav-second-league.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
     key: 'morocco-elite-cup',
     label: '摩洛哥精英杯',
     file: 'src/scripts/seeds/competitions/club/domestic/seed-morocco-elite-cup.ts',

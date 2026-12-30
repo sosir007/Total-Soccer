@@ -1,3 +1,4 @@
+import { inferAwardType } from '../awards/award-type.js';
 import assert from 'node:assert/strict';
 import { AwardScopeType, AwardTargetType, LifecycleStatus, type Prisma } from '@prisma/client';
 import { PrismaService } from '../database/prisma.service.js';
@@ -61,7 +62,11 @@ async function main() {
         targetType: AwardTargetType.PLAYER,
         scopeType: AwardScopeType.LEAGUE,
         category: rule.category,
-        level: '二级',
+        level: inferAwardType({
+          name: '南斯拉夫足球甲级联赛最佳射手',
+          targetType: AwardTargetType.PLAYER,
+          category: rule.category
+        }),
         competitionId: competition.id,
         countryId: null,
         confederationId: null,

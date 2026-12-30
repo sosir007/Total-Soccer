@@ -1,3 +1,4 @@
+import { inferAwardType } from '../awards/award-type.js';
 import assert from 'node:assert/strict';
 import {
   AwardScopeType,
@@ -112,7 +113,11 @@ async function main() {
           targetType: AwardTargetType.PLAYER,
           scopeType: AwardScopeType.MEDIA,
           category: '附加分',
-          level: null,
+          level: inferAwardType({
+            ...fields,
+            targetType: AwardTargetType.PLAYER,
+            category: '附加分'
+          }),
           competitionId: null,
           countryId: null,
           confederationId: null,

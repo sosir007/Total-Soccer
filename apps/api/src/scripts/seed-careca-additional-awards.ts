@@ -1,3 +1,4 @@
+import { inferAwardType } from '../awards/award-type.js';
 import assert from 'node:assert/strict';
 import {
   AwardScopeType as Scope,
@@ -24,7 +25,7 @@ const seeds = [
     shortName: '巴西金球',
     scope: Scope.LEAGUE,
     category: '国联一级综合奖',
-    level: '一级',
+    level: '综合奖项',
     sortOrder: 7100,
     rule: 'LEAGUE_TOP_LEVEL_1_OVERALL_RANK_1',
     baseScore: 3,
@@ -44,7 +45,7 @@ const seeds = [
     shortName: '巴西银球',
     scope: Scope.LEAGUE,
     category: '国联二级阵容奖',
-    level: '二级',
+    level: '阵容奖项',
     sortOrder: 7200,
     rule: 'LEAGUE_TOP_LEVEL_2_XI_SELECTED',
     baseScore: 2,
@@ -65,7 +66,7 @@ const seeds = [
     shortName: '南美年度最佳阵容',
     scope: Scope.CONFEDERATION,
     category: '洲际二级阵容奖',
-    level: '二级',
+    level: '阵容奖项',
     sortOrder: 4200,
     rule: 'CONFEDERATION_ANNUAL_LEVEL_2_XI_SELECTED',
     baseScore: 4,
@@ -126,7 +127,11 @@ async function main() {
           targetType: AwardTargetType.PLAYER,
           scopeType: seed.scope,
           category: seed.category,
-          level: seed.level,
+          level: inferAwardType({
+            name: seed.name,
+            targetType: AwardTargetType.PLAYER,
+            category: seed.category
+          }),
           competitionId: isLeague ? league.id : null,
           countryId: null,
           confederationId: isLeague ? null : confederations[0].id,

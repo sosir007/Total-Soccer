@@ -1,3 +1,4 @@
+import { inferAwardType } from '../awards/award-type.js';
 import assert from 'node:assert/strict';
 import type { AwardEdition, AwardRecipient, AwardScopeType, Prisma } from '@prisma/client';
 import { PrismaService } from '../database/prisma.service.js';
@@ -111,6 +112,11 @@ async function main() {
           : null;
         const caf = await tx.confederation.findFirstOrThrow({ where: { code: 'CAF' } });
         const data = {
+          level: inferAwardType({
+            name: def.name,
+            targetType: 'PLAYER' as const,
+            category: def.category
+          }),
           name: def.name,
           targetType: 'PLAYER' as const,
           scopeType: def.scope,

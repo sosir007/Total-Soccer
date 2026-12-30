@@ -41,11 +41,18 @@ export function isEnglishTopFlightAward(code: string) {
   return Object.hasOwn(ENGLISH_TOP_FLIGHT_AWARDS, code);
 }
 
+export function awardHistoryCompetitionCodes(code: string): string[] {
+  if (isEnglishTopFlightAward(code)) return ENGLISH_TOP_FLIGHT_COMPETITION_CODES;
+  if (code === 'PFA_ENGLISH_SECOND_TIER_TEAM_OF_THE_YEAR')
+    return ['ENGLAND_SECOND_DIVISION', 'ENGLAND_CHAMPIONSHIP'];
+  return [];
+}
+
 export function resolveAwardCompetition<T>(
   award: { code: string; competition: T | null },
   edition: { competition?: T | null } | null
 ): T | null {
-  return isEnglishTopFlightAward(award.code)
+  return awardHistoryCompetitionCodes(award.code).length > 0
     ? (edition?.competition ?? award.competition)
     : award.competition;
 }

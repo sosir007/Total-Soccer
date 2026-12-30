@@ -1,3 +1,4 @@
+import { inferAwardType } from '../awards/award-type.js';
 import assert from 'node:assert/strict';
 import type { AwardEdition } from '@prisma/client';
 import { PrismaService } from '../database/prisma.service.js';
@@ -109,8 +110,8 @@ async function main() {
           assert.equal(rule.baseScore * rule.coefficient, 2);
         }
         const data = {
+          level: inferAwardType({ name: def.name, category: def.category }),
           name: def.name,
-          ...(def.stage ? { level: '二级' } : {}),
           scopeType: def.scopeType,
           category: def.category,
           countryId: country.id,

@@ -1,3 +1,4 @@
+import { inferAwardType } from '../awards/award-type.js';
 import assert from 'node:assert/strict';
 import { AwardScopeType, AwardTargetType, LifecycleStatus } from '@prisma/client';
 import { DEFAULT_AWARD_RULES } from '../award-rules/default-award-rules.js';
@@ -140,7 +141,11 @@ async function main() {
                 targetType: AwardTargetType.PLAYER,
                 scopeType: seed.scopeType,
                 category,
-                level: '二级',
+                level: inferAwardType({
+                  name: seed.name,
+                  category,
+                  targetType: AwardTargetType.PLAYER
+                }),
                 competitionId: cup.id,
                 lifecycleStatus: LifecycleStatus.DISCONTINUED,
                 enabled: true,

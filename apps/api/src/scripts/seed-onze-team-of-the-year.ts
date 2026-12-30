@@ -65,6 +65,7 @@ async function main() {
       } else if (!validateOnly && !verifyOnly) {
         award = await tx.award.create({
           data: {
+            level: '阵容奖项',
             code: ONZE_TEAM_OF_THE_YEAR_CODE,
             name: '《Onze》年度最佳阵容',
             englishName: 'Onze de Onze (Onze Team of the Year)',

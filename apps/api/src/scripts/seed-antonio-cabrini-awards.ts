@@ -62,6 +62,7 @@ async function main() {
       assert.equal(aliases.length, 0, '存在其他Guerin奖项，先确认是否同义');
       worldAward = await tx.award.create({
         data: {
+          level: '阵容奖项',
           code: worldLineupCode,
           name: '《Guerin Sportivo》世界年度最佳阵容',
           englishName: 'Guerin Sportivo World All-Star Team',

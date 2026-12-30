@@ -70,6 +70,7 @@ const CLUB_NAME_MAP: Record<string, string> = {
   'Huddersfield Town': '哈德斯菲尔德',
   'Ipswich Town': '伊普斯维奇',
   'Queens Park Rangers': '女王公园巡游者',
+  "Queen's Park": '女王公园',
   Wimbledon: 'AFC温布尔登',
   'Crystal Palace': '水晶宫',
   Watford: '沃特福德',

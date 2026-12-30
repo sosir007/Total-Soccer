@@ -244,7 +244,7 @@ async function main() {
           targetType: AwardTargetType.PLAYER,
           scopeType: Scope.COUNTRY,
           category: '国家一级综合奖',
-          level: '一级',
+          level: '综合奖项',
           countryId: croatia.id,
           competitionId: null,
           confederationId: null,

@@ -1,3 +1,4 @@
+import { inferAwardType } from '../awards/award-type.js';
 import assert from 'node:assert/strict';
 import {
   AwardScopeType as Scope,
@@ -180,7 +181,11 @@ async function main() {
             targetType: AwardTargetType.PLAYER,
             scopeType: seed.scopeType,
             category: seed.category,
-            level: '二级',
+            level: inferAwardType({
+              name: seed.name,
+              targetType: AwardTargetType.PLAYER,
+              category: seed.category
+            }),
             competitionId: competition?.id ?? null,
             confederationId:
               seed.competitionCode === 'UEFA_CHAMPIONS_LEAGUE' ? uefa.confederationId : null,

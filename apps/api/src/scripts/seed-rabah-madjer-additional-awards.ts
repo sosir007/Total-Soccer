@@ -1,3 +1,4 @@
+import { inferAwardType } from '../awards/award-type.js';
 import assert from 'node:assert/strict';
 import { AwardScopeType, AwardTargetType, LifecycleStatus, type Prisma } from '@prisma/client';
 import { PrismaService } from '../database/prisma.service.js';
@@ -18,7 +19,7 @@ const definitions = [
     shortName: '非洲足球先生',
     scopeType: AwardScopeType.CONFEDERATION,
     category: '洲际一级综合奖',
-    level: '一级',
+    level: '综合奖项',
     competitionCode: null,
     caf: true,
     qatar: false,
@@ -35,7 +36,7 @@ const definitions = [
     shortName: '非洲杯最佳球员',
     scopeType: AwardScopeType.CONFEDERATION,
     category: '洲际杯一级综合奖',
-    level: '一级',
+    level: '综合奖项',
     competitionCode: 'AFRICA_CUP',
     caf: true,
     qatar: false,
@@ -52,7 +53,7 @@ const definitions = [
     shortName: '非洲杯最佳阵容',
     scopeType: AwardScopeType.CONFEDERATION,
     category: '洲际杯二级阵容奖',
-    level: '二级',
+    level: '阵容奖项',
     competitionCode: 'AFRICA_CUP',
     caf: true,
     qatar: false,
@@ -69,7 +70,7 @@ const definitions = [
     shortName: '丰田杯最佳球员',
     scopeType: AwardScopeType.CLUB,
     category: '俱乐部国际赛事一级综合奖',
-    level: '一级',
+    level: '综合奖项',
     competitionCode: 'EUROPEAN_SOUTH_AMERICAN_CUP',
     caf: false,
     qatar: false,
@@ -87,7 +88,7 @@ const definitions = [
     shortName: '卡塔尔联赛最佳射手',
     scopeType: AwardScopeType.LEAGUE,
     category: '国联二级专项奖',
-    level: '二级',
+    level: '专项奖项',
     competitionCode: 'QATAR_STARS_LEAGUE',
     caf: false,
     qatar: true,
@@ -245,7 +246,11 @@ async function main() {
           targetType: AwardTargetType.PLAYER,
           scopeType: definition.scopeType,
           category: definition.category,
-          level: definition.level,
+          level: inferAwardType({
+            name: definition.name,
+            targetType: AwardTargetType.PLAYER,
+            category: definition.category
+          }),
           competitionId: competition?.id ?? null,
           confederationId: definition.caf ? caf.id : null,
           countryId: definition.qatar ? countries[0].id : null,

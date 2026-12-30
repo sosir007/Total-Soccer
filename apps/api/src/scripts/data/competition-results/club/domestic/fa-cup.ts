@@ -57,6 +57,14 @@ export const ENGLAND_FA_CUP_METADATA: CompetitionDataMetadata = {
 
 export const ENGLAND_FA_CUP_REQUIRED_CLUBS: SeedClub[] = [
   {
+    uid: '1591',
+    name: '女王公园',
+    englishName: "Queen's Park",
+    countryName: '苏格兰',
+    confederationCode: 'UEFA',
+    visibleInCatalog: false
+  },
+  {
     uid: '645',
     name: '德比郡',
     englishName: 'Derby County',
