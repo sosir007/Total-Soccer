@@ -131,6 +131,8 @@ export const ARGENTINE_PRIMERA_DIVISION_EXTRA_STANDINGS: Record<
   '2012-13': { runnerUp: '纽维尔老男孩', thirdPlace: null },
   '2013 Inicial': { runnerUp: '拉努斯', thirdPlace: '萨斯菲尔德' },
   '2014 Final': { runnerUp: '博卡青年', thirdPlace: '拉普拉塔大学生' },
+  // 2014过渡赛（AFA冠军表称Torneo Inicial）：RSSSF确认竞赛冠军、河床亚军。
+  '2014 Inicial': { runnerUp: '河床竞技', thirdPlace: null },
   '2015': { runnerUp: '圣洛伦索', thirdPlace: '罗萨里奥中央' },
   '2016': { runnerUp: '圣洛伦索', thirdPlace: '拉普拉塔大学生' },
   '2016-17': { runnerUp: '河床竞技', thirdPlace: '拉普拉塔大学生' },

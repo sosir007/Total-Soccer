@@ -48,6 +48,11 @@ export const SPAIN_SEGUNDA_DIVISION_PATCH_METADATA: CompetitionDataMetadata = {
       remark: '西班牙人为北组第二名，不能记作联赛季军。'
     },
     {
+      label: '1966–67 Segunda División - Wikipedia',
+      url: 'https://es.wikipedia.org/wiki/Segunda_Divisi%C3%B3n_de_Espa%C3%B1a_1966-67',
+      remark: '皇家贝蒂斯为南组亚军，30场40分；通过升级附加赛晋级，不记为联赛季军。'
+    },
+    {
       label: '1989–90 Segunda División - Wikipedia',
       url: 'https://en.wikipedia.org/wiki/1989%E2%80%9390_Segunda_Divisi%C3%B3n',
       remark: '第三名为毕尔巴鄂竞技B队；西班牙人联赛第五，通过附加赛升级。'
@@ -369,7 +374,10 @@ const RAW_SEGUNDA_DIVISION_ROWS: RawStandingRow[] = [
   {
     season: '1966-67',
     champions: ['Real Sociedad', 'Málaga'],
-    remark: '分南北组双冠军，冠军分按 1/2 分摊。'
+    runnerUp: 'Betis',
+    runnerUpRemark:
+      '南组亚军；30场18胜4平8负、40分，通过升级附加赛升入西甲，并非全国统一排名的第二名。',
+    remark: '分南北组双冠军，冠军分按 1/2 分摊。皇家贝蒂斯亚军记录为南组第二名。'
   },
   {
     season: '1967-68',
