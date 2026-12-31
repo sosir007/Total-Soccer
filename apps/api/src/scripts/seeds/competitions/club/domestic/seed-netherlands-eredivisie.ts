@@ -66,7 +66,7 @@ async function main() {
     dataComplete: false,
     dataUpdatedAt: new Date('2026-11-26T00:00:00.000Z'),
     dataRemark:
-      '1956-57 至 2025-26 已补库内七家俱乐部前三名，录入 68 届 / 182 条；库外球队留空。2005-06、2007-08 已按附加赛后的官方最终排名修正；2005-06 季军格罗宁根未入库。1958-59 无库内前三；2019-20 中止无冠军；2026-27 进行中。',
+      '1956-57 至 2025-26 已补库内七家俱乐部前三名，录入 68 届 / 183 条；含用户确认计入乌德勒支的 1957-58 冠军。库外球队留空。2005-06、2007-08 已按附加赛后的官方最终排名修正；2005-06 季军格罗宁根未入库。1958-59 无库内前三；2019-20 中止无冠军；2026-27 进行中。',
     enabled: true,
     includeInStats: true,
     sortOrder: 7840
@@ -87,7 +87,7 @@ async function main() {
     scope: { countryNames: ['荷兰'] },
     editions: validateOnly ? NETHERLANDS_EREDIVISIE_PATCHES : [],
     buildStandings: (edition) => edition.standings,
-    expected: validateOnly ? { editions: 68, standings: 182 } : { editions: 0, standings: 0 },
+    expected: validateOnly ? { editions: 68, standings: 183 } : { editions: 0, standings: 0 },
     allowPartialStandings: true,
     validateOnly,
     completedMessage: '荷兰足球甲级联赛赛事本体已建立。'
@@ -103,7 +103,7 @@ async function main() {
   await runCompetitionPatchSeed({
     prisma,
     patches: NETHERLANDS_EREDIVISIE_PATCHES,
-    expected: { editions: 68, standings: 182 },
+    expected: { editions: 68, standings: 183 },
     completedMessage: '荷兰足球甲级联赛名次补录完成。'
   });
 

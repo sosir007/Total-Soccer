@@ -246,7 +246,7 @@ async function verify(db: Db) {
   ]);
   assert.equal(detail.editions.length, expected.editions);
   assert.equal(summary.total, clubs.length);
-  assert.equal(round(summary.items.reduce((n, r) => n + r.honorScore, 0)), 45);
+  assert.equal(round(summary.items.reduce((n, r) => n + r.honorScore, 0)), 80);
   for (const row of summary.items) {
     assert.deepEqual([row.championCount, row.runnerUpCount], counts[row.name], row.name);
     assert.equal(row.honorScore, scores[row.name], `${row.name}积分`);
@@ -273,7 +273,7 @@ async function verify(db: Db) {
       counts[club.name]
     );
   }
-  console.log('回读通过：阿拉冠30届、14队29条（16冠13亚），45分；球队详情分组及缓存一致。');
+  console.log('回读通过：阿拉冠30届、24队50条（30冠20亚），80分；球队详情分组及缓存一致。');
 }
 
 async function verifyList() {
@@ -295,7 +295,7 @@ function validateDataset() {
   assert.equal(records.length, expected.standings);
   assert.deepEqual(
     placements.map((placement) => records.filter((r) => r.placement === placement).length),
-    [16, 13]
+    [30, 20]
   );
   for (const club of clubs)
     assert.deepEqual(
@@ -322,7 +322,7 @@ async function main() {
     async (tx) => {
       const plan = await preflight(tx);
       if (!args.includes('--apply')) {
-        console.log(`只读预检通过：30届29条，14家既有球队；同义赛事${plan.existing ? 1 : 0}项。`);
+        console.log(`只读预检通过：30届50条，24家既有球队；同义赛事${plan.existing ? 1 : 0}项。`);
         return;
       }
       if (
@@ -382,7 +382,7 @@ async function main() {
         patches,
         expected,
         validateOnly: false,
-        completedMessage: '阿拉冠30届29条荣誉录入完成。'
+        completedMessage: '阿拉冠30届50条荣誉录入完成。'
       });
       const computed = await service['getClubHonorSummaryStats'](ids);
       const stats = await catalog.getClubStandingStats(ids);
@@ -416,7 +416,7 @@ async function main() {
       await verify(tx);
       assert.equal(await protectedDigest(tx, ids), before, '范围外数据发生变化，回滚');
       console.log(
-        '边界核验通过：仅新增阿拉冠及更新14队荣誉缓存，球队资料、其他赛事及球员关联均未变。'
+        '边界核验通过：仅新增阿拉冠及更新24队荣誉缓存，球队资料、其他赛事及球员关联均未变。'
       );
     },
     { isolationLevel: 'Serializable', timeout: 60000 }

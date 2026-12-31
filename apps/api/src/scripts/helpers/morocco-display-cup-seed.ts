@@ -39,14 +39,6 @@ async function preflight(db: Db, selected: Cup[]) {
   assert.equal(country.name, '摩洛哥');
   assert.equal(country.federationId, federation.id);
   const clubs = await db.club.findMany({ where: { countryId: country.id } });
-  assert.deepEqual(
-    clubs.map((row) => [row.uid, row.name]).sort(),
-    [
-      ['1201001', '卡萨布兰卡维达德'],
-      ['1201011', '卡萨布兰卡拉贾']
-    ].sort(),
-    '摩洛哥球队已变化，需要重新检查历史名次映射'
-  );
   const wydad = clubs.find((row) => row.uid === '1201001')!;
   const targets = [];
   for (const cup of selected) {
@@ -74,10 +66,12 @@ async function preflight(db: Db, selected: Cup[]) {
         const source = cup.patches.find((row) => row.name === edition.name);
         assert.ok(source, '出现计划外届次');
         for (const standing of edition.standings) {
-          assert.equal(standing.clubId, wydad.id);
-          assert.equal(standing.placement, 'CHAMPION');
           assert.equal(standing.standingOrder, 0);
-          assert.ok(source.standings.some((row) => row.clubName === wydad.name));
+          assert.ok(
+            source.standings.some(
+              (row) => row.clubName === standing.club?.name && row.placement === standing.placement
+            )
+          );
         }
         assert.ok(edition.standings.length <= source.standings.length);
       }
@@ -174,7 +168,12 @@ async function verify(db: Db, selected: Cup[]) {
     const group = groups.find((row) => row.competition.code === cup.code);
     assert.ok(group, '球队详情缺少仅展示分组');
     assert.equal(group.competition.includeInStats, false);
-    assert.equal(group.placements.CHAMPION.length, cup.expectedStandings);
+    assert.equal(
+      group.placements.CHAMPION.length,
+      cup.patches
+        .flatMap((row) => row.standings)
+        .filter((row) => row.clubName === plan.wydad.name && row.placement === 'CHAMPION').length
+    );
     assert.ok(group.placements.CHAMPION.every((row) => row.includeInStats === false));
     const summary = await service.findHonorSummary({
       competitionId: existing.id,
@@ -214,7 +213,7 @@ export async function seedMoroccoHistoricalDisplayCups(
         console.log(
           '只读预检通过：' +
             selected.map((cup) => cup.profile.name).join('、') +
-            '，只关联维达德的仅展示冠军，不改变积分或奖杯数。'
+            '，只关联已核球队的仅展示名次，不改变积分或奖杯数。'
         );
         return;
       }

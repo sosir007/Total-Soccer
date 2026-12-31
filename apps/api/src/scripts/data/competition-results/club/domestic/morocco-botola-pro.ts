@@ -1,3 +1,4 @@
+import { expansionAliases, syncExpansionSources } from '../../../club-expansion-sources.js';
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
@@ -143,6 +144,7 @@ export const MOROCCO_BOTOLA_PRO_PODIUMS: Podium[] = [
 ];
 
 const CLUB_NAMES: Record<string, string> = {
+  ...expansionAliases('摩洛哥'),
   'Wydad AC': '卡萨布兰卡维达德',
   'Raja CA': '卡萨布兰卡拉贾'
 };
@@ -270,3 +272,13 @@ export const MOROCCO_BOTOLA_PRO_PATCHES: SeedCompetitionPatch[] = [
   ...MOROCCO_BOTOLA_PRO_HISTORICAL_EDITIONS,
   ...modernPatches
 ];
+
+syncExpansionSources({
+  patches: MOROCCO_BOTOLA_PRO_PATCHES,
+  metadata: MOROCCO_BOTOLA_PRO_METADATA,
+  clubs: MOROCCO_BOTOLA_PRO_CLUBS,
+  expected: MOROCCO_BOTOLA_PRO_EXPECTED,
+  counts: MOROCCO_BOTOLA_PRO_EXPECTED_COUNTS,
+  scores: MOROCCO_BOTOLA_PRO_EXPECTED_SCORES,
+  units: [4, 1.6, 1]
+});

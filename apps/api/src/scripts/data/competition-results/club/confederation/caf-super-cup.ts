@@ -1,3 +1,4 @@
+import { expansionAliases, syncExpansionSources } from '../../../club-expansion-sources.js';
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
@@ -79,6 +80,7 @@ export const CAF_SUPER_CUP_EXPECTED_SCORES: Record<string, number> = {
   卡比利亚: 0.6
 };
 const SOURCE_CLUBS: Record<string, string> = {
+  ...expansionAliases('CAF'),
   'Al Ahly': '开罗国民',
   Zamalek: '扎马雷克',
   'TP Mazembe': '马赞姆贝',
@@ -478,4 +480,14 @@ export const CAF_SUPER_CUP_PATCHES: SeedCompetitionPatch[] = CAF_SUPER_CUP_FINAL
         : []
     )
   };
+});
+
+syncExpansionSources({
+  patches: CAF_SUPER_CUP_PATCHES,
+  metadata: CAF_SUPER_CUP_METADATA,
+  clubs: CAF_SUPER_CUP_CLUBS,
+  expected: CAF_SUPER_CUP_EXPECTED,
+  counts: CAF_SUPER_CUP_EXPECTED_COUNTS,
+  scores: CAF_SUPER_CUP_EXPECTED_SCORES,
+  units: [1.2, 0.6]
 });

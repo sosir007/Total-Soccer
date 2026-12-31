@@ -1,3 +1,4 @@
+import { expansionAliases, syncExpansionSources } from '../../../club-expansion-sources.js';
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
@@ -53,6 +54,7 @@ export const AFRICAN_CUP_WINNERS_CUP_EXPECTED_COUNTS: Record<string, [number, nu
   侯赛因德尔胜利竞技: [0, 1]
 };
 const SOURCE_CLUBS: Record<string, string> = {
+  ...expansionAliases('CAF'),
   'Al Ahly': '开罗国民',
   'Etoile du Sahel': '沙希尔星',
   'TP Mazembe': '马赞姆贝',
@@ -155,3 +157,11 @@ export const AFRICAN_CUP_WINNERS_CUP_PATCHES: SeedCompetitionPatch[] = FINALS.ma
     };
   }
 );
+
+syncExpansionSources({
+  patches: AFRICAN_CUP_WINNERS_CUP_PATCHES,
+  metadata: AFRICAN_CUP_WINNERS_CUP_METADATA,
+  clubs: AFRICAN_CUP_WINNERS_CUP_CLUBS,
+  expected: AFRICAN_CUP_WINNERS_CUP_EXPECTED,
+  counts: AFRICAN_CUP_WINNERS_CUP_EXPECTED_COUNTS
+});

@@ -1,3 +1,4 @@
+import { expansionAliases, syncExpansionSources } from '../../../club-expansion-sources.js';
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
@@ -165,6 +166,7 @@ export const ARAB_SUPER_CUP_EDITIONS: EditionRow[] = [
 ];
 
 const SOURCE_CLUBS: Record<string, string> = {
+  ...expansionAliases('ALL'),
   'WAC Casablanca (Morocco)': '卡萨布兰卡维达德',
   'Al-Shabab (Riyadh)': '利雅得青年',
   'Al-Hilal (Riyadh)': '利雅得新月',
@@ -209,4 +211,15 @@ export const ARAB_SUPER_CUP_PATCHES: SeedCompetitionPatch[] = ARAB_SUPER_CUP_EDI
         : []
     )
   };
+});
+
+syncExpansionSources({
+  patches: ARAB_SUPER_CUP_PATCHES,
+  metadata: ARAB_SUPER_CUP_METADATA,
+  clubs: ARAB_SUPER_CUP_CLUBS,
+  expected: ARAB_SUPER_CUP_EXPECTED,
+  counts: ARAB_SUPER_CUP_EXPECTED_COUNTS,
+  displayCounts: ARAB_SUPER_CUP_EXPECTED_DISPLAY_COUNTS,
+  scores: ARAB_SUPER_CUP_EXPECTED_SCORES,
+  units: [1, 0.5]
 });

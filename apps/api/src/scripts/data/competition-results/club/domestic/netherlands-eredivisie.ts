@@ -37,7 +37,7 @@ export const NETHERLANDS_EREDIVISIE_METADATA: CompetitionDataMetadata = {
     '2005-06 前三为 PSV、Ajax、Groningen；格罗宁根未入库，季军留空。2006-07 前三仍为 PSV、Ajax、AZ。2007-08 前三为 PSV、Twente、Ajax。',
     '2008-09 起不再举行这套争夺欧冠资格的附加赛；后续欧战资格附加赛不影响前三名。',
     '1958-59 前三均为库外球队，不建空荣誉届次；2026-27 仍进行中。',
-    '仅补已有俱乐部，库外球队名次留空；DOS 与 SC Enschede 的荣誉不转入乌德勒支或特温特。',
+    '仅补已有俱乐部，库外球队名次留空；按用户确认将 DOS 的 1957-58 冠军计入乌德勒支，前身归属保留在球队备注；SC Enschede 的荣誉不转入特温特。',
     '使用俱乐部国内一级联赛规则：基础冠亚季军 8 / 3.2 / 2，荷兰系数 0.65，实际 5.20 / 2.08 / 1.30；无规模或频率换算。'
   ]
 };
@@ -56,7 +56,7 @@ export const NETHERLANDS_EREDIVISIE_CLUBS: SeedClub[] = [
 const PODIUM_ROWS: Array<[season: string, champion: string, runnerUp: string, thirdPlace: string]> =
   [
     ['1956-57', '阿贾克斯', '', ''],
-    ['1957-58', '', '', '阿贾克斯'],
+    ['1957-58', '乌德勒支', '', '阿贾克斯'],
     ['1959-60', '阿贾克斯', '费耶诺德', '埃因霍温'],
     ['1960-61', '费耶诺德', '阿贾克斯', ''],
     ['1961-62', '费耶诺德', '埃因霍温', ''],

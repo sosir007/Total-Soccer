@@ -57,10 +57,10 @@ test('延期决赛保留所属赛季，1999-00跨世纪及同日不同届次不�
   assert.match(edition('2023-24').remark!, /29 Jun 2025/);
 });
 
-test('两队31条名次，维达德9冠7亚、拉贾9冠6亚，只有冠亚军', () => {
+test('10队92条名次，维达德9冠7亚、拉贾9冠6亚，只有冠亚军', () => {
   const standings = editions.flatMap((row) => row.standings);
-  assert.equal(standings.length, 31);
-  assert.equal(67 * 2 - standings.length, 103);
+  assert.equal(standings.length, 92);
+  assert.equal(67 * 2 - standings.length, 42);
   assert.deepEqual(winners('卡萨布兰卡维达德'), [
     '1969-70',
     '1977-78',
@@ -94,8 +94,19 @@ test('两队31条名次，维达德9冠7亚、拉贾9冠6亚，只有冠亚军',
   assert.ok(
     standings.every((row) => row.placement === 'CHAMPION' || row.placement === 'RUNNER_UP')
   );
-  assert.deepEqual([...new Set(standings.map((row) => row.clubName))].sort(), [
-    '卡萨布兰卡拉贾',
-    '卡萨布兰卡维达德'
-  ]);
+  assert.deepEqual(
+    [...new Set(standings.map((row) => row.clubName))].sort(),
+    [
+      '卡萨布兰卡拉贾',
+      '卡萨布兰卡维达德',
+      '拉巴特皇家武装',
+      '马格里布费斯',
+      '盖尼特拉竞技',
+      '马拉克奇',
+      '阿加迪尔哈萨尼亚',
+      '马格里布得土安',
+      '拉巴特联盟',
+      '贝尔卡内复兴'
+    ].sort()
+  );
 });

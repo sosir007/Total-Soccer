@@ -35,9 +35,15 @@ test('保留11个通行届次及真实结束年，取消届次不制造荣誉', 
   assert.ok(editions.every((e) => e.externalUrl && !e.externalUrl.includes('redlink')));
 });
 
-test('古河、读卖、一和映射现有实体，大宇皇家和取消届次不误归属', () => {
+test('古河、读卖、一和和大宇皇家映射正确，取消届次不误归属', () => {
   const entries = (name: string) => editions.find((e) => e.name === name)!.standings;
-  assert.deepEqual(entries('1986'), []);
+  assert.deepEqual(
+    entries('1986').map((row) => [row.placement, row.clubName]),
+    [
+      ['CHAMPION', '釜山IPark'],
+      ['RUNNER_UP', '拉巴特皇家武装']
+    ]
+  );
   assert.deepEqual(
     entries('1987').map((r) => [r.placement, r.clubName]),
     [
@@ -50,17 +56,23 @@ test('古河、读卖、一和映射现有实体，大宇皇家和取消届次�
   assert.match(entries('1988')[1].remark!, /Yomiuri/);
   assert.deepEqual(
     entries('1996').map((r) => [r.placement, r.clubName]),
-    [['CHAMPION', '城南FC']]
+    [
+      ['CHAMPION', '城南FC'],
+      ['RUNNER_UP', '奥兰多海盗']
+    ]
   );
   assert.match(entries('1996')[0].remark!, /Cheonan Ilhwa Chunma/);
   assert.deepEqual(
     entries('1992').map((r) => [r.placement, r.clubName]),
-    [['RUNNER_UP', '利雅得新月']]
+    [
+      ['CHAMPION', '非洲人'],
+      ['RUNNER_UP', '利雅得新月']
+    ]
   );
   assert.ok(!editions.flatMap((e) => e.standings).some((r) => r.clubName === '卡比利亚'));
 });
 
-test('1994和1997客场进球确定唯一冠军，11届仅关联12队8冠8亚', () => {
+test('1994和1997客场进球确定唯一冠军，11届关联18队11冠11亚', () => {
   const row = (season: string) => editions.find((e) => e.name === season)!;
   assert.deepEqual(
     row('1994').standings.map((r) => [r.placement, r.clubName]),
@@ -78,7 +90,7 @@ test('1994和1997客场进球确定唯一冠军，11届仅关联12队8冠8亚', 
   );
   assert.match(row('1994').remark!, /客场进球/);
   assert.match(row('1997').remark!, /客场进球/);
-  assert.equal(clubs.length, 12);
+  assert.equal(clubs.length, 18);
   const records = editions.flatMap((e) => e.standings);
   assert.deepEqual(
     [...new Set(records.map((r) => r.clubName))].sort(),
@@ -86,11 +98,11 @@ test('1994和1997客场进球确定唯一冠军，11届仅关联12队8冠8亚', 
   );
   assert.equal(
     editions.reduce((sum, e) => sum + 2 - e.standings.length, 0),
-    6
+    0
   );
   assert.deepEqual(
     ['CHAMPION', 'RUNNER_UP'].map((p) => records.filter((r) => r.placement === p).length),
-    [8, 8]
+    [11, 11]
   );
   for (const club of clubs) {
     const actual = ['CHAMPION', 'RUNNER_UP'].map(
@@ -101,7 +113,7 @@ test('1994和1997客场进球确定唯一冠军，11届仅关联12队8冠8亚', 
   }
   assert.equal(
     Object.values(scores).reduce((a, b) => a + b, 0),
-    24
+    33
   );
 });
 

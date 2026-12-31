@@ -122,6 +122,74 @@ const NOTTINGHAM_FOREST_UID = '692';
 const DERBY_COUNTY_UID = '645';
 const BORUSSIA_DORTMUND_UID = '907';
 const SCHALKE_04_UID = '920';
+const FC_UTRECHT_UID = '1010';
+const FEYENOORD_UID = '1013';
+
+const FC_UTRECHT_SEASON_LINKS = [
+  {
+    year: 1999,
+    season: '1998-99',
+    externalUrl: 'https://en.wikipedia.org/wiki/1998%E2%80%9399_Eredivisie',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 2000,
+    season: '1999-00',
+    externalUrl: 'https://en.wikipedia.org/wiki/1999%E2%80%932000_Eredivisie',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 2001,
+    season: '2000-01',
+    externalUrl: 'https://en.wikipedia.org/wiki/2000%E2%80%9301_FC_Utrecht_season',
+    remark: '球队赛季页'
+  },
+  {
+    year: 2002,
+    season: '2001-02',
+    externalUrl: 'https://en.wikipedia.org/wiki/2001%E2%80%9302_Eredivisie',
+    remark: '赛事赛季页'
+  },
+  {
+    year: 2003,
+    season: '2002-03',
+    externalUrl: 'https://en.wikipedia.org/wiki/2002%E2%80%9303_Eredivisie',
+    remark: '赛事赛季页'
+  }
+] as const;
+
+const FEYENOORD_SEASON_LINKS = [
+  {
+    year: 2004,
+    season: '2003-04',
+    externalUrl: 'https://en.wikipedia.org/wiki/2003%E2%80%9304_Feyenoord_season',
+    remark: '球队赛季页'
+  },
+  {
+    year: 2005,
+    season: '2004-05',
+    externalUrl: 'https://en.wikipedia.org/wiki/2004%E2%80%9305_Feyenoord_season',
+    remark: '球队赛季页'
+  },
+  {
+    year: 2006,
+    season: '2005-06',
+    externalUrl: 'https://en.wikipedia.org/wiki/2005%E2%80%9306_Feyenoord_season',
+    remark: '球队赛季页'
+  },
+  {
+    year: 2016,
+    season: '2015-16',
+    externalUrl: 'https://en.wikipedia.org/wiki/2015%E2%80%9316_Feyenoord_season',
+    remark: '球队赛季页'
+  },
+  {
+    year: 2017,
+    season: '2016-17',
+    externalUrl: 'https://en.wikipedia.org/wiki/2016%E2%80%9317_Feyenoord_season',
+    remark: '球队赛季页'
+  }
+] as const;
 
 const BORUSSIA_DORTMUND_SEASON_LINKS = [
   {
@@ -4701,6 +4769,8 @@ const KASHIWA_REYSOL_SEASON_LINKS = [
 ] as const;
 
 const CLUB_SEASON_LINK_SEEDS = [
+  { uid: FC_UTRECHT_UID, links: FC_UTRECHT_SEASON_LINKS },
+  { uid: FEYENOORD_UID, links: FEYENOORD_SEASON_LINKS },
   { uid: BORUSSIA_DORTMUND_UID, links: BORUSSIA_DORTMUND_SEASON_LINKS },
   { uid: SCHALKE_04_UID, links: SCHALKE_04_SEASON_LINKS },
   { uid: NOTTINGHAM_FOREST_UID, links: NOTTINGHAM_FOREST_SEASON_LINKS },

@@ -21,7 +21,7 @@ import {
 } from '../../../../data/competition-results/club/domestic/scotland-challenge-cup.js';
 
 const prisma = new PrismaClient();
-const expected = { editions: 34, standings: 22 };
+const expected = { editions: 34, standings: 28 };
 const placements = ['CHAMPION', 'RUNNER_UP'];
 
 function validateCounts(rows: Array<{ placement: string; clubName?: string }>) {
@@ -39,7 +39,7 @@ function validateCounts(rows: Array<{ placement: string; clubName?: string }>) {
   );
   assert.deepEqual(
     placements.map((placement) => rows.filter((row) => row.placement === placement).length),
-    [15, 7]
+    [17, 11]
   );
   assert.deepEqual(
     Object.fromEntries(
@@ -107,7 +107,7 @@ async function verify() {
   assert.equal(competition.editions.length, expected.editions);
   const rows = competition.editions.flatMap((edition) => edition.standings);
   assert.equal(rows.length, expected.standings);
-  assert.equal(new Set(rows.map((row) => row.clubId)).size, 7);
+  assert.equal(new Set(rows.map((row) => row.clubId)).size, 10);
   validateCounts(rows.map((row) => ({ placement: row.placement, clubName: row.club?.name })));
   const clubs = new Map(SCOTLAND_CHALLENGE_CUP_CLUBS.map((club) => [club.name, club.uid]));
   for (const source of SCOTLAND_CHALLENGE_CUP_PATCHES) {
@@ -144,7 +144,7 @@ async function verify() {
   assert.equal(sharedEdition?.standings[0].club?.name, '拉茨流浪者');
   await verifyRule();
   console.log(
-    '回读通过：苏格兰挑战杯34届，库内7队15冠7亚共22条，决赛外链及历史实体口径一致，正常分值0.5/0.25，共享冠军0.25。'
+    '回读通过：苏格兰挑战杯34届，库内10队17冠11亚共28条，决赛外链及历史实体口径一致，正常分值0.5/0.25，共享冠军0.25。'
   );
 }
 
@@ -271,7 +271,7 @@ async function main() {
     prisma,
     patches: SCOTLAND_CHALLENGE_CUP_PATCHES,
     expected,
-    completedMessage: '苏格兰挑战杯34届 / 库内7队22条冠亚军荣誉录入完成。'
+    completedMessage: '苏格兰挑战杯34届 / 库内10队28条冠亚军荣誉录入完成。'
   });
   await verify();
   assert.equal(await prisma.club.count(), before!.clubs, '不得新增俱乐部');

@@ -1,3 +1,4 @@
+import { expansionAliases, syncExpansionSources } from '../../../club-expansion-sources.js';
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
@@ -180,6 +181,7 @@ export const MOROCCO_THRONE_CUP_FINALS: FinalResult[] = [
 ];
 
 const CLUB_NAMES: Record<string, string> = {
+  ...expansionAliases('摩洛哥'),
   'WAC Casablanca': '卡萨布兰卡维达德',
   'Raja Casablanca': '卡萨布兰卡拉贾'
 };
@@ -231,3 +233,13 @@ export const MOROCCO_THRONE_CUP_PATCHES: SeedCompetitionPatch[] = MOROCCO_THRONE
     };
   }
 );
+
+syncExpansionSources({
+  patches: MOROCCO_THRONE_CUP_PATCHES,
+  metadata: MOROCCO_THRONE_CUP_METADATA,
+  clubs: MOROCCO_THRONE_CUP_CLUBS,
+  expected: MOROCCO_THRONE_CUP_EXPECTED,
+  counts: MOROCCO_THRONE_CUP_EXPECTED_COUNTS,
+  scores: MOROCCO_THRONE_CUP_EXPECTED_SCORES,
+  units: [1.5, 0.75]
+});

@@ -1,3 +1,4 @@
+import { expansionAliases, syncExpansionSources } from '../../../club-expansion-sources.js';
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
@@ -74,6 +75,7 @@ export const CAF_CHAMPIONS_LEAGUE_EXPECTED_SCORES: Record<string, number> = {
   USM阿尔及尔: 4.8
 };
 const SOURCE_CLUBS: Record<string, string> = {
+  ...expansionAliases('CAF'),
   'Al Ahly': '开罗国民',
   'Zamalek SC': '扎马雷克',
   'TP Englebert': '马赞姆贝',
@@ -243,3 +245,13 @@ export const CAF_CHAMPIONS_LEAGUE_PATCHES: SeedCompetitionPatch[] = CAF_CHAMPION
     };
   }
 );
+
+syncExpansionSources({
+  patches: CAF_CHAMPIONS_LEAGUE_PATCHES,
+  metadata: CAF_CHAMPIONS_LEAGUE_METADATA,
+  clubs: CAF_CHAMPIONS_LEAGUE_CLUBS,
+  expected: CAF_CHAMPIONS_LEAGUE_EXPECTED,
+  counts: CAF_CHAMPIONS_LEAGUE_EXPECTED_COUNTS,
+  scores: CAF_CHAMPIONS_LEAGUE_EXPECTED_SCORES,
+  units: [9.6, 4.8]
+});

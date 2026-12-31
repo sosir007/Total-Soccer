@@ -1,3 +1,4 @@
+import { expansionAliases, syncExpansionSources } from '../../../club-expansion-sources.js';
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
@@ -76,6 +77,7 @@ export const AFRO_ASIAN_CLUB_CHAMPIONSHIP_EXPECTED_SCORES: Record<string, number
   利雅得新月: 1
 };
 const SOURCE_CLUBS: Record<string, string> = {
+  ...expansionAliases('ALL'),
   Zamalek: '扎马雷克',
   'Al Ahly': '开罗国民',
   'ES Sétif': '塞蒂夫',
@@ -250,3 +252,13 @@ export const AFRO_ASIAN_CLUB_CHAMPIONSHIP_PATCHES: SeedCompetitionPatch[] =
       )
     };
   });
+
+syncExpansionSources({
+  patches: AFRO_ASIAN_CLUB_CHAMPIONSHIP_PATCHES,
+  metadata: AFRO_ASIAN_CLUB_CHAMPIONSHIP_METADATA,
+  clubs: AFRO_ASIAN_CLUB_CHAMPIONSHIP_CLUBS,
+  expected: AFRO_ASIAN_CLUB_CHAMPIONSHIP_EXPECTED,
+  counts: AFRO_ASIAN_CLUB_CHAMPIONSHIP_EXPECTED_COUNTS,
+  scores: AFRO_ASIAN_CLUB_CHAMPIONSHIP_EXPECTED_SCORES,
+  units: [2, 1]
+});

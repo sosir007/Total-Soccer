@@ -44,7 +44,13 @@ test('1992亚军归多哈阿拉伯人，2012-13科威特同名队和吉达国民
     [['CHAMPION', 'USM阿尔及尔']]
   );
   assert.match(row('2012-13').remark!, /科威特/);
-  assert.equal(row('2002').standings.length, 0);
+  assert.deepEqual(
+    row('2002').standings.map((r) => [r.placement, r.clubName]),
+    [
+      ['CHAMPION', '吉达国民'],
+      ['RUNNER_UP', '非洲人']
+    ]
+  );
   assert.match(row('2002').remark!, /Al-Ahli \(Jeddah\)/);
   assert.equal(
     editions.flatMap((e) => e.standings).filter((r) => r.clubName === '多哈阿拉伯人').length,
@@ -57,21 +63,21 @@ test('1992亚军归多哈阿拉伯人，2012-13科威特同名队和吉达国民
   );
 });
 
-test('14家现有球队16冠13亚29条45分，31个库外名次保留来源', () => {
+test('24家球队30冠20亚50条80分，10个库外名次保留来源', () => {
   const records = editions.flatMap((e) => e.standings);
-  assert.equal(clubs.length, 14);
-  assert.equal(records.length, 29);
+  assert.equal(clubs.length, 24);
+  assert.equal(records.length, 50);
   assert.deepEqual(
     [...new Set(records.map((r) => r.clubName))].sort(),
     clubs.map((c) => c.name).sort()
   );
   assert.deepEqual(
     ['CHAMPION', 'RUNNER_UP'].map((p) => records.filter((r) => r.placement === p).length),
-    [16, 13]
+    [30, 20]
   );
   assert.equal(
     editions.reduce((sum, e) => sum + 2 - e.standings.length, 0),
-    31
+    10
   );
   for (const club of clubs) {
     const actual = ['CHAMPION', 'RUNNER_UP'].map(
@@ -82,7 +88,7 @@ test('14家现有球队16冠13亚29条45分，31个库外名次保留来源', ()
   }
   assert.equal(
     Object.values(scores).reduce((a, b) => a + b, 0),
-    45
+    80
   );
   for (const season of [
     '1981-82',
@@ -96,7 +102,8 @@ test('14家现有球队16冠13亚29条45分，31个库外名次保留来源', ()
     '2003-04',
     '2017'
   ])
-    assert.match(editions.find((e) => e.name === season)!.remark!, /库外名次留空/);
+    if (editions.find((e) => e.name === season)!.standings.length < 2)
+      assert.match(editions.find((e) => e.name === season)!.remark!, /库外名次留空/);
 });
 
 test('早期循环赛只取前二，点球和两回合只计单一冠军，不扩录季殿军', () => {

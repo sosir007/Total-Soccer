@@ -4,6 +4,8 @@ import { createHash } from 'node:crypto';
 import { writeFile } from 'node:fs/promises';
 import { Prisma, PrismaClient } from '@prisma/client';
 import { CompetitionsService } from '../../../../../competitions/competitions.service.js';
+import { ClubsService } from '../../../../../clubs/clubs.service.js';
+import { CatalogStatsService } from '../../../../../common/catalog-stats.service.js';
 import type { PrismaService } from '../../../../../database/prisma.service.js';
 import { runCompetitionPatchSeed, runSeed } from '../../../../helpers/competition-seed.js';
 import {
@@ -44,7 +46,7 @@ function validateData() {
     patches.map((row) => row.year),
     [1959, 1961, 1962, 1963, 1975]
   );
-  assert.equal(patches.flatMap((row) => row.standings).length, 0);
+  assert.equal(patches.flatMap((row) => row.standings).length, 6);
   assert.equal(new Set(patches.map((row) => row.name)).size, 5);
 }
 
@@ -80,15 +82,8 @@ async function preflight(db: Db) {
     )
   );
   const clubs = await db.club.findMany({ where: { countryId: country.id } });
-  // 一旦新增五届相关球队，需先扩充本批映射，避免脚本悄悄漏补荣誉。
-  assert.deepEqual(
-    clubs.map((row) => [row.uid, row.name]).sort(),
-    [
-      ['1201001', '卡萨布兰卡维达德'],
-      ['1201011', '卡萨布兰卡拉贾']
-    ].sort(),
-    '摩洛哥球队已变化，请先核对库外名次映射'
-  );
+  for (const row of patches.flatMap((edition) => edition.standings))
+    assert.equal(clubs.filter((club) => club.name === row.clubName).length, 1, row.clubName);
   const competitions = await db.competition.findMany({
     where: {
       OR: [
@@ -100,7 +95,7 @@ async function preflight(db: Db) {
       ]
     },
     include: {
-      editions: { include: { standings: true } },
+      editions: { include: { standings: { include: { club: true } } } },
       scopeCountries: true,
       scopeConfederations: true
     }
@@ -115,7 +110,17 @@ async function preflight(db: Db) {
         patches.some((source) => source.name === edition.name),
         '出现计划外届次'
       );
-      assert.equal(edition.standings.length, 0, '本批已有名次，停止覆盖');
+      const source = patches.find((row) => row.name === edition.name)!;
+      for (const row of edition.standings)
+        assert.ok(
+          source.standings.some(
+            (expected) =>
+              expected.clubName === row.club?.name &&
+              expected.placement === row.placement &&
+              (expected.standingOrder ?? 0) === row.standingOrder
+          ),
+          '已有名次冲突'
+        );
     }
   }
   return { country, federation, existing };
@@ -123,7 +128,11 @@ async function preflight(db: Db) {
 
 // 对全部模型标量做稳定快照；只允许本赛事、五届和赛事国家关联发生变化。
 async function protectedDigest(db: Db) {
-  const target = await db.competition.findUnique({ where: { code }, select: { id: true } });
+  const target = await db.competition.findUnique({
+    where: { code },
+    select: { id: true, editions: { select: { id: true } } }
+  });
+  const clubNames = patches.flatMap((row) => row.standings.map((s) => s.clubName));
   const delegates = db as unknown as Record<
     string,
     { findMany: () => Promise<Record<string, unknown>[]> }
@@ -137,6 +146,28 @@ async function protectedDigest(db: Db) {
       if (target && ['CompetitionEdition', 'CompetitionScopeCountry'].includes(model.name)) {
         records = records.filter((row) => row.competitionId !== target.id);
       }
+      if (target && model.name === 'CompetitionStanding')
+        records = records.filter(
+          (row) => !target.editions.some((edition) => edition.id === row.editionId)
+        );
+      if (model.name === 'Club')
+        records = records.map((row) =>
+          clubNames.includes(String(row.name))
+            ? Object.fromEntries(
+                Object.entries(row).filter(
+                  ([key]) =>
+                    ![
+                      'updatedAt',
+                      'trophyCount',
+                      'championCount',
+                      'baseHonorScore',
+                      'bonusHonorScore',
+                      'honorScore'
+                    ].includes(key)
+                )
+              )
+            : row
+        );
       const normalized = records.map((row) => JSON.stringify(row)).sort();
       return [model.name, normalized];
     })
@@ -175,7 +206,10 @@ async function verify(db: Db) {
     ] as const) {
       assert.deepEqual(edition[key], source[key]);
     }
-    assert.equal(edition.standings.length, 0);
+    assert.deepEqual(
+      edition.standings.map((row) => [row.club?.name, row.placement]).sort(),
+      source.standings.map((row) => [row.clubName, row.placement]).sort()
+    );
   }
   const detail = await new CompetitionsService(db as PrismaService).findOne(existing.id);
   assert.equal(detail.editions.length, 5);
@@ -183,7 +217,7 @@ async function verify(db: Db) {
   assert.equal(detail.shortName, profile.shortName);
   assert.equal(detail.lifecycleStatus, 'DISCONTINUED');
   console.log(
-    '回读通过：摩洛超杯已停办，1959/1961/1962/1963/1975五届，0条关联荣誉，库外赛果保留。'
+    '回读通过：摩洛超杯已停办，1959/1961/1962/1963/1975五届，6条关联荣誉，其余赛果保留来源。'
   );
 }
 
@@ -213,12 +247,13 @@ async function main() {
     async (tx) => {
       const plan = await preflight(tx);
       if (!args.includes('--apply')) {
-        console.log(
-          '只读预检通过：仅录停办摩洛超杯及五届，10个已核库外名次保留来源，0条关联，不新建球队。'
-        );
+        console.log('只读预检通过：停办摩洛超杯五届，6条已核名次关联，其余保留来源，不新建球队。');
         return;
       }
-      if (plan.existing?.editions.length === 5) {
+      if (
+        plan.existing?.editions.length === 5 &&
+        plan.existing.editions.flatMap((row) => row.standings).length === expected.standings
+      ) {
         await verify(tx);
         console.log('已经录入，重复执行无写入。');
         return;
@@ -253,9 +288,28 @@ async function main() {
         validateOnly: false,
         completedMessage: '摩洛超杯五届录入完成。'
       });
+      const ids = (
+        await tx.club.findMany({
+          where: { name: { in: patches.flatMap((row) => row.standings.map((s) => s.clubName!)) } }
+        })
+      ).map((row) => row.id);
+      const catalog = new CatalogStatsService(tx as PrismaService);
+      const scores = await new ClubsService(tx as PrismaService, catalog)[
+        'getClubHonorSummaryStats'
+      ](ids);
+      const counts = await catalog.getClubStandingStats(ids);
+      for (const id of ids)
+        await tx.club.update({
+          where: { id },
+          data: {
+            ...scores.get(id),
+            trophyCount: counts.get(id)?.trophyCount ?? 0,
+            championCount: counts.get(id)?.championCount ?? 0
+          }
+        });
       await verify(tx);
       assert.equal(await protectedDigest(tx), before, '范围外数据变动，回滚');
-      console.log('边界校验通过：未新增俱乐部、名次或球员关联，原有荣誉及缓存不变。');
+      console.log('边界校验通过：未新增俱乐部或球员关联，范围外数据不变。');
     },
     { isolationLevel: 'Serializable', timeout: 60000 }
   );

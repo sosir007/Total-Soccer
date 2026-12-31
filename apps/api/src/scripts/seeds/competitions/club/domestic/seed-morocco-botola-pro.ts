@@ -53,7 +53,7 @@ function validateCounts(rows: Array<{ placement: string; clubName?: string }>) {
   assert.equal(rows.length, expected.standings);
   assert.deepEqual(
     placements.map((placement) => rows.filter((row) => row.placement === placement).length),
-    [35, 29, 24]
+    [65, 58, 50]
   );
   for (const club of clubs) {
     const actual = placements.map(
@@ -254,7 +254,7 @@ async function verify(db: Prisma.TransactionClient) {
   ]);
   assert.equal(detail.editions.length, expected.editions);
   assert.equal(summary.total, clubs.length);
-  assert.equal(round(summary.items.reduce((sum, r) => sum + r.honorScore, 0)), 210.4);
+  assert.equal(round(summary.items.reduce((sum, r) => sum + r.honorScore, 0)), 402.8);
   for (const row of summary.items) {
     assert.deepEqual([row.championCount, row.runnerUpCount, row.thirdPlaceCount], counts[row.name]);
     assert.equal(row.honorScore, scores[row.name]);
@@ -279,7 +279,7 @@ async function verify(db: Prisma.TransactionClient) {
       counts[club.name]
     );
   }
-  console.log('回读通过：MOROCCO_BOTOLA_PRO，79届、88条、210.4分；逐届名次及球队缓存一致。');
+  console.log('回读通过：MOROCCO_BOTOLA_PRO，79届、173条、402.8分；逐届名次及球队缓存一致。');
 }
 
 async function verifyList() {
@@ -312,7 +312,7 @@ async function main() {
             completedMessage: ''
           });
         console.log(
-          `预检通过：摩洛超79届88条、210.4分，现有俱乐部关联及规则一致，既有同义赛事${plan.existing ? 1 : 0}项。`
+          `预检通过：摩洛超79届173条、402.8分，现有俱乐部关联及规则一致，既有同义赛事${plan.existing ? 1 : 0}项。`
         );
         return;
       }
@@ -363,7 +363,7 @@ async function main() {
         patches,
         expected,
         validateOnly: false,
-        completedMessage: '摩洛超79届88条荣誉录入完成。'
+        completedMessage: '摩洛超79届173条荣誉录入完成。'
       });
       const client = tx as PrismaService;
       const catalog = new CatalogStatsService(client);

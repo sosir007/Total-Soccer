@@ -1,3 +1,4 @@
+import { expansionAliases, syncExpansionSources } from '../../../club-expansion-sources.js';
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
@@ -158,6 +159,7 @@ const FINAL_ROWS: Array<[season: string, champion: string, runnerUp: string]> = 
 ];
 
 const existingAliases: Record<string, string> = {
+  ...expansionAliases('苏格兰'),
   Rangers: '格拉斯哥流浪者',
   Celtic: '凯尔特人',
   Aberdeen: '阿伯丁',
@@ -231,3 +233,10 @@ export const SCOTLAND_LEAGUE_CUP_PATCHES: SeedCompetitionPatch[] = FINAL_ROWS.ma
     };
   }
 );
+
+syncExpansionSources({
+  patches: SCOTLAND_LEAGUE_CUP_PATCHES,
+  metadata: SCOTLAND_LEAGUE_CUP_METADATA,
+  clubs: SCOTLAND_LEAGUE_CUP_CLUBS,
+  counts: SCOTLAND_LEAGUE_CUP_EXPECTED_COUNTS
+});

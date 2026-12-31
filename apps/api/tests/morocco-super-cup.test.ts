@@ -19,7 +19,7 @@ test('只含用户确认的五届，各来源有争议的六个年份不授予�
   assert.equal(COMPETITION_SEEDS.filter((row) => row.key === 'morocco-super-cup').length, 1);
 });
 
-test('准确保留皇家武装四冠、青年队一冠及10个库外名次来源，不误映射维达德或拉贾', () => {
+test('准确保留皇家武装四冠、青年队一冠及剩余库外名次来源，不误映射维达德或拉贾', () => {
   assert.deepEqual(
     finals.map((row) => [row.year, row.champion, row.runnerUp, row.score]),
     [
@@ -30,7 +30,7 @@ test('准确保留皇家武装四冠、青年队一冠及10个库外名次来源
       [1975, 'SCC Mohammédia', 'MC Oujda', '1-0']
     ]
   );
-  assert.equal(editions.flatMap((row) => row.standings).length, 0);
+  assert.equal(editions.flatMap((row) => row.standings).length, 6);
   for (const row of editions) {
     const result = finals.find((item) => item.year === row.year)!;
     assert.ok(row.remark?.includes(result.champion));

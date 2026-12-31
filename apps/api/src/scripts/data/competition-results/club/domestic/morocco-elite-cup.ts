@@ -1,4 +1,5 @@
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
+import { expansionAliases, syncExpansionSources } from '../../../club-expansion-sources.js';
 import type { SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
 
@@ -71,8 +72,17 @@ export const MOROCCO_ELITE_CUP_PATCHES: SeedCompetitionPatch[] = MOROCCO_ELITE_C
     ]
       .filter(Boolean)
       .join(' '),
-    standings:
-      champion === 'Wydad AC'
+    standings: [
+      ...(expansionAliases('摩洛哥')[runnerUp]
+        ? [
+            {
+              placement: CompetitionStandingPlacement.RUNNER_UP,
+              clubName: expansionAliases('摩洛哥')[runnerUp],
+              remark: '历史精英杯，仅展示0分。'
+            }
+          ]
+        : []),
+      ...(champion === 'Wydad AC'
         ? [
             {
               placement: CompetitionStandingPlacement.CHAMPION,
@@ -80,6 +90,9 @@ export const MOROCCO_ELITE_CUP_PATCHES: SeedCompetitionPatch[] = MOROCCO_ELITE_C
               remark: '来源Wydad AC；历史精英杯仅展示，0分，不计入冠军数或奖杯数。'
             }
           ]
-        : []
+        : [])
+    ]
   })
 );
+
+syncExpansionSources({ patches: MOROCCO_ELITE_CUP_PATCHES, metadata: MOROCCO_ELITE_CUP_METADATA });

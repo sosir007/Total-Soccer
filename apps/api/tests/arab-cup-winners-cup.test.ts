@@ -32,7 +32,10 @@ test('多哈联合归加拉法，苏丹新月及库外奥林匹克不误绑给�
     [['CHAMPION', '加拉法']]
   );
   assert.match(edition('1999').standings[0].remark!, /Al-Ittihad \(Doha\)/);
-  assert.equal(edition('2001').standings.length, 0);
+  assert.deepEqual(
+    edition('2001').standings.map((r) => [r.placement, r.clubName]),
+    [['RUNNER_UP', '恩图曼新月']]
+  );
   assert.match(edition('2001').remark!, /Omdurman, Sudan/);
   assert.equal(edition('1991').standings.length, 0);
   assert.equal(edition('1993').standings.length, 0);
@@ -47,16 +50,16 @@ test('多哈联合归加拉法，苏丹新月及库外奥林匹克不误绑给�
   );
 });
 
-test('8家既有球队5冠5亚10条，仅算其他二级冠亚军7.5分', () => {
+test('10家球队6冠6亚12条，其他二级冠亚军9分', () => {
   const standings = editions.flatMap((row) => row.standings);
-  assert.equal(clubs.length, 8);
-  assert.equal(standings.length, 10);
-  assert.equal(editions.length * 2 - standings.length, 14);
+  assert.equal(clubs.length, 10);
+  assert.equal(standings.length, 12);
+  assert.equal(editions.length * 2 - standings.length, 12);
   assert.deepEqual(
     ['CHAMPION', 'RUNNER_UP'].map(
       (placement) => standings.filter((r) => r.placement === placement).length
     ),
-    [5, 5]
+    [6, 6]
   );
   for (const club of clubs) {
     const actual = ['CHAMPION', 'RUNNER_UP'].map(
@@ -68,7 +71,7 @@ test('8家既有球队5冠5亚10条，仅算其他二级冠亚军7.5分', () => 
   }
   assert.equal(
     Object.values(scores).reduce((sum, score) => sum + score, 0),
-    7.5
+    9
   );
   assert.ok(
     editions.every((row) => row.standingMode === 'FINAL_ONLY' && row.includeInStats === true)

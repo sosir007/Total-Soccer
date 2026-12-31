@@ -64,19 +64,37 @@ test('总索引错误不覆盖逐季最终榜，1986-87不把预赛第三当全�
     'Raja CA'
   ]);
   assert.match(edition('1973-74').remark!, /FUS第十/);
-  assert.equal(edition('1986-87').standings.length, 0);
+  assert.deepEqual(
+    edition('1986-87').standings.map((r) => [r.placement, r.clubName]),
+    [
+      ['CHAMPION', '拉巴特皇家武装'],
+      ['RUNNER_UP', '马拉克奇'],
+      ['THIRD_PLACE', '拉巴特联盟']
+    ]
+  );
   assert.match(edition('1986-87').remark!, /拉贾第五、维达德第六/);
   assert.ok(has('2017-18', '卡萨布兰卡维达德', 'RUNNER_UP'));
 });
 
-test('仅现有两队88条，独立后库外131条保留来源；冠亚季计分及年份准确', () => {
+test('库内10队173条，独立后库外46条保留来源；冠亚季计分及年份准确', () => {
   const standings = editions.flatMap((row) => row.standings);
-  assert.equal(standings.length, 88);
-  assert.equal(podiums.length * 3 - (standings.length - historicalEditions.length), 131);
-  assert.deepEqual([...new Set(standings.map((row) => row.clubName))].sort(), [
-    '卡萨布兰卡拉贾',
-    '卡萨布兰卡维达德'
-  ]);
+  assert.equal(standings.length, 173);
+  assert.equal(podiums.length * 3 - (standings.length - historicalEditions.length), 46);
+  assert.deepEqual(
+    [...new Set(standings.map((row) => row.clubName))].sort(),
+    [
+      '卡萨布兰卡拉贾',
+      '卡萨布兰卡维达德',
+      '拉巴特皇家武装',
+      '马格里布费斯',
+      '盖尼特拉竞技',
+      '马拉克奇',
+      '阿加迪尔哈萨尼亚',
+      '马格里布得土安',
+      '拉巴特联盟',
+      '贝尔卡内复兴'
+    ].sort()
+  );
   for (const club of Object.keys(counts)) {
     const actual = ['CHAMPION', 'RUNNER_UP', 'THIRD_PLACE'].map(
       (placement) =>
@@ -89,6 +107,6 @@ test('仅现有两队88条，独立后库外131条保留来源；冠亚季计分
     );
   }
   assert.ok(has('2025-26', '卡萨布兰卡拉贾', 'THIRD_PLACE'));
-  assert.equal(edition('2025-26').standings.length, 1);
-  assert.match(edition('2025-26').remark!, /MAS Fès/);
+  assert.equal(edition('2025-26').standings.length, 3);
+  assert.match(edition('2025-26').remark!, /MAS/);
 });

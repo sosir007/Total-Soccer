@@ -1,3 +1,4 @@
+import { expansionAliases, syncExpansionSources } from '../../../club-expansion-sources.js';
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
@@ -102,6 +103,7 @@ const FINAL_ROWS: Array<[season: string, champion: string, runnerUp: string]> = 
 ];
 
 const existingAliases: Record<string, string> = {
+  ...expansionAliases('苏格兰'),
   Falkirk: '福尔柯克',
   'Raith Rovers': '拉茨流浪者',
   'Hamilton Accies': '汉密尔顿学院',
@@ -196,3 +198,10 @@ export const SCOTLAND_CHALLENGE_CUP_PATCHES: SeedCompetitionPatch[] = FINAL_ROWS
     };
   }
 );
+
+syncExpansionSources({
+  patches: SCOTLAND_CHALLENGE_CUP_PATCHES,
+  metadata: SCOTLAND_CHALLENGE_CUP_METADATA,
+  clubs: SCOTLAND_CHALLENGE_CUP_CLUBS,
+  counts: SCOTLAND_CHALLENGE_CUP_EXPECTED_COUNTS
+});

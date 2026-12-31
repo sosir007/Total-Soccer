@@ -1,3 +1,4 @@
+import { expansionAliases, syncExpansionSources } from '../../../club-expansion-sources.js';
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
@@ -310,6 +311,7 @@ const FINAL_ROWS: FinalRow[] = [
 ];
 
 const existingAliases: Record<string, string> = {
+  ...expansionAliases('AFC'),
   'Al-Hilal': '利雅得新月',
   'Pohang Steelers': '浦项制铁',
   'Urawa Red Diamonds': '浦和红钻',
@@ -410,4 +412,11 @@ export const AFC_CHAMPIONS_LEAGUE_ELITE_PATCHES: SeedCompetitionPatch[] = FINAL_
         : [];
     })
   };
+});
+
+syncExpansionSources({
+  patches: AFC_CHAMPIONS_LEAGUE_ELITE_PATCHES,
+  metadata: AFC_CHAMPIONS_LEAGUE_ELITE_METADATA,
+  clubs: AFC_CHAMPIONS_LEAGUE_ELITE_CLUBS,
+  counts: AFC_CHAMPIONS_LEAGUE_ELITE_EXPECTED_COUNTS
 });

@@ -21,13 +21,13 @@ import {
 } from '../../../../data/competition-results/club/domestic/scotland-premiership.js';
 
 const prisma = new PrismaClient();
-const expected = { editions: 129, standings: 357 };
+const expected = { editions: 129, standings: 367 };
 const placements = ['CHAMPION', 'RUNNER_UP', 'THIRD_PLACE'];
 
 function validateCounts(rows: Array<{ placement: string; clubName?: string }>) {
   assert.deepEqual(
     placements.map((placement) => rows.filter((row) => row.placement === placement).length),
-    [127, 123, 107]
+    [130, 123, 114]
   );
   assert.deepEqual(
     Object.fromEntries(
@@ -95,7 +95,7 @@ async function verify() {
   assert.equal(competition.editions.length, expected.editions);
   const rows = competition.editions.flatMap((edition) => edition.standings);
   assert.equal(rows.length, expected.standings);
-  assert.equal(new Set(rows.map((row) => row.clubId)).size, 11);
+  assert.equal(new Set(rows.map((row) => row.clubId)).size, 15);
   validateCounts(rows.map((row) => ({ placement: row.placement, clubName: row.club?.name })));
   const clubs = new Map(SCOTLAND_PREMIERSHIP_CLUBS.map((club) => [club.name, club.uid]));
   for (const source of SCOTLAND_PREMIERSHIP_PATCHES) {
@@ -130,7 +130,7 @@ async function verify() {
   }
   await verifyRule();
   console.log(
-    '回读通过：苏超129届，库内11队127冠123亚107季共357条，赛季外链及特殊名次一致，正常分值4/1.6/1，共享冠军2分，并列季军0.5分。'
+    '回读通过：苏超129届，库内15队130冠123亚114季共367条，赛季外链及特殊名次一致，正常分值4/1.6/1，共享冠军2分，并列季军0.5分。'
   );
 }
 
@@ -248,7 +248,7 @@ async function main() {
     prisma,
     patches: SCOTLAND_PREMIERSHIP_PATCHES,
     expected,
-    completedMessage: '苏超129届 / 库内11队357条冠亚季军荣誉录入完成。'
+    completedMessage: '苏超129届 / 库内15队367条冠亚季军荣誉录入完成。'
   });
   await verify();
   assert.equal(await prisma.club.count(), before!.clubs, '不得新增俱乐部');

@@ -1,4 +1,5 @@
 import { CHILE_BOSNIA_CLUB_SEEDS } from './chile-bosnia-club-seeds.js';
+import { AFRICA_ASIA_SCOTLAND_CLUB_SEEDS } from './africa-asia-scotland-club-seeds.js';
 import { QATAR_BALKAN_CLUB_SEEDS } from './qatar-balkan-club-seeds.js';
 import { ROMANIAN_CLUB_SEEDS } from './romanian-club-seeds.js';
 import { TURKISH_ADDITIONAL_CLUB_SEEDS } from './turkish-club-seeds.js';
@@ -19,19 +20,7 @@ export type ManualClubSeed = Omit<SeedClub, 'uid'> & {
 };
 
 export const MANUAL_CLUB_SEEDS: ManualClubSeed[] = [
-  {
-    uid: '9000000101',
-    importKey: 'manual-club:montebelluna',
-    name: '蒙特贝卢纳',
-    englishName: 'Calcio Montebelluna',
-    alias: '蒙泰贝卢纳',
-    countryName: '意大利',
-    confederationCode: 'UEFA',
-    visibleInCatalog: true,
-    externalUrl: 'https://en.wikipedia.org/wiki/Calcio_Montebelluna',
-    remark:
-      '用户授权使用站内临时UID 9000000101，非已核实的FM UID。1970-71意大利业余杯（Coppa Italia Dilettanti）冠军；该赛事尚未入库，不映射为意大利杯。来源：https://en.wikipedia.org/wiki/Calcio_Montebelluna'
-  },
+  ...AFRICA_ASIA_SCOTLAND_CLUB_SEEDS,
   ...CHILE_BOSNIA_CLUB_SEEDS.filter((club) => club.name !== '圣地亚哥早晨'),
   SANTIAGO_MORNING_CLUB_SEED,
   ...GREECE_EXPANSION_CLUB_SEEDS,

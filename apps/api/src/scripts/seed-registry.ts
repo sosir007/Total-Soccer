@@ -10,6 +10,24 @@ export type SeedRegistryItem = {
 
 export const COMPETITION_SEEDS: SeedRegistryItem[] = [
   {
+    key: 'paraguay-cup',
+    label: '巴拉圭杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-paraguay-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/paraguay-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'paraguay-primera-division',
+    label: '巴拉圭足球甲级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-paraguay-primera-division.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/paraguay-primera-division.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
     key: 'arab-super-cup',
     label: '阿拉伯超级杯',
     file: 'src/scripts/seeds/competitions/club/global/seed-arab-super-cup.ts',

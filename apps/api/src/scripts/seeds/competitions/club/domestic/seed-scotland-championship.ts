@@ -21,13 +21,13 @@ import {
 } from '../../../../data/competition-results/club/domestic/scotland-championship.js';
 
 const prisma = new PrismaClient();
-const expected = { editions: 120, standings: 119 };
+const expected = { editions: 120, standings: 154 };
 const placements = ['CHAMPION', 'RUNNER_UP', 'THIRD_PLACE'];
 
 function validateCounts(rows: Array<{ placement: string; clubName?: string }>) {
   assert.deepEqual(
     placements.map((placement) => rows.filter((row) => row.placement === placement).length),
-    [47, 37, 35]
+    [64, 46, 44]
   );
   assert.deepEqual(
     Object.fromEntries(
@@ -145,7 +145,7 @@ async function verify() {
   assert.equal(competition.editions.length, expected.editions);
   const rows = competition.editions.flatMap((edition) => edition.standings);
   assert.equal(rows.length, expected.standings);
-  assert.equal(new Set(rows.map((row) => row.clubId)).size, 11);
+  assert.equal(new Set(rows.map((row) => row.clubId)).size, 15);
   validateCounts(rows.map((row) => ({ placement: row.placement, clubName: row.club?.name })));
   const clubs = new Map(SCOTLAND_CHAMPIONSHIP_CLUBS.map((club) => [club.name, club.uid]));
   for (const source of SCOTLAND_CHAMPIONSHIP_PATCHES) {
@@ -180,7 +180,7 @@ async function verify() {
   }
   await verifyRule();
   console.log(
-    '回读通过：苏冠120届，库内11队47冠37亚35季共119条，赛季外链及特殊名次一致，正常分值1/0.4/0.25，共享冠军0.5分，并列季军原始分0.125。'
+    '回读通过：苏冠120届，库内15队64冠46亚44季共154条，赛季外链及特殊名次一致，正常分值1/0.4/0.25，共享冠军0.5分，并列季军原始分0.125。'
   );
 }
 
@@ -303,7 +303,7 @@ async function main() {
     prisma,
     patches: SCOTLAND_CHAMPIONSHIP_PATCHES,
     expected,
-    completedMessage: '苏冠120届 / 库内11队119条冠亚季军荣誉录入完成。'
+    completedMessage: '苏冠120届 / 库内15队154条冠亚季军荣誉录入完成。'
   });
   await verify();
   assert.equal(await prisma.club.count(), before!.clubs, '不得新增俱乐部');

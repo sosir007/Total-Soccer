@@ -21,7 +21,7 @@ import {
 } from '../../../../data/competition-results/club/domestic/scotland-cup.js';
 
 const prisma = new PrismaClient();
-const expected = { editions: 140, standings: 215 };
+const expected = { editions: 140, standings: 235 };
 const placements = ['CHAMPION', 'RUNNER_UP'];
 
 function validateCounts(rows: Array<{ placement: string; clubName?: string }>) {
@@ -34,7 +34,7 @@ function validateCounts(rows: Array<{ placement: string; clubName?: string }>) {
   );
   assert.deepEqual(
     placements.map((placement) => rows.filter((row) => row.placement === placement).length),
-    [116, 99]
+    [124, 111]
   );
   assert.deepEqual(
     Object.fromEntries(
@@ -102,7 +102,7 @@ async function verify() {
   assert.equal(competition.editions.length, expected.editions);
   const rows = competition.editions.flatMap((edition) => edition.standings);
   assert.equal(rows.length, expected.standings);
-  assert.equal(new Set(rows.map((row) => row.clubId)).size, 13);
+  assert.equal(new Set(rows.map((row) => row.clubId)).size, 17);
   validateCounts(rows.map((row) => ({ placement: row.placement, clubName: row.club?.name })));
   const clubs = new Map(SCOTLAND_CUP_CLUBS.map((club) => [club.name, club.uid]));
   for (const source of SCOTLAND_CUP_PATCHES) {
@@ -134,7 +134,7 @@ async function verify() {
   }
   await verifyRule();
   console.log(
-    '回读通过：苏格兰杯140届，库内13队116冠99亚共215条，决赛外链及历史实体口径一致，实际分值1.5/0.75。'
+    '回读通过：苏格兰杯140届，库内17队124冠111亚共235条，决赛外链及历史实体口径一致，实际分值1.5/0.75。'
   );
 }
 
@@ -252,7 +252,7 @@ async function main() {
     prisma,
     patches: SCOTLAND_CUP_PATCHES,
     expected,
-    completedMessage: '苏格兰杯140届 / 库内13队215条冠亚军荣誉录入完成。'
+    completedMessage: '苏格兰杯140届 / 库内17队235条冠亚军荣誉录入完成。'
   });
   await verify();
   assert.equal(await prisma.club.count(), before!.clubs, '不得新增俱乐部');

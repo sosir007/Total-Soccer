@@ -1,3 +1,4 @@
+import { expansionAliases, syncExpansionSources } from '../../../club-expansion-sources.js';
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
@@ -220,6 +221,7 @@ const PODIUM_ROWS: Array<
 ];
 
 const existingAliases: Record<string, string> = {
+  ...expansionAliases('苏格兰'),
   Falkirk: '福尔柯克',
   Hibernian: '希伯尼安',
   Dundee: '邓迪FC',
@@ -452,3 +454,10 @@ export const SCOTLAND_CHAMPIONSHIP_PATCHES: SeedCompetitionPatch[] = PODIUM_ROWS
     };
   }
 );
+
+syncExpansionSources({
+  patches: SCOTLAND_CHAMPIONSHIP_PATCHES,
+  metadata: SCOTLAND_CHAMPIONSHIP_METADATA,
+  clubs: SCOTLAND_CHAMPIONSHIP_CLUBS,
+  counts: SCOTLAND_CHAMPIONSHIP_EXPECTED_COUNTS
+});

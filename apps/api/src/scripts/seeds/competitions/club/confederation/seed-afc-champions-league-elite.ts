@@ -21,7 +21,7 @@ import {
 } from '../../../../data/competition-results/club/confederation/afc-champions-league-elite.js';
 
 const prisma = new PrismaClient();
-const expected = { editions: 44, standings: 60 };
+const expected = { editions: 44, standings: 68 };
 const placements = ['CHAMPION', 'RUNNER_UP', 'THIRD_PLACE', 'FOURTH_PLACE'];
 const profile = {
   name: metadata.name,
@@ -48,10 +48,10 @@ const profile = {
 
 function validateCounts(rows: Array<{ placement: string; clubName?: string }>) {
   assert.equal(rows.length, expected.standings);
-  assert.equal(new Set(rows.map((row) => row.clubName)).size, 23);
+  assert.equal(new Set(rows.map((row) => row.clubName)).size, 28);
   assert.deepEqual(
     placements.map((placement) => rows.filter((row) => row.placement === placement).length),
-    [29, 22, 6, 3]
+    [33, 26, 6, 3]
   );
   assert.deepEqual(
     Object.fromEntries(

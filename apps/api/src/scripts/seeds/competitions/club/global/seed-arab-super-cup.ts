@@ -246,7 +246,7 @@ async function verify(db: Db) {
   ]);
   assert.equal(detail.editions.length, expected.editions);
   assert.equal(summary.total, clubs.filter((club) => scores[club.name] > 0).length);
-  assert.equal(round(summary.items.reduce((n, r) => n + r.honorScore, 0)), 7);
+  assert.equal(round(summary.items.reduce((n, r) => n + r.honorScore, 0)), 8.5);
   assert.ok(!summary.items.some((row) => row.name === '卡萨布兰卡维达德'));
   for (const row of summary.items) {
     assert.deepEqual([row.championCount, row.runnerUpCount], counts[row.name], row.name);
@@ -283,7 +283,7 @@ async function verify(db: Db) {
     }
   }
   console.log(
-    '回读通过：阿拉伯超级杯8届、6队10条；常规8条7分，1992两条仅展示；球队详情及缓存一致。'
+    '回读通过：阿拉伯超级杯8届、8队12条；常规10条8.5分，1992两条仅展示；球队详情及缓存一致。'
   );
 }
 
@@ -309,7 +309,7 @@ function validateDataset() {
   assert.equal(records.length, expected.standings);
   assert.deepEqual(
     placements.map((placement) => records.filter((r) => r.placement === placement).length),
-    [7, 3]
+    [8, 4]
   );
   for (const club of clubs)
     assert.deepEqual(
@@ -328,7 +328,7 @@ function validateDataset() {
       counts[club.name]
     );
   assert.equal(patches.filter((row) => row.includeInStats).length, 7);
-  assert.equal(countedRecords.length, 8);
+  assert.equal(countedRecords.length, 10);
 }
 
 async function main() {
@@ -347,7 +347,7 @@ async function main() {
       const plan = await preflight(tx);
       if (!args.includes('--apply')) {
         console.log(
-          `只读预检通过：8届10条，6家既有球队，常规7分与1992仅展示；同义赛事${plan.existing ? 1 : 0}项。`
+          `只读预检通过：8届12条，8家既有球队，常规8.5分与1992仅展示；同义赛事${plan.existing ? 1 : 0}项。`
         );
         return;
       }
@@ -408,7 +408,7 @@ async function main() {
         patches,
         expected,
         validateOnly: false,
-        completedMessage: '阿拉伯超级杯8届10条荣誉录入完成（1992两条仅展示）。'
+        completedMessage: '阿拉伯超级杯8届12条荣誉录入完成（1992两条仅展示）。'
       });
       const computed = await service['getClubHonorSummaryStats'](ids);
       const stats = await catalog.getClubStandingStats(ids);
@@ -453,7 +453,7 @@ async function main() {
       await verify(tx);
       assert.equal(await protectedDigest(tx, ids), before, '范围外数据发生变化，回滚');
       console.log(
-        '边界核验通过：仅新增阿拉伯超级杯及同步6队统计，维达德仅展示且缓存不变，球队资料、其他赛事及球员关联均未变。'
+        '边界核验通过：仅新增阿拉伯超级杯及同步8队统计，维达德仅展示且缓存不变，球队资料、其他赛事及球员关联均未变。'
       );
     },
     { isolationLevel: 'Serializable', timeout: 60000 }

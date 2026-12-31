@@ -49,7 +49,7 @@ async function main() {
     dataComplete: false,
     dataUpdatedAt: new Date('2026-11-26T00:00:00.000Z'),
     dataRemark:
-      '已核对库内四家俱乐部全国前三名，录入 29 届 / 42 条；库外球队留空。1939-40 战时冠军按通行累计计入；1944-45 停赛，不建荣誉。',
+      '已核对库内五家俱乐部全国前三名，录入 29 届 / 43 条；含用户确认计入乌德勒支的 1953-54 亚军。库外球队留空。1939-40 战时冠军按通行累计计入；1944-45 停赛，不建荣誉。',
     enabled: true,
     includeInStats: true,
     sortOrder: 7840
@@ -70,7 +70,7 @@ async function main() {
     scope: { countryNames: ['荷兰'] },
     editions: validateOnly ? NETHERLANDS_FOOTBALL_CHAMPIONSHIP_PATCHES : [],
     buildStandings: (edition) => edition.standings,
-    expected: validateOnly ? { editions: 29, standings: 42 } : { editions: 0, standings: 0 },
+    expected: validateOnly ? { editions: 29, standings: 43 } : { editions: 0, standings: 0 },
     allowPartialStandings: true,
     validateOnly,
     completedMessage: '荷兰足球锦标赛赛事本体已建立。'
@@ -80,8 +80,8 @@ async function main() {
   await runCompetitionPatchSeed({
     prisma,
     patches: NETHERLANDS_FOOTBALL_CHAMPIONSHIP_PATCHES,
-    expected: { editions: 29, standings: 42 },
-    completedMessage: '荷兰足球锦标赛录入完成：29 届 / 42 条荣誉。'
+    expected: { editions: 29, standings: 43 },
+    completedMessage: '荷兰足球锦标赛录入完成：29 届 / 43 条荣誉。'
   });
 }
 

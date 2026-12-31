@@ -56,40 +56,44 @@ test('2021年两届独立建档，延期届不重复、不折半且月份正确�
   assert.ok(rows.every((e) => e.championShare === null && e.championGroupKey === null));
 });
 
-test('只关联九队40条，卡比利亚只有1996亚军，库外30条保留结果', () => {
+test('关联21队63条，卡比利亚只有1996亚军，库外7条保留结果', () => {
   const records = editions.flatMap((e) => e.standings);
-  assert.equal(clubs.length, 9);
+  assert.equal(clubs.length, 21);
   assert.deepEqual(
     [...new Set(records.map((r) => r.clubName))].sort(),
     clubs.map((c) => c.name).sort()
   );
   assert.equal(
     editions.reduce((sum, e) => sum + 2 - e.standings.length, 0),
-    30
+    7
   );
   assert.deepEqual(
     editions
       .filter((e) => e.standings.some((r) => r.clubName === '卡比利亚'))
-      .map((e) => [e.name, e.standings[0].placement]),
+      .map((e) => [e.name, e.standings.find((row) => row.clubName === '卡比利亚')!.placement]),
     [['1996', 'RUNNER_UP']]
   );
   assert.deepEqual(
     editions.find((e) => e.name === '2026')!.standings.map((r) => [r.placement, r.clubName]),
-    [['CHAMPION', 'USM阿尔及尔']]
+    [
+      ['CHAMPION', 'USM阿尔及尔'],
+      ['RUNNER_UP', '马梅洛迪日落']
+    ]
   );
-  for (const year of ['1995', '1999', '2005', '2012', '2025']) {
+  for (const year of ['1995']) {
     const row = editions.find((e) => e.name === year)!;
-    assert.equal(row.standings.length, 0);
+    assert.equal(row.standings.length, 1);
+    assert.equal(row.standings[0].clubName, '突尼斯希望');
     assert.match(row.remark!, /库外名次留空/);
   }
 });
 
-test('24冠16亚38.4分，开罗国民八冠四亚，决赛点球不构成并列冠军', () => {
+test('33冠30亚57.6分，开罗国民八冠四亚，决赛点球不构成并列冠军', () => {
   const records = editions.flatMap((e) => e.standings);
-  assert.equal(records.length, 40);
+  assert.equal(records.length, 63);
   assert.deepEqual(
     ['CHAMPION', 'RUNNER_UP'].map((p) => records.filter((r) => r.placement === p).length),
-    [24, 16]
+    [33, 30]
   );
   assert.ok(
     editions.every(
@@ -106,7 +110,7 @@ test('24冠16亚38.4分，开罗国民八冠四亚，决赛点球不构成并列
     assert.deepEqual(actual, counts[club.name]);
     assert.equal(Math.round((actual[0] * 1.2 + actual[1] * 0.6) * 100) / 100, scores[club.name]);
   }
-  assert.equal(Math.round(Object.values(scores).reduce((sum, n) => sum + n, 0) * 100) / 100, 38.4);
+  assert.equal(Math.round(Object.values(scores).reduce((sum, n) => sum + n, 0) * 100) / 100, 57.6);
   assert.deepEqual(
     editions
       .filter((e) =>

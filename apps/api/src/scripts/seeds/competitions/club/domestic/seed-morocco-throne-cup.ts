@@ -49,11 +49,11 @@ const profile = {
 function validateCounts(rows: Array<{ placement: string; clubName?: string }>) {
   assert.equal(patches.length, expected.editions);
   assert.equal(new Set(patches.map((row) => row.name)).size, expected.editions);
-  assert.equal(new Set(patches.map((row) => row.season)).size, 68);
+  assert.equal(new Set(patches.map((row) => row.season)).size, 10);
   assert.equal(rows.length, expected.standings);
   assert.deepEqual(
     placements.map((placement) => rows.filter((row) => row.placement === placement).length),
-    [18, 13]
+    [50, 42]
   );
   for (const club of clubs) {
     const actual = placements.map(
@@ -248,7 +248,7 @@ async function verify(db: Prisma.TransactionClient) {
   ]);
   assert.equal(detail.editions.length, expected.editions);
   assert.equal(summary.total, clubs.length);
-  assert.equal(round(summary.items.reduce((sum, r) => sum + r.honorScore, 0)), 36.75);
+  assert.equal(round(summary.items.reduce((sum, r) => sum + r.honorScore, 0)), 106.5);
   for (const row of summary.items) {
     assert.deepEqual([row.championCount, row.runnerUpCount], counts[row.name]);
     assert.equal(row.honorScore, scores[row.name]);
@@ -274,7 +274,7 @@ async function verify(db: Prisma.TransactionClient) {
     );
   }
   console.log(
-    '回读通过：MOROCCO_THRONE_CUP，68季（67届完赛）、31条、36.75分；逐届名次及球队缓存一致。'
+    '回读通过：MOROCCO_THRONE_CUP，68季（67届完赛）、92条、106.5分；逐届名次及球队缓存一致。'
   );
 }
 
@@ -308,7 +308,7 @@ async function main() {
             completedMessage: ''
           });
         console.log(
-          `预检通过：摩洛杯68季（67届完赛）31条、36.75分，现有俱乐部关联及规则一致，既有同义赛事${plan.existing ? 1 : 0}项。`
+          `预检通过：摩洛杯68季（67届完赛）92条、106.5分，现有俱乐部关联及规则一致，既有同义赛事${plan.existing ? 1 : 0}项。`
         );
         return;
       }
@@ -359,7 +359,7 @@ async function main() {
         patches,
         expected,
         validateOnly: false,
-        completedMessage: '摩洛杯68季31条荣誉录入完成。'
+        completedMessage: '摩洛杯68季92条荣誉录入完成。'
       });
       const client = tx as PrismaService;
       const catalog = new CatalogStatsService(client);

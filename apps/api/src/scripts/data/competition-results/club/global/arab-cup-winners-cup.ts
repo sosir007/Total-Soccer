@@ -1,3 +1,4 @@
+import { expansionAliases, syncExpansionSources } from '../../../club-expansion-sources.js';
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
@@ -196,6 +197,7 @@ export const ARAB_CUP_WINNERS_CUP_FINALS: FinalRow[] = [
 ];
 
 const SOURCE_CLUBS: Record<string, string> = {
+  ...expansionAliases('ALL'),
   'Al-Ahly (Cairo)': '开罗国民',
   'MC Oran (Algeria)': '奥兰穆卢迪亚',
   'Al-Ittihad (Doha)': '加拉法',
@@ -245,3 +247,13 @@ export const ARAB_CUP_WINNERS_CUP_PATCHES: SeedCompetitionPatch[] = ARAB_CUP_WIN
     };
   }
 );
+
+syncExpansionSources({
+  patches: ARAB_CUP_WINNERS_CUP_PATCHES,
+  metadata: ARAB_CUP_WINNERS_CUP_METADATA,
+  clubs: ARAB_CUP_WINNERS_CUP_CLUBS,
+  expected: ARAB_CUP_WINNERS_CUP_EXPECTED,
+  counts: ARAB_CUP_WINNERS_CUP_EXPECTED_COUNTS,
+  scores: ARAB_CUP_WINNERS_CUP_EXPECTED_SCORES,
+  units: [1, 0.5]
+});

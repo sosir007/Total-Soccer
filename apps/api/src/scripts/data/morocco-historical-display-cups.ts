@@ -17,7 +17,7 @@ export const MOROCCO_HISTORICAL_DISPLAY_CUPS = [
     metadata: MOROCCO_ELITE_CUP_METADATA,
     patches: MOROCCO_ELITE_CUP_PATCHES,
     expectedEditions: 6,
-    expectedStandings: 4,
+    expectedStandings: 5,
     profile: {
       name: '摩洛哥精英杯',
       shortName: '摩洛精英杯',

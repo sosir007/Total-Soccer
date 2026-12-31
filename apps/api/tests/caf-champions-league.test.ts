@@ -29,34 +29,37 @@ test('旧队名归属正确，处罚授冠不重复或转移荣誉', () => {
   const row = (season: string) => editions.find((e) => e.name === season)!;
   assert.deepEqual(
     row('1967').standings.map((s) => s.clubName),
-    ['马赞姆贝']
+    ['马赞姆贝', '阿散蒂科托科']
   );
   assert.match(row('1967').standings[0].remark!, /TP Englebert/);
   assert.equal(row('1968').standings[0].clubName, '马赞姆贝');
-  assert.equal(row('1969').standings[0].placement, 'RUNNER_UP');
-  assert.equal(row('1969').standings[0].clubName, '马赞姆贝');
+  assert.equal(row('1969').standings[1].placement, 'RUNNER_UP');
+  assert.equal(row('1969').standings[1].clubName, '马赞姆贝');
   assert.equal(row('1981').standings[0].clubName, '卡比利亚');
   assert.match(row('1981').standings[0].remark!, /JE Tizi Ouzou/);
   assert.equal(row('1988').standings[0].clubName, '塞蒂夫');
   assert.deepEqual(
     row('2018-19').standings.map((s) => [s.placement, s.clubName]),
-    [['RUNNER_UP', '卡萨布兰卡维达德']]
+    [
+      ['CHAMPION', '突尼斯希望'],
+      ['RUNNER_UP', '卡萨布兰卡维达德']
+    ]
   );
   assert.match(row('2018-19').remark!, /最终裁定/);
 });
 
-test('只关联11家库内队，72个库外名次保留，不误合并同名队', () => {
+test('关联31家库内队，19个库外名次保留，不误合并同名队', () => {
   const records = editions.flatMap((e) => e.standings);
-  assert.equal(clubs.length, 11);
+  assert.equal(clubs.length, 31);
   assert.deepEqual(
     [...new Set(records.map((s) => s.clubName))].sort(),
     clubs.map((c) => c.name).sort()
   );
   assert.equal(
     editions.reduce((sum, e) => sum + 2 - e.standings.length, 0),
-    72
+    19
   );
-  for (const season of ['1964-65', '1972', '2024-25', '2025-26']) {
+  for (const season of ['1964-65']) {
     const row = editions.find((e) => e.name === season)!;
     assert.equal(row.standings.length, 0);
     assert.match(row.remark!, /库外名次留空/);
@@ -66,13 +69,13 @@ test('只关联11家库内队，72个库外名次保留，不误合并同名队'
   assert.deepEqual(finals.at(-1)?.slice(0, 4), ['2025-26', 2026, 'Mamelodi Sundowns', 'FAR Rabat']);
 });
 
-test('34冠18亚52条计412.8分，无冠军分摊及推定季殿军', () => {
+test('57冠48亚105条计777.6分，无冠军分摊及推定季殿军', () => {
   const records = editions.flatMap((e) => e.standings);
   assert.deepEqual(
     ['CHAMPION', 'RUNNER_UP'].map((p) => records.filter((s) => s.placement === p).length),
-    [34, 18]
+    [57, 48]
   );
-  assert.equal(records.length, 52);
+  assert.equal(records.length, 105);
   assert.ok(
     editions.every(
       (e) =>
@@ -90,7 +93,7 @@ test('34冠18亚52条计412.8分，无冠军分摊及推定季殿军', () => {
     assert.deepEqual(actual, counts[club.name]);
     assert.equal(Math.round((actual[0] * 9.6 + actual[1] * 4.8) * 100) / 100, scores[club.name]);
   }
-  assert.equal(Math.round(Object.values(scores).reduce((sum, n) => sum + n, 0) * 100) / 100, 412.8);
+  assert.equal(Math.round(Object.values(scores).reduce((sum, n) => sum + n, 0) * 100) / 100, 777.6);
   assert.deepEqual(
     editions
       .filter((e) =>

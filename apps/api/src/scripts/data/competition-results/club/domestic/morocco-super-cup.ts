@@ -1,4 +1,5 @@
 import { CompetitionEditionStandingMode } from '@prisma/client';
+import { expansionAliases, syncExpansionSources } from '../../../club-expansion-sources.js';
 import type { SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
 
@@ -77,6 +78,15 @@ export const MOROCCO_SUPER_CUP_PATCHES: SeedCompetitionPatch[] = MOROCCO_SUPER_C
     ]
       .filter(Boolean)
       .join(' '),
-    standings: []
+    standings: [
+      { placement: 'CHAMPION' as const, clubName: expansionAliases('摩洛哥')[result.champion] },
+      { placement: 'RUNNER_UP' as const, clubName: expansionAliases('摩洛哥')[result.runnerUp] }
+    ].filter((row) => Boolean(row.clubName))
   })
 );
+
+syncExpansionSources({
+  patches: MOROCCO_SUPER_CUP_PATCHES,
+  expected: MOROCCO_SUPER_CUP_EXPECTED,
+  metadata: MOROCCO_SUPER_CUP_METADATA
+});

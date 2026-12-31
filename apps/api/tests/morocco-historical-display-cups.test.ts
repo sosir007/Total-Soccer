@@ -57,10 +57,16 @@ test('独立杯只录1956维达德冠军，保留决赛对手及赛事性质分�
   assert.equal(independence[0].standings.length, 1);
 });
 
-test('所有关联限定为已有维达德冠军，不引入库外球队、亚军或青年队名次', () => {
+test('维达德五个历史冠军及拉巴特联盟精英杯亚军均仅展示', () => {
   const standings = cups.flatMap((cup) => cup.patches.flatMap((row) => row.standings));
-  assert.equal(standings.length, 5);
-  assert.ok(standings.every((row) => row.clubName === '卡萨布兰卡维达德'));
-  assert.ok(standings.every((row) => row.placement === 'CHAMPION'));
-  assert.ok(standings.every((row) => row.remark?.includes('不计入')));
+  assert.equal(standings.length, 6);
+  assert.equal(
+    standings.filter((row) => row.clubName === '卡萨布兰卡维达德' && row.placement === 'CHAMPION')
+      .length,
+    5
+  );
+  assert.deepEqual(
+    standings.filter((row) => row.placement === 'RUNNER_UP').map((row) => row.clubName),
+    ['拉巴特联盟']
+  );
 });

@@ -33,7 +33,8 @@ export const NETHERLANDS_EERSTE_DIVISIE_METADATA: CompetitionDataMetadata = {
   ],
   notes: [
     'Eerste Divisie 自 1956-57 起是荷兰第二级联赛；Tweede Divisie 是第三级，不能按名称直译混为荷乙。Toto Divisie、Gouden Gids Divisie、Jupiler League、Keuken Kampioen Divisie 等冠名归入同一赛事。',
-    '截至 2025-26，只补库内三家一线队的赛季最终积分榜前三名，共 13 届 / 14 条（4 冠、5 亚、5 季）；库外球队留空。',
+    '截至 2025-26，只补库内四家一线队的赛季最终积分榜前三名，共 14 届 / 15 条（4 冠、6 亚、5 季）；库外球队留空。',
+    '按用户确认将 Elinkwijk 的 1964-65 亚军计入乌德勒支，前身归属保留在球队备注；荷丙成绩不录入。',
     '升级附加赛及阶段冠军不作为联赛冠亚季军；例如布雷达 2016-17 第五、2023-24 第八，即使升级亦不生成前三名荣誉。',
     'Jong Ajax、Jong PSV、Jong AZ、Jong Utrecht 等二队成绩不转入母队；2017-18 Jong Ajax 冠军不计入阿贾克斯，也不剔除二队后将其他球队顺延。',
     '2019-20 中止无冠军，不录正常冠亚季军；2026-27 仍在进行中。',
@@ -46,12 +47,14 @@ export const NETHERLANDS_EERSTE_DIVISIE_METADATA: CompetitionDataMetadata = {
 export const NETHERLANDS_EERSTE_DIVISIE_CLUBS: SeedClub[] = [
   { uid: '991', name: '阿尔克马尔' },
   { uid: '1024', name: '布雷达' },
-  { uid: '1009', name: '特温特' }
+  { uid: '1009', name: '特温特' },
+  { uid: '1010', name: '乌德勒支' }
 ];
 
 // 空名次表示库外俱乐部；只为非空项生成 standings。
 const PODIUM_ROWS: Array<[season: string, champion: string, runnerUp: string, thirdPlace: string]> =
   [
+    ['1964-65', '', '乌德勒支', ''],
     ['1965-66', '', '', '布雷达'],
     ['1967-68', '', '阿尔克马尔', ''],
     ['1971-72', '', '阿尔克马尔', ''],

@@ -9,7 +9,7 @@ const prisma = new PrismaService();
 const playerId = 'cmqf2gjsj00j5knqc8yzpbsv4';
 const verifyOnly = process.argv.includes('--verify-only');
 const spells = [
-  ['9000000101', '蒙特贝卢纳', 1977, 1978, '1977-78', '1977-78', 29, 9, null, false],
+  ['1401311', '蒙特贝卢纳', 1977, 1978, '1977-78', '1977-78', 29, 9, null, false],
   ['1135', '国际米兰', 1978, 1979, '1978-79', '1978-79', 4, 1, 0, false],
   ['1123', '科莫', 1979, 1980, '1979-80', '1979-80', 18, 2, 0, true],
   ['1110', '巴里', 1980, 1981, '1980-81', '1980-81', 39, 12, null, true],
@@ -122,7 +122,7 @@ async function main() {
         }
       }
       const representative = clubs.find((c) => c.uid === '1135')!;
-      const initial = clubs.find((c) => c.uid === '9000000101')!;
+      const initial = clubs.find((c) => c.uid === '1401311')!;
       const patch = {
         clubId: representative.id,
         clubUid: representative.uid,

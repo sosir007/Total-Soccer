@@ -59,20 +59,29 @@ test('1978历史队名正确关联NA Hussein Dey，不能按库内英文名误�
 });
 
 test('点球和客场进球只按最终冠军，末回合输球不颠倒2000及2002名次', () => {
-  assert.deepEqual(podium(1984), [['CHAMPION', '开罗国民']]);
+  assert.deepEqual(podium(1984), [
+    ['CHAMPION', '开罗国民'],
+    ['RUNNER_UP', '雅温得加农炮']
+  ]);
   assert.match(edition(1984).remark!, /总比分1-1.*点球4-2/);
-  assert.deepEqual(podium(2000), [['CHAMPION', '扎马雷克']]);
+  assert.deepEqual(podium(2000), [
+    ['CHAMPION', '扎马雷克'],
+    ['RUNNER_UP', '雅温得加农炮']
+  ]);
   assert.match(edition(2000).remark!, /总比分4-3.*客场0-2/);
-  assert.deepEqual(podium(2002), [['CHAMPION', '卡萨布兰卡维达德']]);
+  assert.deepEqual(podium(2002), [
+    ['CHAMPION', '卡萨布兰卡维达德'],
+    ['RUNNER_UP', '阿散蒂科托科']
+  ]);
   assert.match(edition(2002).remark!, /总比分2-2.*客场进球夺冠/);
   assert.match(edition(1987).remark!, /3-3.*客场进球/);
   assert.deepEqual(podium(2003), [['CHAMPION', '沙希尔星']]);
   assert.match(edition(2003).remark!, /客场0-2.*主场3-0/);
 });
 
-test('47个库外名次留空，全库外届次仍保留结果，来源差异不擅自造队', () => {
-  assert.equal(29 * 2 - editions.flatMap((row) => row.standings).length, 47);
-  assert.equal(editions.filter((row) => row.standings.length === 0).length, 18);
+test('35个库外名次留空，全库外届次仍保留结果，来源差异不擅自造队', () => {
+  assert.equal(29 * 2 - editions.flatMap((row) => row.standings).length, 35);
+  assert.equal(editions.filter((row) => row.standings.length === 0).length, 11);
   assert.deepEqual(podium(1975), []);
   assert.match(edition(1975).remark!, /冠军Tonnerre Yaoundé，亚军Stella Club d’Adjamé/);
   assert.match(edition(1975).remark!, /总比分5-1/);
@@ -84,14 +93,14 @@ test('47个库外名次留空，全库外届次仍保留结果，来源差异不
     false
   );
   for (const row of editions) {
-    assert.match(row.remark!, /库外名次留空/);
+    if (row.standings.length < 2) assert.match(row.remark!, /库外名次留空/);
     assert.ok(
       row.standings.every((standing) => clubs.some((club) => club.name === standing.clubName))
     );
   }
 });
 
-test('七队逐年核对10冠1亚11条50.4分，开罗三连冠各自独立计一次', () => {
+test('14队逐年核对14冠9亚23条88.8分，开罗三连冠各自独立计一次', () => {
   const expectedYears: Record<string, [number[], number[]]> = {
     开罗国民: [[1984, 1985, 1986, 1993], []],
     沙希尔星: [[1997, 2003], []],
@@ -99,15 +108,22 @@ test('七队逐年核对10冠1亚11条50.4分，开罗三连冠各自独立计�
     卡比利亚: [[1995], []],
     扎马雷克: [[2000], []],
     卡萨布兰卡维达德: [[2002], []],
-    侯赛因德尔胜利竞技: [[], [1978]]
+    侯赛因德尔胜利竞技: [[], [1978]],
+    埃努古流浪者: [[1977], []],
+    雅温得加农炮: [[1979], [1977, 1984, 2000]],
+    突尼斯希望: [[1998], [1987]],
+    非洲人: [[], [1990, 1999]],
+    拉巴特皇家武装: [[], [1997]],
+    凯萨酋长: [[2001], []],
+    阿散蒂科托科: [[], [2002]]
   };
   const placements = ['CHAMPION', 'RUNNER_UP'];
   const rows = editions.flatMap((row) => row.standings);
-  assert.equal(clubs.length, 7);
-  assert.equal(rows.length, 11);
+  assert.equal(clubs.length, 14);
+  assert.equal(rows.length, 23);
   assert.deepEqual(
     placements.map((p) => rows.filter((row) => row.placement === p).length),
-    [10, 1]
+    [14, 9]
   );
   for (const club of clubs) {
     const actual = placements.map((p) => years(club.name, p));
@@ -121,7 +137,7 @@ test('七队逐年核对10冠1亚11条50.4分，开罗三连冠各自独立计�
     Math.round(
       rows.reduce((sum, row) => sum + (row.placement === 'CHAMPION' ? 4.8 : 2.4), 0) * 100
     ),
-    5040
+    8880
   );
 });
 

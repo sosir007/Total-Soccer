@@ -1,3 +1,4 @@
+import { expansionAliases, syncExpansionSources } from '../../../club-expansion-sources.js';
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
@@ -216,7 +217,10 @@ const PODIUM_ROWS: Array<
   ['2025-26', 12, '凯尔特人', '哈茨', '格拉斯哥流浪者']
 ];
 
-const existingNames = new Set(SCOTLAND_PREMIERSHIP_CLUBS.map((club) => club.name));
+const existingNames = new Set([
+  ...SCOTLAND_PREMIERSHIP_CLUBS.map((club) => club.name),
+  ...Object.values(expansionAliases('苏格兰'))
+]);
 const labels = ['冠军', '亚军', '季军'];
 const placements = [
   CompetitionStandingPlacement.CHAMPION,
@@ -236,7 +240,9 @@ function historicalName(start: number) {
 export const SCOTLAND_PREMIERSHIP_PATCHES: SeedCompetitionPatch[] = PODIUM_ROWS.map(
   ([season, quantity, champion, runnerUp, thirdPlace]) => {
     const start = Number(season.slice(0, 4));
-    const groups = [champion, runnerUp, thirdPlace].map((names) => (names ? names.split('|') : []));
+    const groups = [champion, runnerUp, thirdPlace].map((names) =>
+      names ? names.split('|').map((name) => expansionAliases('苏格兰')[name] ?? name) : []
+    );
     const sharedThird = groups[2].length === 2;
     const missing = groups.flatMap((names, index) =>
       names.filter((name) => !existingNames.has(name)).map((name) => `${labels[index]}${name}`)
@@ -283,10 +289,17 @@ export const SCOTLAND_PREMIERSHIP_PATCHES: SeedCompetitionPatch[] = PODIUM_ROWS.
                 {
                   placement: placements[index],
                   clubName,
-                  standingOrder: index === 2 && sharedThird ? order + 1 : 0,
+                  standingOrder:
+                    index === 0 && season === '1890-91' && clubName === '邓巴顿'
+                      ? 1
+                      : index === 2 && sharedThird
+                        ? order + 1
+                        : 0,
                   remark:
                     index === 0 && season === '1890-91'
-                      ? '共享冠军，按二分之一冠军分计分；另一冠军敦巴顿未入库。'
+                      ? clubName === '邓巴顿'
+                        ? '共享冠军，按二分之一冠军分计分；另一冠军为格拉斯哥流浪者。'
+                        : '共享冠军，按二分之一冠军分计分；另一冠军敦巴顿未入库。'
                       : index === 2 && sharedThird
                         ? `与${names.filter((name) => name !== clubName).join('、')}并列第三，各分摊一半季军分。`
                         : `赛季最终${labels[index]}。`
@@ -298,3 +311,10 @@ export const SCOTLAND_PREMIERSHIP_PATCHES: SeedCompetitionPatch[] = PODIUM_ROWS.
     };
   }
 );
+
+syncExpansionSources({
+  patches: SCOTLAND_PREMIERSHIP_PATCHES,
+  metadata: SCOTLAND_PREMIERSHIP_METADATA,
+  clubs: SCOTLAND_PREMIERSHIP_CLUBS,
+  counts: SCOTLAND_PREMIERSHIP_EXPECTED_COUNTS
+});

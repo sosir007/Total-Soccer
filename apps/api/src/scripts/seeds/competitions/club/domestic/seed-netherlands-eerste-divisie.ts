@@ -50,7 +50,7 @@ async function main() {
     dataComplete: false,
     dataUpdatedAt: new Date('2026-11-26T00:00:00.000Z'),
     dataRemark:
-      '截至 2025-26 已补库内三家现代一线队 13 届 / 14 条（4 冠、5 亚、5 季）；库外球队及二队名次留空。Alkmaar ’54 的 1956-57 A 组亚军、1959-60 B 组冠军暂不并入 AZ；2019-20 中止，不建正常荣誉；2026-27 进行中。',
+      '截至 2025-26 已补库内四家一线队 14 届 / 15 条（4 冠、6 亚、5 季）；含用户确认计入乌德勒支的 1964-65 亚军。库外球队及二队名次留空。Alkmaar ’54 的 1956-57 A 组亚军、1959-60 B 组冠军暂不并入 AZ；2019-20 中止，不建正常荣誉；2026-27 进行中。',
     enabled: true,
     includeInStats: true,
     sortOrder: 7840
@@ -71,7 +71,7 @@ async function main() {
     scope: { countryNames: ['荷兰'] },
     editions: validateOnly ? NETHERLANDS_EERSTE_DIVISIE_PATCHES : [],
     buildStandings: (edition) => edition.standings,
-    expected: validateOnly ? { editions: 13, standings: 14 } : { editions: 0, standings: 0 },
+    expected: validateOnly ? { editions: 14, standings: 15 } : { editions: 0, standings: 0 },
     allowPartialStandings: true,
     validateOnly,
     completedMessage: '荷兰足球乙级联赛赛事本体已建立。'
@@ -81,8 +81,8 @@ async function main() {
   await runCompetitionPatchSeed({
     prisma,
     patches: NETHERLANDS_EERSTE_DIVISIE_PATCHES,
-    expected: { editions: 13, standings: 14 },
-    completedMessage: '荷兰足球乙级联赛录入完成：13 届 / 14 条荣誉。'
+    expected: { editions: 14, standings: 15 },
+    completedMessage: '荷兰足球乙级联赛录入完成：14 届 / 15 条荣誉。'
   });
 }
 

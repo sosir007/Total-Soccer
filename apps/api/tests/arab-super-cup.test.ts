@@ -27,8 +27,8 @@ test('常规七届连续，早期精英杯按1992单独仅展示，无1990重复
 test('仅展示不增加计分名次：维达德为零，新月仅计常规一冠一亚', () => {
   const rows = editions.flatMap((row) => row.standings);
   const counted = editions.filter((row) => row.includeInStats).flatMap((row) => row.standings);
-  assert.equal(rows.length, 10);
-  assert.equal(counted.length, 8);
+  assert.equal(rows.length, 12);
+  assert.equal(counted.length, 10);
   for (const club of Object.keys(counts)) {
     const count = (values: typeof rows) =>
       ['CHAMPION', 'RUNNER_UP'].map(
@@ -45,7 +45,7 @@ test('仅展示不增加计分名次：维达德为零，新月仅计常规一�
   assert.deepEqual(displayCounts['利雅得新月'], [1, 2]);
   assert.equal(
     Object.values(scores).reduce((sum, score) => sum + score, 0),
-    7
+    8.5
   );
 });
 
@@ -58,7 +58,10 @@ test('只录循环赛最终前二，同分按最终榜，库外不误绑近名�
     ]
   );
   assert.match(edition('2001').remark!, /同为5分/);
-  assert.equal(edition('1996').standings.length, 0);
+  assert.deepEqual(
+    edition('1996').standings.map((r) => [r.placement, r.clubName]),
+    [['CHAMPION', '突尼斯希望']]
+  );
   assert.match(edition('1996').remark!, /Al-Riyadh/);
   assert.match(edition('1997').remark!, /2-3.*不改变最终冠军/);
   assert.equal(edition('1997').standings[0].clubName, '开罗国民');

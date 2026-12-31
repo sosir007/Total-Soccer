@@ -1,3 +1,4 @@
+import { expansionAliases, syncExpansionSources } from '../../../club-expansion-sources.js';
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
@@ -167,6 +168,7 @@ export const ARAB_CLUB_CHAMPIONS_CUP_EXPECTED_SCORES: Record<string, number> = {
   多哈阿拉伯人: 1
 };
 const SOURCE_CLUBS: Record<string, string> = {
+  ...expansionAliases('ALL'),
   'Al-Hilal (Riyadh)': '利雅得新月',
   'Al-Shabab (Riyadh)': '利雅得青年',
   'Raja Casablanca': '卡萨布兰卡拉贾',
@@ -457,3 +459,13 @@ export const ARAB_CLUB_CHAMPIONS_CUP_PATCHES: SeedCompetitionPatch[] =
       )
     };
   });
+
+syncExpansionSources({
+  patches: ARAB_CLUB_CHAMPIONS_CUP_PATCHES,
+  metadata: ARAB_CLUB_CHAMPIONS_CUP_METADATA,
+  clubs: ARAB_CLUB_CHAMPIONS_CUP_CLUBS,
+  expected: ARAB_CLUB_CHAMPIONS_CUP_EXPECTED,
+  counts: ARAB_CLUB_CHAMPIONS_CUP_EXPECTED_COUNTS,
+  scores: ARAB_CLUB_CHAMPIONS_CUP_EXPECTED_SCORES,
+  units: [2, 1]
+});
