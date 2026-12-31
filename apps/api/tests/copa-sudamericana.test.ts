@@ -6,7 +6,7 @@ import {
   COPA_SUDAMERICANA_RESULTS
 } from '../src/scripts/data/competition-results/club/confederation/copa-sudamericana.js';
 import { MANUAL_CLUB_SEEDS } from '../src/scripts/data/manual-club-seeds.js';
-import { ARGENTINE_PRIMERA_DIVISION_PATCHES } from '../src/scripts/data/competition-patches/club/domestic/argentine-primera-division.js';
+import { ARGENTINE_PROFESSIONAL_PATCHES as ARGENTINE_PRIMERA_DIVISION_PATCHES } from '../src/scripts/data/competition-patches/club/domestic/argentine-primera-division.js';
 import { ARGENTINE_PRIMERA_NACIONAL_PATCHES } from '../src/scripts/data/competition-patches/club/domestic/argentine-primera-nacional.js';
 import { BRAZIL_SERIE_A_PATCHES } from '../src/scripts/data/competition-patches/club/domestic/brazil-serie-a.js';
 import { BRAZIL_SERIE_B_PATCHES } from '../src/scripts/data/competition-patches/club/domestic/brazil-serie-b.js';

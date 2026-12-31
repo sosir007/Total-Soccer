@@ -7,6 +7,7 @@ import {
 import { runCompetitionSeed, runSeed } from '../../../../helpers/competition-seed.js';
 import { CONFEDERATION_SEEDS, pickSeedCountries } from '../../../../helpers/seed-data.js';
 import { ARGENTINE_PRIMERA_DIVISION_RESULTS } from '../../../../data/competition-results/club/domestic/argentine-primera-division.js';
+import { ARGENTINE_AMATEUR_DESCRIPTION } from '../../../../data/competition-patches/club/domestic/argentine-primera-division-amateur.js';
 
 const prisma = new PrismaClient();
 
@@ -29,8 +30,7 @@ async function main() {
         category: '国内',
         level: '一级',
         format: '联赛',
-        description:
-          '阿根廷顶级职业足球联赛；职业时代存在 Metropolitano / Nacional、Apertura / Clausura 等同届多冠军赛制，系统按多冠军届次分摊冠军分。',
+        description: ARGENTINE_AMATEUR_DESCRIPTION,
         lifecycleStatus: LifecycleStatus.CURRENT,
         enabled: true,
         includeInStats: true,
@@ -46,8 +46,7 @@ async function main() {
         category: '国内',
         level: '一级',
         format: '联赛',
-        description:
-          '阿根廷顶级职业足球联赛；职业时代存在 Metropolitano / Nacional、Apertura / Clausura 等同届多冠军赛制，系统按多冠军届次分摊冠军分。',
+        description: ARGENTINE_AMATEUR_DESCRIPTION,
         lifecycleStatus: LifecycleStatus.CURRENT,
         enabled: true,
         includeInStats: true,

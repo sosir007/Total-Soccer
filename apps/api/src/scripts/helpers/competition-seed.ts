@@ -326,9 +326,9 @@ const COMPETITION_DATA_COMPLETENESS_BY_CODE = new Map<string, CompetitionDataCom
     'ARGENTINE_PRIMERA_DIVISION',
     {
       dataComplete: false,
-      dataUpdatedAt: null,
+      dataUpdatedAt: new Date('2026-12-31T00:00:00.000Z'),
       dataRemark:
-        '缺 60 个届次的完整名次，主要为 1936 Copa de Honor、1936 Copa de Oro、1939、1942、1949 等年份缺亚军或季军。'
+        '1891—1934业余时代54届已建档，现有10队26冠20亚22季68条；1931—1934并行联赛冠军各按半份计分。库外名次保留来源，1906 Quilmes及1913 AAF河床季军暂缓，1891共享冠军注明来源差异；原有职业时代缺项继续保留，整体尚未完整。'
     }
   ],
   [

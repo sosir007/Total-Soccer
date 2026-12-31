@@ -10,6 +10,35 @@ export type SeedRegistryItem = {
 
 export const COMPETITION_SEEDS: SeedRegistryItem[] = [
   {
+    key: 'paraguay-millington-drake-cup',
+    label: '米林顿·德雷克杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-paraguay-millington-drake-cup.ts',
+    dataFiles: [
+      'src/scripts/data/competition-results/club/domestic/paraguay-millington-drake-cup.ts'
+    ],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'paraguay-republic-cup',
+    label: '巴拉圭共和国锦标赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-paraguay-republic-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/paraguay-republic-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'paraguay-super-cup',
+    label: '巴拉圭超级杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-paraguay-super-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/paraguay-super-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
     key: 'paraguay-cup',
     label: '巴拉圭杯',
     file: 'src/scripts/seeds/competitions/club/domestic/seed-paraguay-cup.ts',

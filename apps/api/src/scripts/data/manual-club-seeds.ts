@@ -20,6 +20,18 @@ export type ManualClubSeed = Omit<SeedClub, 'uid'> & {
 };
 
 export const MANUAL_CLUB_SEEDS: ManualClubSeed[] = [
+  {
+    uid: '9000000102',
+    importKey: 'manual-club:quick-boys',
+    name: '快客男孩',
+    englishName: 'Quick Boys',
+    alias: '快男队、快速男孩、KVV Quick Boys',
+    countryName: '荷兰',
+    confederationCode: 'UEFA',
+    visibleInCatalog: false,
+    externalUrl: 'https://en.wikipedia.org/wiki/Quick_Boys',
+    remark: '用户授权临时UID，非FM UID。业余赛事荣誉未建赛事，不映射为荷甲、荷乙或荷兰杯。'
+  },
   ...AFRICA_ASIA_SCOTLAND_CLUB_SEEDS,
   ...CHILE_BOSNIA_CLUB_SEEDS.filter((club) => club.name !== '圣地亚哥早晨'),
   SANTIAGO_MORNING_CLUB_SEED,

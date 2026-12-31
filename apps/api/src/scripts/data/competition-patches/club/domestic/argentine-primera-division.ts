@@ -2,6 +2,10 @@ import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@p
 import type { SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import { ARGENTINE_PRIMERA_DIVISION_EXTRA_STANDINGS } from './argentine-primera-division-standings.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
+import {
+  ARGENTINE_AMATEUR_PATCHES,
+  ARGENTINE_AMATEUR_DATA_REMARK
+} from './argentine-primera-division-amateur.js';
 
 const COMPETITION_CODE = 'ARGENTINE_PRIMERA_DIVISION';
 const SOURCE_URL = 'https://www.afa.com.ar/5292/pages/campeones-de-primera-division';
@@ -30,8 +34,9 @@ export const ARGENTINE_PRIMERA_DIVISION_PATCH_METADATA: CompetitionDataMetadata 
         '2026-12-02核对飓风职业时代名次；1952与独立竞技并列第三，1936只取Copa de Honor亚军，不把小组名次或资格赛当最终名次。'
     }
   ],
-  lastVerifiedAt: '2026-12-18',
+  lastVerifiedAt: '2026-12-31',
   notes: [
+    ARGENTINE_AMATEUR_DATA_REMARK,
     '2026-12-18补齐2026开幕赛、闭幕赛和年度榜三冠军分摊周期；本批具体名次与来源见recent-competition-updates-2026.ts。',
     '2026-12-02补飓风职业时代11条前三名；1952与独立竞技并列第三，1936 Copa de Honor、1975/1976 Metropolitano、1994/2009 Clausura、2025 Apertura为亚军。',
     '本补录只写入当前数据库已存在的阿根廷俱乐部冠军 standings，库外球队对应冠军留空。',
@@ -247,6 +252,7 @@ function resolveEditionYear(name: string) {
 }
 
 function resolveChampionGroupKey(name: string, year: number) {
+  if (year >= 1931 && year <= 1934) return String(year);
   if (year === 1936 && name.includes('Copa')) return '1936';
   if (year >= 1967 && year <= 1984 && /\((Metropolitano|Nacional)\)/.test(name)) {
     return `${year}`;
@@ -393,6 +399,10 @@ const CHAMPION_SHARE_BY_GROUP = RAW_CHAMPIONS.reduce((map, champion) => {
   return map;
 }, new Map<string, number>());
 
+for (const year of [1931, 1932, 1933, 1934]) {
+  CHAMPION_SHARE_BY_GROUP.set(String(year), 2);
+}
+
 function buildRemark(champion: RawChampion, championShare: number | null) {
   const parts = ['阿根廷职业时代顶级联赛冠军，系统按俱乐部国内一级联赛计分。'];
 
@@ -407,7 +417,7 @@ function buildRemark(champion: RawChampion, championShare: number | null) {
   return parts.join('');
 }
 
-export const ARGENTINE_PRIMERA_DIVISION_PATCHES: SeedCompetitionPatch[] = RAW_CHAMPIONS.flatMap(
+export const ARGENTINE_PROFESSIONAL_PATCHES: SeedCompetitionPatch[] = RAW_CHAMPIONS.flatMap(
   (champion) => {
     const championShare = champion.championGroupKey
       ? (CHAMPION_SHARE_BY_GROUP.get(champion.championGroupKey) ?? 1)
@@ -472,3 +482,8 @@ export const ARGENTINE_PRIMERA_DIVISION_PATCHES: SeedCompetitionPatch[] = RAW_CH
     ];
   }
 );
+
+export const ARGENTINE_PRIMERA_DIVISION_PATCHES: SeedCompetitionPatch[] = [
+  ...ARGENTINE_AMATEUR_PATCHES,
+  ...ARGENTINE_PROFESSIONAL_PATCHES
+];
