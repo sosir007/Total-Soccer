@@ -1,4 +1,5 @@
 import { CHILE_BOSNIA_CLUB_SEEDS } from './chile-bosnia-club-seeds.js';
+import { BRIDGE_CLUB_SEED } from './bridge-club-seed.js';
 import { AFRICA_ASIA_SCOTLAND_CLUB_SEEDS } from './africa-asia-scotland-club-seeds.js';
 import { QATAR_BALKAN_CLUB_SEEDS } from './qatar-balkan-club-seeds.js';
 import { ROMANIAN_CLUB_SEEDS } from './romanian-club-seeds.js';
@@ -20,6 +21,7 @@ export type ManualClubSeed = Omit<SeedClub, 'uid'> & {
 };
 
 export const MANUAL_CLUB_SEEDS: ManualClubSeed[] = [
+  BRIDGE_CLUB_SEED,
   {
     uid: '9000000102',
     importKey: 'manual-club:quick-boys',

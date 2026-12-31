@@ -1,4 +1,5 @@
 import { expansionAliases, syncExpansionSources } from '../../../club-expansion-sources.js';
+import { BRIDGE_CLUB_SEED } from '../../../bridge-club-seed.js';
 import { CompetitionEditionStandingMode, CompetitionStandingPlacement } from '@prisma/client';
 import type { SeedClub, SeedCompetitionPatch } from '../../../../helpers/competition-seed.js';
 import type { CompetitionDataMetadata } from '../../../competition-metadata.js';
@@ -35,6 +36,7 @@ export const AFRICAN_CUP_WINNERS_CUP_METADATA: CompetitionDataMetadata = {
 };
 
 export const AFRICAN_CUP_WINNERS_CUP_CLUBS: SeedClub[] = [
+  BRIDGE_CLUB_SEED,
   { uid: '106756', name: '开罗国民', countryName: '埃及' },
   { uid: '131255', name: '沙希尔星', countryName: '突尼斯' },
   { uid: '5341691', name: '马赞姆贝', countryName: '民主刚果' },
@@ -45,6 +47,7 @@ export const AFRICAN_CUP_WINNERS_CUP_CLUBS: SeedClub[] = [
 ];
 export const AFRICAN_CUP_WINNERS_CUP_EXPECTED = { editions: 29, standings: 11 };
 export const AFRICAN_CUP_WINNERS_CUP_EXPECTED_COUNTS: Record<string, [number, number]> = {
+  布里奇: [0, 2],
   开罗国民: [4, 0],
   沙希尔星: [2, 0],
   马赞姆贝: [1, 0],
@@ -54,6 +57,7 @@ export const AFRICAN_CUP_WINNERS_CUP_EXPECTED_COUNTS: Record<string, [number, nu
   侯赛因德尔胜利竞技: [0, 1]
 };
 const SOURCE_CLUBS: Record<string, string> = {
+  'Julius Berger': '布里奇',
   ...expansionAliases('CAF'),
   'Al Ahly': '开罗国民',
   'Etoile du Sahel': '沙希尔星',
@@ -165,3 +169,6 @@ syncExpansionSources({
   expected: AFRICAN_CUP_WINNERS_CUP_EXPECTED,
   counts: AFRICAN_CUP_WINNERS_CUP_EXPECTED_COUNTS
 });
+AFRICAN_CUP_WINNERS_CUP_METADATA.notes!.push(
+  '布里奇（临时UID9000000005，历史名Julius Berger）已补1995、2003亚军，共4.8分。当前库内15队14冠11亚25条、93.6分，33个库外名次留空；前文原始批次汇总以当前数据为准。'
+);

@@ -10,6 +10,33 @@ export type SeedRegistryItem = {
 
 export const COMPETITION_SEEDS: SeedRegistryItem[] = [
   {
+    key: 'nigeria-super-cup',
+    label: '尼日利亚超级杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-nigeria-super-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/nigeria-super-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'nigeria-fa-cup',
+    label: '尼日利亚足协杯',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-nigeria-fa-cup.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/nigeria-fa-cup.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
+    key: 'nigeria-premier-league',
+    label: '尼日利亚足球超级联赛',
+    file: 'src/scripts/seeds/competitions/club/domestic/seed-nigeria-premier-league.ts',
+    dataFiles: ['src/scripts/data/competition-results/club/domestic/nigeria-premier-league.ts'],
+    dataKind: 'competition-patches',
+    target: 'club',
+    scope: 'domestic'
+  },
+  {
     key: 'paraguay-millington-drake-cup',
     label: '米林顿·德雷克杯',
     file: 'src/scripts/seeds/competitions/club/domestic/seed-paraguay-millington-drake-cup.ts',
@@ -233,6 +260,17 @@ export const COMPETITION_SEEDS: SeedRegistryItem[] = [
     file: 'src/scripts/seeds/competitions/national-team/confederation/seed-african-games-mens-football.ts',
     dataFiles: [
       'src/scripts/data/competition-results/national-team/confederation/african-games-mens-football.ts'
+    ],
+    dataKind: 'competition-results',
+    target: 'national-team',
+    scope: 'confederation'
+  },
+  {
+    key: 'wafu-nations-cup',
+    label: '西非足联国家杯',
+    file: 'src/scripts/seeds/competitions/national-team/confederation/seed-wafu-nations-cup.ts',
+    dataFiles: [
+      'src/scripts/data/competition-results/national-team/confederation/wafu-nations-cup.ts'
     ],
     dataKind: 'competition-results',
     target: 'national-team',

@@ -47,7 +47,7 @@ function validateCounts(rows: Array<{ placement: string; clubName?: string }>) {
   assert.equal(rows.length, expected.standings);
   assert.deepEqual(
     placements.map((placement) => rows.filter((row) => row.placement === placement).length),
-    [14, 9]
+    [14, 11]
   );
   assert.deepEqual(
     Object.fromEntries(
@@ -196,7 +196,7 @@ async function verify(db: Prisma.TransactionClient) {
       assert.equal(standing.club?.uid, clubs.find((row) => row.name === standing.club?.name)?.uid);
     }
   }
-  console.log('回读通过：非洲优胜者杯29届，库内14队14冠9亚共23条、88.8分，冠亚军4.8/2.4分。');
+  console.log('回读通过：非洲优胜者杯29届，库内15队14冠11亚共25条、93.6分，冠亚军4.8/2.4分。');
 }
 
 async function main() {
@@ -206,7 +206,7 @@ async function main() {
     async (tx) => {
       const federation = await preflight(tx);
       if (process.argv.includes('--validate-only')) {
-        console.log('预检通过：非洲优胜者杯29届23条，14队UID/国家/足联正确，沿用非足联系数0.6。');
+        console.log('预检通过：非洲优胜者杯29届25条，15队UID/国家/足联正确，沿用非足联系数0.6。');
         return;
       }
       const before = {
@@ -246,7 +246,7 @@ async function main() {
         prisma: tx as PrismaClient,
         patches,
         expected,
-        completedMessage: '非洲优胜者杯29届23条荣誉录入完成。'
+        completedMessage: '非洲优胜者杯29届25条荣誉录入完成。'
       });
       await verify(tx);
       assert.deepEqual(

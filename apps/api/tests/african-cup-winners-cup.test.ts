@@ -75,12 +75,15 @@ test('点球和客场进球只按最终冠军，末回合输球不颠倒2000及2
   ]);
   assert.match(edition(2002).remark!, /总比分2-2.*客场进球夺冠/);
   assert.match(edition(1987).remark!, /3-3.*客场进球/);
-  assert.deepEqual(podium(2003), [['CHAMPION', '沙希尔星']]);
+  assert.deepEqual(podium(2003), [
+    ['CHAMPION', '沙希尔星'],
+    ['RUNNER_UP', '布里奇']
+  ]);
   assert.match(edition(2003).remark!, /客场0-2.*主场3-0/);
 });
 
-test('35个库外名次留空，全库外届次仍保留结果，来源差异不擅自造队', () => {
-  assert.equal(29 * 2 - editions.flatMap((row) => row.standings).length, 35);
+test('33个库外名次留空，全库外届次仍保留结果，来源差异不擅自造队', () => {
+  assert.equal(29 * 2 - editions.flatMap((row) => row.standings).length, 33);
   assert.equal(editions.filter((row) => row.standings.length === 0).length, 11);
   assert.deepEqual(podium(1975), []);
   assert.match(edition(1975).remark!, /冠军Tonnerre Yaoundé，亚军Stella Club d’Adjamé/);
@@ -100,8 +103,9 @@ test('35个库外名次留空，全库外届次仍保留结果，来源差异不
   }
 });
 
-test('14队逐年核对14冠9亚23条88.8分，开罗三连冠各自独立计一次', () => {
+test('15队逐年核对14冠11亚25条93.6分，开罗三连冠各自独立计一次', () => {
   const expectedYears: Record<string, [number[], number[]]> = {
+    布里奇: [[], [1995, 2003]],
     开罗国民: [[1984, 1985, 1986, 1993], []],
     沙希尔星: [[1997, 2003], []],
     马赞姆贝: [[1980], []],
@@ -119,11 +123,11 @@ test('14队逐年核对14冠9亚23条88.8分，开罗三连冠各自独立计一
   };
   const placements = ['CHAMPION', 'RUNNER_UP'];
   const rows = editions.flatMap((row) => row.standings);
-  assert.equal(clubs.length, 14);
-  assert.equal(rows.length, 23);
+  assert.equal(clubs.length, 15);
+  assert.equal(rows.length, 25);
   assert.deepEqual(
     placements.map((p) => rows.filter((row) => row.placement === p).length),
-    [14, 9]
+    [14, 11]
   );
   for (const club of clubs) {
     const actual = placements.map((p) => years(club.name, p));
@@ -137,7 +141,7 @@ test('14队逐年核对14冠9亚23条88.8分，开罗三连冠各自独立计一
     Math.round(
       rows.reduce((sum, row) => sum + (row.placement === 'CHAMPION' ? 4.8 : 2.4), 0) * 100
     ),
-    8880
+    9360
   );
 });
 
